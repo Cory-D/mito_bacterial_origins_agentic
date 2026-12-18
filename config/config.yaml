@@ -1,0 +1,111 @@
+# Central configuration for the Mitochondrial Origin Phylogenomic Pipeline
+# Strictly CPU-only; max_cpus capped at <= 10 per user hardware constraint.
+
+compute:
+  max_cpus: 10
+  # Threads per parallel worker when running multi-gene jobs
+  per_job_cpus: 2
+  max_parallel_jobs: 5
+
+data:
+  gtdb_release: "r232"
+  gtdb_metadata_url: "https://data.gtdb.ecogenomic.org/releases/latest/bac120_metadata.tsv.gz"
+  gtdb_metadata_local: "data/gtdb/bac120_metadata.tsv.gz"
+  # Taxon sampling parameters for balanced Alphaproteobacteria + outgroup sampling
+  sampling:
+    min_completeness: 88.0
+    min_completeness_rare_order: 75.0
+    max_contamination: 3.0
+    max_contigs: 250
+    reps_per_alpha_order: 2
+    # Deeper sampling for key debated clades
+    priority_orders:
+      o__Magnetococcales: 5
+      o__Rickettsiales: 6
+      o__Pelagibacterales: 5
+      o__Holosporales: 4
+      o__Iodidimonadales: 4
+      o__Minwuiales: 3
+      o__Geminicoccales: 3
+      o__Kiloniellales: 3
+      o__Rhodospirillales: 4
+      o__Caulobacterales: 3
+      o__Rhizobiales: 4
+      o__Rhodobacterales: 3
+      o__Sphingomonadales: 3
+      o__Azospirillales: 3
+      o__Tistrellales: 3
+      o__Elsterales: 3
+      o__Micavibrionales: 3
+      o__Parvibaculales: 3
+      o__Puniceispirillales: 3
+      o__Sneathiellales: 3
+    outgroup_classes:
+      c__Gammaproteobacteria: 10
+      c__Zetaproteobacteria: 3
+      c__Magnetococcia: 3
+      c__Acidithiobacillia: 2
+      c__Hydrogenophilalia: 2
+
+markers:
+  # Core vertically inherited mitochondrial-encoded proteins (anchored on Jakobids)
+  # Classified into biophysical compartments to enable soluble vs. transmembrane tests
+  core_genes:
+    # Respiratory Complex I (soluble peripheral arm - less hydrophobic bias)
+    - {name: "nad7",   aliases: ["nad7", "nuoD", "nd7"],   category: "respiratory_soluble",       complex: "CI"}
+    - {name: "nad9",   aliases: ["nad9", "nuoC", "nd9"],   category: "respiratory_soluble",       complex: "CI"}
+    - {name: "nad10",  aliases: ["nad10", "nuoB", "nd10"], category: "respiratory_soluble",       complex: "CI"}
+    - {name: "nad11",  aliases: ["nad11", "nuoG", "nd11"], category: "respiratory_soluble",       complex: "CI"}
+    # Respiratory Complex I (membrane arm - transmembrane)
+    - {name: "nad1",   aliases: ["nad1", "nuoH", "nd1"],   category: "respiratory_transmembrane", complex: "CI"}
+    - {name: "nad2",   aliases: ["nad2", "nuoN", "nd2"],   category: "respiratory_transmembrane", complex: "CI"}
+    - {name: "nad3",   aliases: ["nad3", "nuoA", "nd3"],   category: "respiratory_transmembrane", complex: "CI"}
+    - {name: "nad4",   aliases: ["nad4", "nuoM", "nd4"],   category: "respiratory_transmembrane", complex: "CI"}
+    - {name: "nad4L",  aliases: ["nad4L", "nuoK", "nd4l"], category: "respiratory_transmembrane", complex: "CI"}
+    - {name: "nad5",   aliases: ["nad5", "nuoL", "nd5"],   category: "respiratory_transmembrane", complex: "CI"}
+    - {name: "nad6",   aliases: ["nad6", "nuoJ", "nd6"],   category: "respiratory_transmembrane", complex: "CI"}
+    # Respiratory Complex II, III, IV, V
+    - {name: "sdhB",   aliases: ["sdhB", "sdh2"],          category: "respiratory_soluble",       complex: "CII"}
+    - {name: "cob",    aliases: ["cob", "cyb", "cytb", "petB"], category: "respiratory_transmembrane", complex: "CIII"}
+    - {name: "cox1",   aliases: ["cox1", "ctaD", "coxA"],  category: "respiratory_transmembrane", complex: "CIV"}
+    - {name: "cox2",   aliases: ["cox2", "ctaC", "coxB"],  category: "respiratory_transmembrane", complex: "CIV"}
+    - {name: "cox3",   aliases: ["cox3", "ctaE", "coxC"],  category: "respiratory_transmembrane", complex: "CIV"}
+    - {name: "atp1",   aliases: ["atp1", "atpA"],          category: "respiratory_soluble",       complex: "CV"}
+    - {name: "atp6",   aliases: ["atp6", "atpB"],          category: "respiratory_transmembrane", complex: "CV"}
+    - {name: "atp9",   aliases: ["atp9", "atpE", "atpC"],  category: "respiratory_transmembrane", complex: "CV"}
+    # Ribosomal & Translation Machinery (soluble)
+    - {name: "rpl2",   aliases: ["rpl2", "rplB"],          category: "ribosomal",                 complex: "LSU"}
+    - {name: "rpl5",   aliases: ["rpl5", "rplE"],          category: "ribosomal",                 complex: "LSU"}
+    - {name: "rpl6",   aliases: ["rpl6", "rplF"],          category: "ribosomal",                 complex: "LSU"}
+    - {name: "rpl14",  aliases: ["rpl14", "rplN"],         category: "ribosomal",                 complex: "LSU"}
+    - {name: "rpl16",  aliases: ["rpl16", "rplP"],         category: "ribosomal",                 complex: "LSU"}
+    - {name: "rps2",   aliases: ["rps2", "rpsB"],          category: "ribosomal",                 complex: "SSU"}
+    - {name: "rps3",   aliases: ["rps3", "rpsC"],          category: "ribosomal",                 complex: "SSU"}
+    - {name: "rps4",   aliases: ["rps4", "rpsD"],          category: "ribosomal",                 complex: "SSU"}
+    - {name: "rps7",   aliases: ["rps7", "rpsG"],          category: "ribosomal",                 complex: "SSU"}
+    - {name: "rps8",   aliases: ["rps8", "rpsH"],          category: "ribosomal",                 complex: "SSU"}
+    - {name: "rps10",  aliases: ["rps10", "rpsJ"],         category: "ribosomal",                 complex: "SSU"}
+    - {name: "rps11",  aliases: ["rps11", "rpsK"],         category: "ribosomal",                 complex: "SSU"}
+    - {name: "rps12",  aliases: ["rps12", "rpsL"],         category: "ribosomal",                 complex: "SSU"}
+    - {name: "rps13",  aliases: ["rps13", "rpsM"],         category: "ribosomal",                 complex: "SSU"}
+    - {name: "rps14",  aliases: ["rps14", "rpsN"],         category: "ribosomal",                 complex: "SSU"}
+    - {name: "rps19",  aliases: ["rps19", "rpsS"],         category: "ribosomal",                 complex: "SSU"}
+    - {name: "tufA",   aliases: ["tufA", "tuf", "EF-Tu"],  category: "ribosomal",                 complex: "Translation"}
+    # Conserved Bacterial-like Machinery in Jakobids
+    - {name: "rpoB",   aliases: ["rpoB"],                  category: "transcription",             complex: "RNAP"}
+    - {name: "rpoC",   aliases: ["rpoC"],                  category: "transcription",             complex: "RNAP"}
+    - {name: "secY",   aliases: ["secY"],                  category: "secretion",                 complex: "Sec"}
+
+qc:
+  min_taxon_occupancy_per_gene: 0.50
+  min_eukaryote_count_per_gene: 4
+  min_gene_occupancy_per_taxon: 0.40
+  hmm_evalue_cutoff: 1.0e-10
+  outlier_branch_zscore: 4.5
+  min_trimmed_length: 60
+
+phylogenetics:
+  random_seed: 42
+  ufboot_replicates: 1000
+  alrt_replicates: 1000
+  site_stripping_fractions: [0.10, 0.20, 0.30, 0.40]

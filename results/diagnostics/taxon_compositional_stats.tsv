@@ -1,0 +1,131 @@
+taxon_id	organism	plot_group	clade	genome_gc_pct	non_gap_aa	missing_pct	garp_freq	fymink_freq	garp_fymink_ratio	comp_tv_from_mean	chi2_stat	chi2_pval	fails_stationarity_p001
+ALP_ATCC43930_GCA_006738865_1	Stella sp. ATCC 35155	Uncultured Alpha orders	ATCC43930	70.59402940123198	10952	0.03	0.2929	0.2461	1.1904	0.0515	121.61	5.545164756823299e-17	True
+ALP_Acetobacterales_GCF_009734185_1	Commensalibacter melissae	Other Alphaproteobacteria	Acetobacterales	37.73344227646257	10229	6.63	0.2624	0.278	0.9437	0.019	20.16	0.38514190014260063	False
+ALP_Acetobacterales_GCF_025736875_1	Candidatus Kirkpatrickella diaphorinae	Other Alphaproteobacteria	Acetobacterales	57.14792432336567	8709	20.5	0.2925	0.2486	1.1764	0.0486	79.5	2.2686538867725284e-09	True
+ALP_Azospirillales_GCF_000016185_1	Rhodospirillum centenum SW	Other Alphaproteobacteria	Azospirillales	70.46127199295242	10950	0.05	0.2902	0.2556	1.1354	0.0472	95.35	3.681971191059038e-12	True
+ALP_Azospirillales_GCF_008843145_1	Skermanella pratensis	Other Alphaproteobacteria	Azospirillales	67.27242648480697	10726	2.09	0.2847	0.2582	1.1029	0.0428	61.13	2.5609292166363416e-06	True
+ALP_Bin95_GCA_965222315_1	Alphaproteobacteria bacterium	Uncultured Alpha orders	Bin95	62.232976859755716	10949	0.05	0.2871	0.2524	1.1371	0.048	92.63	1.1285098177988604e-11	True
+ALP_CAAHEQ01_GCA_934234055_1	uncultured Alphaproteobacteria bacterium	Uncultured Alpha orders	CAAHEQ01	48.568700432380965	6420	41.4	0.2743	0.26	1.0551	0.0711	200.35	2.89767140943014e-32	True
+ALP_Caedimonadales_GCA_013911655_1	Alphaproteobacteria bacterium	Holosporales s.l.	Caedimonadales	47.90214226721358	10930	0.23	0.2785	0.247	1.1274	0.0416	83.69	4.2596727643531846e-10	True
+ALP_Caedimonadales_GCF_002117145_1	Candidatus Nucleicultrix amoebiphila FS5	Holosporales s.l.	Caedimonadales	39.722676165752375	10930	0.23	0.2609	0.28	0.932	0.0133	12.28	0.8733058330154072	False
+ALP_Caulobacterales_GCF_045287255_1	Hyphomonas sp. FCG-A18	Other Alphaproteobacteria	Caulobacterales	55.41521757911465	10928	0.25	0.2811	0.2661	1.0564	0.0379	59.9	4.0122012883272214e-06	True
+ALP_Caulobacterales_GCF_965217055_1	Hyphobacterium sp.	Other Alphaproteobacteria	Caulobacterales	61.98474864087857	10928	0.25	0.2876	0.2599	1.1067	0.0474	89.06	4.860289109668466e-11	True
+ALP_Dongiales_GCF_008728835_1	Hypericibacter adhaerens	Other Alphaproteobacteria	Dongiales	67.35130973193623	10947	0.07	0.2846	0.256	1.1117	0.0386	61.68	2.093734516771028e-06	True
+ALP_Elsterales_GCF_002251735_1	Elstera cyanobacteriorum	Other Alphaproteobacteria	Elsterales	62.398116590520466	10561	3.6	0.2855	0.255	1.1196	0.0386	64.74	6.737164163898223e-07	True
+ALP_Elsterales_GCF_042683105_1	Lacibacterium aquatile	Other Alphaproteobacteria	Elsterales	61.64188182748509	10750	1.87	0.2834	0.2633	1.0763	0.0366	44.5	0.0008057557310034316	True
+ALP_Ferrovibrionales_GCF_007197755_1	Ferrovibrio terrae	Other Alphaproteobacteria	Ferrovibrionales	63.626515194504385	9635	12.05	0.2855	0.268	1.0655	0.0363	54.43	2.8420707450081415e-05	True
+ALP_Futianiales_GCA_965204825_1	Alphaproteobacteria bacterium	Other Alphaproteobacteria	Futianiales	59.76357887065624	10947	0.07	0.2752	0.2622	1.0498	0.0368	46.81	0.00037998449482009846	True
+ALP_Geminicoccales_GCA_025999455_1	Geminicoccaceae bacterium	Other Alphaproteobacteria	Geminicoccales	71.19317490177984	10894	0.56	0.2943	0.2386	1.2336	0.0613	180.9	2.0577601069265715e-28	True
+ALP_Geminicoccales_GCF_029814805_1	Marinivivus vitaminiproducens	Other Alphaproteobacteria	Geminicoccales	68.50087234124975	10929	0.24	0.2904	0.243	1.195	0.0499	118.93	1.7563423117792009e-16	True
+ALP_HIMB59_GCA_000299115_1	alpha proteobacterium HIMB59	Pelagibacterales / HIMB59	HIMB59	32.2633351464088	10898	0.52	0.2176	0.3241	0.6713	0.0654	343.84	1.9105304487274638e-61	True
+ALP_HIMB59_GCA_902614085_1	uncultured Alphaproteobacteria bacterium	Pelagibacterales / HIMB59	HIMB59	28.888530206485775	10928	0.25	0.2221	0.3282	0.6766	0.0627	328.38	2.9455218791717894e-58	True
+ALP_Holosporales_GCA_044378415_1	Holosporales bacterium	Holosporales s.l.	Holosporales	44.246974696412686	5973	45.48	0.2749	0.2521	1.0903	0.0657	157.99	6.223973437387691e-24	True
+ALP_Holosporales_GCF_000742475_1	Candidatus Hepatobacter penaei	Holosporales s.l.	Holosporales	49.75374230949344	9020	17.66	0.2756	0.2402	1.1472	0.0509	129.95	1.4891858761846151e-18	True
+ALP_Holosporales_GCF_021654655_1	Candidatus Hydrogenosomobacter endosymbioticus	Holosporales s.l.	Holosporales	41.27988348419984	5988	45.34	0.2724	0.2609	1.0442	0.0813	209.31	4.747993863035378e-34	True
+ALP_Iodidimonas_GCA_947499155_1	uncultured Sphingomonadales bacterium	Iodidimonas	Iodidimonas	52.89507776153979	10852	0.94	0.2781	0.2618	1.0623	0.0419	59.88	4.048030562773924e-06	True
+ALP_Iodidimonas_GCF_014647255_1	Iodidimonas muriae	Iodidimonas	Iodidimonas	55.62415634993657	10903	0.47	0.2782	0.2606	1.0676	0.0387	49.98	0.00013197536861560868	True
+ALP_Iodidimonas_GCF_039655775_1	Iodidimonas sp. SYSU 1G8	Iodidimonas	Iodidimonas	64.88521742991465	10951	0.04	0.2791	0.2583	1.0802	0.0355	37.51	0.006856096499304917	False
+ALP_Kiloniellales_GCF_965226985_1	Algihabitans sp.	Other Alphaproteobacteria	Kiloniellales	64.75602044161043	10952	0.03	0.2843	0.2504	1.1357	0.0442	78.9	2.880252753125329e-09	True
+ALP_Kiloniellales_GCF_965227505_1	Pelagibius sp.	Other Alphaproteobacteria	Kiloniellales	65.86179509889125	10946	0.08	0.283	0.256	1.1056	0.0427	63.79	9.603258793270298e-07	True
+ALP_MC1_GCA_002632265_1	Rhodospirillaceae bacterium MC!	Uncultured Alpha orders	MC1	35.55008960499031	9364	14.52	0.2501	0.2859	0.8749	0.034	72.05	4.190472289987088e-08	True
+ALP_MED_G09_GCA_905182015_1	alpha proteobacterium MED-G09	Uncultured Alpha orders	MED-G09	35.10063082006609	10010	8.63	0.2369	0.3027	0.7825	0.0533	185.37	2.6979497425615066e-29	True
+ALP_MPNO01_GCA_951812775_1	uncultured Alphaproteobacteria bacterium	Uncultured Alpha orders	MPNO01	52.37037160225045	10953	0.02	0.2765	0.2616	1.0569	0.0369	43.13	0.0012433126372112433	False
+ALP_Methylaequorales_GCA_045563025_1	Alphaproteobacteria bacterium	Other Alphaproteobacteria	Methylaequorales	30.25807635829662	10612	3.13	0.2181	0.3268	0.6675	0.07	372.32	2.4539316651525256e-67	True
+ALP_Micavibrionales_GCA_965216395_1	Alphaproteobacteria bacterium	Other Alphaproteobacteria	Micavibrionales	38.8927576812701	10929	0.24	0.257	0.289	0.8895	0.0232	33.69	0.019964099229319916	False
+ALP_Micavibrionales_GCF_051245535_1	Micavibrio aeruginosavorus	Other Alphaproteobacteria	Micavibrionales	55.251143406242306	10941	0.13	0.2734	0.2674	1.0222	0.0369	58.07	7.78941800669978e-06	True
+ALP_Micropepsales_GCA_965227535_1	Micropepsaceae bacterium	Other Alphaproteobacteria	Micropepsales	62.9805016975284	10941	0.13	0.2767	0.2646	1.0456	0.0319	36.94	0.008069975707435293	False
+ALP_Minwuiales_GCA_016865035_1	Kordiimonadales bacterium IMCC3096	Other Alphaproteobacteria	Minwuiales	64.58404065207934	10947	0.07	0.2853	0.2552	1.1178	0.0475	81.06	1.2186229607426089e-09	True
+ALP_Minwuiales_GCF_048007105_1	Minwuia sp.	Other Alphaproteobacteria	Minwuiales	66.06541852453465	10643	2.85	0.2855	0.2587	1.1039	0.044	69.05	1.3215011224850823e-07	True
+ALP_Oceanibaculales_GCF_002148795_1	Oceanibaculum nanhaiense	Other Alphaproteobacteria	Oceanibaculales	65.14214514319107	10764	1.74	0.2819	0.2608	1.0809	0.0393	59.89	4.030774968271533e-06	True
+ALP_Paracaedibacterale_GCF_000742835_1	Candidatus Odyssella acanthamoebae	Holosporales s.l.	Paracaedibacterales	40.99138468719695	10941	0.13	0.2621	0.2758	0.9503	0.0169	15.19	0.7102726192101774	False
+ALP_Paracaedibacterale_GCF_004210305_1	Candidatus Finniella inopinata	Holosporales s.l.	Paracaedibacterales	43.75934622200597	9610	12.28	0.2609	0.2701	0.9657	0.0251	48.91	0.0001893738488202733	True
+ALP_Parvibaculales_GCF_000017565_1	Parvibaculum lavamentivorans DS-1	Other Alphaproteobacteria	Parvibaculales	62.32809544427542	10939	0.15	0.2831	0.2603	1.0878	0.0423	67.13	2.739427679441744e-07	True
+ALP_Pelagibacterales_GCA_902613805_1	uncultured Pelagibacteraceae bacterium	Pelagibacterales / HIMB59	Pelagibacterales	32.96789199035246	10938	0.16	0.233	0.3113	0.7486	0.0487	184.91	3.334778287798072e-29	True
+ALP_Pelagibacterales_GCF_002688585_1	Candidatus Fonsibacter ubiquis	Pelagibacterales / HIMB59	Pelagibacterales	29.023738969593225	10922	0.3	0.2271	0.3224	0.7043	0.0518	260.96	1.8542808050170478e-44	True
+ALP_Pelagibacterales_GCF_047722505_1	Candidatus Pelagibacter sp. Uisw_130	Pelagibacterales / HIMB59	Pelagibacterales	29.397070551985582	10941	0.13	0.2237	0.3215	0.6956	0.0546	277.55	7.777559915410143e-48	True
+ALP_Pelagibacterales_GCF_047727625_1	Candidatus Pelagibacter sp. Uisw_099_02	Pelagibacterales / HIMB59	Pelagibacterales	29.371416418479267	10940	0.14	0.2224	0.3242	0.6859	0.0595	316.44	8.445309224031965e-56	True
+ALP_Puniceispirillales_GCF_000024465_1	Candidatus Puniceispirillum marinum IMCC1322	Other Alphaproteobacteria	Puniceispirillales	48.853706537106774	10946	0.08	0.2804	0.2606	1.0761	0.042	71.51	5.1598731675288694e-08	True
+ALP_Puniceispirillales_GCF_047717795_1	Candidatus Levibacter sp. Uisw_134_01	Other Alphaproteobacteria	Puniceispirillales	31.374687221847047	8950	18.3	0.2518	0.2865	0.8791	0.037	77.84	4.378113913356827e-09	True
+ALP_RF32_GCA_015062285_1	Alphaproteobacteria bacterium	Uncultured Alpha orders	RF32	36.24549450161509	7289	33.46	0.2517	0.2907	0.866	0.0541	163.55	5.167430228449303e-25	True
+ALP_RF32_GCA_902799835_1	uncultured Pseudomonadota bacterium	Uncultured Alpha orders	RF32	38.584583947029714	7092	35.26	0.2494	0.2879	0.8663	0.0543	154.03	3.642557705150834e-23	True
+ALP_RS24_GCA_965243245_1	Parvibaculaceae bacterium	Uncultured Alpha orders	RS24	46.021925711088166	10951	0.04	0.2702	0.2721	0.993	0.0233	18.8	0.4698478236589009	False
+ALP_RUG11792_GCA_910588255_1	uncultured Alphaproteobacteria bacterium	Uncultured Alpha orders	RUG11792	31.344871649279394	6110	44.23	0.2481	0.2962	0.8376	0.0777	244.27	4.4764706590117745e-41	True
+ALP_Radicibacterales_GCA_030657355_1	Hyphomicrobiales bacterium UR115	Other Alphaproteobacteria	Radicibacterales	63.86487640799857	10949	0.05	0.2855	0.258	1.1065	0.0429	66.01	4.1746201257872597e-07	True
+ALP_Reyranellales_GCF_030246845_1	Enhydrobacter sp.	Other Alphaproteobacteria	Reyranellales	66.67465726227488	9647	11.94	0.2933	0.2543	1.1533	0.0492	104.64	7.687025913703487e-14	True
+ALP_Rhizobiales_GCF_003173755_1	Methylobacterium terrae	Other Alphaproteobacteria	Rhizobiales	71.55724875225185	10944	0.1	0.2915	0.2528	1.1529	0.049	105.81	4.6918811399205014e-14	True
+ALP_Rhizobiales_GCF_006439395_2	Mesorhizobium sp. B4-1-4	Other Alphaproteobacteria	Rhizobiales	62.46936161204468	10941	0.13	0.2802	0.2671	1.0493	0.0356	45.5	0.0005823301273752928	True
+ALP_Rhizobiales_GCF_030845175_1	Coralliovum pocilloporae	Other Alphaproteobacteria	Rhizobiales	55.093929132847386	10933	0.2	0.2785	0.2628	1.0599	0.0371	51.2	8.704123832126985e-05	True
+ALP_Rhodobacterales_GCA_965219495_1	Rhodobacterales bacterium	Other Alphaproteobacteria	Rhodobacterales	60.322112692874676	10927	0.26	0.3048	0.2284	1.3345	0.0658	249.34	4.211481197816044e-42	True
+ALP_Rhodobacterales_GCF_003352065_1	Sulfitobacter sp. SK011	Other Alphaproteobacteria	Rhodobacterales	56.58611534924475	10910	0.41	0.2808	0.2662	1.0551	0.0482	110.95	5.3345164767404666e-15	True
+ALP_Rhodobacterales_GCF_006351965_1	Oceanicola sp. D3	Other Alphaproteobacteria	Rhodobacterales	64.47193268620677	10907	0.44	0.2833	0.2633	1.0759	0.0489	101.41	2.978020855022716e-13	True
+ALP_Rhodospirillales_GCA_965368165_1	uncultured Thalassospiraceae bacterium	Other Alphaproteobacteria	Rhodospirillales	47.42279492227246	10883	0.66	0.2748	0.2639	1.0414	0.0347	37.4	0.007071304688518386	False
+ALP_Rhodospirillales_GCF_044790785_1	Thalassospira australica	Other Alphaproteobacteria	Rhodospirillales	55.027012292104274	10941	0.13	0.2782	0.2642	1.0529	0.0405	54.98	2.3429873371272556e-05	True
+ALP_Rhodospirillales_GCF_044803115_1	Caenispirillum salinarum	Other Alphaproteobacteria	Rhodospirillales	68.54160422469081	10949	0.05	0.2819	0.2631	1.0712	0.0477	80.12	1.771944044670278e-09	True
+ALP_Rickettsiales_GCA_035765535_1	Rickettsiales bacterium	Rickettsiales	Rickettsiales	51.79457748025006	10862	0.85	0.2689	0.2715	0.9905	0.0247	21.96	0.2862177138162604	False
+ALP_Rickettsiales_GCA_965228885_1	Rickettsiales bacterium	Rickettsiales	Rickettsiales	33.1329420994498	10882	0.67	0.2336	0.3076	0.7595	0.0393	130.13	1.3804012574803822e-18	True
+ALP_Rickettsiales_GCF_000013145_1	Ehrlichia chaffeensis str. Arkansas	Rickettsiales	Rickettsiales	30.100710054342283	10873	0.75	0.2165	0.3217	0.673	0.065	360.42	7.1625924643659966e-65	True
+ALP_Rickettsiales_GCF_003932735_1	Rickettsiales endosymbiont of Stachyamoeba lipophora	Rickettsiales	Rickettsiales	33.013323853275395	10660	2.69	0.2343	0.3137	0.747	0.0401	148.84	3.675012478571968e-22	True
+ALP_Rickettsiales_GCF_964019805_1	Candidatus Lariskella endosymbiont of Epinotia ramella	Rickettsiales	Rickettsiales	34.76232538604821	9979	8.91	0.2431	0.2943	0.826	0.0408	113.83	1.564265889535271e-15	True
+ALP_Rickettsiales_GCF_965196655_1	Rickettsia endosymbiont of Nabis limbatus	Rickettsiales	Rickettsiales	32.049588181253355	10791	1.5	0.2248	0.3272	0.6871	0.058	275.95	1.6458312165773578e-47	True
+ALP_Rs_D84_GCA_016937865_1	Alphaproteobacteria bacterium	Uncultured Alpha orders	Rs-D84	39.334068564188	5197	52.56	0.2615	0.2786	0.9385	0.0923	293.64	4.013150552312117e-51	True
+ALP_Rs_D84_GCA_963931495_1	uncultured Alphaproteobacteria bacterium	Uncultured Alpha orders	Rs-D84	42.67758377163792	5196	52.57	0.2748	0.2685	1.0237	0.0859	239.47	4.1687002512360706e-40	True
+ALP_Sneathiellales_GCF_026409565_1	Sneathiella aquimaris	Other Alphaproteobacteria	Sneathiellales	48.526364898115126	10947	0.07	0.2715	0.2664	1.0192	0.0316	31.3	0.03741268386644028	False
+ALP_Sphingomonadales_GCF_024398035_1	Kordiimonas sp. SCSIO 12603	Other Alphaproteobacteria	Sphingomonadales	46.022106836291776	10938	0.16	0.2749	0.2687	1.0231	0.0417	66.36	3.6687734878382627e-07	True
+ALP_Sphingomonadales_GCF_026167545_1	Sphingomonas sp. S1-29	Other Alphaproteobacteria	Sphingomonadales	66.2965873302425	10919	0.33	0.292	0.2564	1.1386	0.047	96.51	2.280664953032421e-12	True
+ALP_TMED109_GCA_965115815_1	Alphaproteobacteria bacterium	Uncultured Alpha orders	TMED109	67.28761973004923	10932	0.21	0.3386	0.1934	1.7512	0.1068	672.97	1.9097598415819624e-130	True
+ALP_TMED109_GCA_965221495_1	Alphaproteobacteria bacterium	Uncultured Alpha orders	TMED109	63.70181377254585	10936	0.17	0.3184	0.2124	1.4989	0.0821	398.21	1.0330984950535104e-72	True
+ALP_Thalassobaculales_GCF_000510265_1	Candidatus Endolissoclinum faulkneri L5	Other Alphaproteobacteria	Thalassobaculales	34.53109834232607	10007	8.65	0.259	0.2855	0.9072	0.0291	59.79	4.171316111894172e-06	True
+ALP_Tistrellales_GCF_039634785_1	Tistrella mobilis	Other Alphaproteobacteria	Tistrellales	68.32961304147538	10937	0.16	0.2922	0.2434	1.2006	0.0529	137.29	6.000112485667793e-20	True
+ALP_Tistrellales_GCF_041468085_1	Tistrella mobilis	Other Alphaproteobacteria	Tistrellales	67.86497838591328	10952	0.03	0.2911	0.2443	1.1913	0.0527	131.66	7.056007559388973e-19	True
+ALP_UBA2136_GCA_963974105_1	uncultured Magnetococcales bacterium	Uncultured Alpha orders	UBA2136	39.43575881321086	10896	0.54	0.2573	0.2829	0.9095	0.0301	62.56	1.5135337041767108e-06	True
+ALP_UBA3830_GCA_964369315_1	uncultured Alphaproteobacteria bacterium	Uncultured Alpha orders	UBA3830	37.77902055414017	5994	45.29	0.2656	0.2696	0.9851	0.0765	182.64	9.333003997217623e-29	True
+ALP_UBA6615_GCA_965267185_1	Alphaproteobacteria bacterium	Uncultured Alpha orders	UBA6615	60.557803306817206	10926	0.26	0.281	0.2513	1.118	0.0485	93.98	6.503047773353655e-12	True
+ALP_UBA828_GCA_965220825_1	Alphaproteobacteria bacterium	Uncultured Alpha orders	UBA828	67.61691910144906	10948	0.06	0.3003	0.24	1.2516	0.0635	192.2	1.2043541617055463e-30	True
+ALP_UBA8366_GCA_965603855_1	Alphaproteobacteria bacterium	Uncultured Alpha orders	UBA8366	65.38716447697392	10949	0.05	0.2817	0.254	1.109	0.0448	66.98	2.900970006964586e-07	True
+ALP_UBA8366_GCF_965227365_1	Hwanghaeella sp.	Uncultured Alpha orders	UBA8366	60.53056130234678	10947	0.07	0.2766	0.2637	1.0488	0.0388	52.94	4.773549656502361e-05	True
+ALP_UBA9219_GCA_019233975_1	Alphaproteobacteria bacterium	Uncultured Alpha orders	UBA9219	54.7531036888982	10952	0.03	0.2805	0.2638	1.0633	0.0343	44.6	0.0007800433902079789	True
+ALP_UBA9655_GCA_963704475_1	uncultured Alphaproteobacteria bacterium	Uncultured Alpha orders	UBA9655	43.34406543801628	10936	0.17	0.2658	0.2709	0.9811	0.0201	22.4	0.2648402924757548	False
+ALP_Zavarziniales_GCF_051903925_1	Zavarzinia sp. CC-PAN008	Other Alphaproteobacteria	Zavarziniales	69.25832024269558	10947	0.07	0.2901	0.2494	1.1634	0.0492	109.49	9.889975778224115e-15	True
+MAG_Magnetococcales_GCA_015231175_1	Magnetococcales bacterium	Magnetococcia	Magnetococcales	57.167849368959445	10802	1.4	0.2814	0.2525	1.1148	0.042	82.24	7.605723309866289e-10	True
+MAG_Magnetococcales_GCA_015231965_1	Magnetococcales bacterium	Magnetococcia	Magnetococcales	63.089337791745095	10412	4.96	0.279	0.2628	1.0618	0.0357	49.45	0.0001576359692679292	True
+MAG_Magnetococcales_GCA_015232405_1	Magnetococcales bacterium	Magnetococcia	Magnetococcales	42.201623082259346	7651	30.16	0.2645	0.2847	0.9293	0.0348	60.02	3.8384983548923555e-06	True
+MAG_Magnetococcales_GCF_000014865_1	Magnetococcus marinus MC-1	Magnetococcia	Magnetococcales	54.16747800281423	10326	5.74	0.2708	0.2655	1.0197	0.0349	37.7	0.006471426969637665	False
+MAG_Magnetococcales_GCF_045865675_1	Candidatus Magnetaquiglobus chichijimensis	Magnetococcia	Magnetococcales	61.35478461512376	10807	1.35	0.2782	0.2618	1.0626	0.0333	43.48	0.0011155467996534828	False
+MIT_Acanthamoeba_caste_NC_001637_1	Acanthamoeba castellanii	Mitochondria (Other Euk.)	Amoebozoa		5328	51.36	0.1669	0.3958	0.4215	0.1748	868.93	4.6681958557896727e-172	True
+MIT_Allomyces_macrogyn_NC_001715_1	Allomyces macrogynus	Mitochondria (Other Euk.)	Blastocladiomycota		2797	74.47	0.2124	0.3218	0.66	0.163	434.67	2.6273960327902524e-80	True
+MIT_Andalucia_godoyi_NC_021124_1	Andalucia godoyi	Mitochondria (Jakobida)	Jakobida		6723	38.63	0.2222	0.2911	0.7634	0.0765	255.75	2.1175291464996444e-43	True
+MIT_Cafeteria_roenberg_NC_000946_1	Cafeteria roenbergensis	Mitochondria (Other Euk.)	Bicosoecida		5205	52.49	0.2121	0.3422	0.6199	0.1138	406.63	1.8332648673419875e-74	True
+MIT_Chondrus_crispus_NC_001677_2	Chondrus crispus	Mitochondria (Other Euk.)	Rhodophyta		3232	70.5	0.181	0.3543	0.5109	0.1737	530.33	2.3835218023582936e-100	True
+MIT_Cyanophora_paradox_NC_017836_1	Cyanophora paradoxa	Mitochondria (Other Euk.)	Glaucophyta		5388	50.82	0.1884	0.3909	0.482	0.1588	750.07	8.658109133193083e-147	True
+MIT_Dictyostelium_disc_NC_000895_1	Dictyostelium discoideum	Mitochondria (Other Euk.)	Amoebozoa		4982	54.52	0.1843	0.3922	0.4698	0.1359	672.75	2.1259684262382333e-130	True
+MIT_Diphylleia_rotans_NC_029886_1	Diphylleia rotans	Mitochondria (Other Euk.)	Diphylleida		5235	52.21	0.2172	0.3333	0.6516	0.1046	342.85	3.059330279373382e-61	True
+MIT_Hemiselmis_anderse_NC_010637_1	Hemiselmis andersenii	Mitochondria (Other Euk.)	Cryptista		6385	41.72	0.2063	0.3372	0.6117	0.1044	404.03	6.362907253906895e-74	True
+MIT_Histiona_aroides_NC_021125_1	Histiona aroides	Mitochondria (Jakobida)	Jakobida		10614	3.11	0.2131	0.3151	0.6762	0.0685	342.87	3.0318338500560428e-61	True
+MIT_Jakoba_bahamiensis_NC_021126_1	Jakoba bahamiensis	Mitochondria (Jakobida)	Jakobida		10296	6.02	0.2044	0.3107	0.6577	0.0845	543.35	4.354981168298416e-103	True
+MIT_Jakoba_libera_NC_021127_1	Jakoba libera	Mitochondria (Jakobida)	Jakobida		7985	27.11	0.2073	0.287	0.7221	0.0906	410.43	2.966830054194689e-75	True
+MIT_Malawimonas_jakobi_NC_002553_1	Malawimonas jakobiformis	Mitochondria (Other Euk.)	Malawimonadida		4592	58.08	0.1777	0.4131	0.4302	0.1688	788.48	6.028630547231894e-155	True
+MIT_Marchantia_polymor_NC_037508_1	Marchantia polymorpha	Mitochondria (Other Euk.)	Streptophyta		5203	52.51	0.2137	0.3215	0.6647	0.1045	366.74	3.5067398660309274e-66	True
+MIT_Monosiga_brevicoll_NC_004309_1	Monosiga brevicollis	Mitochondria (Other Euk.)	Choanoflagellata		3374	69.2	0.1873	0.3755	0.4988	0.1465	407.89	9.998003224207453e-75	True
+MIT_Naegleria_gruberi_NC_002573_1	Naegleria gruberi	Mitochondria (Other Euk.)	Heterolobosea		5482	49.96	0.1448	0.4327	0.3347	0.2118	1430.7	3.2993040619595625e-292	True
+MIT_Ophirina_amphinema_LC369600_1	Ophirina amphinema	Mitochondria (Jakobida)	Jakobida		6155	43.82	0.2234	0.2929	0.7626	0.1029	431.94	9.727221445365279e-80	True
+MIT_Phytophthora_infes_NC_002387_1	Phytophthora infestans	Mitochondria (Other Euk.)	Oomycota		6848	37.49	0.1602	0.4172	0.384	0.1833	1306.77	1.250992023145071e-265	True
+MIT_Porphyra_purpurea_NC_002007_1	Porphyra purpurea	Mitochondria (Other Euk.)	Rhodophyta		3237	70.45	0.2042	0.3377	0.6048	0.1403	373.3	1.5363253752803756e-67	True
+MIT_Reclinomonas_ameri_NC_001823_1	Reclinomonas americana	Mitochondria (Jakobida)	Jakobida		10632	2.95	0.1958	0.3442	0.5689	0.095	610.19	3.566975502347774e-117	True
+MIT_Rhodomonas_salina_NC_002572_1	Rhodomonas salina	Mitochondria (Other Euk.)	Cryptista		6389	41.68	0.1827	0.3866	0.4725	0.1501	974.52	1.4535525365777612e-194	True
+MIT_Seculamonas_ecuado_NC_021128_1	Seculamonas ecuadoriensis	Mitochondria (Jakobida)	Jakobida		10519	3.98	0.2119	0.3148	0.6732	0.0816	415.2	3.00621539721848e-76	True
+MIT_Tsukubamonas_globo_NC_023545_1	Tsukubamonas globosa	Mitochondria (Other Euk.)	Tsukubamonadida		6143	43.93	0.2058	0.3246	0.6339	0.1033	431.27	1.3438024581370023e-79	True
+OUT_Acidiferrobacteral_GCF_002355735_1	Sulfuricaulis limicola	Outgroups (Gamma/Zeta/MNWR01)	Acidiferrobacterales	61.422634074686385	10796	1.45	0.279	0.2615	1.067	0.0337	46.3	0.00044930761088573693	True
+OUT_Burkholderiales_GCF_000743945_1	Basilea psittacipulmonis DSM 24701	Outgroups (Gamma/Zeta/MNWR01)	Burkholderiales	40.262492030653334	10298	6.0	0.2709	0.2683	1.0098	0.0272	29.0	0.06604307752518178	False
+OUT_Burkholderiales_GCF_049532965_1	Roseateles sp. MS654	Outgroups (Gamma/Zeta/MNWR01)	Burkholderiales	68.1909493730816	10793	1.48	0.2771	0.2621	1.0573	0.0363	60.58	3.12838970193316e-06	True
+OUT_Burkholderiales_GCF_965184065_1	Candidatus Methylopumilus universalis	Outgroups (Gamma/Zeta/MNWR01)	Burkholderiales	37.13271806611649	10558	3.62	0.2555	0.2915	0.8765	0.0202	36.09	0.010286789460279689	False
+OUT_Chromatiales_GCF_964212655_1	Candidatus Thiodiazotropha sp. LNASS1	Outgroups (Gamma/Zeta/MNWR01)	Chromatiales	52.22137450741062	10775	1.64	0.2703	0.2657	1.0171	0.0348	38.45	0.00520247594331262	False
+OUT_Enterobacterales_GCF_005222225_1	Salinimonas lutimaris	Outgroups (Gamma/Zeta/MNWR01)	Enterobacterales	49.766510732309456	8224	24.93	0.2679	0.2667	1.0046	0.0402	50.15	0.00012435820917670068	True
+OUT_Legionellales_GCF_037013735_1	Candidatus Legionella polyplacis	Outgroups (Gamma/Zeta/MNWR01)	Legionellales	23.59825228822178	8867	19.06	0.2067	0.3461	0.5973	0.094	562.62	3.8256362754560653e-107	True
+OUT_MNWR01_GCA_001872725_1	Proteobacteria bacterium CG1_02_64_396	Outgroups (Gamma/Zeta/MNWR01)	MNWR01	62.9190600167223	9146	16.51	0.283	0.2521	1.1223	0.0461	69.92	9.468482598016722e-08	True
+OUT_Methylococcales_GCF_047777895_1	Methylomonas sp. TEB	Outgroups (Gamma/Zeta/MNWR01)	Methylococcales	52.009791303747946	8070	26.34	0.2641	0.2708	0.9753	0.0463	81.56	9.98770333545818e-10	True
+OUT_Pseudomonadales_GCF_042466685_1	Vreelandella sp. F11	Outgroups (Gamma/Zeta/MNWR01)	Pseudomonadales	55.037035782250754	8387	23.44	0.2758	0.2534	1.0885	0.0454	67.83	2.104975447274519e-07	True
+OUT_Thiotrichales_GCF_017901135_1	Thiothrix litoralis	Outgroups (Gamma/Zeta/MNWR01)	Thiotrichales	52.8345145901495	10803	1.39	0.2706	0.2669	1.0139	0.0294	34.71	0.015151194597137024	False
+OUT_Xanthomonadales_GCF_049913185_1	Stenotrophomonas maltophilia	Outgroups (Gamma/Zeta/MNWR01)	Xanthomonadales	66.10577934213465	10798	1.43	0.2836	0.2581	1.0987	0.0388	65.81	4.498781869202788e-07	True
+OUT_Zetaproteobacteria_GCA_003696765_1	Zetaproteobacteria bacterium	Outgroups (Gamma/Zeta/MNWR01)	Zetaproteobacteria	68.64983661707731	9441	13.82	0.2998	0.2359	1.2708	0.0684	228.87	5.710905675279307e-38	True
+OUT_Zetaproteobacteria_GCF_002795805_1	Mariprofundus aestuarium	Outgroups (Gamma/Zeta/MNWR01)	Zetaproteobacteria	51.48643802633186	10783	1.57	0.2776	0.2625	1.0572	0.0408	63.57	1.0413891571823089e-06	True
+OUT_Zetaproteobacteria_GCF_002795825_1	Mariprofundus ferrinatatus	Outgroups (Gamma/Zeta/MNWR01)	Zetaproteobacteria	53.655636245935014	10786	1.54	0.2795	0.2589	1.0795	0.0418	70.82	6.725539823552833e-08	True

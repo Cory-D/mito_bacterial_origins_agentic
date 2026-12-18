@@ -1,0 +1,7 @@
+matrix	n_genes	n_taxa	n_sites	completeness_pct
+supermatrix_bmge	38	130	10955	86.51
+supermatrix_clipkit	38	130	18648	57.3
+supermatrix_soluble	25	130	7257	86.87
+supermatrix_transmembrane	13	128	3698	87.16
+supermatrix_ribosomal	17	130	2649	92.29
+supermatrix_respiratory	19	128	5741	86.51

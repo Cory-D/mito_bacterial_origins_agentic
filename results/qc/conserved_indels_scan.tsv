@@ -1,0 +1,6 @@
+marker	col_start	col_end	indel_len_aa	pres_mito	pres_alpha	pres_magneto	pres_rickettsiales	pres_outgroup	pattern
+atp1	489	499	11	0.0	0.0	0.0	0.0	0.933	Shared_Mito+Alphaproteobacteria_vs_Outgroup
+atp6	245	246	2	0.0	0.012	0.0	0.0	0.867	Shared_Mito+Alphaproteobacteria_vs_Outgroup
+cob	327	329	3	0.0	0.0	0.0	0.0	1.0	Shared_Mito+Alphaproteobacteria_vs_Outgroup
+nad11	858	865	8	0.0	0.013	1.0	0.0	1.0	Shared_Mito+Alphaproteobacteria_vs_Outgroup
+rps4	1332	1333	2	0.947	1.0	0.0	1.0	0.067	Shared_Mito+Alphaproteobacteria_vs_Outgroup

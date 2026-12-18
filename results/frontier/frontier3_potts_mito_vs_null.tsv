@@ -1,0 +1,4 @@
+complex	n_coupled_pairs	jakobid_potts_score	null_mean	null_sd	z_score
+Complex_I_NADH	480	0.855249	0.000387	0.007902	108.19
+OXPHOS_CII_CIII_CIV_CV	480	0.986325	-0.001528	0.009446	104.57
+Ribosome_SSU_LSU	480	0.328985	0.000591	0.004589	71.56

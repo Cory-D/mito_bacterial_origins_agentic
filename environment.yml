@@ -1,0 +1,28 @@
+name: mito_origin
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.11
+  - iqtree>=3.0
+  - mafft
+  - hmmer>=3.4
+  - trimal
+  - bmge
+  - clipkit
+  - prodigal
+  - ncbi-datasets-cli
+  - r-base
+  - biopython
+  - pandas
+  - numpy
+  - scipy
+  - matplotlib
+  - seaborn
+  - pyyaml
+  - requests
+  - tqdm
+  - dendropy
+  - gcc_linux-64
+  - gxx_linux-64
+  - make

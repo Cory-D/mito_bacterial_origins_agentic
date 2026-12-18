@@ -1,0 +1,24 @@
+taxon_id	species	group	supergroup	accession	nuccore_uid	length_bp	title
+MIT_Andalucia_godoyi_NC_021124_1	Andalucia godoyi	Jakobida	Discoba	NC_021124.1	484759855	67656	Andalucia godoyi strain ATCC PRA-185 mitochondrion, complete genome
+MIT_Reclinomonas_ameri_NC_001823_1	Reclinomonas americana	Jakobida	Discoba	NC_001823.1	11466495	69034	Reclinomonas americana mitochondrion, complete genome
+MIT_Jakoba_libera_NC_021127_1	Jakoba libera	Jakobida	Discoba	NC_021127.1	501595239	100252	Jakoba libera strain ATCC 50422 mitochondrion, complete genome
+MIT_Jakoba_bahamiensis_NC_021126_1	Jakoba bahamiensis	Jakobida	Discoba	NC_021126.1	501595162	65327	Jakoba bahamiensis strain ATCC 50695 mitochondrion, complete genome
+MIT_Seculamonas_ecuado_NC_021128_1	Seculamonas ecuadoriensis	Jakobida	Discoba	NC_021128.1	501673477	69158	Seculamonas ecuadoriensis strain ATCC 50688 mitochondrion, complete genome
+MIT_Histiona_aroides_NC_021125_1	Histiona aroides	Jakobida	Discoba	NC_021125.1	510948998	70177	Histiona aroides mitochondrion, complete genome
+MIT_Ophirina_amphinema_LC369600_1	Ophirina amphinema	Jakobida	Discoba	LC369600.1	1464100262	59094	Ophirina amphinema JB mitochondrial DNA, complete genome
+MIT_Tsukubamonas_globo_NC_023545_1	Tsukubamonas globosa	Tsukubamonadida	Discoba	NC_023545.1	590000475	48463	Tsukubamonas globosa mitochondrial DNA, complete genome
+MIT_Naegleria_gruberi_NC_002573_1	Naegleria gruberi	Heterolobosea	Discoba	NC_002573.1	11466174	49843	Naegleria gruberi mitochondrion, complete genome
+MIT_Malawimonas_jakobi_NC_002553_1	Malawimonas jakobiformis	Malawimonadida	Malawimonada	NC_002553.1	11466624	47328	Malawimonas jakobiformis mitochondrion, complete genome
+MIT_Diphylleia_rotans_NC_029886_1	Diphylleia rotans	Diphylleida	CRuMs	NC_029886.1	1016881912	62563	Diphylleia rotans isolate NIES-3764 mitochondrion, complete genome
+MIT_Rhodomonas_salina_NC_002572_1	Rhodomonas salina	Cryptista	Diaphoretickes	NC_002572.1	11466563	48063	Rhodomonas salina mitochondrion, complete genome
+MIT_Hemiselmis_anderse_NC_010637_1	Hemiselmis andersenii	Cryptista	Diaphoretickes	NC_010637.1	186920102	60553	Hemiselmis andersenii mitochondrion, complete genome
+MIT_Cyanophora_paradox_NC_017836_1	Cyanophora paradoxa	Glaucophyta	Archaeplastida	NC_017836.1	386800352	51557	Cyanophora paradoxa mitochondrion, complete genome
+MIT_Porphyra_purpurea_NC_002007_1	Porphyra purpurea	Rhodophyta	Archaeplastida	NC_002007.1	11465620	36753	Porphyra purpurea mitochondrion, complete genome
+MIT_Chondrus_crispus_NC_001677_2	Chondrus crispus	Rhodophyta	Archaeplastida	NC_001677.2	212584017	25836	Chondrus crispus mitochondrion, complete genome
+MIT_Marchantia_polymor_NC_037508_1	Marchantia polymorpha	Streptophyta	Archaeplastida	NC_037508.1	1381394015	186196	Marchantia polymorpha subsp. ruderalis mitochondrial DNA, complete genome, strain: Kitashirakawa-2
+MIT_Phytophthora_infes_NC_002387_1	Phytophthora infestans	Oomycota	Stramenopiles	NC_002387.1	7212472	37957	Phytophthora infestans mitochondrion, complete genome
+MIT_Cafeteria_roenberg_NC_000946_1	Cafeteria roenbergensis	Bicosoecida	Stramenopiles	NC_000946.1	11466298	43159	Cafeteria roenbergensis mitochondrion, complete genome
+MIT_Acanthamoeba_caste_NC_001637_1	Acanthamoeba castellanii	Amoebozoa	Amorphea	NC_001637.1	11467047	41591	Acanthamoeba castellanii mitochondrion, complete genome
+MIT_Dictyostelium_disc_NC_000895_1	Dictyostelium discoideum	Amoebozoa	Amorphea	NC_000895.1	7524970	55564	Dictyostelium discoideum mitochondrion, complete genome
+MIT_Monosiga_brevicoll_NC_004309_1	Monosiga brevicollis	Choanoflagellata	Opisthokonta	NC_004309.1	23464595	76568	Monosiga brevicollis strain ATCC 50154 mitochondrion, complete genome
+MIT_Allomyces_macrogyn_NC_001715_1	Allomyces macrogynus	Blastocladiomycota	Opisthokonta	NC_001715.1	11467573	57473	Allomyces macrogynus mitochondrion, complete genome

@@ -1,0 +1,7 @@
+run_name	n_taxa	n_mito	logL	mito_monophyletic	mito_stem_bl	mito_clade_alrt	mito_clade_ufboot	mito_sister_alrt	mito_sister_ufboot	n_sister_leaves	top_sister_clades	placement_category	axis	label	treefile
+M1_LG_F_G4	130	23	-1220618.2858	True	0.4513	100.0	100.0	99.8	100.0	5	Rickettsiales:5	Nested: Sister to Rickettsiales	Flagship_Model	M1_LG_F_G4	results/trees/M1_LG_F_G4.treefile
+M2a_LG_C60_PMSF_iter1	130	23	-1140736.4926	True	0.7458	100.0	100.0	98.9	100.0	5	Rickettsiales:5	Nested: Sister to Rickettsiales	Flagship_Model	M2a_LG_C60_PMSF_iter1	results/trees/M2a_LG_C60_PMSF_iter1.treefile
+M2b_LG_C60_PMSF_iter2	130	23	-1140667.8144	True	0.7462	100.0	100.0	98.9	99.0	5	Rickettsiales:5	Nested: Sister to Rickettsiales	Flagship_Model	M2b_LG_C60_PMSF_iter2	results/trees/M2b_LG_C60_PMSF_iter2.treefile
+M2c_ELM_C60_PMSF	130	23	-1129782.8298	True	0.6913	100.0	100.0	95.2	99.0	5	Rickettsiales:5	Nested: Sister to Rickettsiales	Flagship_Model	M2c_ELM_C60_PMSF	results/trees/M2c_ELM_C60_PMSF.treefile
+M3_GHOST_LG_H4	130	23	-1212690.6447	True	0.327	100.0		45.1		2	Rs-D84:2	Nested/Other: Rs-D84(2)	Flagship_Model	M3_GHOST_LG_H4	results/trees/M3_GHOST_LG_H4.treefile
+M4_ClipKIT_LG_C20_PMSF	130	23	-1446554.76	True	0.8038	100.0		97.1		5	Rickettsiales:5	Nested: Sister to Rickettsiales	Flagship_Model	M4_ClipKIT_LG_C20_PMSF	results/trees/M4_ClipKIT_LG_C20_PMSF.treefile
