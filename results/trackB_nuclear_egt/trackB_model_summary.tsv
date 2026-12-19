@@ -1,0 +1,5 @@
+model_run	n_taxa	n_euk	logL	euk_monophyletic	euk_stem_bl	sister_alrt	sister_ufboot	n_sister_leaves	top_sister_clades	placement_category
+TrackB_LG_F_G4	115	10	-638303.9508	True	0.5768	71.0	70.0	1	Methylaequorales:1	Nested/Other: Methylaequorales(1)
+TrackB_LG_C60_PMSF	115	10	-585691.3892	True	0.9765	83.3	87.0	6	Rickettsiales:6	Nested: Sister to Rickettsiales
+TrackB_Qpfam_C60_R6_PMSF	115	10	-583391.4158	True	0.7846	99.8		54	Rhizobiales:3; Rhodobacterales:3; Rhodospirillales:3; Iodidimonas:3	Nested/Other: Rhizobiales(3), Rhodobacterales(3), Rhodospirillales(3), Iodidimonas(3)
+TrackB_GHOST_LG_H4	115	10	-633813.9749	True	0.3851	97.9		6	Rickettsiales:6	Nested: Sister to Rickettsiales

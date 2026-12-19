@@ -1,0 +1,3 @@
+run_name	n_taxa	n_mito	logL	mito_monophyletic	mito_stem_bl	mito_clade_alrt	mito_clade_ufboot	mito_sister_alrt	mito_sister_ufboot	n_sister_leaves	top_sister_clades	placement_category	dataset	model_run	n_euk	euk_monophyletic	euk_stem_bl	sister_alrt	sister_ufboot
+astral4_trackA	130	23.0		True	0.3803	1.0		0.565569		5	Rickettsiales:5	Nested: Sister to Rickettsiales	TrackA_38_mtDNA_genes						
+	119									2	Rs-D84:2	Nested/Other: Rs-D84(2)	TrackB_17_nuclear_EGT_genes	astral4_trackB	12.0	True	0.8075	0.697826	

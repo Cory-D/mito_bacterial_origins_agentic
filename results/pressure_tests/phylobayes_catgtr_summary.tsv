@@ -1,0 +1,2 @@
+model	n_taxa	n_sites	cycles_per_chain	burnin	bpcomp_maxdiff	bpcomp_meandiff	mito_monophyletic	sister_pp	top_sister_clades	placement_category	pps_comp_zscore	pps_comp_pp	pps_div_zscore	pps_div_pp
+PhyloBayes_CAT_GTR_G4	38	2500	600	150	1.0	0.0596863	True	0.84	Iodidimonas:2; Holosporales:2; Pelagibacterales:2; Rhodospirillales:2	Nested/Other: Iodidimonas(2), Holosporales(2), Pelagibacterales(2), Rhodospirillales(2)	32.7789	0.0	2.04944	0.0

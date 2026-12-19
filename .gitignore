@@ -45,3 +45,23 @@ results/frontier/*.log
 results/frontier/nonrev_*.trees
 results/diagnostics/saturation_pairs.tsv.gz
 tools/gfmix/.git/
+
+# Phase 2 large intermediates
+data/trackB_nuclear_egt/
+results/trackB_nuclear_egt/trees/*.sitefreq
+results/trackB_nuclear_egt/trees/*.log
+results/trackB_nuclear_egt/*.phy
+results/trackB_nuclear_egt/*.log
+results/trackB_nuclear_egt/opt_trees/*.log
+results/trackC_rrna_dna/barrnap_raw/
+results/trackC_rrna_dna/trees/*.log
+results/trackC_rrna_dna/opt_trees/*.log
+results/trackC_rrna_dna/*.log
+results/pressure_tests/phylobayes_catgtr/*.chain
+results/pressure_tests/phylobayes_catgtr/*.treelist
+results/pressure_tests/*.phy
+results/pressure_tests/*.log
+results/pressure_tests/gene_trees_trackA/*.log
+results/pressure_tests/gene_trees_trackB/*.log
+results/thermometer/*.state
+results/thermometer/*.log

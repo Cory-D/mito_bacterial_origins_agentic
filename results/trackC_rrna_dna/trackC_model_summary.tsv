@@ -1,0 +1,5 @@
+run_name	n_taxa	n_mito	logL	mito_monophyletic	mito_stem_bl	mito_clade_alrt	mito_clade_ufboot	mito_sister_alrt	mito_sister_ufboot	n_sister_leaves	top_sister_clades	placement_category	label
+TrackC_GTR_F_I_R4	116	23	-126188.3594	True	0.0804	100.0	83.0	92.7	82.0	6	Rickettsiales:6	Nested: Sister to Rickettsiales	TrackC_GTR_F_I_R4
+TrackC_UNREST_FO_R4	116	23	-125113.5477	True	0.0685	100.0		94.9		6	Rickettsiales:6	Nested: Sister to Rickettsiales	TrackC_UNREST_FO_R4
+TrackC_RY_Recoded	116	23	-50067.9098	True	0.009	96.7	92.0	84.6	91.0	5	Rickettsiales:5	Nested: Sister to Rickettsiales	TrackC_RY_Recoded
+TrackC_GHOST_GTR_H4	116	23	-122870.0389	True	0.0627	100.0		88.9		5	Rickettsiales:5	Nested: Sister to Rickettsiales	TrackC_GHOST_GTR_H4

@@ -69,9 +69,15 @@ def run_iqtree(args: List[str], label: str, max_cpus: int) -> bool:
     else:
         print(f"  [RUN]    {label}: iqtree3 {' '.join(cmd_args)} ({max_cpus} CPUs, nice 10)")
 
+    from resource_guard import iqtree_mem_args, load_compute_limits, make_ram_limiter
+    _, max_ram_gb, iq_mem_gb = load_compute_limits()
+    if "-mem" not in cmd_args:
+        cmd_args = cmd_args + iqtree_mem_args(iq_mem_gb)
+
     res = subprocess.run(
         ["nice", "-n", "10", "iqtree3"] + cmd_args,
         env=build_low_prio_env(max_cpus),
+        preexec_fn=make_ram_limiter(max_ram_gb),
         capture_output=True,
         text=True,
     )

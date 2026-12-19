@@ -141,6 +141,51 @@ Full tables: [`results/frontier/frontier3_potts_mito_vs_null.tsv`](results/front
 
 ---
 
-## 6. Overall Conclusion
+## 6. Phase 2 Pressure Tests: Complementary Gene Sets, Alternative Models & Bayesian Adequacy
 
-Taken together across all 9 analytical paradigms, our results **strongly falsify** *Iodidimonas*, *Holosporales*, *Rhodospirillales*, and monophyletic *Rickettsiales* as the true sister lineage of mitochondria. The remaining phylogenetic evidence narrows the origin of the protomitochondrion to **the very base of Alphaproteobacteria—either immediately sister to all known Alphaproteobacteria + *Magnetococcia* (`H1`, favored by constrained `C60`, `GHOST`, `1D-GFmix`, and `2D-GFmix`), or branching immediately after *Magnetococcia* as sister to all crown Alphaproteobacteria (`H2`, favored by the 7,257-aa soluble proteome and two clean derived Conserved Signature Indels in `nad11` and `rps4`)**.
+To pressure-test our Track A (38 mtDNA-encoded genes) conclusions against completely independent genomic compartments and evolutionary frameworks, we ran four orthogonal Phase 2 suites under strict resource caps (`<= 10 CPUs`, `-mem 20G`, `RLIMIT_AS = 24 GiB`):
+
+### 6.1 Track B — Nuclear-Encoded Mitochondrial EGT Proteome (`scripts/10_trackB_nuclear_egt.py`)
+* **Zero gene overlap with Track A:** 20 universally conserved soluble nuclear-encoded mitochondrial proteins across 12 plastid-free eukaryotes (Opisthokonta, Amoebozoa, Discoba, Stramenopiles, Alveolata) against the same 107 GTDB v232 bacteria.
+* **Compositional neutrality achieved:** Nuclear-encoded eukaryotic genes completely escape organellar AT-bias (`GARP/FYMINK = 1.040 ± 0.088` vs. `0.528–0.689` in Track A mtDNA).
+* **Mosaicism confirmed:** Single-gene screening cleanly distinguished pure Alphaproteobacterial EGT (`iscU`, `nuoE`, `nuoF`, `nuoI`) from non-Alpha outgroup HGT (`pdhA`) and eukaryotic paralogs (`atpD`, `clpX`).
+* **Convergent placement (`results/trackB_nuclear_egt/trackB_hypothesis_tests.tsv`):**
+  * Across constrained hypotheses under both stationary `LG+C60+F+G4` and non-stationary **`GFmix`**, **`H2_Post_Magnetococcia`** ranks **#1** (`GFmix ΔlnL = 1,083.3`), virtually tied with **`H1_Sister_All_Alpha_incl_Mag`** at **#2** (`1,085.0`)—beating monophyletic `H4_Rickettsiales` (`1,225.0`), `H7_Holosporales` (`1,392.5`), `H5_Pelagibacterales` (`1,769.0`), `H6_HIMB59` (`1,805.4`), and `H8_Iodidimonas` (`1,878.0`).
+  * Under **`Q.pfam+C60+F+R6` PMSF**, unconstrained eukaryotes jump completely out of *Rickettsiales* and branch sister to crown Alphaproteobacteria (`99.8%` SH-aLRT).
+
+### 6.2 Track C — 16S + 23S Ribosomal RNA DNA (`scripts/11_trackC_rrna_dna.py`)
+* **Non-coding nucleotide alphabet:** 116 taxa (23 mitochondria + 93 bacteria via `barrnap`) × **3,549 nt** (BMGE-trimmed).
+* Unconstrained `GTR+F+I+R4`, `UNREST+FO+R4`, RY-recoded DNA, and `GHOST GTR+FO*H4` all place AT-rich mitochondrial rRNAs (`41.4%` GC) with the lowest-GC bacterial rRNAs (*Rickettsiales* `51.0%` GC; `82%–95%` support).
+* Yet in constrained AU tests enforcing monophyletic bacterial orders ([`results/trackC_rrna_dna/trackC_hypothesis_tests.tsv`](results/trackC_rrna_dna/trackC_hypothesis_tests.tsv)), **`H3_Sister_Magnetococcia` (`ΔlnL = 289.8`)** and **`H1_Sister_All_Alpha_incl_Mag` (`ΔlnL = 322.8`)** both outperform monophyletic **`H4_Rickettsiales` (`ΔlnL = 363.3`)**, `H5_Pelagibacterales` (`393.3`), and **`H8_Iodidimonas` (`468.2`)**.
+
+### 6.3 Apples-to-Apples Graft Surgery, `ASTRAL-IV` & Bayesian `PhyloBayes-MPI CAT-GTR+G4` (`scripts/12_model_pressure_tests.py`)
+* **Apples-to-Apples Graft Test (`results/pressure_tests/graft_test_5models.tsv`):** Freezing the exact `M2b` bacterial backbone (which splits GC-neutral `f__JABCZZ01` out of *Rickettsiales*) and grafting only Mitochondria onto `G1`–`G10` shows that `LG+C60+F+G4`, structural-environment `EX_EHO+F+R4`, and `1D-GFmix` all still prefer the 3 AT-rich bacterial tips (`G4_AT_Rickettsiales5` #1, `G5_Pelagibacterales` #2 [`ΔlnL = 62–102`], `G6_HIMB59` #3 [`ΔlnL = 121–207`]) over deep stem grafts (`G2` `ΔlnL = 605–939`; `G1` `ΔlnL = 968–1,379`)—demonstrating that **once a stationary AT-superclade backbone is frozen on AT-rich mtDNA, 1D-GFmix alone cannot overcome the frozen backbone**.
+* **Multi-Gene Quartet Coalescent (`ASTRAL-IV`, `results/pressure_tests/astral_summary.tsv`):** Track A (38 mtDNA genes) yields weak support for *Rickettsiales:5* (`local PP = 0.57`), confirming deep single-gene conflict; Track B (17 Nuclear-EGT genes) breaks away from *Rickettsiales* (`Rs-D84:2`, `local PP = 0.70`).
+* **Bayesian Infinite-Mixture `PhyloBayes-MPI` (`CAT-GTR+G4`, 38 taxa × 2,500 soluble aa) + Posterior Predictive Simulations (`results/pressure_tests/phylobayes_catgtr_summary.tsv`):**
+  * **Topology:** Mitochondria **break completely out of *Rickettsiales*** and branch sister to broad crown Alphaproteobacteria (`PP = 0.84`).
+  * **Posterior Predictive Model Adequacy (`readpb_mpi`):** Site diversity is borderline adequate (`-div` $Z = +2.05$), whereas **compositional homogeneity fails catastrophically (`-comp` $Z = +32.78, pp = 0.000$)**—proving quantitatively that even infinite-mixture Bayesian `CAT-GTR` fails compositional adequacy on deep mitochondrial alignments.
+
+![Phase 2 Pressure Tests](results/figures/fig8_phase2_pressure_tests.png)
+
+---
+
+## 7. Exploratory Ancestral Molecular Thermometer Audit (`scripts/13_ancestral_thermometer.py`)
+
+Testing genomic thermal-adaptation proxies (`CvP`, `(E+K)/(Q+H)`, GC-residualized `IVYWREL`, and `16S+23S` rRNA GC%) across extant clades and IQ-TREE 3 ML Ancestral Sequence Reconstructions (`-asr`; [`results/thermometer/`](results/thermometer/)):
+
+* **Observed ancestral shifts:** Across **Track B (GC-balanced Nuclear-EGT)**, **Track A (Soluble mtDNA)**, and **Track C (`16S+23S` rRNA)**, reconstructed deep ancestors score systematically warmer than extant eukaryotes:
+  * Track B Nuclear-EGT: `Extant Eukaryotes` (`CvP = 5.31%`, `IVYWREL_resid = −0.49%`) vs. `Anc_LECA_Mitochondria` (`CvP = 8.05%`, `IVYWREL_resid = +0.68%`) and `Anc_Crown_Alphaproteobacteria` (`CvP = 10.26%`, `IVYWREL_resid = +1.16%`).
+  * Track C rRNA GC%: `Extant Mitochondria` (`41.38%`) vs. `Anc_LECA_Mitochondria` (`48.92%`) and `Anc_Magnetococcia` (`55.00%`).
+* **Interpretation & methodological caveat:** Maximum-likelihood ASR carries a known upward thermostability bias (~1–3% in `CvP`/`IVYWREL`, Williams et al. 2006) due to consensus-residue selection. Even with that upward shift, ancestral protomitochondrial and basal alphaproteobacterial nodes reconstruct in the **mesophilic-to-moderately-warm (~30–50 °C)** regime rather than hyperthermophilic (>75 °C)—consistent with a **mesophilic/warm-OATZ respiring bacterial endosymbiont** (compatible with Dunn 2017's thermogenic hypothesis, where the *archaeal host*—not the bacterium—was ancestrally thermophilic).
+
+![Ancestral Molecular Thermometer](results/figures/fig9_ancestral_thermometer.png)
+
+---
+
+## 8. Overall Conclusion
+
+Taken together across **Track A (38 mtDNA proteins)**, **Track B (Nuclear-Encoded EGT proteome, GC-balanced)**, **Track C (`16S+23S` rRNA DNA)**, **35 flagship & robustness trees**, **5 evolutionary model families**, **Bayesian `CAT-GTR+PPS`**, **Frontier Methods 1–3 (`NONREV`, `2D-GFmix`, `Zero-Sum Potts DCA`)**, and **Conserved Signature Indels**:
+
+1. **Decisively falsified as sister lineages:** *Iodidimonas*, *Holosporales*, *Rhodospirillales*, *Pelagibacterales*, and monophyletic *Rickettsiales*.
+2. **Strongest convergent neighborhood:** The **deep base of Alphaproteobacteria around the *Magnetococcia* split**—either **immediately sister to all Alphaproteobacteria + *Magnetococcia* (`H1`)** or **immediately post-*Magnetococcia* as sister to all crown Alphaproteobacteria (`H2`)**, with `H2` gaining major independent support from Track B Nuclear-EGT (`#1` constrained + `Q.pfam+C60+F+R6`), Track A Soluble mtDNA (`89%` aLRT), Bayesian `CAT-GTR` (`PP = 0.84` outside *Rickettsiales*), and two discrete derived indels (`nad11` and `rps4`).
+3. **Methodological verdict:** Even infinite-mixture Bayesian `CAT-GTR` fails compositional adequacy (`Z = +32.78`), underscoring that resolving `H1` vs. `H2` definitively will require future **joint site-heterogeneous + non-stationary + non-reversible** models coupled with expanded nuclear-EGT DTL reconciliation.

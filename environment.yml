@@ -23,6 +23,9 @@ dependencies:
   - requests
   - tqdm
   - dendropy
+  - phylobayes-mpi
+  - aster
+  - barrnap
   - gcc_linux-64
   - gxx_linux-64
   - make
