@@ -1,0 +1,4 @@
+marker	csi_label	col_start	col_end	indel_len_aa	n_mito	n_alpha	n_mag56	n_out	pres_mito	pres_alpha	pres_mag56	pres_outgroup	polarity
+nad11	8aa_deletion	1374	1381	8	13	80	55	13	1/13 (7.7%)	1/80 (1.2%)	52/55 (94.5%)	13/13 (100.0%)	Derived 8-aa deletion in Mito+CrownAlpha; ancestral segment retained in 52/52 complete Mag56 + 13/13 Outgroups
+rps4	2aa_YP_insertion	1254	1255	2	19	87	49	15	18/19 (94.7%)	87/87 (100.0%)	0/49 (0.0%)	1/15 (6.7%)	Derived 2-aa YP insertion in Mito+CrownAlpha; absent in 49/49 Mag56 + 14/15 Outgroups
+rps4	1aa_N_insertion	366	366	1	19	87	49	15	19/19 (100.0%)	86/87 (98.9%)	0/49 (0.0%)	0/15 (0.0%)	Derived 1-aa N insertion in Mito+CrownAlpha; absent in 49/49 Mag56 + 15/15 Outgroups

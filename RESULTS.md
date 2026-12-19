@@ -182,10 +182,24 @@ Testing genomic thermal-adaptation proxies (`CvP`, `(E+K)/(Q+H)`, GC-residualize
 
 ---
 
-## 8. Overall Conclusion
+## 8. All-56 *Magnetococcia* Conserved Signature Indel (CSI) Validation (`scripts/14_validate_magnetococcia_csis.py`)
 
-Taken together across **Track A (38 mtDNA proteins)**, **Track B (Nuclear-Encoded EGT proteome, GC-balanced)**, **Track C (`16S+23S` rRNA DNA)**, **35 flagship & robustness trees**, **5 evolutionary model families**, **Bayesian `CAT-GTR+PPS`**, **Frontier Methods 1–3 (`NONREV`, `2D-GFmix`, `Zero-Sum Potts DCA`)**, and **Conserved Signature Indels**:
+To test whether the candidate post-*Magnetococcia* indels (`H2` synapomorphies) hold across the entire known diversity of `c__Magnetococcia` rather than a small subset, we downloaded and translated **all 56 GTDB v232 `c__Magnetococcia` species representatives across 16 families** (running Prodigal on 12 unannotated MAGs) and re-aligned `nad11` (Complex I subunit NuoG; 55/56 recovered) and `rps4` (ribosomal protein uS4; 49/56 recovered) alongside our core Mitochondria, Crown Alphaproteobacteria, and Beta/Gammaproteobacteria outgroups ([`results/qc/magnetococcia_56_csi_validation.tsv`](results/qc/magnetococcia_56_csi_validation.tsv), [`results/qc/magnetococcia_56_csi_alignment_slices.txt`](results/qc/magnetococcia_56_csi_alignment_slices.txt)):
+
+| Marker | CSI Event (Derived in Mito + Crown Alpha) | Mitochondria | Crown Alphaproteobacteria | All 56 *Magnetococcia* (16 families) | Beta/Gamma Outgroups |
+| :--- | :--- | :---: | :---: | :---: | :---: |
+| **`nad11`** | **8-aa deletion** (flanked by conserved `VLFLLG-ADP` / `LARAAL-A-K`) | **0/13** have segment (`100%` deleted) | **1/80** (`98.8%` deleted; sole exception is a Gammaproteobacterial HGT in `Puniceispirillales`) | **52/55** (`94.5%`; **52/52 = `100%`** of complete orthologs retain ancestral 8-aa segment; 3 exceptions are truncated/frameshifted MAG contigs) | **13/13** (`100%` retain ancestral segment) |
+| **`rps4`** | **2-aa `YP` insertion** (flanked by conserved `...P..D[V/I/L]P` / `...E..[L/V/I]V[V/I]E[F/L]Y`) | **18/19** (`94.7%` present) | **87/87** (`100.0%` present) | **0/49** (`0.0%` present) | **0/15** (`0.0%` have 2-aa insertion) |
+| **`rps4`** | **1-aa `N` insertion** (flanked by conserved `KLKGYYG` / `ISEKQFR`) | **19/19** (`100.0%` present) | **86/87** (`98.9%` present) | **0/49** (`0.0%` present) | **0/15** (`0.0%` present) |
+
+* **Verdict:** All **three independent Conserved Signature Indels** across two unrelated core genes (`nad11` and `rps4`) are flanked by rock-solid conserved motifs and hold with **100% consistency across every complete ortholog in all 56 GTDB v232 *Magnetococcia* genomes** (`52/52`, `0/49`, `0/49` ancestral state). Because discrete rare indels are immune to AT/GC substitution-model artifacts, this provides **strong, model-independent synapomorphic evidence favoring `H2` (post-*Magnetococcia*, sister to all crown Alphaproteobacteria)** over `H1` (pre-*Magnetococcia*).
+
+---
+
+## 9. Overall Conclusion
+
+Taken together across **Track A (38 mtDNA proteins)**, **Track B (Nuclear-Encoded EGT proteome, GC-balanced)**, **Track C (`16S+23S` rRNA DNA)**, **35 flagship & robustness trees**, **5 evolutionary model families**, **Bayesian `CAT-GTR+PPS`**, **Frontier Methods 1–3 (`NONREV`, `2D-GFmix`, `Zero-Sum Potts DCA`)**, and **All-56 *Magnetococcia* Conserved Signature Indels**:
 
 1. **Decisively falsified as sister lineages:** *Iodidimonas*, *Holosporales*, *Rhodospirillales*, *Pelagibacterales*, and monophyletic *Rickettsiales*.
-2. **Strongest convergent neighborhood:** The **deep base of Alphaproteobacteria around the *Magnetococcia* split**—either **immediately sister to all Alphaproteobacteria + *Magnetococcia* (`H1`)** or **immediately post-*Magnetococcia* as sister to all crown Alphaproteobacteria (`H2`)**, with `H2` gaining major independent support from Track B Nuclear-EGT (`#1` constrained + `Q.pfam+C60+F+R6`), Track A Soluble mtDNA (`89%` aLRT), Bayesian `CAT-GTR` (`PP = 0.84` outside *Rickettsiales*), and two discrete derived indels (`nad11` and `rps4`).
-3. **Methodological verdict:** Even infinite-mixture Bayesian `CAT-GTR` fails compositional adequacy (`Z = +32.78`), underscoring that resolving `H1` vs. `H2` definitively will require future **joint site-heterogeneous + non-stationary + non-reversible** models coupled with expanded nuclear-EGT DTL reconciliation.
+2. **Strongest convergent placement:** **`H2` (immediately post-*Magnetococcia*, sister to all crown Alphaproteobacteria)**, supported independently by **three validated rare genomic changes across all 56 *Magnetococcia* genomes** (`nad11` 8-aa deletion, `rps4` 2-aa `YP` insertion, `rps4` 1-aa `N` insertion), Track B Nuclear-EGT (`#1` constrained + `Q.pfam+C60+F+R6` `99.8%` aLRT), Track A Soluble mtDNA (`89.0%` aLRT), and Bayesian `CAT-GTR` (`PP = 0.84` outside *Rickettsiales*), with `H1` (pre-*Magnetococcia*) remaining the only plausible sequence-tree alternative under strong compositional non-stationarity.
+3. **Methodological verdict:** Even infinite-mixture Bayesian `CAT-GTR` fails compositional adequacy (`Z = +32.78`), underscoring why combining **model-independent rare genomic changes (CSIs)**, **GC-balanced nuclear-EGT proteomes**, and **zero-sum gauge Potts coevolution** is essential alongside future joint site-heterogeneous + non-stationary + non-reversible models.

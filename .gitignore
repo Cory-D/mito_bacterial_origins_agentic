@@ -48,6 +48,7 @@ tools/gfmix/.git/
 
 # Phase 2 large intermediates
 data/trackB_nuclear_egt/
+data/mag56_csi_validation/
 results/trackB_nuclear_egt/trees/*.sitefreq
 results/trackB_nuclear_egt/trees/*.log
 results/trackB_nuclear_egt/*.phy
