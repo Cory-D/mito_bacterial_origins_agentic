@@ -411,6 +411,7 @@ def plot_hypothesis_comparison(df: pd.DataFrame, out_fig: Path) -> None:
         ax2.text(-r["gfmix_deltaL"] - 25, i, f"Δ={-r['gfmix_deltaL']:.1f}", va="center", ha="right", fontsize=8.5, color="black")
 
     plt.tight_layout()
+    out_fig.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_fig, dpi=220, bbox_inches="tight")
     plt.close(fig)
 

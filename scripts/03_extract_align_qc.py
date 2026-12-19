@@ -612,6 +612,7 @@ def main() -> None:
         & (qc_df["n_mito_clean"] >= min_mito_gene)
         & (qc_df["bmge_len"] >= min_trim_len)
     )
+    Path("results/qc").mkdir(parents=True, exist_ok=True)
     qc_df = qc_df.sort_values(["passed_qc", "category", "marker"], ascending=[False, True, True])
     qc_df.to_csv("results/qc/marker_qc_summary.tsv", sep="\t", index=False)
 
@@ -690,6 +691,7 @@ def main() -> None:
             {"matrix": name, "n_genes": len(gfiles), "n_taxa": ntax, "n_sites": nsites, "completeness_pct": round(comp * 100, 2)}
         )
 
+    Path("results/qc").mkdir(parents=True, exist_ok=True)
     pd.DataFrame(summary_rows).to_csv("results/qc/supermatrix_summary.tsv", sep="\t", index=False)
 
 

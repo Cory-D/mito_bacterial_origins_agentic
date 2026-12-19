@@ -446,6 +446,7 @@ def main() -> None:
     meta_path = Path(cfg["data"]["gtdb_metadata_local"])
     prok_df = select_prokaryotes(meta_path, cfg)
     out_prok = Path("data/selected_prokaryotes.tsv")
+    out_prok.parent.mkdir(parents=True, exist_ok=True)
     prok_df.to_csv(out_prok, sep="\t", index=False)
 
     print(f"\n[SUMMARY] Selected {len(prok_df)} prokaryotic genomes -> {out_prok}")

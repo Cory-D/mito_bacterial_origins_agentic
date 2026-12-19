@@ -15,6 +15,8 @@ export OPENBLAS_NUM_THREADS=1
 export MKL_NUM_THREADS=1
 export OMP_NUM_THREADS=10
 
+mkdir -p data results/{qc,diagnostics,figures,trees,perturbation,hypothesis_tests,simulations,frontier,trackB_nuclear_egt,trackC_rrna_dna,pressure_tests,thermometer}
+
 # Ensure GFmix C source (pinned commit aafc235) is cloned and compiled
 if [[ ! -x tools/gfmix/alpha_est_mix_rt ]]; then
   if [[ ! -d tools/gfmix ]]; then

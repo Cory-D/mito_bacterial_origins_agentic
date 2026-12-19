@@ -474,6 +474,8 @@ def main() -> None:
         .agg(["count", "mean", "median", "max"])
         .round(4)
     )
+    for _d in ("results/diagnostics", "results/simulations", "results/qc", "results/figures"):
+        Path(_d).mkdir(parents=True, exist_ok=True)
     sat_df.to_csv("results/diagnostics/saturation_pairs.tsv.gz", sep="\t", index=False, compression="gzip")
     sat_summary.to_csv("results/diagnostics/saturation_summary.tsv", sep="\t")
     print(sat_summary.to_string())

@@ -297,6 +297,7 @@ def main() -> None:
 
     out_tsv = Path("results/qc/magnetococcia_56_csi_validation.tsv")
     out_txt = Path("results/qc/magnetococcia_56_csi_alignment_slices.txt")
+    out_tsv.parent.mkdir(parents=True, exist_ok=True)
     df_out = pd.DataFrame(all_rows)
     df_out.to_csv(out_tsv, sep="\t", index=False)
     out_txt.write_text("\n\n".join(all_slices) + "\n")

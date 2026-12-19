@@ -246,7 +246,8 @@ def main() -> None:
     with open(args.config) as fh:
         cfg = yaml.safe_load(fh)
 
-    max_cpus = min(int(cfg["compute"]["max_cpus"]), 14)
+    max_cpus = min(int(cfg["compute"]["max_cpus"]), 10)
+    Path("results/qc").mkdir(parents=True, exist_ok=True)
 
     prok_df = pd.read_csv("data/selected_prokaryotes.tsv", sep="\t")
     prok_status = fetch_prokaryotic_proteomes(prok_df, Path("data/genomes"), max_cpus)
