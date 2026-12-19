@@ -1,79 +1,118 @@
 
-=== nad11 | 8aa_deletion | cols 1374-1381 (len=8 aa) | Derived 8-aa deletion in Mito+CrownAlpha; ancestral segment retained in 52/52 complete Mag56 + 13/13 Outgroups ===
+=== nad11 | 1aa_deletion | cols 1093-1093 (len=1 aa) | Derived 1-aa deletion in Mito+CrownAlpha; ancestral segment retained in 52/55 Mag56 + 13/13 Outgroups ===
   -- MIT_ present=1/13 (7.7%) --
-    MIT_Acanthamoeba_caste_NC_001637_1         NFPINFVLNYDK | -------A | VLVD-SSAFQIY
-    MIT_Andalucia_godoyi_NC_021124_1           SVQMTYLLGVDD | ----EAFV | RQVRQQSEFVVY
-    MIT_Dictyostelium_disc_NC_000895_1         --NVLYSIDSNE | -------V | QVTN-KINYVIY
-    MIT_Hemiselmis_anderse_NC_010637_1         DIKLLYCLG--E | -------A | NFKKLKNTFIIY
-    MIT_Histiona_aroides_NC_021125_1           NSSFIYMLGADE | -------V | RINNPEKHFIVY
-    MIT_Jakoba_bahamiensis_NC_021126_1         KNDFVYLCGVDD | -------Y | SYDLFSGAFLVY
-    MIT_Jakoba_libera_NC_021127_1              KNLLLFSIGSDD | -------L | DIPVDSSNCLVY
-    MIT_Naegleria_gruberi_NC_002573_1          DLSYYYKTNVEN | -------- | -----NNSFFIY
-  -- ALP_ present=1/80 (1.2%) --
-    ALP_ATCC43930_GCA_006738865_1              EIGLVWLLGADE | -------F | DMARLGRAFVVY
-    ALP_Acetobacterales_GCF_009734185_1        GTDLLWLLDADE | -------I | DLSKLADCFVIY
-    ALP_Azospirillales_GCF_000016185_1         AIEVVYLLGADE | -------I | PAERLGKAFVIY
-    ALP_Azospirillales_GCF_008843145_1         QIDVVYLLGADE | -------I | DTARLGNAFVIY
-    ALP_Bin95_GCA_965222315_1                  EIEVVYLLGADE | -------I | DTSKLESAFVVY
-    ALP_CAAHEQ01_GCA_934234055_1               ---------GQP | -------- | ------------
-    ALP_Caedimonadales_GCA_013911655_1         EVDVVYLLGADE | -------I | ETGALQNTFVIY
-    ALP_Caedimonadales_GCF_002117145_1         DIKVLYIHGADE | -------L | PFDRFEKAFIIY
+    MIT_Acanthamoeba_caste_NC_001637_1         VSKKMLPVFVLG | - | FYSNFNYFVKHI
+    MIT_Andalucia_godoyi_NC_021124_1           VLLNQLSVYSIG | - | NEVDLTYPHTHL
+    MIT_Dictyostelium_disc_NC_000895_1         NFGDDVKIGIIG | - | NKFDWKHESEYI
+    MIT_Hemiselmis_anderse_NC_010637_1         YVSGNFKAVAFG | - | TALNLTFPIYNL
+    MIT_Histiona_aroides_NC_021125_1           VLQGGYKIASIG | - | PKANLTYNVEDL
+    MIT_Jakoba_bahamiensis_NC_021126_1         YLKNQLRIGVIG | - | DQMDLTYSHDYL
+    MIT_Jakoba_libera_NC_021127_1              YLQGNFQMACIG | - | PELNLTYPVKHL
+    MIT_Naegleria_gruberi_NC_002573_1          LNNSF-YIFYIG | - | LNIKHTYSVYHI
+  -- ALP_ present=2/80 (2.5%) --
+    ALP_ATCC43930_GCA_006738865_1              WRRGGFQVVRIG | - | ATTDTTYAVEEL
+    ALP_Acetobacterales_GCF_009734185_1        WLSLTFPIAFIG | - | ELIDPTYKIENL
+    ALP_Azospirillales_GCF_000016185_1         YLQGGLKVAAIG | - | PKVDLTYPVEHL
+    ALP_Azospirillales_GCF_008843145_1         YLMGGLKVGVVG | - | EQRDLTYPYAYL
+    ALP_Bin95_GCA_965222315_1                  WLEGGFAVGVIG | - | ENADLSYRSTYL
+    ALP_CAAHEQ01_GCA_934234055_1               AITGQVPILGLD | - | ---DLAAVVHGV
+    ALP_Caedimonadales_GCA_013911655_1         YGTGALRVSYLG | - | ASLDFTFPVERL
+    ALP_Caedimonadales_GCF_002117145_1         YGMGDYKVAYLG | - | GKIDLTFPVDFL
   -- MAG56_ present=52/55 (94.5%) --
-    MAG56_JADFXB01_GCA_015233935_1             NIKVLVLMGANP | EDAVDTTL | AKEALAKAKVIY
-    MAG56_Magnetaquico_GCA_002753505_1         EIKLLLLLGCDP | LEGVDTRL | GRAALAKAYVVY
-    MAG56_Magnetococca_GCF_036689865_1         SIKVLFVLGADL | REAADPKL | ARAAMDKAHVIY
-    MAG56_JADFYX01_GCA_015232795_1             EIKVLFLLGGDP | IDAIDSQL | VKAALDKAKVIY
-    MAG56_JADGCH01_GCA_015228995_1             EIKVLFLMGADP | IDAVEPAL | ARAALAKAQVIY
-    MAG56_Magnetaquico_GCA_002753185_1         RIKVLVLLGCDP | EESLDREL | ARRALEKALVIH
-    MAG56_JADFWT01_GCA_015233785_1             EIKVLFLLGVDP | LESSDSTL | AREALAKARVIY
-    MAG56_DC0425bin3_GCA_015231175_1           TIKVLVLLATDP | LDGVDADL | ARAAISRAQVIW
+    MAG56_JADFXB01_GCA_015233935_1             ALNGA-SVMAIN | P | RRMSLRQIILAP
+    MAG56_Magnetaquico_GCA_002753505_1         SLAGT-RIFAIH | P | RQLNFSQIVLQP
+    MAG56_Magnetococca_GCF_036689865_1         ARNGS-KLIAIN | P | SEKGLETLVQTP
+    MAG56_JADFYX01_GCA_015232795_1             SLAGA-KVFGIN | P | REIGITQSVVTP
+    MAG56_JADGCH01_GCA_015228995_1             AANGA-AVFAIY | P | RQLGMETVVVYP
+    MAG56_Magnetaquico_GCA_002753185_1         TQAGA-RVFTIQ | P | RQLNLTEMVVRP
+    MAG56_JADFWT01_GCA_015233785_1             VKAGA-QTMSVH | A | RRLGLQEALCAP
+    MAG56_DC0425bin3_GCA_015231175_1           ALAGA-RVFSVN | P | RRLGLEELVQPP
   -- OUT_ present=13/13 (100.0%) --
-    OUT_Acidiferrobacteral_GCF_002355735_1     PRKAYLLFGVEP | FDCLDGAA | AAAAMQAAFVVM
-    OUT_Burkholderiales_GCF_000743945_1        DLSAFVVLHAEP | LDAENGQK | LEAKLANSFSIA
-    OUT_Burkholderiales_GCF_049532965_1        PAKALLLLNTDP | LDGANAAA | AAKAVNAAMVVV
-    OUT_Burkholderiales_GCF_965184065_1        KLKAYVLLNIEP | LDGSSAQL | IENAIVSSFTVA
-    OUT_Chromatiales_GCF_964212655_1           PRRGYLLLGVEP | MDFYNGAL | SQTALQSATVVA
-    OUT_Legionellales_GCF_037013735_1          KLKSYILLAVEP | FDFANSYL | ALDSIKNAFVVV
-    OUT_Methylococcales_GCF_047777895_1        SFKGLYVQGEDI | QSDPDITH | VHHALRELCLVV
-    OUT_Pseudomonadales_GCF_042466685_1        TFKALYVQGEDI | QSDPNTQH | VEAALTSLCLIV
+    OUT_Acidiferrobacteral_GCF_002355735_1     ALKGA-KIFAIN | P | LDYLAGRVVGAP
+    OUT_Burkholderiales_GCF_000743945_1        AKSGA-KIALIE | S | VGTNIRHHVVSP
+    OUT_Burkholderiales_GCF_049532965_1        ARRGA-QIVALG | G | AADVASRITAAP
+    OUT_Burkholderiales_GCF_965184065_1        VNHGA-NLFIVN | S | IDTVAEKMIQAS
+    OUT_Chromatiales_GCF_964212655_1           ALAGA-DIHLIT | P | QQL-SRQSICAP
+    OUT_Legionellales_GCF_037013735_1          FIKGA-KLFIIN | P | IDYVEKKIILPI
+    OUT_Methylococcales_GCF_047777895_1        LRQGA-KLIVVD | P | RSIDLVHLKLRP
+    OUT_Pseudomonadales_GCF_042466685_1        LRQGA-KLIVAD | P | RRIDLLHLPLRP
 
-=== rps4 | 2aa_YP_insertion | cols 1254-1255 (len=2 aa) | Derived 2-aa YP insertion in Mito+CrownAlpha; absent in 49/49 Mag56 + 14/15 Outgroups ===
-  -- MIT_ present=18/19 (94.7%) --
-    MIT_Acanthamoeba_caste_NC_001637_1         MLIRNPDELALT | KP | --LSFNLYTKFL
-    MIT_Andalucia_godoyi_NC_021124_1           VFLRQPELYEIP | YG | SSMNLRSVIEFY
-    MIT_Cafeteria_roenberg_NC_000946_1         AFIYEEEEKDIP | FT | IQKNLHLVVAFY
-    MIT_Cyanophora_paradox_NC_017836_1         FLFNTPRLIEIP | YP | IRLPKNLFIKFY
-    MIT_Dictyostelium_disc_NC_000895_1         SLIEEPKLTAIK | YP | FTLQPEKNIKFY
-    MIT_Diphylleia_rotans_NC_029886_1          TLVQLPNQDSVH | HP | IPLNLEQAVG--
-    MIT_Hemiselmis_anderse_NC_010637_1         VFLWEPIFSQVY | YP | IKTQYKRAMSYY
-    MIT_Histiona_aroides_NC_021125_1           IYLYTPNIQEVH | YS | FPLDMNKVIRHY
-  -- ALP_ present=87/87 (100.0%) --
-    ALP_ATCC43930_GCA_006738865_1              TFVRAPKLADVP | YP | VQMEPNQVVEFY
-    ALP_Acetobacterales_GCF_009734185_1        SFVRTPKLNDVP | YP | VTMEPNLVVEFY
-    ALP_Acetobacterales_GCF_025736875_1        KFLRTPRLTDVP | YP | VQMEPNLVVEFY
-    ALP_Azospirillales_GCF_000016185_1         TYVRAPGLADVP | YP | VQMEPNLVIEFY
-    ALP_Azospirillales_GCF_008843145_1         TFVRAPAFADVP | YP | VQMEPNLVVEYY
-    ALP_Bin95_GCA_965222315_1                  AFTRSPKLADVP | YP | VQMQPNLVIEFY
-    ALP_CAAHEQ01_GCA_934234055_1               KFVRVPKLADIP | YA | AQMEPNLVIEFY
-    ALP_Caedimonadales_GCA_013911655_1         TFLRGPALADVP | YP | VQMEPHLVVEFY
-  -- MAG56_ present=0/49 (0.0%) --
-    MAG56_JADFXB01_GCA_015233935_1             VFNSYPNRSDLP | -- | ADYNENLIVELY
-    MAG56_Magnetaquico_GCA_002753505_1         TFRALPDRSDLP | -- | ADYNENLIVELY
-    MAG56_Magnetococca_GCF_036689865_1         TFRSIPERSDLP | -- | AEFNENLIVELY
-    MAG56_JADGCH01_GCA_015228995_1             VFRALPARADLP | -- | SDFNENLIVELY
-    MAG56_Magnetaquico_GCA_002753185_1         TFISYPDRADLP | -- | ADYNENLIVELY
-    MAG56_DC0425bin3_GCA_015231175_1           VFRSVPDRSDLP | -- | ADINENLIVELY
-    MAG56_Magnetaquico_GCA_011089965_1         TFLSFPDRADLP | -- | ADYNENLIVELY
-    MAG56_JADGAP01_GCA_015231965_1             VFVTYPSRSDLP | -- | SDLNENLIVELY
-  -- OUT_ present=1/15 (6.7%) --
-    OUT_Acidiferrobacteral_GCF_002355735_1     TFKSVPERNDLP | -- | SDINESLVVALY
-    OUT_Burkholderiales_GCF_000743945_1        TFKQVPDRSDVA | -- | HGINESMIVELY
-    OUT_Burkholderiales_GCF_049532965_1        VFKKTPDRDEFG | -- | AEINESLIVELY
-    OUT_Burkholderiales_GCF_965184065_1        TFKNKPLRDDLP | -- | ATINESLVVELY
-    OUT_Chromatiales_GCF_964212655_1           KLKRVPDRSDLS | -- | AEINEQLVVELY
-    OUT_Enterobacterales_GCF_005222225_1       TFKRVPERTDLS | -- | AEINEQLIVELY
-    OUT_Legionellales_GCF_037013735_1          VFCSYPSMSDLV | -- | SDYNINLVVELY
-    OUT_MNWR01_GCA_001872725_1                 VFKAVPARTEIG | L- | DDINESLIVELY
+=== nad11 | 6aa_deletion | cols 1373-1378 (len=6 aa) | Derived 6-aa deletion in Mito+CrownAlpha; ancestral segment retained in 52/55 Mag56 + 13/13 Outgroups ===
+  -- MIT_ present=0/13 (0.0%) --
+    MIT_Acanthamoeba_caste_NC_001637_1         NFPINFVLNYDK | ------ | AVLVD-SSAFQI
+    MIT_Andalucia_godoyi_NC_021124_1           SVQMTYLLGVDD | -----E | VRQVRQQSEFVV
+    MIT_Dictyostelium_disc_NC_000895_1         --NVLYSIDSNE | ------ | VQVTN-KINYVI
+    MIT_Hemiselmis_anderse_NC_010637_1         DIKLLYCLG--E | ------ | ANFKKLKNTFII
+    MIT_Histiona_aroides_NC_021125_1           NSSFIYMLGADE | ------ | VRINNPEKHFIV
+    MIT_Jakoba_bahamiensis_NC_021126_1         KNDFVYLCGVDD | ------ | YSYDLFSGAFLV
+    MIT_Jakoba_libera_NC_021127_1              KNLLLFSIGSDD | ------ | LDIPVDSSNCLV
+    MIT_Naegleria_gruberi_NC_002573_1          DLSYYYKTNVEN | ------ | ------NNSFFI
+  -- ALP_ present=1/80 (1.2%) --
+    ALP_ATCC43930_GCA_006738865_1              EIGLVWLLGADE | ------ | FDMARLGRAFVV
+    ALP_Acetobacterales_GCF_009734185_1        GTDLLWLLDADE | ------ | IDLSKLADCFVI
+    ALP_Azospirillales_GCF_000016185_1         AIEVVYLLGADE | ------ | IPAERLGKAFVI
+    ALP_Azospirillales_GCF_008843145_1         QIDVVYLLGADE | ------ | IDTARLGNAFVI
+    ALP_Bin95_GCA_965222315_1                  EIEVVYLLGADE | ------ | IDTSKLESAFVV
+    ALP_CAAHEQ01_GCA_934234055_1               ---------GQP | ------ | ------------
+    ALP_Caedimonadales_GCA_013911655_1         EVDVVYLLGADE | ------ | IETGALQNTFVI
+    ALP_Caedimonadales_GCF_002117145_1         DIKVLYIHGADE | ------ | LPFDRFEKAFII
+  -- MAG56_ present=52/55 (94.5%) --
+    MAG56_JADFXB01_GCA_015233935_1             NIKVLVLMGANP | LEDAVD | LAKEALAKAKVI
+    MAG56_Magnetaquico_GCA_002753505_1         EIKLLLLLGCDP | TLEGVD | LGRAALAKAYVV
+    MAG56_Magnetococca_GCF_036689865_1         SIKVLFVLGADL | EREAAD | LARAAMDKAHVI
+    MAG56_JADFYX01_GCA_015232795_1             EIKVLFLLGGDP | CIDAID | LVKAALDKAKVI
+    MAG56_JADGCH01_GCA_015228995_1             EIKVLFLMGADP | TIDAVE | LARAALAKAQVI
+    MAG56_Magnetaquico_GCA_002753185_1         RIKVLVLLGCDP | LEESLD | LARRALEKALVI
+    MAG56_JADFWT01_GCA_015233785_1             EIKVLFLLGVDP | GLESSD | LAREALAKARVI
+    MAG56_DC0425bin3_GCA_015231175_1           TIKVLVLLATDP | LLDGVD | LARAAISRAQVI
+  -- OUT_ present=13/13 (100.0%) --
+    OUT_Acidiferrobacteral_GCF_002355735_1     PRKAYLLFGVEP | EFDCLD | AAAAAMQAAFVV
+    OUT_Burkholderiales_GCF_000743945_1        DLSAFVVLHAEP | LLDAEN | KLEAKLANSFSI
+    OUT_Burkholderiales_GCF_049532965_1        PAKALLLLNTDP | VLDGAN | AAAKAVNAAMVV
+    OUT_Burkholderiales_GCF_965184065_1        KLKAYVLLNIEP | QLDGSS | LIENAIVSSFTV
+    OUT_Chromatiales_GCF_964212655_1           PRRGYLLLGVEP | GMDFYN | LSQTALQSATVV
+    OUT_Legionellales_GCF_037013735_1          KLKSYILLAVEP | EFDFAN | LALDSIKNAFVV
+    OUT_Methylococcales_GCF_047777895_1        SFKGLYVQGEDI | AQSDPD | HVHHALRELCLV
+    OUT_Pseudomonadales_GCF_042466685_1        TFKALYVQGEDI | AQSDPN | HVEAALTSLCLI
+
+=== nad11 | 1aa_deletion | cols 1726-1726 (len=1 aa) | Derived 1-aa deletion in Mito+CrownAlpha; ancestral segment retained in 53/55 Mag56 + 13/13 Outgroups ===
+  -- MIT_ present=1/13 (7.7%) --
+    MIT_Acanthamoeba_caste_NC_001637_1         QL--HFFNSVNN | - | NYYIYDSITRNS
+    MIT_Andalucia_godoyi_NC_021124_1           SGESQVLGRTLD | - | NFYMTNVISKAS
+    MIT_Dictyostelium_disc_NC_000895_1         KI--KYLTNIIE | - | NYYMTDINIRLS
+    MIT_Hemiselmis_anderse_NC_010637_1         FLLKNTFIAKIE | - | NFYLADTVSELS
+    MIT_Histiona_aroides_NC_021125_1           RIKKEAIKPLIN | - | NFYLTNAITRAS
+    MIT_Jakoba_bahamiensis_NC_021126_1         KIYLSKFTKLIP | - | NFYLTDPVCRAS
+    MIT_Jakoba_libera_NC_021127_1              WICNDPLSVEVD | H | NYYQTDVICRSS
+    MIT_Naegleria_gruberi_NC_002573_1          NLRDSFFASTLR | - | SFYK----IRES
+  -- ALP_ present=1/80 (1.2%) --
+    ALP_ATCC43930_GCA_006738865_1              PIQARPFALPIA | - | DFYMTDPICRAS
+    ALP_Acetobacterales_GCF_009734185_1        NIEKQSFRAIIS | - | DYFLTNSISRAS
+    ALP_Azospirillales_GCF_000016185_1         AVSRDAFVSPVT | - | DYYLTDPISRAS
+    ALP_Azospirillales_GCF_008843145_1         PVDAAPFRCPIE | - | NYYMTDPISRAS
+    ALP_Bin95_GCA_965222315_1                  DMDDAAFASAHA | - | NYYHTNAIARAS
+    ALP_CAAHEQ01_GCA_934234055_1               --KAHHLL---- | - | THYHKRPLYKX-
+    ALP_Caedimonadales_GCA_013911655_1         PLDKDVFVCNKT | - | PSYLSNPVTRAS
+    ALP_Caedimonadales_GCF_002117145_1         KLSKEPFAPSLN | - | AYYMTDSISRHS
+  -- MAG56_ present=53/55 (96.4%) --
+    MAG56_JADFXB01_GCA_015233935_1             PQ-GDGIVLILE | P | SFLHDDPMAANS
+    MAG56_Magnetaquico_GCA_002753505_1         QAAGAGLVLVLE | P | TFYQDDAVTRHS
+    MAG56_Magnetococca_GCF_036689865_1         PA-AKGLVLTME | L | PFYHSDAMVRRA
+    MAG56_JADFYX01_GCA_015232795_1             SK--KGMTLIVE | A | SFYRDNGLARSS
+    MAG56_JADGCH01_GCA_015228995_1             AH-GSGLLLLVE | R | AFYHDDPVLRRS
+    MAG56_Magnetaquico_GCA_002753185_1         EDAHAGILLVLE | P | SFHQDDPVARRS
+    MAG56_JADFWT01_GCA_015233785_1             PT-SQGLRLVVE | P | SFYVDDPVARRS
+    MAG56_DC0425bin3_GCA_015231175_1           AATRSGLTLVLE | P | SLWRSDTVARAS
+  -- OUT_ present=13/13 (100.0%) --
+    OUT_Acidiferrobacteral_GCF_002355735_1     --ASGQLMRLAE | V | PIYTVDPIARRA
+    OUT_Burkholderiales_GCF_000743945_1        --SSQGLQRVGN | I | PVYRSDAMVRRA
+    OUT_Burkholderiales_GCF_049532965_1        ----QGLERLSS | V | PIYAADALVRRA
+    OUT_Burkholderiales_GCF_965184065_1        ----KQFSRIGE | I | HQYLLDPIVRRA
+    OUT_Chromatiales_GCF_964212655_1           --GMDGLQRGGD | T | PLYATDPLVRRA
+    OUT_Legionellales_GCF_037013735_1          --SQKFLVRVGE | W | PLYRVDMIVRNS
+    OUT_Methylococcales_GCF_047777895_1        RFTSSKYPLILT | T | SQYNVGAQTRRT
+    OUT_Pseudomonadales_GCF_042466685_1        RFANRRFPLLLT | T | SQYNVGAQTRRT
+
 
 === rps4 | 1aa_N_insertion | cols 366-366 (len=1 aa) | Derived 1-aa N insertion in Mito+CrownAlpha; absent in 49/49 Mag56 + 15/15 Outgroups ===
   -- MIT_ present=19/19 (100.0%) --
@@ -112,3 +151,41 @@
     OUT_Enterobacterales_GCF_005222225_1       LREKQKVRRMYG | - | VLEKQFRNYYKE
     OUT_Legionellales_GCF_037013735_1          LREKQKIKRLYG | - | VLERQFRNYYKK
     OUT_MNWR01_GCA_001872725_1                 LREKQKVRRIYG | - | VLEKQFRKYFEE
+
+=== rps4 | 2aa_YP_insertion | cols 1254-1255 (len=2 aa) | Derived 2-aa YP insertion in Mito+CrownAlpha; absent in 49/49 Mag56 + 14/15 Outgroups ===
+  -- MIT_ present=18/19 (94.7%) --
+    MIT_Acanthamoeba_caste_NC_001637_1         MLIRNPDELALT | KP | --LSFNLYTKFL
+    MIT_Andalucia_godoyi_NC_021124_1           VFLRQPELYEIP | YG | SSMNLRSVIEFY
+    MIT_Cafeteria_roenberg_NC_000946_1         AFIYEEEEKDIP | FT | IQKNLHLVVAFY
+    MIT_Cyanophora_paradox_NC_017836_1         FLFNTPRLIEIP | YP | IRLPKNLFIKFY
+    MIT_Dictyostelium_disc_NC_000895_1         SLIEEPKLTAIK | YP | FTLQPEKNIKFY
+    MIT_Diphylleia_rotans_NC_029886_1          TLVQLPNQDSVH | HP | IPLNLEQAVG--
+    MIT_Hemiselmis_anderse_NC_010637_1         VFLWEPIFSQVY | YP | IKTQYKRAMSYY
+    MIT_Histiona_aroides_NC_021125_1           IYLYTPNIQEVH | YS | FPLDMNKVIRHY
+  -- ALP_ present=87/87 (100.0%) --
+    ALP_ATCC43930_GCA_006738865_1              TFVRAPKLADVP | YP | VQMEPNQVVEFY
+    ALP_Acetobacterales_GCF_009734185_1        SFVRTPKLNDVP | YP | VTMEPNLVVEFY
+    ALP_Acetobacterales_GCF_025736875_1        KFLRTPRLTDVP | YP | VQMEPNLVVEFY
+    ALP_Azospirillales_GCF_000016185_1         TYVRAPGLADVP | YP | VQMEPNLVIEFY
+    ALP_Azospirillales_GCF_008843145_1         TFVRAPAFADVP | YP | VQMEPNLVVEYY
+    ALP_Bin95_GCA_965222315_1                  AFTRSPKLADVP | YP | VQMQPNLVIEFY
+    ALP_CAAHEQ01_GCA_934234055_1               KFVRVPKLADIP | YA | AQMEPNLVIEFY
+    ALP_Caedimonadales_GCA_013911655_1         TFLRGPALADVP | YP | VQMEPHLVVEFY
+  -- MAG56_ present=0/49 (0.0%) --
+    MAG56_JADFXB01_GCA_015233935_1             VFNSYPNRSDLP | -- | ADYNENLIVELY
+    MAG56_Magnetaquico_GCA_002753505_1         TFRALPDRSDLP | -- | ADYNENLIVELY
+    MAG56_Magnetococca_GCF_036689865_1         TFRSIPERSDLP | -- | AEFNENLIVELY
+    MAG56_JADGCH01_GCA_015228995_1             VFRALPARADLP | -- | SDFNENLIVELY
+    MAG56_Magnetaquico_GCA_002753185_1         TFISYPDRADLP | -- | ADYNENLIVELY
+    MAG56_DC0425bin3_GCA_015231175_1           VFRSVPDRSDLP | -- | ADINENLIVELY
+    MAG56_Magnetaquico_GCA_011089965_1         TFLSFPDRADLP | -- | ADYNENLIVELY
+    MAG56_JADGAP01_GCA_015231965_1             VFVTYPSRSDLP | -- | SDLNENLIVELY
+  -- OUT_ present=1/15 (6.7%) --
+    OUT_Acidiferrobacteral_GCF_002355735_1     TFKSVPERNDLP | -- | SDINESLVVALY
+    OUT_Burkholderiales_GCF_000743945_1        TFKQVPDRSDVA | -- | HGINESMIVELY
+    OUT_Burkholderiales_GCF_049532965_1        VFKKTPDRDEFG | -- | AEINESLIVELY
+    OUT_Burkholderiales_GCF_965184065_1        TFKNKPLRDDLP | -- | ATINESLVVELY
+    OUT_Chromatiales_GCF_964212655_1           KLKRVPDRSDLS | -- | AEINEQLVVELY
+    OUT_Enterobacterales_GCF_005222225_1       TFKRVPERTDLS | -- | AEINEQLIVELY
+    OUT_Legionellales_GCF_037013735_1          VFCSYPSMSDLV | -- | SDYNINLVVELY
+    OUT_MNWR01_GCA_001872725_1                 VFKAVPARTEIG | L- | DDINESLIVELY

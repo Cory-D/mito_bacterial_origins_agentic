@@ -159,12 +159,13 @@ def inspect_marker_csi(
     print(f"\n=== [{mk}] Extracted ortholog from {len(mag_recs)}/56 Magnetococcia + {len(core_recs)} core taxa ===")
     comb_faa = work_dir / f"{mk}_all56mag.faa"
     aln_faa = work_dir / f"{mk}_all56mag.aln.faa"
-    SeqIO.write(core_recs + mag_recs, comb_faa, "fasta")
-    with open(aln_faa, "w") as out_fh:
-        subprocess.run(
-            ["nice", "-n", "10", "mafft", "--thread", str(max_cpus), "--localpair", "--maxiterate", "1000", "--quiet", str(comb_faa)],
-            stdout=out_fh, stderr=subprocess.DEVNULL, env=low_prio_env(max_cpus),
-        )
+    if not (aln_faa.exists() and aln_faa.stat().st_size > 1000):
+        SeqIO.write(core_recs + mag_recs, comb_faa, "fasta")
+        with open(aln_faa, "w") as out_fh:
+            subprocess.run(
+                ["nice", "-n", "10", "mafft", "--thread", str(max_cpus), "--localpair", "--maxiterate", "1000", "--quiet", str(comb_faa)],
+                stdout=out_fh, stderr=subprocess.DEVNULL, env=low_prio_env(max_cpus),
+            )
 
     recs = list(SeqIO.parse(aln_faa, "fasta"))
     arr = np.array([list(str(r.seq).upper()) for r in recs])
@@ -177,63 +178,106 @@ def inspect_marker_csi(
     idx_mag = [i for i, t in enumerate(ids) if t.startswith("MAG56_")]
     idx_out = [i for i, t in enumerate(ids) if t.startswith("OUT_")]
 
-    gap_f = is_gap.mean(axis=0)
-    flank_ok = gap_f < 0.15
+    # Scan for post-Magnetococcia synapomorphies (1 to 20 aa) where Mito & Crown Alpha
+    # share the derived state (>=85% concordant) while Mag56 & Outgroups share the
+    # ancestral state (>=85% concordant), using nearest >=50%-occupancy conserved flanks.
+    conserved_cols = [col for col in range(n_col) if (~is_gap[:, col]).mean() >= 0.50]
 
-    csi_rows = []
-    slice_lines = [f"================ {mk} (n_mito={len(idx_mito)}, n_alpha={len(idx_alp)}, n_mag56={len(idx_mag)}, n_out={len(idx_out)}) ================"]
+    def col_group_occ(c_idx: int) -> Tuple[float, float, float, float]:
+        occ = ~is_gap[:, c_idx]
+        return (
+            float(occ[idx_mito].mean()),
+            float(occ[idx_alp].mean()),
+            float(occ[idx_mag].mean()),
+            float(occ[idx_out].mean()),
+        )
 
-    c = 3
-    while c < n_col - 5:
-        if not all(flank_ok[c - 3 : c]):
-            c += 1
-            continue
-        if 0.08 <= gap_f[c] <= 0.92:
-            end = c
-            while end < n_col - 3 and 0.08 <= gap_f[end] <= 0.92:
-                end += 1
-            wlen = end - c
-            if 2 <= wlen <= 20 and all(flank_ok[end : end + 3]):
-                win_pres = (~is_gap[:, c:end]).mean(axis=1) >= 0.5
-                p_mit = float(win_pres[idx_mito].mean())
-                p_alp = float(win_pres[idx_alp].mean())
-                p_mag = float(win_pres[idx_mag].mean()) if idx_mag else np.nan
-                p_out = float(win_pres[idx_out].mean())
+    # Identify contiguous post-Magnetococcia synapomorphic indel columns
+    syn_cols: List[int] = []
+    for c_idx in range(n_col):
+        pm, pa, pg, po = col_group_occ(c_idx)
+        is_del = (pm <= 0.15 and pa <= 0.15 and pg >= 0.85 and po >= 0.85)
+        is_ins = (pm >= 0.85 and pa >= 0.85 and pg <= 0.15 and po <= 0.15)
+        if is_del or is_ins:
+            syn_cols.append(c_idx)
 
-                if max(abs(p_mit - p_out), abs(p_alp - p_out)) >= 0.55:
-                    csi_rows.append(
-                        {
-                            "marker": mk,
-                            "col_start": c + 1,
-                            "col_end": end,
-                            "indel_len_aa": wlen,
-                            "n_mito": len(idx_mito),
-                            "n_alpha": len(idx_alp),
-                            "n_mag56": len(idx_mag),
-                            "n_out": len(idx_out),
-                            "pres_mito": round(p_mit, 3),
-                            "pres_alpha": round(p_alp, 3),
-                            "pres_mag56": round(p_mag, 3),
-                            "pres_outgroup": round(p_out, 3),
-                        }
-                    )
-                    # Build visual ASCII alignment slice (10 aa left + [INDEL] + 10 aa right)
-                    l0 = max(0, c - 10)
-                    r0 = min(n_col, end + 10)
-                    slice_lines.append(
-                        f"\n--- {mk} cols {c+1}-{end} (len={wlen} aa) | Mito={p_mit:.3f} | Alpha={p_alp:.3f} | Mag56={p_mag:.3f} (n={len(idx_mag)}) | Out={p_out:.3f} ---"
-                    )
-                    slice_lines.append(f"{'TAXON':38s}  {'LEFT_FLANK':>10s} | {'INDEL':^{wlen}s} | {'RIGHT_FLANK'}")
-                    # Show representative rows from each group (all Mito, 6 Outgroups, 12 Mag56, 8 Alpha)
-                    sample_idx = idx_mito[:8] + idx_alp[:8] + idx_mag[:14] + idx_out[:8]
-                    for i in sample_idx:
-                        lf = "".join(arr[i, l0:c])
-                        mid = "".join(arr[i, c:end])
-                        rf = "".join(arr[i, end:r0])
-                        slice_lines.append(f"{ids[i][:38]:38s}  {lf:>10s} | {mid:^{wlen}s} | {rf}")
-            c = end + 1
+    # Merge contiguous columns into discrete CSI events
+    windows: List[Tuple[int, int]] = []
+    for col in syn_cols:
+        if windows and col == windows[-1][1] + 1:
+            windows[-1] = (windows[-1][0], col)
         else:
-            c += 1
+            windows.append((col, col))
+
+    csi_rows: List[Dict[str, object]] = []
+    slice_lines: List[str] = []
+    for c0, c1 in windows:
+        wlen = c1 - c0 + 1
+        if wlen > 20:
+            continue
+        left_flank = [x for x in conserved_cols if x < c0][-12:]
+        right_flank = [x for x in conserved_cols if x > c1][:12]
+        if len(left_flank) < 6 or len(right_flank) < 6:
+            continue
+
+        pres_vec = (~is_gap[:, c0 : c1 + 1]).mean(axis=1) >= 0.5
+        n_m_p = int(pres_vec[idx_mito].sum())
+        n_a_p = int(pres_vec[idx_alp].sum())
+        n_g_p = int(pres_vec[idx_mag].sum())
+        n_o_p = int(pres_vec[idx_out].sum())
+
+        is_del_event = (n_m_p / len(idx_mito)) < 0.5
+        if is_del_event:
+            label = f"{wlen}aa_deletion"
+            desc = (
+                f"Derived {wlen}-aa deletion in Mito+CrownAlpha; ancestral segment retained in "
+                f"{n_g_p}/{len(idx_mag)} Mag56 + {n_o_p}/{len(idx_out)} Outgroups"
+            )
+        else:
+            # Determine consensus inserted motif in Crown Alpha
+            ins_motifs = ["".join(arr[i, c0 : c1 + 1]) for i in idx_alp if pres_vec[i]]
+            top_motif = pd.Series(ins_motifs).value_counts().index[0] if ins_motifs else "X"
+            label = f"{wlen}aa_{top_motif}_insertion"
+            desc = (
+                f"Derived {wlen}-aa {top_motif} insertion in Mito+CrownAlpha; absent in "
+                f"{len(idx_mag) - n_g_p}/{len(idx_mag)} Mag56 + {len(idx_out) - n_o_p}/{len(idx_out)} Outgroups"
+            )
+
+        def fmt(k: int, tot: int) -> str:
+            return f"{k}/{tot} ({100.0 * k / max(1, tot):.1f}%)"
+
+        csi_rows.append(
+            {
+                "marker": mk,
+                "csi_label": label,
+                "col_start": c0,
+                "col_end": c1,
+                "indel_len_aa": wlen,
+                "n_mito": len(idx_mito),
+                "n_alpha": len(idx_alp),
+                "n_mag56": len(idx_mag),
+                "n_out": len(idx_out),
+                "pres_mito": fmt(n_m_p, len(idx_mito)),
+                "pres_alpha": fmt(n_a_p, len(idx_alp)),
+                "pres_mag56": fmt(n_g_p, len(idx_mag)),
+                "pres_outgroup": fmt(n_o_p, len(idx_out)),
+                "polarity": desc,
+            }
+        )
+
+        slice_lines.append(f"\n=== {mk} | {label} | cols {c0}-{c1} (len={wlen} aa) | {desc} ===")
+        for grp_name, g_idx, g_pres in [
+            ("MIT_", idx_mito, n_m_p),
+            ("ALP_", idx_alp, n_a_p),
+            ("MAG56_", idx_mag, n_g_p),
+            ("OUT_", idx_out, n_o_p),
+        ]:
+            slice_lines.append(f"  -- {grp_name} present={fmt(g_pres, len(g_idx))} --")
+            for i in g_idx[:8]:
+                lf = "".join(arr[i, left_flank])
+                mid = "".join(arr[i, c0 : c1 + 1])
+                rf = "".join(arr[i, right_flank])
+                slice_lines.append(f"    {ids[i]:42s} {lf} | {mid} | {rf}")
 
     return csi_rows, "\n".join(slice_lines)
 

@@ -1,97 +1,122 @@
-# Investigating the Bacterial Origin of Mitochondria
+# Tracing the Bacterial Origin of Mitochondria
 
-A transparent, reproducible, **CPU-only** phylogenomic and statistical-physics investigation into the bacterial ancestry of the mitochondrion (~1.6–2.0 billion years ago), built using **GTDB v232** (April 2026) and **23 slow-evolving eukaryotic mitochondrial genomes** (anchored on 7 Jakobid protists).
+A transparent, end-to-end reproducible, strictly **CPU-only (`<= 10` CPUs, `<= 24 GiB` RAM)** phylogenomic, Bayesian, statistical-physics, and rare-genomic-change investigation into the bacterial ancestry of the mitochondrion (~1.6–2.0 billion years ago).
 
-Designed to be readable by both **evolutionary genomics experts** and **generalists**, this repository treats mitochondrial placement not as a single-tree inference problem, but as a **systematic-error falsification experiment** testing where classical, non-stationary, heterotachous, outgroup-free, rare-genomic-change, and epistatic-coevolution methods **converge** or **diverge**.
+* **Start here (Generalists & Specialists):** **[`SUMMARY.md`](SUMMARY.md)** — Investigative claim–evidence–limitations–provenance report (structured after *Claude Conjectures*), with inline citations `[1]`–`[60]`, verified figures, explicit limitations under every claim, surprises, and follow-up experiments.
+* **Quantitative Tables & Model Logs:** **[`RESULTS.md`](RESULTS.md)**
+* **Technical Audit & Methodological Limitations:** **[`docs/AUDIT_AND_LIMITATIONS.md`](docs/AUDIT_AND_LIMITATIONS.md)**
+* **60 Programmatically Verified Citations (CrossRef / PubMed):** **[`docs/REFERENCES.md`](docs/REFERENCES.md)**
+* **202-Record SHA-256 Cryptographic Data Manifest:** **[`data/DATA_MANIFEST.tsv`](data/DATA_MANIFEST.tsv)** & **[`docs/DATA_SOURCES.md`](docs/DATA_SOURCES.md)**
 
----
-
-## Executive Summary of Key Findings
-
-1. **Severe Compositional Non-Stationarity Underlies Classic *Rickettsiales* Placement:**
-   * **86.2% of taxa (112/130)** fail $\chi^2$ amino-acid stationarity ($p < 0.001$). Non-Jakobid mitochondria (`GARP/FYMINK = 0.528`) and Jakobid mitochondria (`0.689`) converge sharply with AT-rich *Pelagibacterales*/*HIMB59* (`0.697`) and *Rickettsiales* (`0.781`), far from GC-rich *Magnetococcia* (`1.038`), *Iodidimonas* (`1.070`), and free-living Alphaproteobacteria (`1.079`).
-   * Stationary full-matrix models (`LG+F+G4`, iterative `LG+C60+F+G4` PMSF, `ELM+C60+G4` PMSF, `ClipKIT`) all group Mitochondria with **only the 5 AT-rich *Rickettsiales*** (30–35% GC) at 95–100% support—while splitting out the 1 GC-neutral *Rickettsiales* (`GCA_035765535.1`, 51.8% GC) into GC-rich Alphaproteobacteria.
-2. **Four Independent Lines of Evidence Break *Rickettsiales* and Point Outside Crown Orders:**
-   * **Biophysical Partitioning (`G02_soluble` vs. `G03_transmembrane`):** Excluding the 13 hydrophobic transmembrane OXPHOS subunits causes the **25-gene soluble proteome (7,257 aa)** to jump completely out of *Rickettsiales* to become **sister to ALL crown Alphaproteobacteria (post-*Magnetococcia*, 89.0% SH-aLRT)**.
-   * **Heterotachy (`GHOST LG+FO*H4`):** Accounting for endosymbiosis-induced site-rate shifts collapses *Rickettsiales* support entirely (unresolved 45.1% SH-aLRT next to `Rs-D84`; mitochondrial stem length halves from `0.746 → 0.327`).
-   * **Constrained Hypothesis Testing (`LG+C60+F+G4`, `GHOST`, `1D-GFmix`, `2D-GFmix`):** Across all 10 explicit biological hypotheses (`H1`–`H10`), **Stem-Alphaproteobacteria (`H1`: sister to all Alphaproteobacteria + *Magnetococcia*)** and **Post-*Magnetococcia* (`H2`: sister to all crown Alphaproteobacteria)** rank **#1 and #2 across every single framework**, beating monophyletic *Rickettsiales* (`H4`) by **+930 lnL in `GFmix`** and beating *Iodidimonas* (`H8`, Geiger et al. 2023) by **+1,397 lnL (dead last)**.
-   * **Conserved Signature Indels (CSIs):** Two clean, discrete indels (`nad11` 8-aa deletion; `rps4` 2-aa insertion) are shared by **Mitochondria + ALL crown Alphaproteobacteria** (95–100%) to the exclusion of **both *Magnetococcia* and Outgroups** (0–7%), providing an orthogonal non-Markov synapomorphy for `H2` (post-*Magnetococcia*).
-3. **Zero-Sum Potts Direct Coupling Analysis (Frontier 3):**
-   * Jakobid mitochondria retain massive 2-body bacterial epistasis (`Z = +108.2` Complex I; `Z = +104.6` OXPHOS CII–CV; `Z = +71.6` Ribosome).
-   * Once 1-site AT/GC composition is mathematically projected out via zero-sum gauge, **AT-rich *Rickettsiales*, *Pelagibacterales*, *Holosporales*, and *Rs-D84* drop to the bottom of Alphaproteobacteria in epistatic compatibility**, whereas free-living, non-streamlined Alphaproteobacteria (including *Dongiales*, *Kiloniellales*, *Iodidimonas*, *Geminicoccales*, *Azospirillales*, *Minwuiales*) and *Magnetococcia* (highest excess 2-body conservation) best preserve the ancestral bacterial coevolutionary network.
-
-See [`RESULTS.md`](RESULTS.md) for full quantitative tables, statistical tests, and visual figures.
+![Two-Stage Conserved Indel Bracket and Multi-Track Convergence on H2](results/figures/fig10_two_stage_csi_bracket.png)
 
 ---
 
-## Repository Structure
+## Core Conclusion at a Glance
 
-```
+1. **Modern derived alphaproteobacterial orders are decisively falsified:** Across **Track A** (38 mtDNA proteins, `10,955 aa`, anchored on 7 jakobid protists `[7]`), **Track B** (15 nuclear-encoded soluble EGT proteins, `6,325 aa`, zero mtDNA overlap `[11, 53]`), and **Track C** (`16S + 23S` rRNA DNA, `3,549 nt`), monophyletic *Rickettsiales* (`H4`), *Pelagibacterales* (`H5`), *HIMB59* (`H6`), *Holosporales* (`H7`), *Rhodospirillales* (`H9`), and *Iodidimonas* (`H8` `[4]`) are rejected in favor of the deep base of Alphaproteobacteria around *Magnetococcia* (`H1`/`H2`) `[1, 2]`.
+2. **Why standard models fail:** `86.2%` of taxa fail $\chi^2$ compositional stationarity ($p < 0.001$) `[21]`. Stationary models (`LG+F+G4`, `LG+C60`, `ELM+C60`) **split *Rickettsiales* in half by GC content**—pairing mitochondria only with AT-rich *Rickettsiales* (`30–35%` GC) while pushing GC-neutral *Rickettsiales* (`51.8%` GC) into *Acetobacterales* (`Fig. 6`). Even Bayesian `PhyloBayes-MPI CAT-GTR+G4` `[56]` (which breaks mitochondria out of *Rickettsiales* at `PP = 0.84`) fails posterior predictive compositional homogeneity (`Z = +32.78`).
+3. **A two-stage Conserved Signature Indel (CSI) bracket across all 56 GTDB v232 *Magnetococcia* genomes pins the origin to `H2` (immediately post-*Magnetococcia*, sister to all crown Alphaproteobacteria):**
+   * **Stage 1 (Pre-*Magnetococcia* stem):** Three deletions (`atp1 −11 aa`, `cob −3 aa`, `atp6 −2 aa`) unite ***Magnetococcia* + Crown Alphaproteobacteria + Mitochondria** (`98.8–100%`) against Beta/Gammaproteobacteria outgroups `[14–17]`.
+   * **Stage 2 (Post-*Magnetococcia* stem, `H2`):** Validating `nad11` (Complex I NuoG) and `rps4` (ribosomal uS4) across **all 56 GTDB v232 `c__Magnetococcia` species representatives (16 families)** confirms that **100% of complete *Magnetococcia* orthologs retain the ancestral outgroup state** (`52/52` retain the `nad11` 8-aa segment; `0/49` carry the `rps4` `+2-aa YP` or `+1-aa N` insertions), whereas **Mitochondria and Crown Alphaproteobacteria share all derived indels** (`94.7–100%`).
+4. **Pure 2-body residue coevolution (`Zero-Sum Potts DCA`):** Projecting bacterial multi-subunit Potts couplings into the 20-state zero-sum gauge `[35, 36]` removes all 1-site AT/GC bias mathematically; jakobid mitochondria preserve strong bacterial 2-body epistasis (`Z = +71.6` to `+108.2`), and AT-rich parasites (*Rickettsiales*, *Pelagibacterales*, *Holosporales*, *Rs-D84*) drop well below free-living crown Alphaproteobacteria.
+
+---
+
+## Repository Architecture
+
+```text
 .
-├── README.md                     # Project overview & quickstart
-├── RESULTS.md                    # Complete empirical synthesis & convergence/divergence analysis
-├── environment.yml               # Reproducible conda-forge + bioconda CPU environment
-├── run_pipeline.sh               # Master end-to-end pipeline script (<=10 CPUs, nice -n 10)
+├── SUMMARY.md                       # Narrative claim-evidence-limitations-provenance report
+├── RESULTS.md                       # Full quantitative tables across all phases & tracks
+├── README.md                        # Repository landing page & quickstart
+├── CITATION.cff                     # GitHub / Zenodo citation metadata
+├── .zenodo.json                     # Zenodo DOI archive metadata descriptor
+├── LICENSE                          # MIT License
+├── environment.yml                  # Cross-platform conda-forge + bioconda specification
+├── environment.lock.yml             # Exact audited package versions (IQ-TREE 3.1.4, etc.)
+├── run_pipeline.sh                  # Complete 15-stage CPU-only pipeline (<=10 CPUs, <=24 GiB RAM)
 ├── config/
-│   └── config.yaml               # Central parameters (CPU cap, taxon quotas, 39 core markers, QC)
+│   └── config.yaml                  # CPU/RAM caps, GTDB taxon quotas, 39 core markers, seeds
 ├── docs/
-│   ├── METHODOLOGY.md            # Deep-time phylogenetic pitfalls & experimental controls
-│   ├── DATA_SOURCES.md           # GTDB v232, NCBI RefSeq Organelles & external MAG repositories
-│   └── REFERENCES.md             # 33 verified citations with DOIs
+│   ├── AUDIT_AND_LIMITATIONS.md     # Software/data/figure audit log & methodological caveats
+│   ├── DATA_SOURCES.md              # Primary repositories, timestamps & verification instructions
+│   ├── METHODOLOGY.md               # Theoretical pitfalls & multi-track experimental design
+│   └── REFERENCES.md                # 60 CrossRef/PubMed-verified citations with DOIs
+├── skills/                          # Reusable modular protocols for researchers & AI agents
+│   ├── deep-time-phylogenomics-qc/SKILL.md
+│   ├── nonstationary-gfmix-and-2dgfmix/SKILL.md
+│   ├── zero-sum-potts-epistasis/SKILL.md
+│   └── conserved-signature-indel-bracket/SKILL.md
 ├── scripts/
-│   ├── 01_select_taxa.py         # Balanced GTDB v232 sampling (51 Alpha orders) + 23 slow mtDNAs
-│   ├── 02_fetch_proteomes.py     # NCBI Datasets CLI + Prodigal fallback for unannotated MAGs
-│   ├── 03_extract_align_qc.py    # 2-round competitive HMMER3, MAFFT L-INS-i, ML QC, BMGE/ClipKIT
-│   ├── 04_diagnostics_and_bias.py# GARP/FYMINK, RCFV, chi2, AA-PCA, site-stripping, SR4/Dayhoff-6
-│   ├── 05_phylogenomic_inference.py # Flagship models (LG, iter-PMSF C60, ELM+C60, GHOST, ClipKIT)
-│   ├── 05b_robustness_suite.py   # 29-run 3-axis robustness suite (gene sets, clades, organisms)
-│   ├── 06_hypothesis_tests_gfmix.py # Constrained H1–H10 AU tests (C60, GHOST) + 1D-GFmix
-│   ├── 07_simulation_and_rgc.py  # Saturation curves, AliSim simulations, CSI scan, Jakobid synteny
-│   ├── 08_plot_trees_and_summary.py # Perturbation stability matrix & color-coded phylogram
-│   └── 09_frontier_methods.py    # Frontier 1 (NONREV+Rootstrap), 2 (2D-GFmix), 3 (Zero-Sum Potts)
-├── data/                         # Taxon manifests, cleaned alignments, and trimmed supermatrices
-├── results/
-│   ├── qc/                       # Download status, marker QC, occupancy, CSIs, Jakobid synteny
-│   ├── diagnostics/              # Per-taxon/gene/site bias tables & saturation statistics
-│   ├── trees/                    # Flagship ML trees & master 35-tree comparison table
-│   ├── perturbation/             # 29-run 3-axis robustness trees
-│   ├── hypothesis_tests/         # Constrained H1–H10 trees, AU tests, GFmix likelihoods
-│   ├── simulations/              # AliSim parametric simulation recovery benchmark
-│   ├── frontier/                 # Frontier 1–3 outputs (NONREV, 2D-GFmix, Potts DCA)
-│   └── figures/                  # Publication-ready figures (fig1–fig7)
-└── tools/gfmix/                  # Official TheBrownLab/gfmix source & compiled C binaries
+│   ├── resource_guard.py            # Hard OS RLIMIT_AS (24 GiB) & thread/nice enforcement
+│   ├── 00_verify_data_manifest.py   # Generate or verify 202 SHA-256 dataset digests
+│   ├── 01_select_taxa.py            # Balanced GTDB v232 sampling (51 Alpha orders) + 23 mtDNAs
+│   ├── 02_fetch_proteomes.py        # NCBI Datasets CLI + Prodigal v2.6.3 MAG translation
+│   ├── 03_extract_align_qc.py       # 2-round competitive HMMER3, MAFFT L-INS-i, ML MAD QC, BMGE
+│   ├── 04_diagnostics_and_bias.py   # GARP/FYMINK, RCFV, chi2, AA-PCA, site-stripping, recoding
+│   ├── 05_phylogenomic_inference.py # Flagship ML trees (LG, iter-PMSF C60, ELM+C60, GHOST, ClipKIT)
+│   ├── 05b_robustness_suite.py      # 29-run 3-axis robustness suite (gene sets, clades, taxa)
+│   ├── 06_hypothesis_tests_gfmix.py # Constrained H1-H10 AU tests (C60, GHOST) + 1D-GFmix
+│   ├── 07_simulation_and_rgc.py     # Saturation curves, AliSim simulations, CSI scan, synteny
+│   ├── 08_plot_trees_and_summary.py # 35-run stability matrix & stationary-trap phylogram
+│   ├── 09_frontier_methods.py       # NONREV Rootstrap, 2D-GFmix (GC x Hydro), Zero-Sum Potts DCA
+│   ├── 10_trackB_nuclear_egt.py     # Track B: Nuclear-encoded mitochondrial EGT proteome
+│   ├── 11_trackC_rrna_dna.py        # Track C: 16S + 23S rRNA non-coding DNA inference & AU tests
+│   ├── 12_model_pressure_tests.py   # 5-model graft surgery, ASTRAL-IV, PhyloBayes CAT-GTR + PPS
+│   ├── 13_ancestral_thermometer.py  # Exploratory ASR paleothermometry (CvP, IVYWREL_resid, rRNA GC)
+│   ├── 14_validate_magnetococcia_csis.py # Whole-class CSI validation across all 56 Magnetococcia
+│   └── 15_generate_hero_csi_figure.py    # Render & polish verified figures (fig1-fig10)
+├── data/
+│   ├── DATA_MANIFEST.tsv            # 202 SHA-256 digests, byte sizes, URLs & UTC timestamps
+│   ├── selected_prokaryotes.tsv     # 107 core GTDB v232 accessions & CheckM2 metrics
+│   └── selected_mitochondria.tsv    # 23 slow-evolving eukaryotic mtDNA RefSeq accessions
+└── results/
+    ├── figures/                     # 10 visually audited figures (fig1-fig10)
+    ├── qc/                          # Marker QC, synteny, & all-56 Magnetococcia CSI slices
+    ├── diagnostics/                 # Compositional stats, site chi2 scores & saturation
+    ├── trees/                       # Flagship Newick treefiles & 35-run comparison table
+    ├── hypothesis_tests/            # Stationary AU, GHOST AU & 1D-GFmix tables
+    ├── frontier/                    # Outgroup-free NONREV, 2D-GFmix & Zero-Sum Potts tables
+    ├── trackB_nuclear_egt/          # Nuclear-EGT origin QC, models & GFmix/AU results
+    ├── trackC_rrna_dna/             # 16S+23S rRNA GC stats, models & AU results
+    ├── pressure_tests/              # Graft surgery, gCF/sCF, ASTRAL-IV & PhyloBayes CAT-GTR+PPS
+    └── thermometer/                 # Extant & ML-ASR molecular thermometer tables
 ```
 
 ---
 
-## Quickstart (Reproducing From Scratch)
+## Independent Replication Quickstart
+
+Raw multi-hundred-MB genome archives are **not** stored in Git; `./run_pipeline.sh` fetches them directly from pinned GTDB v232, NCBI Datasets/RefSeq, and UniProt endpoints and verifies SHA-256 checksums against [`data/DATA_MANIFEST.tsv`](data/DATA_MANIFEST.tsv):
 
 ```bash
-# 1. Create the CPU-only Conda environment (conda-forge + bioconda only)
-conda env create -f environment.yml
+# 1. Create the exact locked CPU-only Conda environment (no GPU required)
+conda env create -f environment.lock.yml
 conda activate mito_origin
 
-# 2. Adjust CPU cap if desired in config/config.yaml (defaults to max_cpus: 10)
-# 3. Run the entire 9-stage pipeline (downloads GTDB v232 + NCBI proteomes automatically)
+# 2. Clone & compile GFmix C engine (handled automatically by run_pipeline.sh if absent)
+git clone https://github.com/TheBrownLab/gfmix.git tools/gfmix
+(cd tools/gfmix && git checkout aafc235 && make CC=gcc CFLAGS="-O3")
+
+# 3. Execute the full 15-stage pipeline (strictly capped at <=10 CPUs, <=24 GiB RAM)
 ./run_pipeline.sh config/config.yaml
+
+# 4. Verify SHA-256 integrity of all 202 downloaded primary records
+python3 scripts/00_verify_data_manifest.py --verify
 ```
 
-All scripts are modular, idempotent (caching completed trees and downloads), and documented with CLI `--help` flags so individual stages can be inspected or re-run independently.
-
 ---
 
-## Key Figures
+## Verified Figures Gallery
 
-* [`results/figures/fig1_compositional_landscape.png`](results/figures/fig1_compositional_landscape.png) — Amino-acid composition PCA & GARP/FYMINK shift across clades.
-* [`results/figures/fig2_gene_biophysics_and_qc.png`](results/figures/fig2_gene_biophysics_and_qc.png) — Per-gene compositional divergence across soluble vs. transmembrane compartments.
-* [`results/figures/fig3_hypothesis_tests_stationary_vs_gfmix.png`](results/figures/fig3_hypothesis_tests_stationary_vs_gfmix.png) — Stationary `LG+C60+F+G4` AU tests vs. Non-stationary `GFmix` across `H0`–`H10`.
-* [`results/figures/fig4_saturation_and_simulations.png`](results/figures/fig4_saturation_and_simulations.png) — Deep-time amino-acid saturation curves & `AliSim` parametric recovery benchmark.
-* [`results/figures/fig5_perturbation_stability_matrix.png`](results/figures/fig5_perturbation_stability_matrix.png) — Mitochondrial placement stability across all 35 models & 3-axis robustness tests.
-* [`results/figures/fig6_best_phylogeny_cladogram.png`](results/figures/fig6_best_phylogeny_cladogram.png) — Color-coded GTDB v232 Pseudomonadota + Mitochondria phylogram (`LG+C60+F+G4` PMSF).
-* [`results/figures/fig7_frontier_convergence_divergence.png`](results/figures/fig7_frontier_convergence_divergence.png) — Synthesis of Frontier Methods 1 (`NONREV`), 2 (`2D-GFmix`), and 3 (`Zero-Sum Potts DCA`).
-
----
-
-## Citation & Provenance
-
-If you reuse these scripts or results, please cite the primary datasets and software listed in [`docs/REFERENCES.md`](docs/REFERENCES.md), especially **GTDB** (Parks et al. 2022, v232), **IQ-TREE 3** (Wong et al. 2026), **GFmix** (Muñoz-Gómez, Susko & Roger 2022), and the foundational mitochondrial phylogenomics studies (Burger et al. 2013; Martijn et al. 2018; Fan et al. 2020; Geiger et al. 2023).
+* [`fig10_two_stage_csi_bracket.png`](results/figures/fig10_two_stage_csi_bracket.png) — **Hero Overview:** Two-stage CSI bracket cladogram, frequencies across all 56 *Magnetococcia*, and `nad11`/`rps4` sequence alignments.
+* [`fig1_compositional_landscape.png`](results/figures/fig1_compositional_landscape.png) — Amino-acid PCA & lineage-specific `GARP/FYMINK` compositional bias.
+* [`fig2_gene_biophysics_and_qc.png`](results/figures/fig2_gene_biophysics_and_qc.png) — Per-gene compositional divergence across soluble vs. transmembrane compartments.
+* [`fig3_hypothesis_tests_stationary_vs_gfmix.png`](results/figures/fig3_hypothesis_tests_stationary_vs_gfmix.png) — Stationary `LG+C60+F+G4` AU tests vs. non-stationary `1D-GFmix` (`H0`–`H10`).
+* [`fig4_saturation_and_simulations.png`](results/figures/fig4_saturation_and_simulations.png) — Deep-time amino-acid saturation curves & `AliSim` parametric LBA recovery benchmark.
+* [`fig5_perturbation_stability_matrix.png`](results/figures/fig5_perturbation_stability_matrix.png) — Mitochondrial placement & branch support across all 35 models and 3-axis perturbations.
+* [`fig6_best_phylogeny_cladogram.png`](results/figures/fig6_best_phylogeny_cladogram.png) — Demonstration of the stationary-model trap (`LG+C60+F+G4 PMSF`) splitting *Rickettsiales* by GC%.
+* [`fig7_frontier_convergence_divergence.png`](results/figures/fig7_frontier_convergence_divergence.png) — Frontier 1 (`NONREV`), Frontier 2 (`2D-GFmix`), and Frontier 3 (`Zero-Sum Potts DCA`).
+* [`fig8_phase2_pressure_tests.png`](results/figures/fig8_phase2_pressure_tests.png) — Cross-track synthesis: 5-model graft surgery (Track A), nuclear-EGT proteome (Track B), and `16S+23S` rRNA (Track C).
+* [`fig9_ancestral_thermometer.png`](results/figures/fig9_ancestral_thermometer.png) — Exploratory extant & ML-ASR molecular thermometers (`CvP`, GC-residualized `IVYWREL`, `16S+23S` rRNA GC%).

@@ -1,0 +1,30 @@
+{
+  "title": "Tracing the Bacterial Origin of Mitochondria: Multi-Track Phylogenomics, Non-Stationary Mixtures, Zero-Sum Potts Coevolution, and Whole-Class Magnetococcia Conserved Signature Indels",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Dunn, Cory D."
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Antigravity (Google DeepMind)",
+      "type": "Other"
+    }
+  ],
+  "description": "Reproducible CPU-only 15-stage phylogenomic, Bayesian, statistical-physics (zero-sum Potts/DCA), and Conserved Signature Indel investigation into the bacterial origin of mitochondria across GTDB v232, RefSeq organelle genomes, UniProt Reference Proteomes, and all 56 Magnetococcia species representatives. Includes a 202-record SHA-256 cryptographic data provenance manifest, 60 CrossRef/PubMed-verified references, 10 verified publication-grade figures, and modular SKILLS protocols.",
+  "keywords": [
+    "mitochondria",
+    "eukaryogenesis",
+    "Alphaproteobacteria",
+    "Magnetococcia",
+    "phylogenomics",
+    "GFmix",
+    "Potts model",
+    "Direct Coupling Analysis",
+    "Conserved Signature Indels",
+    "AI-assisted research"
+  ],
+  "notes": "AI-assisted computational biology research repository; full human-AI provenance, software lockfile (environment.lock.yml), SHA-256 data manifest (data/DATA_MANIFEST.tsv), and methodological limitations are documented in SUMMARY.md and docs/AUDIT_AND_LIMITATIONS.md."
+}

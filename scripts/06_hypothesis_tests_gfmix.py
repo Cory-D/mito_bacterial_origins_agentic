@@ -384,24 +384,28 @@ def plot_hypothesis_comparison(df: pd.DataFrame, out_fig: Path) -> None:
     # Panel A: Stationary LG+C60+F+G4 (AU test p-values annotated)
     ax1 = axes[0]
     colors1 = ["#2ca02c" if p >= 0.05 else "#d62728" for p in dfp["p_AU"]]
+    min_dl1 = float((-dfp["deltaL"]).min())
     ax1.barh(y_pos, -dfp["deltaL"], color=colors1, alpha=0.85, edgecolor="black", linewidth=0.5)
     ax1.set_yticks(y_pos)
     ax1.set_yticklabels(dfp["hypothesis"], fontsize=9.5)
+    ax1.set_xlim(min_dl1 * 1.24, 60)
     ax1.axvline(0, color="black", linewidth=0.8)
     ax1.set_xlabel("Log-Likelihood Difference vs. Best Stationary Tree  (ΔlnL ≤ 0)", fontsize=10.5)
     ax1.set_title("A. Stationary Site-Heterogeneous (LG+C60+F+G4)\n(Green: p-AU ≥ 0.05; Red: Rejected p-AU < 0.05)", fontsize=11, fontweight="bold")
     for i, (_, r) in enumerate(dfp.iterrows()):
-        ax1.text(-r["deltaL"] - 2, i, f"p-AU={r['p_AU']:.3g}", va="center", ha="right", fontsize=8.5, color="black")
+        ax1.text(-r["deltaL"] - 25, i, f"p-AU={r['p_AU']:.3g}", va="center", ha="right", fontsize=8.5, color="black")
 
     # Panel B: Non-Stationary Site-and-Branch-Heterogeneous GFmix
     ax2 = axes[1]
     colors2 = ["#1f77b4" if dl <= 10.0 else "#ff7f0e" for dl in dfp["gfmix_deltaL"]]
+    min_dl2 = float((-dfp["gfmix_deltaL"]).min())
     ax2.barh(y_pos, -dfp["gfmix_deltaL"], color=colors2, alpha=0.85, edgecolor="black", linewidth=0.5)
+    ax2.set_xlim(min_dl2 * 1.22, 60)
     ax2.axvline(0, color="black", linewidth=0.8)
     ax2.set_xlabel("Log-Likelihood Difference vs. Best GFmix Tree  (ΔlnL ≤ 0)", fontsize=10.5)
     ax2.set_title("B. Site- & Branch-Heterogeneous GFmix (C60+F+G4+GFmix)\n(Corrects Lineage-Specific GARP/FYMINK Drift)", fontsize=11, fontweight="bold")
     for i, (_, r) in enumerate(dfp.iterrows()):
-        ax2.text(-r["gfmix_deltaL"] - 2, i, f"Δ={-r['gfmix_deltaL']:.1f}", va="center", ha="right", fontsize=8.5, color="black")
+        ax2.text(-r["gfmix_deltaL"] - 25, i, f"Δ={-r['gfmix_deltaL']:.1f}", va="center", ha="right", fontsize=8.5, color="black")
 
     plt.tight_layout()
     fig.savefig(out_fig, dpi=220, bbox_inches="tight")

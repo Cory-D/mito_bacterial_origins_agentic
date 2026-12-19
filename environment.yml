@@ -7,7 +7,6 @@ dependencies:
   - iqtree>=3.0
   - mafft
   - hmmer>=3.4
-  - trimal
   - bmge
   - clipkit
   - prodigal

@@ -299,10 +299,11 @@ def plot_thermometer_summary(prot_df: pd.DataFrame, rrna_df: pd.DataFrame, out_f
         agg = prot_df.groupby(["track", "group", "is_ancestral"])["cvp_pct"].mean().reset_index()
         sns.barplot(data=agg, y="group", x="cvp_pct", hue="track", palette=["#1f77b4", "#2ca02c"], ax=ax1)
         ax1.axvline(0, color="black", linestyle="--", linewidth=0.8)
+        ax1.set_xlim(-0.5, 16.8)
         ax1.set_xlabel("CvP Bias (%): (D+E+K+R) − (N+Q+S+T)  [Higher = Warmer]", fontsize=9.8)
         ax1.set_ylabel("")
         ax1.set_title("A. GC-Independent Protein Thermometer (CvP)\nExtant Clades vs. Reconstructed Ancestors", fontsize=10.8, fontweight="bold")
-        ax1.legend(title="Proteome Track", fontsize=8.2)
+        ax1.legend(title="Proteome Track", fontsize=7.8, loc="lower right", framealpha=0.95)
 
     # Panel B: GC-Residualized IVYWREL (AT-bias removed!)
     ax2 = axes[1]

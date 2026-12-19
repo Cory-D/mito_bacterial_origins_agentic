@@ -741,13 +741,6 @@ def run_frontier3_potts_epistasis(out_dir: Path) -> Tuple[pd.DataFrame, pd.DataF
         emp_score = mean_potts_score(mito_sub)
         null_scores = []
         for _ in range(200):
-            perm_m = mito_sub.copy()
-            for col_idx in range(perm_m.shape[1]):
-                # Permute across columns of same sequence? No: permuting across taxa within column
-                # preserves column AA frequencies; to test 2-body coupling vs 1-site composition of
-                # mitochondria, shuffle residues independently along each sequence's valid positions
-                # OR randomly re-pair (ci, cj) across non-coevolving columns!
-                pass
             # Random pair control: evaluate exact same J_zs couplings on randomly paired columns
             rand_s, n_rv = 0.0, 0
             r_cols_i = rng.integers(0, L_tot, size=len(pairs))
@@ -903,13 +896,32 @@ def plot_frontier_synthesis(
             cdf["mean_gc_pct"], cdf["mean_chimeric_potts_compatibility"],
             c=colors, s=70, alpha=0.88, edgecolor="black", linewidth=0.5,
         )
-        # Annotate top 8 + key debated clades
-        focus = set(cdf.head(8)["clade"]) | {"Magnetococcia", "Rickettsiales", "Pelagibacterales", "Iodidimonas", "Rs-D84", "Rhodospirillales"}
-        for _, r in cdf[cdf["clade"].isin(focus)].iterrows():
+        # Annotate key debated clades with de-overlapped offsets
+        label_offsets = {
+            "Dongiales": (0.7, 0.008),
+            "Kiloniellales": (-9.5, 0.010),
+            "MPNO01": (-5.5, 0.008),
+            "Iodidimonas": (-8.5, 0.005),
+            "Rhodospirillales": (-11.0, -0.012),
+            "Magnetococcia": (0.9, -0.003),
+            "Pelagibacterales": (0.9, 0.008),
+            "Rickettsiales": (0.9, -0.010),
+            "HIMB59": (0.9, 0.004),
+            "Holosporales": (0.9, -0.003),
+            "Rs-D84": (0.9, -0.003),
+        }
+        for _, r in cdf[cdf["clade"].isin(label_offsets)].iterrows():
+            dx, dy = label_offsets[r["clade"]]
             ax3.annotate(
-                r["clade"], (r["mean_gc_pct"] + 0.5, r["mean_chimeric_potts_compatibility"]),
-                fontsize=7.8, alpha=0.9,
+                r["clade"],
+                xy=(r["mean_gc_pct"], r["mean_chimeric_potts_compatibility"]),
+                xytext=(r["mean_gc_pct"] + dx, r["mean_chimeric_potts_compatibility"] + dy),
+                fontsize=8.0,
+                fontweight="bold" if r["clade"] in ("Magnetococcia", "Rickettsiales", "Pelagibacterales", "Iodidimonas") else "normal",
+                arrowprops={"arrowstyle": "-", "color": "#888888", "lw": 0.6} if abs(dx) > 2 else None,
             )
+        ax3.set_xlim(21, 76)
+        ax3.set_ylim(0.23, 0.665)
         ax3.set_xlabel("Clade Mean Genomic GC Content (%)", fontsize=10)
         ax3.set_ylabel("Zero-Sum Potts Chimeric Epistatic Compatibility", fontsize=10)
         ax3.set_title("C. Frontier 3: 2-Body Potts Epistasis vs. GC%\n(Zero-Sum Gauge Removes 1-Site AT/GC Bias)", fontsize=10.8, fontweight="bold")

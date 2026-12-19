@@ -1,60 +1,81 @@
 #!/usr/bin/env bash
 # End-to-end reproducible CPU-only pipeline for investigating the bacterial
-# origin of mitochondria (strictly capped at <= 14 CPUs via config/config.yaml).
+# origin of mitochondria (strictly capped at <= 10 CPUs and <= 24 GiB RAM via
+# config/config.yaml and scripts/resource_guard.py).
 set -euo pipefail
 
 CONFIG="${1:-config/config.yaml}"
 
-echo "================================================================"
-echo " Mitochondrial Origin Phylogenomic Pipeline (CPU-only, <=10 CPU)"
+echo "======================================================================"
+echo " Mitochondrial Origin Phylogenomic Pipeline (CPU-only, <=10 CPU, <=24G)"
 echo " Config: ${CONFIG}"
-echo "================================================================"
+echo "======================================================================"
 
 export OPENBLAS_NUM_THREADS=1
 export MKL_NUM_THREADS=1
+export OMP_NUM_THREADS=10
 
-# Ensure GFmix binaries are compiled
+# Ensure GFmix C binaries are compiled
 if [[ ! -x tools/gfmix/alpha_est_mix_rt ]]; then
   echo "[SETUP] Compiling GFmix C binaries..."
   (cd tools/gfmix && make CC="${CC:-gcc}" CFLAGS="-O3")
 fi
 
-# Download GTDB metadata if not cached locally
+# Download GTDB v232 bacterial metadata if not cached locally
 if [[ ! -f data/gtdb/bac120_metadata.tsv.gz ]]; then
-  echo "[SETUP] Downloading GTDB latest bacterial metadata..."
+  echo "[SETUP] Downloading GTDB v232 bacterial metadata..."
   mkdir -p data/gtdb
   curl -L -o data/gtdb/bac120_metadata.tsv.gz \
-    https://data.gtdb.ecogenomic.org/releases/latest/bac120_metadata.tsv.gz
+    https://data.gtdb.ecogenomic.org/releases/release232/232.0/bac120_metadata_r232.tsv.gz
 fi
 
-echo "[STEP 1/7] Selecting balanced GTDB taxa & slow-evolving eukaryotic mtDNAs..."
+echo "[STAGE 01/15] Selecting balanced GTDB v232 taxa & 23 slow-evolving mtDNAs..."
 python3 scripts/01_select_taxa.py --config "${CONFIG}"
 
-echo "[STEP 2/7] Fetching bacterial & mitochondrial proteomes..."
+echo "[STAGE 02/15] Fetching core bacterial & mitochondrial proteomes..."
 python3 scripts/02_fetch_proteomes.py --config "${CONFIG}"
 
-echo "[STEP 3/7] Extracting, aligning, QC-filtering & concatenating core markers..."
-python3 scripts/03_extract_align_qc.py --config "${CONFIG}"
+echo "[STAGE 03/15] Two-round competitive HMMER3, MAFFT L-INS-i, ML QC & trimming..."
+nice -n 10 python3 scripts/03_extract_align_qc.py --config "${CONFIG}"
 
-echo "[STEP 4/7] Running compositional heterogeneity, recoding & bias diagnostics..."
+echo "[STAGE 04/15] Compositional heterogeneity, recoding & biophysical diagnostics..."
 python3 scripts/04_diagnostics_and_bias.py --config "${CONFIG}"
 
-echo "[STEP 5/8] Running flagship multi-model phylogenomic inference..."
+echo "[STAGE 05/15] Flagship multi-model phylogenomic inference (M1-M4)..."
 nice -n 10 python3 scripts/05_phylogenomic_inference.py --config "${CONFIG}"
 
-echo "[STEP 6/8] Running 3-axis robustness suite (gene sets, clades, organisms)..."
+echo "[STAGE 06/15] 29-run 3-axis robustness suite (gene sets, clades, organisms)..."
 nice -n 10 python3 scripts/05b_robustness_suite.py --config "${CONFIG}"
 
-echo "[STEP 7/8] Running constrained AU tests & non-stationary GFmix evaluation..."
+echo "[STAGE 07/15] Constrained H1-H10 AU tests, GHOST & non-stationary 1D-GFmix..."
 nice -n 10 python3 scripts/06_hypothesis_tests_gfmix.py --config "${CONFIG}"
 
-echo "[STEP 8/9] Running saturation curves, AliSim simulations, RGC checks & plots..."
+echo "[STAGE 08/15] Saturation curves, AliSim simulations, CSI scan & Jakobid synteny..."
 nice -n 10 python3 scripts/07_simulation_and_rgc.py --config "${CONFIG}"
 python3 scripts/08_plot_trees_and_summary.py
 
-echo "[STEP 9/9] Executing Frontier Methods 1–3 (NONREV rootstrap, 2D-GFmix, Potts DCA)..."
+echo "[STAGE 09/15] Frontier Methods 1-3 (NONREV rootstrap, 2D-GFmix, Zero-Sum Potts DCA)..."
 nice -n 10 python3 scripts/09_frontier_methods.py --config "${CONFIG}"
 
-echo "================================================================"
-echo " Pipeline complete! See RESULTS.md and results/ for all outputs."
-echo "================================================================"
+echo "[STAGE 10/15] Track B Pressure Test: Nuclear-Encoded EGT Mitochondrial Proteome..."
+nice -n 10 python3 scripts/10_trackB_nuclear_egt.py --config "${CONFIG}"
+
+echo "[STAGE 11/15] Track C Pressure Test: 16S + 23S rRNA Non-Coding DNA..."
+nice -n 10 python3 scripts/11_trackC_rrna_dna.py --config "${CONFIG}"
+
+echo "[STAGE 12/15] Graft Surgery (5 model families), ASTRAL-IV & PhyloBayes-MPI CAT-GTR+PPS..."
+nice -n 10 python3 scripts/12_model_pressure_tests.py --config "${CONFIG}"
+
+echo "[STAGE 13/15] Exploratory Ancestral Molecular Thermometer Audit (ASR)..."
+nice -n 10 python3 scripts/13_ancestral_thermometer.py --config "${CONFIG}"
+
+echo "[STAGE 14/15] All-56 GTDB v232 Magnetococcia Whole-Class CSI Validation..."
+nice -n 10 python3 scripts/14_validate_magnetococcia_csis.py
+
+echo "[STAGE 15/15] Verifying SHA-256 data manifest & rendering verified figures (fig1-fig10)..."
+python3 scripts/00_verify_data_manifest.py --verify
+python3 scripts/15_generate_hero_csi_figure.py
+
+echo "======================================================================"
+echo " Pipeline complete! See SUMMARY.md, RESULTS.md, and results/figures/."
+echo "======================================================================"

@@ -30,7 +30,9 @@ Animals and most fungi have ultra-fast, tiny mitochondrial genomes (~12–13 pro
 
 ---
 
-## 2. Pipeline Architecture (Strictly CPU-Only, ≤ 14 Threads)
+## 2. Pipeline Architecture (Strictly CPU-Only, ≤ 10 CPUs, ≤ 24 GiB RAM)
+
+All 15 stages ([`run_pipeline.sh`](../run_pipeline.sh), [`scripts/00`–`15`](../scripts/)) enforce hard OS memory caps (`RLIMIT_AS = 24 GiB` via [`scripts/resource_guard.py`](../scripts/resource_guard.py), `iqtree3 -mem 20G`) and `<= 10` low-priority (`nice -n 10`) CPU threads. Beyond Phase-1 mtDNA supermatrix analyses (`Stages 01–08`), Phase-2 extends falsification across Frontier Methods (`Stage 09`: `NONREV` Rootstrap, `2D-GFmix`, `Zero-Sum Potts DCA`), Track B Nuclear-Encoded EGT Proteomes (`Stage 10`), Track C `16S + 23S` rRNA DNA (`Stage 11`), 5-model Graft Surgery + `ASTRAL-IV` + Bayesian `PhyloBayes-MPI CAT-GTR+PPS` (`Stage 12`), Exploratory ASR Molecular Thermometry (`Stage 13`), and Whole-Class CSI Validation across all 56 GTDB v232 `c__Magnetococcia` genomes (`Stages 14–15`). See [`SUMMARY.md`](../SUMMARY.md) and [`docs/AUDIT_AND_LIMITATIONS.md`](AUDIT_AND_LIMITATIONS.md) for complete stage-by-stage audit logs.
 
 ```
 GTDB v232 (878,998 bacterial genomes)     NCBI RefSeq Organelles (23 slow eukaryotes, 7 Jakobids)

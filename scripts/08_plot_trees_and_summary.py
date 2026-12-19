@@ -69,22 +69,23 @@ def plot_perturbation_matrix(summary_tsv: Path, out_fig: Path) -> None:
     y = np.arange(len(df))
     ufb = df["mito_sister_ufboot"].fillna(0.0).values
     alrt = df["mito_sister_alrt"].fillna(0.0).values
+    bar_vals = np.where(df["mito_sister_ufboot"].notna(), ufb, alrt)
     colors = [cat_colors.get(c, "#7f7f7f") for c in df["short_cat"]]
 
-    bars = ax.barh(y, ufb, color=colors, edgecolor="black", linewidth=0.5, alpha=0.88, height=0.68)
+    ax.barh(y, bar_vals, color=colors, edgecolor="black", linewidth=0.5, alpha=0.88, height=0.68)
     ax.set_yticks(y)
     ax.set_yticklabels(df["label"], fontsize=9.5)
     ax.invert_yaxis()
-    ax.set_xlim(0, 138)
+    ax.set_xlim(0, 152)
     ax.axvline(95, color="black", linestyle="--", linewidth=0.9, alpha=0.6)
-    ax.set_xlabel("UFBoot Support (%) for Mitochondrial Sister Relationship", fontsize=11)
-    ax.set_title("Mitochondrial Placement Stability Across Evolutionary Models & Perturbations", fontsize=12.5, fontweight="bold")
+    ax.set_xlabel("Branch Support (%) for Mitochondrial Sister Clade (UFBoot or SH-aLRT)", fontsize=11)
+    ax.set_title("Mitochondrial Placement Stability Across 35 Evolutionary Models & Perturbations", fontsize=12.5, fontweight="bold")
 
     for i, (_, r) in enumerate(df.iterrows()):
         a_str = f"{r['mito_sister_alrt']:.0f}" if pd.notna(r["mito_sister_alrt"]) else "NA"
         u_str = f"{r['mito_sister_ufboot']:.0f}" if pd.notna(r["mito_sister_ufboot"]) else "NA"
         ax.text(
-            min(102, ufb[i] + 1.5), i,
+            min(102, bar_vals[i] + 1.5), i,
             f"aLRT/UFB={a_str}/{u_str} | {r['short_cat']}",
             va="center", ha="left", fontsize=8.0, color="#222222",
         )
@@ -203,7 +204,10 @@ def plot_phylogram(tree_path: Path, out_fig: Path) -> None:
     ax.set_yticks([])
     for spine in ("top", "right", "left"):
         ax.spines[spine].set_visible(False)
-    ax.set_title("Phylogenomic Placement of Mitochondria Across GTDB v232 Pseudomonadota (LG+C60+F+G4 PMSF)", fontsize=13, fontweight="bold")
+    ax.set_title(
+        "Stationary-Model Compositional Trap (LG+C60+F+G4 PMSF): Splits Rickettsiales by GC% & Pulls Mitochondria to AT-Rich Clades",
+        fontsize=11.5, fontweight="bold",
+    )
 
     handles = [mpatches.Patch(color=c, label=g) for g, c in grp_colors.items()]
     ax.legend(handles=handles, loc="lower left", fontsize=8.5, frameon=True, framealpha=0.95)
