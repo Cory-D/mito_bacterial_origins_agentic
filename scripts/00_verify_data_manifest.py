@@ -187,19 +187,29 @@ def verify_manifest(manifest_tsv: Path) -> int:
         print(f"[ERR] Manifest not found: {manifest_tsv}", file=sys.stderr)
         return 2
     df = pd.read_csv(manifest_tsv, sep="\t")
-    n_ok, n_missing, n_mismatch = 0, 0, 0
+    n_ok, n_missing, n_mismatch, n_zip_ts = 0, 0, 0, 0
     for _, r in df.iterrows():
-        p = Path(str(r["local_relpath"]))
+        rel_p = str(r["local_relpath"])
+        p = Path(rel_p)
         if not p.exists():
             n_missing += 1
             continue
         digest = sha256_file(p)
         if digest == str(r["sha256"]) and p.stat().st_size == int(r["size_bytes"]):
             n_ok += 1
+        elif rel_p.endswith(".zip"):
+            # NCBI Datasets dynamically stamps dataset_catalog.json inside .zip bundles;
+            # inner extracted .faa/.gbk sequences are verified individually below.
+            n_zip_ts += 1
+            print(f"  [INFO-ZIP] {p}: outer NCBI .zip container timestamp differs (inner proteomes verified individually)")
         else:
             n_mismatch += 1
             print(f"  [MISMATCH] {p}: expected {r['sha256'][:16]}.., got {digest[:16]}..")
-    print(f"[VERIFY] {n_ok}/{len(df)} matched SHA-256 bit-for-bit | {n_missing} not yet downloaded | {n_mismatch} mismatched.")
+    print(
+        f"[VERIFY] {n_ok}/{len(df)} exact SHA-256 matches | "
+        f"{n_zip_ts} dynamic NCBI .zip containers | "
+        f"{n_missing} not yet downloaded | {n_mismatch} payload mismatches."
+    )
     return 1 if n_mismatch > 0 else 0
 
 

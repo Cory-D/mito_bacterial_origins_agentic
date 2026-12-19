@@ -737,14 +737,20 @@ def main() -> None:
     au_pre = res_dir / "TrackB_AU_C60"
     au_iq = Path(f"{au_pre}.iqtree")
     if not au_iq.exists():
-        run_cmd(
+        from resource_guard import iqtree_mem_args, load_compute_limits, make_ram_limiter
+        _, max_ram_gb, iq_mem_gb = load_compute_limits()
+        subprocess.run(
             [
                 "nice", "-n", "10", "iqtree3", "-s", str(super_faa),
                 "-m", "LG+C60+F+G4", "-te", str(t_c60),
                 "-z", str(trees_f), "-zb", "10000", "-au", "-zw", "-n", "0",
+                *iqtree_mem_args(iq_mem_gb),
                 "-T", str(max_cpus), "--seed", str(seed), "-pre", str(au_pre), "-redo",
             ],
-            max_cpus=max_cpus,
+            env=low_prio_env(max_cpus),
+            preexec_fn=make_ram_limiter(max_ram_gb),
+            capture_output=True,
+            text=True,
         )
     au_df = s6.parse_iqtree_au_table(au_iq, h_names)
 

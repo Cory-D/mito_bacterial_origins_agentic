@@ -15,8 +15,14 @@ export OPENBLAS_NUM_THREADS=1
 export MKL_NUM_THREADS=1
 export OMP_NUM_THREADS=10
 
-# Ensure GFmix C binaries are compiled
+# Ensure GFmix C source (pinned commit aafc235) is cloned and compiled
 if [[ ! -x tools/gfmix/alpha_est_mix_rt ]]; then
+  if [[ ! -d tools/gfmix ]]; then
+    echo "[SETUP] Cloning TheBrownLab/gfmix (pinned commit aafc235)..."
+    mkdir -p tools
+    git clone https://github.com/TheBrownLab/gfmix.git tools/gfmix
+    (cd tools/gfmix && git checkout aafc235)
+  fi
   echo "[SETUP] Compiling GFmix C binaries..."
   (cd tools/gfmix && make CC="${CC:-gcc}" CFLAGS="-O3")
 fi

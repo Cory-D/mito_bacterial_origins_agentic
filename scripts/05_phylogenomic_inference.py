@@ -124,15 +124,24 @@ def run_pmsf_pipeline(
     sf_pre = Path(f"{out_prefix}_sf")
     sitefreq = Path(f"{sf_pre}.sitefreq")
     if not (sitefreq.exists() and sitefreq.stat().st_size > 100):
+        from resource_guard import iqtree_mem_args, load_compute_limits, make_ram_limiter
+        _, max_ram_gb, iq_mem_gb = load_compute_limits()
         cmd_sf = [
             "nice", "-n", "10", "iqtree3",
             "-s", str(aln_path), "-m", model,
             "-ft", str(guide_tree), "-n", "0",
+            *iqtree_mem_args(iq_mem_gb),
             "-T", str(max_cpus), "--seed", str(seed),
             "-pre", str(sf_pre), "-redo",
         ]
-        print(f"  [RUN]    {out_prefix.name} (sitefreq {model}, {max_cpus} CPUs, nice 10)")
-        res_sf = subprocess.run(cmd_sf, env=build_low_prio_env(max_cpus), capture_output=True, text=True)
+        print(f"  [RUN]    {out_prefix.name} (sitefreq {model}, {max_cpus} CPUs, -mem {iq_mem_gb}G, nice 10)")
+        res_sf = subprocess.run(
+            cmd_sf,
+            env=build_low_prio_env(max_cpus),
+            preexec_fn=make_ram_limiter(max_ram_gb),
+            capture_output=True,
+            text=True,
+        )
         if res_sf.returncode != 0 or not sitefreq.exists():
             print(f"  [ERR]    {out_prefix.name} sitefreq failed: {res_sf.stderr[-400:]}")
             return None

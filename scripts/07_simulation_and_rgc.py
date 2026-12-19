@@ -214,6 +214,12 @@ def run_simulation_control(
                     continue
                 apply_gap_mask(raw_sim, super_faa, masked_faa)
 
+            from resource_guard import iqtree_mem_args, load_compute_limits, low_prio_env, make_ram_limiter
+            _, max_ram_gb, iq_mem_gb = load_compute_limits()
+            mem_flags = iqtree_mem_args(iq_mem_gb)
+            ram_lim = make_ram_limiter(max_ram_gb)
+            lp_env = low_prio_env(max_cpus)
+
             # Inference 1: Site-homogeneous LG+F+G4 (--fast)
             lg_pre = sim_dir / f"inf_LG_{hname}_r{rep}"
             lg_tree = Path(f"{lg_pre}.treefile")
@@ -221,10 +227,10 @@ def run_simulation_control(
                 subprocess.run(
                     [
                         "nice", "-n", "10", "iqtree3", "-s", str(masked_faa), "-m", "LG+F+G4",
-                        "--fast", "-T", str(max_cpus), "--seed", str(42 + rep),
+                        "--fast", *mem_flags, "-T", str(max_cpus), "--seed", str(42 + rep),
                         "-pre", str(lg_pre), "-redo",
                     ],
-                    capture_output=True, text=True,
+                    env=lp_env, preexec_fn=ram_lim, capture_output=True, text=True,
                 )
             rec_lg = classify_sim_recovery(lg_tree, clade_map) if lg_tree.exists() else "FAILED"
 
@@ -237,21 +243,21 @@ def run_simulation_control(
                 subprocess.run(
                     [
                         "nice", "-n", "10", "iqtree3", "-s", str(masked_faa), "-m", "LG+C60+F+G4",
-                        "-ft", str(lg_tree), "-n", "0",
+                        "-ft", str(lg_tree), "-n", "0", *mem_flags,
                         "-T", str(max_cpus), "--seed", str(42 + rep),
                         "-pre", str(sf_pre), "-redo",
                     ],
-                    capture_output=True, text=True,
+                    env=lp_env, preexec_fn=ram_lim, capture_output=True, text=True,
                 )
                 if sf_file.exists():
                     subprocess.run(
                         [
                             "nice", "-n", "10", "iqtree3", "-s", str(masked_faa), "-m", "LG+C60+F+G4",
-                            "-fs", str(sf_file), "--fast",
+                            "-fs", str(sf_file), "--fast", *mem_flags,
                             "-T", str(max_cpus), "--seed", str(42 + rep),
                             "-pre", str(c60_pre), "-redo",
                         ],
-                        capture_output=True, text=True,
+                        env=lp_env, preexec_fn=ram_lim, capture_output=True, text=True,
                     )
             rec_c60 = classify_sim_recovery(c60_tree, clade_map) if c60_tree.exists() else "FAILED"
             print(f"  [SIM] True={hname:28s} r{rep} | LG+F+G4 -> {rec_lg:28s} | C60-PMSF -> {rec_c60}")

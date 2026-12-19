@@ -185,6 +185,11 @@ def run_frontier1_nonreversible_rooting(
     ref_t = out_dir / "ingroup_ref_tree.nwk"
     ref_t.write_text(cand_newicks[0] + "\n")
 
+    from resource_guard import iqtree_mem_args, load_compute_limits, make_ram_limiter
+    _, max_ram_gb, iq_mem_gb = load_compute_limits()
+    mem_flags = iqtree_mem_args(iq_mem_gb)
+    ram_lim = make_ram_limiter(max_ram_gb)
+
     all_au_frames = []
     for dname, (_, stype, model) in datasets.items():
         pre = out_dir / f"nonrev_{dname}"
@@ -197,11 +202,12 @@ def run_frontier1_nonreversible_rooting(
                 "-te", str(ref_t),
                 "-z", str(rooted_trees_file),
                 "-zb", "10000", "-au", "-zw",
+                *mem_flags,
                 "-T", str(max_cpus), "--seed", str(seed),
                 "-pre", str(pre), "-redo",
             ]
             print(f"  [NONREV] Evaluating outgroup-free roots on {dname} under {model} ...")
-            res = subprocess.run(cmd, env=low_prio_env(max_cpus), capture_output=True, text=True)
+            res = subprocess.run(cmd, env=low_prio_env(max_cpus), preexec_fn=ram_lim, capture_output=True, text=True)
             if res.returncode != 0:
                 print(f"  [WARN] NONREV {dname} returned {res.returncode}: {res.stderr[-300:]}")
                 continue
@@ -224,10 +230,11 @@ def run_frontier1_nonreversible_rooting(
             "-s", str(ingroup_faas["SR4_Recoded_10955"]),
             "-st", "DNA", "-m", "UNREST+FO+G4",
             "-B", "1000", "-nstop", "50",
+            *mem_flags,
             "-T", str(max_cpus), "--seed", str(seed),
             "-pre", str(rs_pre), "-redo",
         ]
-        subprocess.run(cmd_rs, env=low_prio_env(max_cpus), capture_output=True, text=True)
+        subprocess.run(cmd_rs, env=low_prio_env(max_cpus), preexec_fn=ram_lim, capture_output=True, text=True)
 
     prok = pd.read_csv("data/selected_prokaryotes.tsv", sep="\t").set_index("taxon_id")
     rs_rows = []

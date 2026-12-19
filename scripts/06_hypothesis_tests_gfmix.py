@@ -161,14 +161,17 @@ def optimize_constrained_trees(
             opt_trees[hname] = tfile
             continue
         print(f"  [OPT]   Optimizing {hname} under LG+C60+F+G4 (PMSF) ...")
+        from resource_guard import iqtree_mem_args, load_compute_limits, low_prio_env, make_ram_limiter
+        _, max_ram_gb, iq_mem_gb = load_compute_limits()
         cmd = [
             "nice", "-n", "10", "iqtree3", "-s", str(super_faa),
             "-m", "LG+C60+F+G4", "-fs", str(sitefreq),
             "-g", str(c_path), "--fast",
+            *iqtree_mem_args(iq_mem_gb),
             "-T", str(max_cpus), "--seed", str(seed + idx),
             "-pre", str(pre), "-redo",
         ]
-        res = subprocess.run(cmd, capture_output=True, text=True)
+        res = subprocess.run(cmd, env=low_prio_env(max_cpus), preexec_fn=make_ram_limiter(max_ram_gb), capture_output=True, text=True)
         if res.returncode == 0 and tfile.exists():
             opt_trees[hname] = tfile
         else:
@@ -453,6 +456,8 @@ def main() -> None:
 
     # Step 2: Full-mixture LG+C60+F+G4 AU / KH / SH / wELW test in IQ-TREE 3
     print("\n=== STEP 2: Full-Mixture LG+C60+F+G4 Topology Tests (AU, KH, SH, wELW) ===")
+    from resource_guard import iqtree_mem_args, load_compute_limits, low_prio_env, make_ram_limiter
+    _, max_ram_gb, iq_mem_gb = load_compute_limits()
     au_pre = hyp_dir / "AU_full_LG_C60_F_G4"
     au_iqtree = Path(f"{au_pre}.iqtree")
     if not au_iqtree.exists():
@@ -462,11 +467,12 @@ def main() -> None:
             "-te", str(best_unconstrained),
             "-z", str(trees_file),
             "-zb", "10000", "-au", "-zw", "-n", "0",
+            *iqtree_mem_args(iq_mem_gb),
             "-T", str(max_cpus), "--seed", str(seed),
             "-pre", str(au_pre), "-redo",
         ]
         print("  [RUN]", " ".join(cmd))
-        res = subprocess.run(cmd, capture_output=True, text=True)
+        res = subprocess.run(cmd, env=low_prio_env(max_cpus), preexec_fn=make_ram_limiter(max_ram_gb), capture_output=True, text=True)
         if res.returncode != 0:
             raise RuntimeError(f"IQ-TREE AU test failed:\n{res.stderr[-600:]}")
 
@@ -484,11 +490,12 @@ def main() -> None:
             "-te", str(best_unconstrained),
             "-z", str(trees_file),
             "-zb", "10000", "-au", "-zw", "-n", "0",
+            *iqtree_mem_args(iq_mem_gb),
             "-T", str(max_cpus), "--seed", str(seed),
             "-pre", str(ghost_pre), "-redo",
         ]
         print("  [RUN]", " ".join(cmd))
-        subprocess.run(cmd, capture_output=True, text=True)
+        subprocess.run(cmd, env=low_prio_env(max_cpus), preexec_fn=make_ram_limiter(max_ram_gb), capture_output=True, text=True)
     ghost_df = parse_iqtree_au_table(ghost_iqtree, hyp_names) if ghost_iqtree.exists() else pd.DataFrame()
     if len(ghost_df) > 0:
         ghost_df = ghost_df.rename(columns={"logL": "ghost_logL", "deltaL": "ghost_deltaL", "p_AU": "ghost_p_AU"})[
