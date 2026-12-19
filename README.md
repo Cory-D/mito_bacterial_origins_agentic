@@ -91,8 +91,9 @@ A transparent, end-to-end reproducible, strictly **CPU-only (`<= 10` CPUs, `<= 2
 Raw multi-hundred-MB genome archives are **not** stored in Git; `./run_pipeline.sh` fetches them directly from pinned GTDB v232, NCBI Datasets/RefSeq, and UniProt endpoints and verifies SHA-256 checksums against [`data/DATA_MANIFEST.tsv`](data/DATA_MANIFEST.tsv):
 
 ```bash
-# 1. Create the exact locked CPU-only Conda environment (no GPU required)
-conda env create -f environment.lock.yml
+# 1. Create the exact locked CPU-only Conda environment (bypasses Anaconda defaults ToS)
+conda create -y -n mito_origin --override-channels -c conda-forge -c bioconda \
+  $(awk '/^dependencies:/{f=1;next} f && /^  - /{sub(/^  - /,""); print}' environment.lock.yml)
 conda activate mito_origin
 
 # 2. Clone & compile GFmix C engine (handled automatically by run_pipeline.sh if absent)
