@@ -1,0 +1,13 @@
+tier	check	v1_value	v2_value	status
+Tier1_SHA256_Data	Biological_Payload_SHA256 (200 sequence & metadata files)	200/200	200/200	IDENTICAL
+Tier1_Deterministic_TSV	data/selected_prokaryotes.tsv	8e7382cdc37a	8e7382cdc37a	BYTE_IDENTICAL
+Tier1_Deterministic_TSV	data/selected_mitochondria.tsv	6bf71ee73096	6bf71ee73096	BYTE_IDENTICAL
+Tier1_Deterministic_TSV	results/qc/jakobid_operon_synteny.tsv	c7b3004d245b	c7b3004d245b	BYTE_IDENTICAL
+Tier1_Deterministic_TSV	results/qc/magnetococcia_56_csi_validation.tsv	11ab7f25d4f6	f07679e4a5e8	CHECK_CONTENT
+Tier1_Deterministic_TSV	results/qc/conserved_indels_scan.tsv	2763805f1778	2763805f1778	BYTE_IDENTICAL
+Tier2_3_Quantitative	results/hypothesis_tests/topology_test_comparison.tsv [gfmix_deltaL]	n=11	r=0.990467, max|diff|=239.272	REVIEW
+Tier2_3_Quantitative	results/frontier/frontier2_2d_gfmix_comparison.tsv [delta_2D_GC_x_Hydro]	n=11	r=0.992859, max|diff|=212.539	REVIEW
+Tier2_3_Quantitative	results/frontier/frontier3_potts_epistasis_by_clade.tsv [mean_chimeric_potts_compatibility]	n=63	r=1.000000, max|diff|=0.000	CONCORDANT
+Tier2_3_Quantitative	results/trackB_nuclear_egt/trackB_hypothesis_tests.tsv [gfmix_deltaL]	n=10	r=0.997941, max|diff|=262.504	REVIEW
+Tier2_3_Quantitative	results/trackC_rrna_dna/trackC_hypothesis_tests.tsv [deltaL]	n=10	r=0.927754, max|diff|=141.430	REVIEW
+Tier2_3_Quantitative	results/pressure_tests/graft_test_5models.tsv [dL_GFmix]	n=10	r=1.000000, max|diff|=0.266	CONCORDANT
