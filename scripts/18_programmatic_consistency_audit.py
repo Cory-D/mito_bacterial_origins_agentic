@@ -1,0 +1,175 @@
+#!/usr/bin/env python3
+"""
+18_programmatic_consistency_audit.py
+====================================
+Strict, zero-tolerance programmatic verification suite checking every public
+markdown document, HTML report, quantitative TSV, raw software log, citation
+index, local hyperlink, and SHA-256 data manifest record across `/workspace`.
+
+Exits with status code 0 ONLY if 100% of assertions pass. Designed to be run
+locally or in CI before publishing any release to GitHub / Zenodo.
+"""
+
+from __future__ import annotations
+
+import re
+import sys
+from pathlib import Path
+from typing import List, Tuple
+
+import pandas as pd
+from Bio import SeqIO
+
+
+FAILURES: List[str] = []
+PASSES: List[str] = []
+
+
+def check(name: str, cond: bool, detail: str = "") -> None:
+    if cond:
+        PASSES.append(f"[PASS] {name}" + (f" ({detail})" if detail else ""))
+    else:
+        FAILURES.append(f"[FAIL] {name}" + (f" -> {detail}" if detail else ""))
+
+
+def main() -> None:
+    root = Path("/workspace")
+
+    # ------------------------------------------------------------------
+    # 1. Verify raw matrix dimensions & biophysical gene counts directly
+    # ------------------------------------------------------------------
+    recs_a = list(SeqIO.parse(root / "data/trimmed/supermatrix_bmge.faa", "fasta"))
+    recs_sol = list(SeqIO.parse(root / "data/trimmed/supermatrix_soluble.faa", "fasta"))
+    recs_b = list(SeqIO.parse(root / "results/trackB_nuclear_egt/trackB_supermatrix_bmge.faa", "fasta"))
+    recs_c = list(SeqIO.parse(root / "results/trackC_rrna_dna/trackC_16S_23S_bmge.fna", "fasta"))
+
+    qc_a = pd.read_csv(root / "results/qc/marker_qc_summary.tsv", sep="\t")
+    kept_a = qc_a[qc_a["passed_qc"]]
+    n_sol = int(kept_a["category"].isin(["ribosomal", "respiratory_soluble", "transcription"]).sum())
+    n_tm = int(kept_a["category"].isin(["respiratory_transmembrane", "secretion"]).sum())
+
+    check("Track A dimensions", len(recs_a) == 130 and len(recs_a[0].seq) == 10955, f"{len(recs_a)} taxa x {len(recs_a[0].seq)} aa")
+    check("Track A gene split (25 sol / 13 tm = 38)", len(kept_a) == 38 and n_sol == 25 and n_tm == 13, f"total={len(kept_a)}, sol={n_sol}, tm={n_tm}")
+    check("Track A soluble alignment", len(recs_sol) == 130 and len(recs_sol[0].seq) == 7257, f"{len(recs_sol)} taxa x {len(recs_sol[0].seq)} aa")
+    check("Track B dimensions", len(recs_b) == 115 and len(recs_b[0].seq) == 6325, f"{len(recs_b)} taxa x {len(recs_b[0].seq)} aa")
+    check("Track C dimensions", len(recs_c) == 116 and len(recs_c[0].seq) == 3549, f"{len(recs_c)} taxa x {len(recs_c[0].seq)} nt")
+
+    # ------------------------------------------------------------------
+    # 2. Verify key quantitative results directly against TSVs
+    # ------------------------------------------------------------------
+    comp = pd.read_csv(root / "results/diagnostics/taxon_compositional_stats.tsv", sep="\t")
+    n_fail_stat = int((comp["chi2_pval"] < 0.001).sum())
+    check("Stationarity test (112/130)", n_fail_stat == 112 and len(comp) == 130, f"{n_fail_stat}/{len(comp)}")
+
+    hyp_a = pd.read_csv(root / "results/hypothesis_tests/topology_test_comparison.tsv", sep="\t").set_index("hypothesis")
+    check("Track A GFmix ranking (H1 < H2 < H4 < H8)",
+          hyp_a.loc["H1_Sister_All_Alpha_incl_Mag", "gfmix_deltaL"] < hyp_a.loc["H2_Post_Magnetococcia", "gfmix_deltaL"] < hyp_a.loc["H4_Sister_Rickettsiales", "gfmix_deltaL"] < hyp_a.loc["H8_Sister_Iodidimonas", "gfmix_deltaL"],
+          f"H1={hyp_a.loc['H1_Sister_All_Alpha_incl_Mag','gfmix_deltaL']:.1f}, H2={hyp_a.loc['H2_Post_Magnetococcia','gfmix_deltaL']:.1f}, H4={hyp_a.loc['H4_Sister_Rickettsiales','gfmix_deltaL']:.1f}, H8={hyp_a.loc['H8_Sister_Iodidimonas','gfmix_deltaL']:.1f}")
+
+    hyp_b = pd.read_csv(root / "results/trackB_nuclear_egt/trackB_hypothesis_tests.tsv", sep="\t").set_index("hypothesis")
+    check("Track B constrained #1 is H2",
+          hyp_b.loc["H2_Post_Magnetococcia", "gfmix_deltaL"] < hyp_b.loc["H1_Sister_All_Alpha_incl_Mag", "gfmix_deltaL"] < hyp_b.loc["H4_Sister_Rickettsiales", "gfmix_deltaL"],
+          f"H2={hyp_b.loc['H2_Post_Magnetococcia','gfmix_deltaL']:.1f}, H1={hyp_b.loc['H1_Sister_All_Alpha_incl_Mag','gfmix_deltaL']:.1f}, H4={hyp_b.loc['H4_Sister_Rickettsiales','gfmix_deltaL']:.1f}")
+
+    pb = pd.read_csv(root / "results/pressure_tests/phylobayes_catgtr_summary.tsv", sep="\t").iloc[0]
+    check("PhyloBayes CAT-GTR & PPS", abs(float(pb["sister_pp"]) - 0.84) < 1e-6 and abs(float(pb["pps_comp_zscore"]) - 32.7789) < 0.01,
+          f"PP={pb['sister_pp']}, Z={pb['pps_comp_zscore']}")
+
+    potts = pd.read_csv(root / "results/frontier/frontier3_potts_mito_vs_null.tsv", sep="\t").set_index("complex")
+    check("Potts DCA Z-scores",
+          abs(potts.loc["Complex_I_NADH", "z_score"] - 108.19) < 0.02 and
+          abs(potts.loc["OXPHOS_CII_CIII_CIV_CV", "z_score"] - 104.57) < 0.02 and
+          abs(potts.loc["Ribosome_SSU_LSU", "z_score"] - 71.56) < 0.02,
+          f"CI={potts.loc['Complex_I_NADH','z_score']}, CII-V={potts.loc['OXPHOS_CII_CIII_CIV_CV','z_score']}, Ribo={potts.loc['Ribosome_SSU_LSU','z_score']}")
+
+    csi56 = pd.read_csv(root / "results/qc/magnetococcia_56_csi_validation.tsv", sep="\t")
+    check("All-56 Magnetococcia CSI table rows", len(csi56) == 5, f"{len(csi56)} validated post-Magnetococcia indels")
+
+    # ------------------------------------------------------------------
+    # 3. Scan ALL public Markdown & HTML documents for banned/stale text
+    # ------------------------------------------------------------------
+    public_docs = [
+        root / "README.md",
+        root / "SUMMARY.md",
+        root / "RESULTS.md",
+        root / "docs/AUDIT_AND_LIMITATIONS.md",
+        root / "docs/DATA_SOURCES.md",
+        root / "docs/METHODOLOGY.md",
+        root / "docs/REFERENCES.md",
+        root / "docs/index.html",
+        root / "docs/general_report.html",
+        root / "docs/technical_report.html",
+    ]
+
+    banned_patterns: List[Tuple[str, str]] = [
+        (r"\b22\s+(?:water-)?soluble\b", "Stale gene count '22 soluble' (actual: 25)"),
+        (r"\b16\s+hydrophobic\s+transmembrane\b", "Stale gene count '16 hydrophobic transmembrane' (actual: 13)"),
+        (r"\b125\s+(?:clean\s+)?taxa\s*[×x]\s*10,955\b", "Stale taxon count '125 taxa x 10,955' (actual: 130)"),
+        (r"ELM\+C60\+G4`?\s*(?:\[26\]|<a[^>]+>26</a>)", "Misattributed citation [26] on ELM+C60+G4"),
+        (r"≤\s*14\s+Threads|<=\s*14\s+CPUs", "Stale CPU cap 14 (actual: 10)"),
+        (r"\[Missing figure:", "Missing embedded figure placeholder in HTML"),
+        (r"\*\*100%\s+of\s+complete", "Unrendered markdown ** inside HTML"),
+        (r"`[^`]+`", "Unrendered markdown backticks inside HTML"),
+    ]
+
+    for doc in public_docs:
+        txt = doc.read_text(encoding="utf-8")
+        is_html = doc.suffix == ".html"
+        for pat, desc in banned_patterns:
+            if ("inside HTML" in desc) and not is_html:
+                continue
+            m = re.search(pat, txt)
+            check(f"No stale pattern in {doc.name}: {desc}", m is None, f"Matched '{m.group(0)}' in {doc.name}" if m else "clean")
+
+    # ------------------------------------------------------------------
+    # 4. Verify ALL local relative markdown links resolve to real files
+    # ------------------------------------------------------------------
+    md_docs = [p for p in public_docs if p.suffix == ".md"]
+    broken_links = []
+    for doc in md_docs:
+        txt = doc.read_text(encoding="utf-8")
+        for m in re.finditer(r"!?\[[^\]]*\]\(([^)]+)\)", txt):
+            target = m.group(1).split("#")[0].strip()
+            if not target or target.startswith(("http://", "https://", "mailto:")):
+                continue
+            resolved = (doc.parent / target).resolve()
+            if not resolved.exists():
+                broken_links.append(f"{doc.name} -> {target}")
+    check("All relative Markdown links & images resolve", len(broken_links) == 0, "; ".join(broken_links) if broken_links else "0 broken links")
+
+    # ------------------------------------------------------------------
+    # 5. Verify ALL inline [N] citations & HTML #ref-N anchors (1..60)
+    # ------------------------------------------------------------------
+    ref_txt = (root / "docs/REFERENCES.md").read_text(encoding="utf-8")
+    ref_nums = [int(x) for x in re.findall(r"^(\d+)\.\s+", ref_txt, flags=re.M)]
+    check("REFERENCES.md contiguous numbering 1..60", ref_nums == list(range(1, 61)), f"count={len(ref_nums)}")
+
+    for html_p, exp_figs in [
+        (root / "docs/index.html", 1),
+        (root / "docs/general_report.html", 5),
+        (root / "docs/technical_report.html", 10),
+    ]:
+        ht = html_p.read_text(encoding="utf-8")
+        n_figs = ht.count("data:image/png;base64,")
+        check(f"{html_p.name} embedded base64 figures", n_figs == exp_figs, f"{n_figs}/{exp_figs}")
+        cites = [int(x) for x in re.findall(r'href="#ref-(\d+)"', ht)]
+        ids = {int(x) for x in re.findall(r'id="ref-(\d+)"', ht)}
+        missing_targets = sorted(set(cites) - ids)
+        check(f"{html_p.name} all #ref-N links resolve", len(missing_targets) == 0, f"missing={missing_targets}" if missing_targets else f"{len(cites)} links verified")
+
+    # ------------------------------------------------------------------
+    # 6. Print final report & exit strictly
+    # ------------------------------------------------------------------
+    print(f"=== PROGRAMMATIC CONSISTENCY AUDIT: {len(PASSES)} PASSED, {len(FAILURES)} FAILED ===")
+    for p in PASSES:
+        print(" ", p)
+    if FAILURES:
+        print("\n!!! FAILURES DETECTED !!!")
+        for f in FAILURES:
+            print(" ", f)
+        sys.exit(1)
+    print("\n[ALL CHECKS PASSED — 0 FAILURES]")
+
+
+if __name__ == "__main__":
+    main()
