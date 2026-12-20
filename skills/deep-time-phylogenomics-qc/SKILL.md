@@ -8,7 +8,12 @@ description: Execute CPU-safe deep-time phylogenomic ortholog extraction, paralo
 Use this protocol whenever testing ancient (>1 Gya) endosymbiotic or prokaryotic divergences (e.g., mitochondria, plastids, archaeal host origins, deep bacterial phyla) where **compositional non-stationarity** and **long-branch attraction (LBA)** routinely produce 100%-bootstrapped artifacts.
 
 ## Prerequisites & Resource Guardrails
-* Environment: `conda env create -f environment.lock.yml && conda activate mito_origin`
+* Environment (ToS-free, exact lockfile):
+  ```bash
+  conda create -y -n mito_origin --override-channels -c conda-forge -c bioconda \
+    $(awk '/^dependencies:/{f=1;next} f && /^  - /{sub(/^  - /,""); print}' environment.lock.yml)
+  conda activate mito_origin
+  ```
 * Always enforce CPU and RAM caps (`config/config.yaml` + `scripts/resource_guard.py`: `<= 10` CPUs, `OPENBLAS_NUM_THREADS=1`, `iqtree3 -mem 20G`, OS `RLIMIT_AS = 24 GiB`).
 
 ## Step-by-Step Procedure

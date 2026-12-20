@@ -158,6 +158,21 @@ def main() -> None:
         check(f"{html_p.name} all #ref-N links resolve", len(missing_targets) == 0, f"missing={missing_targets}" if missing_targets else f"{len(cites)} links verified")
 
     # ------------------------------------------------------------------
+    # 5b. Audit all skills/*/SKILL.md frontmatter, commands & script refs
+    # ------------------------------------------------------------------
+    skill_files = sorted((root / "skills").glob("*/SKILL.md"))
+    check("Skills directory contains 4 SKILL.md modules", len(skill_files) == 4, f"found={len(skill_files)}")
+    for sf in skill_files:
+        stxt = sf.read_text(encoding="utf-8")
+        m_name = re.search(r"^name:\s*([a-z0-9-]+)\s*$", stxt, flags=re.M)
+        m_desc = re.search(r"^description:\s*.+$", stxt, flags=re.M)
+        check(f"Skill {sf.parent.name} valid YAML frontmatter", bool(m_name and m_desc and m_name.group(1) == sf.parent.name), m_name.group(1) if m_name else "missing")
+        check(f"Skill {sf.parent.name} no ToS-failing conda env create", "conda env create" not in stxt, "clean")
+        ref_scripts = re.findall(r"scripts/[0-9a-zA-Z_]+\.py", stxt)
+        missing_sc = [s for s in ref_scripts if not (root / s).exists()]
+        check(f"Skill {sf.parent.name} all referenced scripts exist", len(missing_sc) == 0, "; ".join(missing_sc) if missing_sc else f"{len(ref_scripts)} scripts verified")
+
+    # ------------------------------------------------------------------
     # 6. Print final report & exit strictly
     # ------------------------------------------------------------------
     print(f"=== PROGRAMMATIC CONSISTENCY AUDIT: {len(PASSES)} PASSED, {len(FAILURES)} FAILED ===")
