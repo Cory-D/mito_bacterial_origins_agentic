@@ -19,7 +19,7 @@ Use this protocol whenever testing ancient (>1 Gya) endosymbiotic or prokaryotic
 ## Step-by-Step Procedure
 
 1. **Balanced Taxon Selection (`scripts/01_select_taxa.py`):**
-   * Sample every recognized order in the target class/phylum from GTDB metadata (`checkm2_completeness >= 85%`, `checkm2_contamination <= 5%`).
+   * Sample every recognized order in the target class/phylum from GTDB metadata (`checkm2_completeness >= 88%` [`>= 75%` for rare orders], `checkm2_contamination <= 3%`, `contig_count <= 250`, per `config/config.yaml`).
    * **Critical diagnostic control:** Whenever a candidate sister clade is AT-rich (e.g., *Rickettsiales*), deliberately include *both* AT-rich and highest-GC members of that clade. If a substitution model splits a monophyletic order in half by GC%, compositional attraction is occurring.
    * For organelles, anchor on slow-evolving, gene-rich lineages (e.g., jakobid mtDNAs) and exclude ultra-accelerated animal/fungal mtDNAs.
 

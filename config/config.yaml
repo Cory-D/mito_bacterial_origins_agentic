@@ -12,7 +12,7 @@ compute:
 
 data:
   gtdb_release: "r232"
-  gtdb_metadata_url: "https://data.gtdb.ecogenomic.org/releases/latest/bac120_metadata.tsv.gz"
+  gtdb_metadata_url: "https://data.gtdb.ecogenomic.org/releases/release232/232.0/bac120_metadata_r232.tsv.gz"
   gtdb_metadata_local: "data/gtdb/bac120_metadata.tsv.gz"
   # Taxon sampling parameters for balanced Alphaproteobacteria + outgroup sampling
   sampling:

@@ -16,7 +16,7 @@ Use this protocol to test whether competing deep phylogenetic hypotheses owe the
 1. **Clone (Pinned Commit `aafc235`) & Compile `GFmix` C Engine:**
    ```bash
    git clone https://github.com/TheBrownLab/gfmix.git tools/gfmix
-   (cd tools/gfmix && git checkout aafc235 && make CC=gcc CFLAGS="-O3")
+   (cd tools/gfmix && git checkout aafc235 && make CC="${CC:-gcc}" CFLAGS="-O3")
    ```
 
 2. **Evaluate `1D-GFmix` Across Constrained Candidate Topologies (`scripts/06_hypothesis_tests_gfmix.py`):**

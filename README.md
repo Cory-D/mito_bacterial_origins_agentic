@@ -18,7 +18,7 @@ A transparent, end-to-end reproducible, strictly **CPU-only (`<= 10` CPUs, `<= 2
 2. **Why standard models fail:** `86.2%` of taxa fail $\chi^2$ compositional stationarity ($p < 0.001$) `[21]`. Stationary models (`LG+F+G4`, `LG+C60`, `ELM+C60`) **split *Rickettsiales* in half by GC content**—pairing mitochondria only with AT-rich *Rickettsiales* (`30–35%` GC) while pushing GC-neutral *Rickettsiales* (`51.8%` GC) into *Acetobacterales* (`Fig. 6`). Even Bayesian `PhyloBayes-MPI CAT-GTR+G4` `[56]` (which breaks mitochondria out of *Rickettsiales* at `PP = 0.84`) fails posterior predictive compositional homogeneity (`Z = +32.78`).
 3. **A two-stage Conserved Signature Indel (CSI) bracket across all 56 GTDB v232 *Magnetococcia* genomes pins the origin to `H2` (immediately post-*Magnetococcia*, sister to all crown Alphaproteobacteria):**
    * **Stage 1 (Pre-*Magnetococcia* stem):** Three deletions (`atp1 −11 aa`, `cob −3 aa`, `atp6 −2 aa`) unite ***Magnetococcia* + Crown Alphaproteobacteria + Mitochondria** (`98.8–100%`) against Beta/Gammaproteobacteria outgroups `[14–17]`.
-   * **Stage 2 (Post-*Magnetococcia* stem, `H2`):** Validating `nad11` (Complex I NuoG) and `rps4` (ribosomal uS4) across **all 56 GTDB v232 `c__Magnetococcia` species representatives (16 families)** confirms that **100% of complete *Magnetococcia* orthologs retain the ancestral outgroup state** (`52/52` retain the `nad11` 8-aa segment; `0/49` carry the `rps4` `+2-aa YP` or `+1-aa N` insertions), whereas **Mitochondria and Crown Alphaproteobacteria share all derived indels** (`94.7–100%`).
+   * **Stage 2 (Post-*Magnetococcia* stem, `H2`):** Validating `nad11` (Complex I NuoG) and `rps4` (ribosomal uS4) across **all 56 GTDB v232 `c__Magnetococcia` species representatives (16 families)** confirms that **100% of complete *Magnetococcia* orthologs retain the ancestral outgroup state** (`52/55` raw = `52/52` complete orthologs retain the `nad11` 8-aa deletion region [`6-aa` core window in `magnetococcia_56_csi_validation.tsv`], after excluding 3 truncated/frameshifted MAG contigs; `0/49` carry the `rps4` `+2-aa YP` or `+1-aa N` insertions), whereas **Mitochondria and Crown Alphaproteobacteria share all derived indels** (`94.7–100%`).
 4. **Pure 2-body residue coevolution (`Zero-Sum Potts DCA`):** Projecting bacterial multi-subunit Potts couplings into the 20-state zero-sum gauge `[35, 36]` removes all 1-site AT/GC bias mathematically; jakobid mitochondria preserve strong bacterial 2-body epistasis (`Z = +71.6` to `+108.2`), and AT-rich parasites (*Rickettsiales*, *Pelagibacterales*, *Holosporales*, *Rs-D84*) drop well below free-living crown Alphaproteobacteria.
 
 ---
@@ -98,7 +98,7 @@ conda activate mito_origin
 
 # 2. Clone & compile GFmix C engine (handled automatically by run_pipeline.sh if absent)
 git clone https://github.com/TheBrownLab/gfmix.git tools/gfmix
-(cd tools/gfmix && git checkout aafc235 && make CC=gcc CFLAGS="-O3")
+(cd tools/gfmix && git checkout aafc235 && make CC="${CC:-gcc}" CFLAGS="-O3")
 
 # 3. Execute the full 15-stage pipeline (strictly capped at <=10 CPUs, <=24 GiB RAM)
 ./run_pipeline.sh config/config.yaml
