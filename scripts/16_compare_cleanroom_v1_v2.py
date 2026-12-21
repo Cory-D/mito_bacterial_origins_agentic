@@ -23,6 +23,7 @@ replication (`/workspace/cleanroom_v2`) against the original `v1` workspace
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 from pathlib import Path
 from typing import Dict, List
@@ -40,8 +41,13 @@ def sha256_file(p: Path) -> str:
 
 
 def main() -> None:
-    v1 = Path("/workspace")
-    v2 = Path("/workspace/cleanroom_v2")
+    repo_root = Path(__file__).resolve().parent.parent
+    ap = argparse.ArgumentParser(description="Compare v1 workspace against an independent clean-room replication.")
+    ap.add_argument("--v1", type=Path, default=repo_root, help="Path to primary v1 repository")
+    ap.add_argument("--v2", type=Path, default=repo_root / "cleanroom_v4", help="Path to clean-room replication directory")
+    args = ap.parse_args()
+    v1 = args.v1.resolve()
+    v2 = args.v2.resolve()
     rows: List[Dict[str, object]] = []
 
     # 1. Data Manifest SHA-256 comparison (200 biological payloads)

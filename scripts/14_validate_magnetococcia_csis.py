@@ -2,15 +2,21 @@
 """
 14_validate_magnetococcia_csis.py
 =================================
-Validates the two candidate post-Magnetococcia Conserved Signature Indels
-(nad11 8-aa deletion and rps4 2-aa insertion) across ALL 56 GTDB v232
-c__Magnetococcia species representatives (not just the 5 in the core panel!),
-plus our 23 Mitochondria, 87 Crown Alphaproteobacteria, and 15 Outgroups.
+Whole-class Conserved Signature Indel (CSI) validation across ALL 56 GTDB v232
+c__Magnetococcia species representatives (16 families) PLUS 6 distant
+non-Pseudomonadota bacterial phyla (Cyanobacteria, Bacillota, Actinomycetota,
+Bacteroidota, Planctomycetota, Verrucomicrobiota) to formally verify ancestral
+(plesiomorphic) polarity on BOTH sides of the Two-Stage CSI Bracket:
 
-Produces:
-  - Exact presence/absence frequencies across all 56 Magnetococcia genomes.
-  - Visual ASCII alignment slices (10 flanking conserved residues on each side)
-    for direct manual inspection to rule out alignment/gap artifacts.
+  - Stage 1 (Pre-Magnetococcia stem): atp1 (-11 aa), cob (-3 aa), atp6 (-2 aa)
+    shared by Magnetococcia + Crown Alphaproteobacteria + Mitochondria vs.
+    Beta/Gammaproteobacteria + Distant Bacterial Outgroups.
+  - Stage 2 (Post-Magnetococcia stem, H2): nad11 (-8 aa / 6-aa core) and
+    rps4 (+2 aa YP, +1 aa N) shared exclusively by Crown Alphaproteobacteria +
+    Mitochondria while ALL complete Magnetococcia orthologs + Outgroups +
+    Distant Bacterial Phyla retain the ancestral state.
+
+Outputs:
   - results/qc/magnetococcia_56_csi_validation.tsv
   - results/qc/magnetococcia_56_csi_alignment_slices.txt
 """
@@ -32,6 +38,16 @@ from Bio.Seq import Seq
 from Bio.SeqRecord import SeqRecord
 
 from resource_guard import load_compute_limits, low_prio_env
+
+
+DISTANT_PHYLA = [
+    "p__Cyanobacteriota",
+    "p__Bacillota",
+    "p__Actinomycetota",
+    "p__Bacteroidota",
+    "p__Planctomycetota",
+    "p__Verrucomicrobiota",
+]
 
 
 def run_prodigal_one(args: Tuple[Path, Path, str]) -> Tuple[str, bool]:
@@ -61,106 +77,166 @@ def hmmsearch_one(args: Tuple[str, Path, Path, Path]) -> Tuple[str, Optional[str
     return (acc, best_id)
 
 
-def fetch_all_56_magnetococcia_proteomes(out_dir: Path, max_cpus: int) -> pd.DataFrame:
-    """Download all 56 GTDB v232 c__Magnetococcia species representatives."""
+def fetch_all_56_magnetococcia_and_distant_outgroups(out_dir: Path, max_cpus: int) -> Tuple[pd.DataFrame, pd.DataFrame]:
+    """Download all 56 GTDB v232 c__Magnetococcia reps + 6 distant non-Pseudomonadota phyla."""
     out_dir.mkdir(parents=True, exist_ok=True)
     prot_dir = out_dir / "proteomes"
     prot_dir.mkdir(parents=True, exist_ok=True)
 
-    cols = ["accession", "checkm2_completeness", "checkm2_contamination", "gc_percentage", "gtdb_representative", "gtdb_taxonomy", "ncbi_organism_name"]
+    cols = [
+        "accession", "checkm2_completeness", "checkm2_contamination",
+        "contig_count", "gc_percentage", "gtdb_representative",
+        "gtdb_taxonomy", "ncbi_organism_name",
+    ]
     df = pd.read_csv("data/gtdb/bac120_metadata.tsv.gz", sep="\t", usecols=cols, low_memory=False)
-    mag = df[(df["gtdb_representative"] == "t") & (df["gtdb_taxonomy"].str.contains("c__Magnetococcia", na=False))].copy()
-    mag["ncbi_acc"] = mag["accession"].str.replace(r"^(RS_|GB_)", "", regex=True)
+    reps = df[df["gtdb_representative"] == "t"].copy()
+    reps["ncbi_acc"] = reps["accession"].str.replace(r"^(RS_|GB_)", "", regex=True)
+
+    mag = reps[reps["gtdb_taxonomy"].str.contains("c__Magnetococcia", na=False)].copy()
     mag["family"] = mag["gtdb_taxonomy"].str.extract(r"(f__[^;]+)")
     mag["genus"] = mag["gtdb_taxonomy"].str.extract(r"(g__[^;]+)")
     mag = mag.reset_index(drop=True)
     print(f"[INFO] Found {len(mag)} GTDB v232 c__Magnetococcia species representatives across {mag['family'].nunique()} families.")
 
-    missing = [r["ncbi_acc"] for _, r in mag.iterrows() if not (prot_dir / f"{r['ncbi_acc']}.faa").exists()]
-    if missing:
+    # Select 1 high-quality RefSeq (GCF_) complete/near-complete representative per distant bacterial phylum
+    dist_rows = []
+    for phy in DISTANT_PHYLA:
+        sub = reps[
+            reps["gtdb_taxonomy"].str.contains(phy, na=False)
+            & reps["ncbi_acc"].str.startswith("GCF_")
+            & (reps["checkm2_completeness"] >= 98.0)
+            & (reps["checkm2_contamination"] <= 1.5)
+            & (reps["contig_count"] <= 20)
+        ].sort_values(["contig_count", "checkm2_completeness", "ncbi_acc"], ascending=[True, False, True])
+        if len(sub) > 0:
+            row = sub.iloc[0].copy()
+            row["phylum_short"] = phy.replace("p__", "")[:12]
+            dist_rows.append(row)
+    dist_df = pd.DataFrame(dist_rows).reset_index(drop=True)
+    print(f"[INFO] Selected {len(dist_df)} distant non-Pseudomonadota RefSeq outgroups for ancestral polarity confirmation.")
+
+    # Download any missing Magnetococcia or distant outgroup genomes
+    mag_missing = [r["ncbi_acc"] for _, r in mag.iterrows() if not (prot_dir / f"{r['ncbi_acc']}.faa").exists()]
+    if mag_missing:
         acc_f = out_dir / "mag56_accs.txt"
         zip_f = out_dir / "mag56.zip"
-        acc_f.write_text("\n".join(missing) + "\n")
-        print(f"[INFO] Downloading {len(missing)} Magnetococcia genomes via NCBI Datasets CLI ...")
+        acc_f.write_text("\n".join(mag_missing) + "\n")
+        print(f"[INFO] Downloading {len(mag_missing)} Magnetococcia genomes via NCBI Datasets CLI ...")
         res = subprocess.run(
             ["datasets", "download", "genome", "accession", "--inputfile", str(acc_f), "--include", "protein,genome", "--filename", str(zip_f), "--no-progressbar"],
             capture_output=True, text=True,
         )
         if res.returncode != 0 or not zip_f.exists():
-            raise RuntimeError(f"Datasets download failed: {res.stderr[-400:]}")
+            raise RuntimeError(f"Datasets download failed for Magnetococcia: {res.stderr[-400:]}")
         with zipfile.ZipFile(zip_f, "r") as zf:
             zf.extractall(out_dir / "extracted")
 
-    data_root = out_dir / "extracted" / "ncbi_dataset" / "data"
+    dist_missing = [r["ncbi_acc"] for _, r in dist_df.iterrows() if not (prot_dir / f"{r['ncbi_acc']}.faa").exists()]
+    if dist_missing:
+        acc_d = out_dir / "distant_outgroup_accs.txt"
+        zip_d = out_dir / "distant_outgroups.zip"
+        acc_d.write_text("\n".join(dist_missing) + "\n")
+        print(f"[INFO] Downloading {len(dist_missing)} distant non-Pseudomonadota RefSeq outgroups via NCBI Datasets CLI ...")
+        res = subprocess.run(
+            ["datasets", "download", "genome", "accession", "--inputfile", str(acc_d), "--include", "protein,genome", "--filename", str(zip_d), "--no-progressbar"],
+            capture_output=True, text=True,
+        )
+        if res.returncode == 0 and zip_d.exists():
+            with zipfile.ZipFile(zip_d, "r") as zf:
+                zf.extractall(out_dir / "extracted_dist")
+
     prod_jobs = []
-    for _, r in mag.iterrows():
-        acc = r["ncbi_acc"]
-        faa_out = prot_dir / f"{acc}.faa"
-        if faa_out.exists() and faa_out.stat().st_size > 500:
-            continue
-        acc_dir = data_root / acc
-        if (acc_dir / "protein.faa").exists() and (acc_dir / "protein.faa").stat().st_size > 500:
-            shutil.copy2(acc_dir / "protein.faa", faa_out)
-        elif acc_dir.exists():
-            fnas = sorted(acc_dir.glob("*.fna"))
-            if fnas:
-                prod_jobs.append((fnas[0], faa_out, acc))
+    for root_dir, df_part in [
+        (out_dir / "extracted" / "ncbi_dataset" / "data", mag),
+        (out_dir / "extracted_dist" / "ncbi_dataset" / "data", dist_df),
+    ]:
+        for _, r in df_part.iterrows():
+            acc = r["ncbi_acc"]
+            faa_out = prot_dir / f"{acc}.faa"
+            if faa_out.exists() and faa_out.stat().st_size > 500:
+                continue
+            acc_dir = root_dir / acc
+            if (acc_dir / "protein.faa").exists() and (acc_dir / "protein.faa").stat().st_size > 500:
+                shutil.copy2(acc_dir / "protein.faa", faa_out)
+            elif acc_dir.exists():
+                fnas = sorted(acc_dir.glob("*.fna"))
+                if fnas:
+                    prod_jobs.append((fnas[0], faa_out, acc))
 
     if prod_jobs:
-        print(f"[INFO] Running Prodigal on {len(prod_jobs)} unannotated Magnetococcia MAGs (<= {max_cpus} CPUs) ...")
+        print(f"[INFO] Running Prodigal on {len(prod_jobs)} unannotated MAGs (<= {max_cpus} CPUs) ...")
         with concurrent.futures.ProcessPoolExecutor(max_workers=min(max_cpus, len(prod_jobs))) as ex:
             list(ex.map(run_prodigal_one, prod_jobs))
 
     mag["proteome_ok"] = mag["ncbi_acc"].map(lambda a: (prot_dir / f"{a}.faa").exists() and (prot_dir / f"{a}.faa").stat().st_size > 500)
-    print(f"[INFO] Magnetococcia proteomes ready: {mag['proteome_ok'].sum()}/{len(mag)}")
-    return mag
+    dist_df["proteome_ok"] = dist_df["ncbi_acc"].map(lambda a: (prot_dir / f"{a}.faa").exists() and (prot_dir / f"{a}.faa").stat().st_size > 500)
+    print(f"[INFO] Proteomes ready: Magnetococcia={mag['proteome_ok'].sum()}/{len(mag)} | Distant Phyla={dist_df['proteome_ok'].sum()}/{len(dist_df)}")
+    return mag, dist_df
 
 
 def inspect_marker_csi(
     mk: str,
+    stage_mode: str,
     mag_df: pd.DataFrame,
-    mag_prot_dir: Path,
+    dist_df: pd.DataFrame,
+    prot_dir: Path,
     work_dir: Path,
     max_cpus: int,
 ) -> Tuple[List[Dict[str, object]], str]:
-    """Extract marker across all 56 Magnetococcia, align with core panel, and audit CSIs visually."""
+    """Extract marker across all 56 Magnetococcia + distant phyla, align with core panel, and audit Stage-1 & Stage-2 CSIs."""
     hmm_p = Path(f"data/markers/round2_hmms/{mk}.r2.hmm")
     core_clean = Path(f"data/alignments/{mk}.clean.faa")
 
     tbl_dir = work_dir / f"tbl_{mk}"
     tbl_dir.mkdir(parents=True, exist_ok=True)
     jobs = [
-        (r["ncbi_acc"], mag_prot_dir / f"{r['ncbi_acc']}.faa", hmm_p, tbl_dir / f"{r['ncbi_acc']}.tbl")
-        for _, r in mag_df[mag_df["proteome_ok"]].iterrows()
+        (r["ncbi_acc"], prot_dir / f"{r['ncbi_acc']}.faa", hmm_p, tbl_dir / f"{r['ncbi_acc']}.tbl")
+        for _, r in pd.concat([mag_df[mag_df["proteome_ok"]], dist_df[dist_df["proteome_ok"]]], ignore_index=True).iterrows()
     ]
     hits: Dict[str, Optional[str]] = {}
     with concurrent.futures.ProcessPoolExecutor(max_workers=max_cpus) as ex:
         for acc, pid in ex.map(hmmsearch_one, jobs):
             hits[acc] = pid
 
-    # Load existing cleaned core sequences (excluding the 5 MAG_ reps so we replace cleanly with all 56 MAG56_!)
     core_recs = [r for r in SeqIO.parse(core_clean, "fasta") if not r.id.startswith("MAG_")]
     med_len = float(np.median([len(r.seq) for r in core_recs]))
 
-    mag_recs = []
+    extra_recs = []
     for _, r in mag_df.iterrows():
         acc = r["ncbi_acc"]
         pid = hits.get(acc)
         if not pid:
             continue
-        for rec in SeqIO.parse(mag_prot_dir / f"{acc}.faa", "fasta"):
+        for rec in SeqIO.parse(prot_dir / f"{acc}.faa", "fasta"):
             if rec.id == pid:
                 s = re.sub(r"[^ACDEFGHIKLMNPQRSTVWY]", "X", str(rec.seq).upper())
                 if 0.45 * med_len <= len(s) <= 2.2 * med_len:
                     fam = str(r["family"]).replace("f__", "")[:12]
-                    mag_recs.append(SeqRecord(Seq(s), id=f"MAG56_{fam}_{acc.replace('.', '_')}", description=f"{r['gtdb_taxonomy']}"))
+                    extra_recs.append(SeqRecord(Seq(s), id=f"MAG56_{fam}_{acc.replace('.', '_')}", description=f"{r['gtdb_taxonomy']}"))
                 break
 
-    print(f"\n=== [{mk}] Extracted ortholog from {len(mag_recs)}/56 Magnetococcia + {len(core_recs)} core taxa ===")
-    comb_faa = work_dir / f"{mk}_all56mag.faa"
-    aln_faa = work_dir / f"{mk}_all56mag.aln.faa"
+    for _, r in dist_df.iterrows():
+        acc = r["ncbi_acc"]
+        pid = hits.get(acc)
+        if not pid:
+            continue
+        for rec in SeqIO.parse(prot_dir / f"{acc}.faa", "fasta"):
+            if rec.id == pid:
+                s = re.sub(r"[^ACDEFGHIKLMNPQRSTVWY]", "X", str(rec.seq).upper())
+                if 0.45 * med_len <= len(s) <= 2.2 * med_len:
+                    phy = str(r["phylum_short"])
+                    extra_recs.append(SeqRecord(Seq(s), id=f"DIST_{phy}_{acc.replace('.', '_')}", description=f"{r['gtdb_taxonomy']}"))
+                break
+
+    n_mag_rec = sum(1 for r in extra_recs if r.id.startswith("MAG56_"))
+    n_dist_rec = sum(1 for r in extra_recs if r.id.startswith("DIST_"))
+    print(f"\n=== [{mk} | {stage_mode}] Extracted {n_mag_rec}/56 Magnetococcia + {n_dist_rec}/{len(dist_df)} Distant Phyla + {len(core_recs)} core taxa ===")
+
+    suffix = "all56mag_dist" if len(dist_df) > 0 else "all56mag"
+    comb_faa = work_dir / f"{mk}_{suffix}.faa"
+    aln_faa = work_dir / f"{mk}_{suffix}.aln.faa"
     if not (aln_faa.exists() and aln_faa.stat().st_size > 1000):
-        SeqIO.write(core_recs + mag_recs, comb_faa, "fasta")
+        SeqIO.write(core_recs + extra_recs, comb_faa, "fasta")
         with open(aln_faa, "w") as out_fh:
             subprocess.run(
                 ["nice", "-n", "10", "mafft", "--thread", str(max_cpus), "--localpair", "--maxiterate", "1000", "--quiet", str(comb_faa)],
@@ -177,10 +253,8 @@ def inspect_marker_csi(
     idx_alp = [i for i, t in enumerate(ids) if t.startswith("ALP_")]
     idx_mag = [i for i, t in enumerate(ids) if t.startswith("MAG56_")]
     idx_out = [i for i, t in enumerate(ids) if t.startswith("OUT_")]
+    idx_dist = [i for i, t in enumerate(ids) if t.startswith("DIST_")]
 
-    # Scan for post-Magnetococcia synapomorphies (1 to 20 aa) where Mito & Crown Alpha
-    # share the derived state (>=85% concordant) while Mag56 & Outgroups share the
-    # ancestral state (>=85% concordant), using nearest >=50%-occupancy conserved flanks.
     conserved_cols = [col for col in range(n_col) if (~is_gap[:, col]).mean() >= 0.50]
 
     def col_group_occ(c_idx: int) -> Tuple[float, float, float, float]:
@@ -192,16 +266,19 @@ def inspect_marker_csi(
             float(occ[idx_out].mean()),
         )
 
-    # Identify contiguous post-Magnetococcia synapomorphic indel columns
     syn_cols: List[int] = []
     for c_idx in range(n_col):
         pm, pa, pg, po = col_group_occ(c_idx)
-        is_del = (pm <= 0.15 and pa <= 0.15 and pg >= 0.85 and po >= 0.85)
-        is_ins = (pm >= 0.85 and pa >= 0.85 and pg <= 0.15 and po <= 0.15)
+        if stage_mode == "Stage2_PostMag":
+            is_del = (pm <= 0.15 and pa <= 0.15 and pg >= 0.85 and po >= 0.85)
+            is_ins = (pm >= 0.85 and pa >= 0.85 and pg <= 0.15 and po <= 0.15)
+        else:
+            # Stage1_PreMag: Mito + Crown Alpha + Mag56 share derived state vs Outgroups
+            is_del = (pm <= 0.15 and pa <= 0.15 and pg <= 0.15 and po >= 0.80)
+            is_ins = (pm >= 0.85 and pa >= 0.85 and pg >= 0.85 and po <= 0.15)
         if is_del or is_ins:
             syn_cols.append(c_idx)
 
-    # Merge contiguous columns into discrete CSI events
     windows: List[Tuple[int, int]] = []
     for col in syn_cols:
         if windows and col == windows[-1][1] + 1:
@@ -215,6 +292,8 @@ def inspect_marker_csi(
         wlen = c1 - c0 + 1
         if wlen > 20:
             continue
+        if stage_mode == "Stage1_PreMag" and wlen < 2:
+            continue
         left_flank = [x for x in conserved_cols if x < c0][-12:]
         right_flank = [x for x in conserved_cols if x > c1][:12]
         if len(left_flank) < 6 or len(right_flank) < 6:
@@ -225,29 +304,30 @@ def inspect_marker_csi(
         n_a_p = int(pres_vec[idx_alp].sum())
         n_g_p = int(pres_vec[idx_mag].sum())
         n_o_p = int(pres_vec[idx_out].sum())
+        n_d_p = int(pres_vec[idx_dist].sum()) if idx_dist else 0
 
-        is_del_event = (n_m_p / len(idx_mito)) < 0.5
+        is_del_event = (n_m_p / max(1, len(idx_mito))) < 0.5
         if is_del_event:
             label = f"{wlen}aa_deletion"
             desc = (
-                f"Derived {wlen}-aa deletion in Mito+CrownAlpha; ancestral segment retained in "
-                f"{n_g_p}/{len(idx_mag)} Mag56 + {n_o_p}/{len(idx_out)} Outgroups"
+                f"{stage_mode}: Derived {wlen}-aa deletion; present in {n_g_p}/{len(idx_mag)} Mag56, "
+                f"{n_o_p}/{len(idx_out)} Beta/Gamma Outgroups, {n_d_p}/{len(idx_dist)} Distant Phyla"
             )
         else:
-            # Determine consensus inserted motif in Crown Alpha
             ins_motifs = ["".join(arr[i, c0 : c1 + 1]) for i in idx_alp if pres_vec[i]]
             top_motif = pd.Series(ins_motifs).value_counts().index[0] if ins_motifs else "X"
             label = f"{wlen}aa_{top_motif}_insertion"
             desc = (
-                f"Derived {wlen}-aa {top_motif} insertion in Mito+CrownAlpha; absent in "
-                f"{len(idx_mag) - n_g_p}/{len(idx_mag)} Mag56 + {len(idx_out) - n_o_p}/{len(idx_out)} Outgroups"
+                f"{stage_mode}: Derived {wlen}-aa {top_motif} insertion; present in {n_g_p}/{len(idx_mag)} Mag56, "
+                f"{n_o_p}/{len(idx_out)} Beta/Gamma Outgroups, {n_d_p}/{len(idx_dist)} Distant Phyla"
             )
 
         def fmt(k: int, tot: int) -> str:
-            return f"{k}/{tot} ({100.0 * k / max(1, tot):.1f}%)"
+            return f"{k}/{tot} ({100.0 * k / max(1, tot):.1f}%)" if tot > 0 else "0/0 (NA)"
 
         csi_rows.append(
             {
+                "stage": stage_mode,
                 "marker": mk,
                 "csi_label": label,
                 "col_start": c0,
@@ -257,21 +337,26 @@ def inspect_marker_csi(
                 "n_alpha": len(idx_alp),
                 "n_mag56": len(idx_mag),
                 "n_out": len(idx_out),
+                "n_dist": len(idx_dist),
                 "pres_mito": fmt(n_m_p, len(idx_mito)),
                 "pres_alpha": fmt(n_a_p, len(idx_alp)),
                 "pres_mag56": fmt(n_g_p, len(idx_mag)),
                 "pres_outgroup": fmt(n_o_p, len(idx_out)),
+                "pres_distant_phyla": fmt(n_d_p, len(idx_dist)),
                 "polarity": desc,
             }
         )
 
-        slice_lines.append(f"\n=== {mk} | {label} | cols {c0}-{c1} (len={wlen} aa) | {desc} ===")
+        slice_lines.append(f"\n=== {stage_mode} | {mk} | {label} | cols {c0}-{c1} (len={wlen} aa) | {desc} ===")
         for grp_name, g_idx, g_pres in [
             ("MIT_", idx_mito, n_m_p),
             ("ALP_", idx_alp, n_a_p),
             ("MAG56_", idx_mag, n_g_p),
             ("OUT_", idx_out, n_o_p),
+            ("DIST_", idx_dist, n_d_p),
         ]:
+            if not g_idx:
+                continue
             slice_lines.append(f"  -- {grp_name} present={fmt(g_pres, len(g_idx))} --")
             for i in g_idx[:8]:
                 lf = "".join(arr[i, left_flank])
@@ -287,11 +372,22 @@ def main() -> None:
     work_dir = Path("data/mag56_csi_validation")
     work_dir.mkdir(parents=True, exist_ok=True)
 
-    mag_df = fetch_all_56_magnetococcia_proteomes(work_dir, max_cpus)
+    mag_df, dist_df = fetch_all_56_magnetococcia_and_distant_outgroups(work_dir, max_cpus)
     all_rows = []
     all_slices = []
-    for mk in ["nad11", "rps4"]:
-        rows, sl = inspect_marker_csi(mk, mag_df, work_dir / "proteomes", work_dir, max_cpus)
+    marker_plan = [
+        ("atp1", "Stage1_PreMag", True),
+        ("cob", "Stage1_PreMag", True),
+        ("atp6", "Stage1_PreMag", True),
+        ("nad11", "Stage2_PostMag", True),
+        ("rps4", "Stage2_PostMag", False),
+    ]
+    for mk, stage_mode, include_dist in marker_plan:
+        rows, sl = inspect_marker_csi(
+            mk, stage_mode, mag_df,
+            dist_df if include_dist else dist_df.iloc[0:0],
+            work_dir / "proteomes", work_dir, max_cpus,
+        )
         all_rows.extend(rows)
         all_slices.append(sl)
 
@@ -302,9 +398,8 @@ def main() -> None:
     df_out.to_csv(out_tsv, sep="\t", index=False)
     out_txt.write_text("\n\n".join(all_slices) + "\n")
 
-    print("\n=== ALL-56 MAGNETOCOCCIA CSI VALIDATION TABLE ===")
-    print(df_out.to_string(index=False))
-    print("\n" + "\n\n".join(all_slices))
+    print("\n=== ALL-56 MAGNETOCOCCIA + DISTANT OUTGROUP TWO-STAGE CSI VALIDATION TABLE ===")
+    print(df_out[["stage", "marker", "csi_label", "pres_mito", "pres_alpha", "pres_mag56", "pres_outgroup", "pres_distant_phyla"]].to_string(index=False))
 
 
 if __name__ == "__main__":

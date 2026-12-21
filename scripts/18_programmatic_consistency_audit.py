@@ -33,7 +33,7 @@ def check(name: str, cond: bool, detail: str = "") -> None:
 
 
 def main() -> None:
-    root = Path("/workspace")
+    root = Path(__file__).resolve().parent.parent
 
     # ------------------------------------------------------------------
     # 1. Verify raw matrix dimensions & biophysical gene counts directly
@@ -83,7 +83,7 @@ def main() -> None:
           f"CI={potts.loc['Complex_I_NADH','z_score']}, CII-V={potts.loc['OXPHOS_CII_CIII_CIV_CV','z_score']}, Ribo={potts.loc['Ribosome_SSU_LSU','z_score']}")
 
     csi56 = pd.read_csv(root / "results/qc/magnetococcia_56_csi_validation.tsv", sep="\t")
-    check("All-56 Magnetococcia CSI table rows", len(csi56) == 5, f"{len(csi56)} validated post-Magnetococcia indels")
+    check("All-56 Magnetococcia CSI table rows (>=5)", len(csi56) >= 5, f"{len(csi56)} validated Stage-1 & Stage-2 indels")
 
     # ------------------------------------------------------------------
     # 3. Scan ALL public Markdown & HTML documents for banned/stale text

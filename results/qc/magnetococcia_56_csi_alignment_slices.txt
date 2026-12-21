@@ -1,21 +1,514 @@
 
-=== nad11 | 1aa_deletion | cols 1093-1093 (len=1 aa) | Derived 1-aa deletion in Mito+CrownAlpha; ancestral segment retained in 52/55 Mag56 + 13/13 Outgroups ===
+=== Stage1_PreMag | atp1 | 2aa_IN_insertion | cols 326-327 (len=2 aa) | Stage1_PreMag: Derived 2-aa IN insertion; present in 47/53 Mag56, 0/15 Beta/Gamma Outgroups, 3/6 Distant Phyla ===
+  -- MIT_ present=12/12 (100.0%) --
+    MIT_Andalucia_godoyi_NC_021124_1           AVAIDAMINQKS | VN | AGSDDKKKLFCI
+    MIT_Cafeteria_roenberg_NC_000946_1         AVAIDMILNQAF | LN | ETLRNSKPCYCI
+    MIT_Hemiselmis_anderse_NC_010637_1         AVAIDTIINQQS | IH | ARKDQAKPLYCI
+    MIT_Histiona_aroides_NC_021125_1           AIALDTMLNQRL | IN | STDKESERLYTV
+    MIT_Jakoba_bahamiensis_NC_021126_1         AIAIDAMINQKG | IN | KASNNKEKLYSI
+    MIT_Jakoba_libera_NC_021127_1              AIALDTMLNQKN | IN | TASTEAEKLYTV
+    MIT_Marchantia_polymor_NC_037508_1         AIAIDTILNQKQ | IN | QGTSDSEKLYCV
+    MIT_Ophirina_amphinema_LC369600_1          AIAIDTFINQKS | VN | SSGDESKKLYCM
+  -- ALP_ present=85/85 (100.0%) --
+    ALP_ATCC43930_GCA_006738865_1              AVIIDTILNQKK | IN | AATDDSQKLFCI
+    ALP_Acetobacterales_GCF_009734185_1        TILVDTMIAQKT | MN | ALKDPKQTLYCV
+    ALP_Acetobacterales_GCF_025736875_1        AILVDTIVAQKP | VN | AAGDEKAKLYCI
+    ALP_Azospirillales_GCF_000016185_1         AVAIDTFINQKT | IN | AGDDESKKLYCI
+    ALP_Azospirillales_GCF_008843145_1         AVAIDAFLNQKG | IN | QGGDESKKLYCI
+    ALP_Bin95_GCA_965222315_1                  AVAIDTIINQKG | IN | AGDDESKKLYCI
+    ALP_CAAHEQ01_GCA_934234055_1               TLIIDSILSQKA | AN | RAKSEEDKLFCI
+    ALP_Caedimonadales_GCA_013911655_1         TIALDTILNQKK | IN | AGNDESKKLYCI
+  -- MAG56_ present=47/53 (88.7%) --
+    MAG56_JADFXB01_GCA_015233935_1             AVAIDAIINQKR | TH | ---ETDKPVYCI
+    MAG56_Magnetaquico_GCA_002753505_1         AVAVDTIINQKR | TH | ---ETDKPVYCV
+    MAG56_Magnetococca_GCF_036689865_1         AVAIDTIINQKR | TH | ---ETDAPVYCI
+    MAG56_JADFYX01_GCA_015232795_1             AVAIDAILNQKG | TF | ---KTDKPVYCV
+    MAG56_JADGCH01_GCA_015228995_1             TLL--GMMARYT | -- | ------EADINV
+    MAG56_Magnetaquico_GCA_002753185_1         AVAVDAIINQRR | TH | ---ETEKPVFCV
+    MAG56_JADFWT01_GCA_015233785_1             AIAVDTIINQKR | TH | ---DTDKPVYCV
+    MAG56_DC0425bin3_GCA_015231175_1           AVAVDTIINQKR | TH | ---QTSKPVYCI
+  -- OUT_ present=0/15 (0.0%) --
+    OUT_Acidiferrobacteral_GCF_002355735_1     ALAIDTIINQKG | -- | ------TGIICI
+    OUT_Burkholderiales_GCF_000743945_1        AVAVDAIINQKG | -- | ------KGVKCI
+    OUT_Burkholderiales_GCF_049532965_1        AVAIDAIINQKG | -- | ------QNMTCV
+    OUT_Burkholderiales_GCF_965184065_1        AVATDAIINQKG | -- | ------QNMTCI
+    OUT_Chromatiales_GCF_964212655_1           AVAIDTIINQKG | -- | ------TGIKCI
+    OUT_Enterobacterales_GCF_005222225_1       AMAIDAIINQKG | -- | ------TGIKCV
+    OUT_Legionellales_GCF_037013735_1          TIAMDIIINQKN | -- | ------TGIKCI
+    OUT_MNWR01_GCA_001872725_1                 TVAIDAIINQKG | -- | ------SGVVCV
+  -- DIST_ present=3/6 (50.0%) --
+    DIST_Cyanobacteri_GCF_000010625_1          AIAIDTIINQKS | -- | ------EDVICV
+    DIST_Bacillota_GCF_000009045_1             SVAIDAILNQKD | -- | ------QDMICV
+    DIST_Actinomyceto_GCF_000011325_1          AVCVDTILNQKA | NW | ETGDKTKQVRCI
+    DIST_Bacteroidota_GCF_000014145_1          TVALDAIINQKE | FY | ---DRGEPVFCI
+    DIST_Planctomycet_GCF_000165715_2          AIAIDAILNQKG | -- | ------KDVICI
+    DIST_Verrucomicro_GCF_000019965_1          TIAIDTIINQAK | IN | SGDSKFRPMYSI
+
+=== Stage1_PreMag | atp1 | 3aa_DES_insertion | cols 336-338 (len=3 aa) | Stage1_PreMag: Derived 3-aa DES insertion; present in 47/53 Mag56, 0/15 Beta/Gamma Outgroups, 3/6 Distant Phyla ===
+  -- MIT_ present=12/12 (100.0%) --
+    MIT_Andalucia_godoyi_NC_021124_1           AMINQKSVNAGS | DDK | KKLFCIYVAIGQ
+    MIT_Cafeteria_roenberg_NC_000946_1         MILNQAFLNETL | RNS | KPCYCIYVGIGQ
+    MIT_Hemiselmis_anderse_NC_010637_1         TIINQQSIHARK | DQA | KPLYCIYVAIGQ
+    MIT_Histiona_aroides_NC_021125_1           TMLNQRLINSTD | KES | ERLYTVYVGIGQ
+    MIT_Jakoba_bahamiensis_NC_021126_1         AMINQKGINKAS | NNK | EKLYSIYVAVGQ
+    MIT_Jakoba_libera_NC_021127_1              TMLNQKNINTAS | TEA | EKLYTVYVAVGQ
+    MIT_Marchantia_polymor_NC_037508_1         TILNQKQINQGT | SDS | EKLYCVYVAIGQ
+    MIT_Ophirina_amphinema_LC369600_1          TFINQKSVNSSG | DES | KKLYCMYVAVGQ
+  -- ALP_ present=85/85 (100.0%) --
+    ALP_ATCC43930_GCA_006738865_1              TILNQKKINAAT | DDS | QKLFCIYVAIGQ
+    ALP_Acetobacterales_GCF_009734185_1        TMIAQKTMNALK | DPK | QTLYCVYVAIGQ
+    ALP_Acetobacterales_GCF_025736875_1        TIVAQKPVNAAG | DEK | AKLYCIYVAIGQ
+    ALP_Azospirillales_GCF_000016185_1         TFINQKTINAGD | DES | KKLYCIYVAVGQ
+    ALP_Azospirillales_GCF_008843145_1         AFLNQKGINQGG | DES | KKLYCIYVAVGQ
+    ALP_Bin95_GCA_965222315_1                  TIINQKGINAGD | DES | KKLYCIYVAVGQ
+    ALP_CAAHEQ01_GCA_934234055_1               SILSQKAANRAK | SEE | DKLFCIYVAIGQ
+    ALP_Caedimonadales_GCA_013911655_1         TILNQKKINAGN | DES | KKLYCIYVAIGQ
+  -- MAG56_ present=47/53 (88.7%) --
+    MAG56_JADFXB01_GCA_015233935_1             AIINQKRTH--- | ETD | KPVYCIYVAIGQ
+    MAG56_Magnetaquico_GCA_002753505_1         TIINQKRTH--- | ETD | KPVYCVYVAIGQ
+    MAG56_Magnetococca_GCF_036689865_1         TIINQKRTH--- | ETD | APVYCIYVAIGQ
+    MAG56_JADFYX01_GCA_015232795_1             AILNQKGTF--- | KTD | KPVYCVYVAIGQ
+    MAG56_JADGCH01_GCA_015228995_1             GMMARYT----- | --- | EADINVIGLVGE
+    MAG56_Magnetaquico_GCA_002753185_1         AIINQRRTH--- | ETE | KPVFCVYVAIGQ
+    MAG56_JADFWT01_GCA_015233785_1             TIINQKRTH--- | DTD | KPVYCVYVATGQ
+    MAG56_DC0425bin3_GCA_015231175_1           TIINQKRTH--- | QTS | KPVYCIYVAIGQ
+  -- OUT_ present=0/15 (0.0%) --
+    OUT_Acidiferrobacteral_GCF_002355735_1     TIINQKG----- | --- | TGIICIYVAIGQ
+    OUT_Burkholderiales_GCF_000743945_1        AIINQKG----- | --- | KGVKCIYVAIGQ
+    OUT_Burkholderiales_GCF_049532965_1        AIINQKG----- | --- | QNMTCVYVAIGQ
+    OUT_Burkholderiales_GCF_965184065_1        AIINQKG----- | --- | QNMTCIYVAIGQ
+    OUT_Chromatiales_GCF_964212655_1           TIINQKG----- | --- | TGIKCIYVAVGQ
+    OUT_Enterobacterales_GCF_005222225_1       AIINQKG----- | --- | TGIKCVYVAVGQ
+    OUT_Legionellales_GCF_037013735_1          IIINQKN----- | --- | TGIKCIYVAIGQ
+    OUT_MNWR01_GCA_001872725_1                 AIINQKG----- | --- | SGVVCVYVAVGQ
+  -- DIST_ present=3/6 (50.0%) --
+    DIST_Cyanobacteri_GCF_000010625_1          TIINQKS----- | --- | EDVICVYVAIGQ
+    DIST_Bacillota_GCF_000009045_1             AILNQKD----- | --- | QDMICVYVAIGQ
+    DIST_Actinomyceto_GCF_000011325_1          TILNQKANWETG | DKT | KQVRCIYVAIGQ
+    DIST_Bacteroidota_GCF_000014145_1          AIINQKEFY--- | DRG | EPVFCIYVACGQ
+    DIST_Planctomycet_GCF_000165715_2          AILNQKG----- | --- | KDVICIYVGCGQ
+    DIST_Verrucomicro_GCF_000019965_1          TIINQAKINSGD | SKF | RPMYSIYVAVGQ
+
+=== Stage1_PreMag | atp1 | 10aa_deletion | cols 499-508 (len=10 aa) | Stage1_PreMag: Derived 10-aa deletion; present in 0/53 Mag56, 14/15 Beta/Gamma Outgroups, 1/6 Distant Phyla ===
+  -- MIT_ present=0/12 (0.0%) --
+    MIT_Andalucia_godoyi_NC_021124_1           LLERAAKMSDAE | ---------- | GAGSLTALPVIE
+    MIT_Cafeteria_roenberg_NC_000946_1         LLERAAQMSDAV | ---------- | GGGSLTALPIIE
+    MIT_Hemiselmis_anderse_NC_010637_1         LLERAAKMGEKA | ---------- | GLGSLTALPVIE
+    MIT_Histiona_aroides_NC_021125_1           LLERAAKMADKQ | ---------- | GAGSLTALPVIE
+    MIT_Jakoba_bahamiensis_NC_021126_1         LLERAAKMSDAT | ---------- | GAGSLTALPIIE
+    MIT_Jakoba_libera_NC_021127_1              LLERAAKMSDDL | ---------- | GGGSLTALPIIE
+    MIT_Marchantia_polymor_NC_037508_1         LLERAAKMSDQT | ---------- | GAGSLTALPVIE
+    MIT_Ophirina_amphinema_LC369600_1          LLERAAKMSDEE | ---------- | GAGSLTALPVIE
+  -- ALP_ present=0/85 (0.0%) --
+    ALP_ATCC43930_GCA_006738865_1              LLERAAKMSDEM | ---------- | GKGSLTALPVIE
+    ALP_Acetobacterales_GCF_009734185_1        LLERSAKMSDER | ---------- | GAGSLTALPVIE
+    ALP_Acetobacterales_GCF_025736875_1        LLERAAKMSDAC | ---------- | GGGSLTALPVIE
+    ALP_Azospirillales_GCF_000016185_1         LLERAAKMNDDK | ---------- | GAGSLTALPVIE
+    ALP_Azospirillales_GCF_008843145_1         LLERAAKMNDSK | ---------- | GAGSLTALPIIE
+    ALP_Bin95_GCA_965222315_1                  LLERAAKMNDEL | ---------- | GAGSLTALPIIE
+    ALP_CAAHEQ01_GCA_934234055_1               LLERAAQMNAKN | ---------- | GGGSLTAIPVIE
+    ALP_Caedimonadales_GCA_013911655_1         LLERAAKMADSH | ---------- | GGGSLTALPIVE
+  -- MAG56_ present=0/53 (0.0%) --
+    MAG56_JADFXB01_GCA_015233935_1             LLERAAKMNDEM | ---------- | GGGSLTALPVIE
+    MAG56_Magnetaquico_GCA_002753505_1         LLERAAKLNESQ | ---------- | GGGSLTALPIIE
+    MAG56_Magnetococca_GCF_036689865_1         LLERAAKLNAEN | ---------- | GGGSLTALPIIE
+    MAG56_JADFYX01_GCA_015232795_1             LLERAAKLNQEN | ---------- | GGGSLTALPIVE
+    MAG56_JADGCH01_GCA_015228995_1             LLERAGRGQ--- | ---------- | GEGSITGLYTVL
+    MAG56_Magnetaquico_GCA_002753185_1         LLERACKFNEAN | ---------- | GGGSLTALPIIE
+    MAG56_JADFWT01_GCA_015233785_1             LLERAAKLNDDN | ---------- | GGGSLTALPIIE
+    MAG56_DC0425bin3_GCA_015231175_1           LLERAAKLNDAN | ---------- | GGGSLTALPVIE
+  -- OUT_ present=14/15 (93.3%) --
+    OUT_Acidiferrobacteral_GCF_002355735_1     LLERAARVNADH | AKITNGKVTG | KTGSLTALPIIE
+    OUT_Burkholderiales_GCF_000743945_1        LLERAARVNADY | EKFTKGEVKG | QTGSLTALPIIE
+    OUT_Burkholderiales_GCF_049532965_1        LLERAARVNAEY | EAFTKGEVKG | KTGSLTALPIIE
+    OUT_Burkholderiales_GCF_965184065_1        LLERAARVNEDY | EKFTKGKVKG | KTGSLTALPIIE
+    OUT_Chromatiales_GCF_964212655_1           LLERAARVNADY | EKMTEGKVKG | QTGSLTALPIIE
+    OUT_Enterobacterales_GCF_005222225_1       LLERAARVNEHY | ERVTNGEVKG | KTGSLTALPIIE
+    OUT_Legionellales_GCF_037013735_1          LLERSARIREEE | EKLTKGKIKG | KTGSLTAFPIIE
+    OUT_MNWR01_GCA_001872725_1                 LLERACRLNKNF | ---------- | GGGSLTALPIIE
+  -- DIST_ present=1/6 (16.7%) --
+    DIST_Cyanobacteri_GCF_000010625_1          LLERAAKLSDAL | ---------- | GGGSMTALPIIE
+    DIST_Bacillota_GCF_000009045_1             LLERAAKLSDAK | ---------- | GAGSITALPFVE
+    DIST_Actinomyceto_GCF_000011325_1          LLERAAKLSDEL | ---------- | GAGSITALPIIE
+    DIST_Bacteroidota_GCF_000014145_1          LLERAAKINKSD | PESLKGIVK- | GGGSLTALPIIE
+    DIST_Planctomycet_GCF_000165715_2          LLERAAKLSAEH | ---------- | GGGSMTALPVIE
+    DIST_Verrucomicro_GCF_000019965_1          LLERSARLQ--- | ---------- | GKGSLTGLPIIE
+
+
+=== Stage1_PreMag | cob | 3aa_deletion | cols 325-327 (len=3 aa) | Stage1_PreMag: Derived 3-aa deletion; present in 0/54 Mag56, 11/13 Beta/Gamma Outgroups, 1/4 Distant Phyla ===
+  -- MIT_ present=0/17 (0.0%) --
+    MIT_Andalucia_godoyi_NC_021124_1           GSNNPLGVD-K- | --- | -VDKIPFYPYFY
+    MIT_Cafeteria_roenberg_NC_000946_1         GSNNPLGINEN- | --- | -IKKIPFLTYYG
+    MIT_Chondrus_crispus_NC_001677_2           GSGNPLGIDSN- | --- | -VDKVSMFPYFI
+    MIT_Cyanophora_paradox_NC_017836_1         GSNNPLGIMIG- | --- | -IDKISFYPYFY
+    MIT_Diphylleia_rotans_NC_029886_1          GSNNPLGINST- | --- | -IDKISFYPYFH
+    MIT_Hemiselmis_anderse_NC_010637_1         GSNNPLGISGG- | --- | -VDKISFYPYFI
+    MIT_Histiona_aroides_NC_021125_1           GSNNPLGISSK- | --- | -MDKVPFYPYYY
+    MIT_Jakoba_bahamiensis_NC_021126_1         GSNNPLGINSK- | --- | -VDKIAFYPYYY
+  -- ALP_ present=3/73 (4.1%) --
+    ALP_ATCC43930_GCA_006738865_1              GSNNPLGIDQKG | --- | PQDSIPFHPYYT
+    ALP_Azospirillales_GCF_000016185_1         GSNNPLGIEPKG | --- | PQDTLPFHPYYT
+    ALP_Azospirillales_GCF_008843145_1         GSNNPVGIDIKG | --- | PQDSLPFHPYFT
+    ALP_Bin95_GCA_965222315_1                  GSNNPLGIDTKG | --- | KQDTIPFAPYYT
+    ALP_Caedimonadales_GCA_013911655_1         GSNNPSGVEKKN | --- | PKDTIPFHPYYT
+    ALP_Caedimonadales_GCF_002117145_1         GSNNPLGIDKKT | --- | PKDSIPFHPYYT
+    ALP_Caulobacterales_GCF_045287255_1        GNNNPTGVEVKD | --V | EKDTVPFHPYYT
+    ALP_Caulobacterales_GCF_965217055_1        GNNNPTGVEVKG | --- | KGDTLPFHPYYT
+  -- MAG56_ present=0/54 (0.0%) --
+    MAG56_JADFXB01_GCA_015233935_1             HSNNPDGIDV-D | --- | HKDTIPFHPYYT
+    MAG56_Magnetaquico_GCA_002753505_1         HSNNPVGIDLHD | --- | EKDSIPFHPYYT
+    MAG56_Magnetococca_GCF_036689865_1         HSNNPDGIDL-E | --- | EKDSIPFHPYFT
+    MAG56_JADFYX01_GCA_015232795_1             HSNNPDGIDIDE | --- | EKDTLPFHPYFT
+    MAG56_JADGCH01_GCA_015228995_1             HSNNPEGIDL-E | --- | HKDTIPFHPYYT
+    MAG56_Magnetaquico_GCA_002753185_1         HSNNPDGIDPDF | --- | KKDGIPFHPYYV
+    MAG56_JADFWT01_GCA_015233785_1             HSNNPVGIDV-P | --- | HKDTIPFHPYYT
+    MAG56_DC0425bin3_GCA_015231175_1           HSNNPDGIDL-D | --- | HKDTIPFHPYFT
+  -- OUT_ present=11/13 (84.6%) --
+    OUT_Acidiferrobacteral_GCF_002355735_1     GSNNPDGVEIKK | DGI | PLDGIPFHPYYT
+    OUT_Burkholderiales_GCF_000743945_1        GSNNPDGVEIKE | EGI | PLDGIPFHPYYT
+    OUT_Burkholderiales_GCF_049532965_1        GSNNPDGVEIKA | QGR | PLDGIPFHPYYT
+    OUT_Burkholderiales_GCF_965184065_1        GSNNPDGVDIKK | TSI | PLDGIPFHPYYT
+    OUT_Chromatiales_GCF_964212655_1           GSNNPDGIEIKK | DSA | PADGIPFHPYYS
+    OUT_Enterobacterales_GCF_005222225_1       GSNNPDGVAIKH | YDI | ADDVVPFFPHIV
+    OUT_MNWR01_GCA_001872725_1                 HSNNPDGVEFKE | LEK | TGRTVPLHPYYT
+    OUT_Methylococcales_GCF_047777895_1        GSNNPDGLEIKQ | WGH | PVDGIPFHPYYT
+  -- DIST_ present=1/4 (25.0%) --
+    DIST_Cyanobacteri_GCF_000010625_1          GISGPL------ | --- | ------------
+    DIST_Bacillota_GCF_000009045_1             GISGPL------ | --- | ------------
+    DIST_Actinomyceto_GCF_000011325_1          HTQFPGAGRTEN | --- | NVIGIRIMPLFA
+    DIST_Verrucomicro_GCF_000019965_1          GISEPPKPPVNA | AEL | ERTGVPFWPDGA
+
+=== Stage1_PreMag | cob | 3aa_deletion | cols 368-370 (len=3 aa) | Stage1_PreMag: Derived 3-aa deletion; present in 0/54 Mag56, 13/13 Beta/Gamma Outgroups, 0/4 Distant Phyla ===
+  -- MIT_ present=0/17 (0.0%) --
+    MIT_Andalucia_godoyi_NC_021124_1           GFFVYFYPNTLG | --- | HPDNYLEANPLV
+    MIT_Cafeteria_roenberg_NC_000946_1         VYFLVNCPNLLG | --- | HADNYIEALPLV
+    MIT_Chondrus_crispus_NC_001677_2           SIFVYFSPNVLG | --- | HPDNYIEANPMV
+    MIT_Cyanophora_paradox_NC_017836_1         SGFVYYAPNLLG | --- | HPDNYIEANPMV
+    MIT_Diphylleia_rotans_NC_029886_1          AYFVYYDPNVLG | --- | HPDNYIPANPMV
+    MIT_Hemiselmis_anderse_NC_010637_1         AMFVYFAPNYLG | --- | HTDNYIEANPMV
+    MIT_Histiona_aroides_NC_021125_1           AVIVFFYPNLLG | --- | HPDNYIEANPLV
+    MIT_Jakoba_bahamiensis_NC_021126_1         SVFVMYYPNMLG | --- | HPDNYIEANPLV
+  -- ALP_ present=0/73 (0.0%) --
+    ALP_ATCC43930_GCA_006738865_1              SAFVFFAPNFLG | --- | HPDNYIPANPMV
+    ALP_Azospirillales_GCF_000016185_1         AAFVFFLPNYLG | --- | HPDNYIPADPLV
+    ALP_Azospirillales_GCF_008843145_1         AGFVFFAPNFMG | --- | HPDNYIPANPLV
+    ALP_Bin95_GCA_965222315_1                  AAVVFFAPDYLG | --- | HPDNYIEANPLL
+    ALP_Caedimonadales_GCA_013911655_1         AGFVFFAPNFFG | --- | EPDNYIPANPLL
+    ALP_Caedimonadales_GCF_002117145_1         AGFVFFAPNFFG | --- | EPDNYIPADPLV
+    ALP_Caulobacterales_GCF_045287255_1        AAFVFYFPNVLG | --- | HADNYIEANPLV
+    ALP_Caulobacterales_GCF_965217055_1        MGFVFYAPNVLG | --- | HADNYIEANPLS
+  -- MAG56_ present=0/54 (0.0%) --
+    MAG56_JADFXB01_GCA_015233935_1             CAFVFFAPNFFA | --- | EPDNYIEANPMQ
+    MAG56_Magnetaquico_GCA_002753505_1         CAFVFYAPNFFL | --- | EPDNYIPANPMQ
+    MAG56_Magnetococca_GCF_036689865_1         SYFVFFAPNAFL | --- | EADNYIPADPLK
+    MAG56_JADFYX01_GCA_015232795_1             CWFVFFAPNAFL | --- | EPDNYIPANPMQ
+    MAG56_JADGCH01_GCA_015228995_1             CVFVFFAPNFFL | --- | EPDNYIQADPMK
+    MAG56_Magnetaquico_GCA_002753185_1         CAFVFFQPNFFL | --- | EPDNYIPANPMQ
+    MAG56_JADFWT01_GCA_015233785_1             LSFVFYAPNFFL | --- | EPDNYIPANPMQ
+    MAG56_DC0425bin3_GCA_015231175_1           CAFVFFAPNFFG | --- | EPDNYIEANPMQ
+  -- OUT_ present=13/13 (100.0%) --
+    OUT_Acidiferrobacteral_GCF_002355735_1     AAVIFFAPELGG | WFL | EPDNFTPANILQ
+    OUT_Burkholderiales_GCF_000743945_1        FAIVFFYPTMGG | YFL | EANNFLPANPLS
+    OUT_Burkholderiales_GCF_049532965_1        TAVIFFAPELGG | YFL | EYNNFIPADPLK
+    OUT_Burkholderiales_GCF_965184065_1        ALIVFYLPEMGG | YFL | EANNFIPADPLK
+    OUT_Chromatiales_GCF_964212655_1           SVVVFFAPEMGG | YFI | EHPNFEPANPLK
+    OUT_Enterobacterales_GCF_005222225_1       CYIMFFAPEMGG | KFL | EHPNFEIANQLK
+    OUT_MNWR01_GCA_001872725_1                 CYFIFYNPTGWG | YFM | EVDNFVPANPMQ
+    OUT_Methylococcales_GCF_047777895_1        ATVIFYMPELGG | YFL | EHANFIPADPLK
+  -- DIST_ present=0/4 (0.0%) --
+    DIST_Cyanobacteri_GCF_000010625_1          ------------ | --- | ------------
+    DIST_Bacillota_GCF_000009045_1             ------------ | --- | ------------
+    DIST_Actinomyceto_GCF_000011325_1          LLAGVTTINAIW | --- | ---NLGPYNPSQ
+    DIST_Verrucomicro_GCF_000019965_1          VLAIVFGP---- | --- | -PPIENPPDPSI
+
+
+=== Stage1_PreMag | atp6 | 5aa_deletion | cols 267-271 (len=5 aa) | Stage1_PreMag: Derived 5-aa deletion; present in 0/54 Mag56, 12/15 Beta/Gamma Outgroups, 1/6 Distant Phyla ===
+  -- MIT_ present=0/18 (0.0%) --
+    MIT_Andalucia_godoyi_NC_021124_1           ILVSNLLGMIPY | ----- | SFTVTSHIIVTF
+    MIT_Chondrus_crispus_NC_001677_2           LLYCNLIGMIPY | ----- | SFTVTSHIVFTF
+    MIT_Cyanophora_paradox_NC_017836_1         IALGNLIGMVPF | ----- | SFTFTSHIIITL
+    MIT_Dictyostelium_disc_NC_000895_1         VLTLNVMGLIPL | ----- | SFTVTGQLLVTF
+    MIT_Diphylleia_rotans_NC_029886_1          ILFTNLLGMIPY | ----- | SFTVTSHIIVTF
+    MIT_Hemiselmis_anderse_NC_010637_1         VFACNLLGMVPF | ----- | TFTVTSHIIFTF
+    MIT_Histiona_aroides_NC_021125_1           ILACNMLGMVPY | ----- | TFTVTSHLIVTL
+    MIT_Jakoba_bahamiensis_NC_021126_1         ILSCNLLGMVPY | ----- | SFTVTSHIIITL
+  -- ALP_ present=1/84 (1.2%) --
+    ALP_ATCC43930_GCA_006738865_1              VLFGNLLGMIPY | ----- | SFTFTSHIIVTF
+    ALP_Acetobacterales_GCF_009734185_1        ILTGNYLGLLPF | ----- | SFAFTSHIVVTV
+    ALP_Acetobacterales_GCF_025736875_1        ILAGNYLGLLPY | ----- | SFTFTSHIVITV
+    ALP_Azospirillales_GCF_000016185_1         ILFGNLLGMIPG | ----- | AFTFTSHIAVTF
+    ALP_Bin95_GCA_965222315_1                  VLFGNVLGMIPG | ----- | SFTFTSHLIVTF
+    ALP_CAAHEQ01_GCA_934234055_1               IFMGNLLGLFPY | ----- | GFTFTSQLAPVG
+    ALP_Caedimonadales_GCA_013911655_1         VLFGNLLGMLPY | ----- | SFTFTSHIVVTF
+    ALP_Caedimonadales_GCF_002117145_1         VLLGNMMGMVPY | ----- | SFTFTSHIIVTF
+  -- MAG56_ present=0/54 (0.0%) --
+    MAG56_JADFXB01_GCA_015233935_1             VLFCNWLGLIPF | ----- | SFTPTSQIIVTG
+    MAG56_Magnetaquico_GCA_002753505_1         VLFCNWTGLIPG | ----- | SFTATSQLIVTA
+    MAG56_Magnetococca_GCF_036689865_1         VLFCNLLGLIPG | ----- | SFTPTSQLIVTA
+    MAG56_JADGCH01_GCA_015228995_1             ILFCNLTGLIPG | ----- | SFTATSQIIVTG
+    MAG56_Magnetaquico_GCA_002753185_1         VLFCNWLGLLPG | ----- | SFTVTSQLIVTG
+    MAG56_JADFWT01_GCA_015233785_1             VLFNNLLGLIPG | ----- | SFTATSQLIVTG
+    MAG56_DC0425bin3_GCA_015231175_1           ILFCNVTGLIPG | ----- | SFTPTSQLIVTG
+    MAG56_Magnetaquico_GCA_011089965_1         VLFCNWTGLIPG | ----- | SFTVTSQLIVTG
+  -- OUT_ present=12/15 (80.0%) --
+    OUT_Acidiferrobacteral_GCF_002355735_1     VFLWNLMDLVPV | DVLPE | RVVPSTDLNATF
+    OUT_Burkholderiales_GCF_000743945_1        VIFMNTMDLLPV | DLPGQ | RILPTADLNIPL
+    OUT_Burkholderiales_GCF_049532965_1        IFFMNAMDMLPV | DWLPS | RVVPTADLSTTL
+    OUT_Burkholderiales_GCF_965184065_1        VLVMNSMDFLPI | DVMAH | RSVPTSDINTTF
+    OUT_Chromatiales_GCF_964212655_1           IFLQNLMDLVPV | DVIPE | KVVPSTDPNATF
+    OUT_Enterobacterales_GCF_005222225_1       VLLMNLMDLVPV | DFLPW | KVVPTTDVNMTF
+    OUT_Legionellales_GCF_037013735_1          ILLMNLMDVVPL | DFFSF | KIVPTNDLNMTF
+    OUT_MNWR01_GCA_001872725_1                 VLLCNTIDILPV | ----- | --TPTADINLPV
+  -- DIST_ present=1/6 (16.7%) --
+    DIST_Cyanobacteri_GCF_000010625_1          IFVSNWLGAIPW | KLIEL | LAAPTNDINTTV
+    DIST_Bacillota_GCF_000009045_1             IFVSNMLGL-PF | ----- | SITITADPAITL
+    DIST_Actinomyceto_GCF_000011325_1          ALLMNLATIIPG | L---- | NISSNSRIAFPI
+    DIST_Bacteroidota_GCF_000014145_1          IWFNNLLGLMPG | ----- | GANLTGNITVTL
+    DIST_Planctomycet_GCF_000165715_2          ILACNLLGMIPG | ----- | IGTVTSSIEVTA
+    DIST_Verrucomicro_GCF_000019965_1          ILFHNWMGLLPG | ----- | VGTMNADFNGTI
+
+=== Stage1_PreMag | atp6 | 8aa_deletion | cols 273-280 (len=8 aa) | Stage1_PreMag: Derived 8-aa deletion; present in 0/54 Mag56, 13/15 Beta/Gamma Outgroups, 0/6 Distant Phyla ===
+  -- MIT_ present=0/18 (0.0%) --
+    MIT_Andalucia_godoyi_NC_021124_1           ILVSNLLGMIPY | -------- | SFTVTSHIIVTF
+    MIT_Chondrus_crispus_NC_001677_2           LLYCNLIGMIPY | -------- | SFTVTSHIVFTF
+    MIT_Cyanophora_paradox_NC_017836_1         IALGNLIGMVPF | -------- | SFTFTSHIIITL
+    MIT_Dictyostelium_disc_NC_000895_1         VLTLNVMGLIPL | -------- | SFTVTGQLLVTF
+    MIT_Diphylleia_rotans_NC_029886_1          ILFTNLLGMIPY | -------- | SFTVTSHIIVTF
+    MIT_Hemiselmis_anderse_NC_010637_1         VFACNLLGMVPF | -------- | TFTVTSHIIFTF
+    MIT_Histiona_aroides_NC_021125_1           ILACNMLGMVPY | -------- | TFTVTSHLIVTL
+    MIT_Jakoba_bahamiensis_NC_021126_1         ILSCNLLGMVPY | -------- | SFTVTSHIIITL
+  -- ALP_ present=2/84 (2.4%) --
+    ALP_ATCC43930_GCA_006738865_1              VLFGNLLGMIPY | -------- | SFTFTSHIIVTF
+    ALP_Acetobacterales_GCF_009734185_1        ILTGNYLGLLPF | -------- | SFAFTSHIVVTV
+    ALP_Acetobacterales_GCF_025736875_1        ILAGNYLGLLPY | -------- | SFTFTSHIVITV
+    ALP_Azospirillales_GCF_000016185_1         ILFGNLLGMIPG | -------- | AFTFTSHIAVTF
+    ALP_Bin95_GCA_965222315_1                  VLFGNVLGMIPG | -------- | SFTFTSHLIVTF
+    ALP_CAAHEQ01_GCA_934234055_1               IFMGNLLGLFPY | -------- | GFTFTSQLAPVG
+    ALP_Caedimonadales_GCA_013911655_1         VLFGNLLGMLPY | -------- | SFTFTSHIVVTF
+    ALP_Caedimonadales_GCF_002117145_1         VLLGNMMGMVPY | -------- | SFTFTSHIIVTF
+  -- MAG56_ present=0/54 (0.0%) --
+    MAG56_JADFXB01_GCA_015233935_1             VLFCNWLGLIPF | -------- | SFTPTSQIIVTG
+    MAG56_Magnetaquico_GCA_002753505_1         VLFCNWTGLIPG | -------- | SFTATSQLIVTA
+    MAG56_Magnetococca_GCF_036689865_1         VLFCNLLGLIPG | -------- | SFTPTSQLIVTA
+    MAG56_JADGCH01_GCA_015228995_1             ILFCNLTGLIPG | -------- | SFTATSQIIVTG
+    MAG56_Magnetaquico_GCA_002753185_1         VLFCNWLGLLPG | -------- | SFTVTSQLIVTG
+    MAG56_JADFWT01_GCA_015233785_1             VLFNNLLGLIPG | -------- | SFTATSQLIVTG
+    MAG56_DC0425bin3_GCA_015231175_1           ILFCNVTGLIPG | -------- | SFTPTSQLIVTG
+    MAG56_Magnetaquico_GCA_011089965_1         VLFCNWTGLIPG | -------- | SFTVTSQLIVTG
+  -- OUT_ present=13/15 (86.7%) --
+    OUT_Acidiferrobacteral_GCF_002355735_1     VFLWNLMDLVPV | FGKLLGVH | RVVPSTDLNATF
+    OUT_Burkholderiales_GCF_000743945_1        VIFMNTMDLLPV | VFSWVGLA | RILPTADLNIPL
+    OUT_Burkholderiales_GCF_049532965_1        IFFMNAMDMLPV | LFTNYVAH | RVVPTADLSTTL
+    OUT_Burkholderiales_GCF_965184065_1        VLVMNSMDFLPI | IYAPLGIH | RSVPTSDINTTF
+    OUT_Chromatiales_GCF_964212655_1           IFLQNLMDLVPV | LAKLLGIH | KVVPSTDPNATF
+    OUT_Enterobacterales_GCF_005222225_1       VLLMNLMDLVPV | IAQQIGGA | KVVPTTDVNMTF
+    OUT_Legionellales_GCF_037013735_1          ILLMNLMDVVPL | FLHFIGIN | KIVPTNDLNMTF
+    OUT_MNWR01_GCA_001872725_1                 VLLCNTIDILPV | ---YLGIK | --TPTADINLPV
+  -- DIST_ present=0/6 (0.0%) --
+    DIST_Cyanobacteri_GCF_000010625_1          IFVSNWLGAIPW | -------- | LAAPTNDINTTV
+    DIST_Bacillota_GCF_000009045_1             IFVSNMLGL-PF | -------- | SITITADPAITL
+    DIST_Actinomyceto_GCF_000011325_1          ALLMNLATIIPG | -------- | NISSNSRIAFPI
+    DIST_Bacteroidota_GCF_000014145_1          IWFNNLLGLMPG | -------- | GANLTGNITVTL
+    DIST_Planctomycet_GCF_000165715_2          ILACNLLGMIPG | -------- | IGTVTSSIEVTA
+    DIST_Verrucomicro_GCF_000019965_1          ILFHNWMGLLPG | -------- | VGTMNADFNGTI
+
+=== Stage1_PreMag | atp6 | 2aa_deletion | cols 293-294 (len=2 aa) | Stage1_PreMag: Derived 2-aa deletion; present in 0/54 Mag56, 12/15 Beta/Gamma Outgroups, 0/6 Distant Phyla ===
+  -- MIT_ present=0/18 (0.0%) --
+    MIT_Andalucia_godoyi_NC_021124_1           ILVSNLLGMIPY | -- | SFTVTSHIIVTF
+    MIT_Chondrus_crispus_NC_001677_2           LLYCNLIGMIPY | -- | SFTVTSHIVFTF
+    MIT_Cyanophora_paradox_NC_017836_1         IALGNLIGMVPF | -- | SFTFTSHIIITL
+    MIT_Dictyostelium_disc_NC_000895_1         VLTLNVMGLIPL | -- | SFTVTGQLLVTF
+    MIT_Diphylleia_rotans_NC_029886_1          ILFTNLLGMIPY | -- | SFTVTSHIIVTF
+    MIT_Hemiselmis_anderse_NC_010637_1         VFACNLLGMVPF | -- | TFTVTSHIIFTF
+    MIT_Histiona_aroides_NC_021125_1           ILACNMLGMVPY | -- | TFTVTSHLIVTL
+    MIT_Jakoba_bahamiensis_NC_021126_1         ILSCNLLGMVPY | -- | SFTVTSHIIITL
+  -- ALP_ present=1/84 (1.2%) --
+    ALP_ATCC43930_GCA_006738865_1              VLFGNLLGMIPY | -- | SFTFTSHIIVTF
+    ALP_Acetobacterales_GCF_009734185_1        ILTGNYLGLLPF | -- | SFAFTSHIVVTV
+    ALP_Acetobacterales_GCF_025736875_1        ILAGNYLGLLPY | -- | SFTFTSHIVITV
+    ALP_Azospirillales_GCF_000016185_1         ILFGNLLGMIPG | -- | AFTFTSHIAVTF
+    ALP_Bin95_GCA_965222315_1                  VLFGNVLGMIPG | -- | SFTFTSHLIVTF
+    ALP_CAAHEQ01_GCA_934234055_1               IFMGNLLGLFPY | -- | GFTFTSQLAPVG
+    ALP_Caedimonadales_GCA_013911655_1         VLFGNLLGMLPY | -- | SFTFTSHIVVTF
+    ALP_Caedimonadales_GCF_002117145_1         VLLGNMMGMVPY | -- | SFTFTSHIIVTF
+  -- MAG56_ present=0/54 (0.0%) --
+    MAG56_JADFXB01_GCA_015233935_1             VLFCNWLGLIPF | -- | SFTPTSQIIVTG
+    MAG56_Magnetaquico_GCA_002753505_1         VLFCNWTGLIPG | -- | SFTATSQLIVTA
+    MAG56_Magnetococca_GCF_036689865_1         VLFCNLLGLIPG | -- | SFTPTSQLIVTA
+    MAG56_JADGCH01_GCA_015228995_1             ILFCNLTGLIPG | -- | SFTATSQIIVTG
+    MAG56_Magnetaquico_GCA_002753185_1         VLFCNWLGLLPG | -- | SFTVTSQLIVTG
+    MAG56_JADFWT01_GCA_015233785_1             VLFNNLLGLIPG | -- | SFTATSQLIVTG
+    MAG56_DC0425bin3_GCA_015231175_1           ILFCNVTGLIPG | -- | SFTPTSQLIVTG
+    MAG56_Magnetaquico_GCA_011089965_1         VLFCNWTGLIPG | -- | SFTVTSQLIVTG
+  -- OUT_ present=12/15 (80.0%) --
+    OUT_Acidiferrobacteral_GCF_002355735_1     VFLWNLMDLVPV | YL | RVVPSTDLNATF
+    OUT_Burkholderiales_GCF_000743945_1        VIFMNTMDLLPV | YH | RILPTADLNIPL
+    OUT_Burkholderiales_GCF_049532965_1        IFFMNAMDMLPV | YQ | RVVPTADLSTTL
+    OUT_Burkholderiales_GCF_965184065_1        VLVMNSMDFLPI | EW | RSVPTSDINTTF
+    OUT_Chromatiales_GCF_964212655_1           IFLQNLMDLVPV | YM | KVVPSTDPNATF
+    OUT_Enterobacterales_GCF_005222225_1       VLLMNLMDLVPV | YM | KVVPTTDVNMTF
+    OUT_Legionellales_GCF_037013735_1          ILLMNLMDVVPL | YI | KIVPTNDLNMTF
+    OUT_MNWR01_GCA_001872725_1                 VLLCNTIDILPV | -- | --TPTADINLPV
+  -- DIST_ present=0/6 (0.0%) --
+    DIST_Cyanobacteri_GCF_000010625_1          IFVSNWLGAIPW | -- | LAAPTNDINTTV
+    DIST_Bacillota_GCF_000009045_1             IFVSNMLGL-PF | -- | SITITADPAITL
+    DIST_Actinomyceto_GCF_000011325_1          ALLMNLATIIPG | -- | NISSNSRIAFPI
+    DIST_Bacteroidota_GCF_000014145_1          IWFNNLLGLMPG | -- | GANLTGNITVTL
+    DIST_Planctomycet_GCF_000165715_2          ILACNLLGMIPG | -- | IGTVTSSIEVTA
+    DIST_Verrucomicro_GCF_000019965_1          ILFHNWMGLLPG | -- | VGTMNADFNGTI
+
+=== Stage1_PreMag | atp6 | 2aa_GV_insertion | cols 364-365 (len=2 aa) | Stage1_PreMag: Derived 2-aa GV insertion; present in 54/54 Mag56, 2/15 Beta/Gamma Outgroups, 6/6 Distant Phyla ===
+  -- MIT_ present=18/18 (100.0%) --
+    MIT_Andalucia_godoyi_NC_021124_1           HGAHFFSLFLPQ | GA | PLALAPFLVLIE
+    MIT_Chondrus_crispus_NC_001677_2           HGFKFFALFLPR | GV | PLAIVPLLITIE
+    MIT_Cyanophora_paradox_NC_017836_1         HGIRFLLLFIPK | GV | PIILLPLLFVIE
+    MIT_Dictyostelium_disc_NC_000895_1         HGIKFLNIFVPS | GI | EPWLLPLLVFIE
+    MIT_Diphylleia_rotans_NC_029886_1          HGLHFFSFFVPQ | GA | PKPLLPLLVVIE
+    MIT_Hemiselmis_anderse_NC_010637_1         HGLHFFSLFLPP | GS | PLMLALLLVPIE
+    MIT_Histiona_aroides_NC_021125_1           HGLHFFSFFLPQ | GI | SLALAPFLVLIE
+    MIT_Jakoba_bahamiensis_NC_021126_1         HGVHFFSFFLPP | GA | PLALSPFLVVIE
+  -- ALP_ present=84/84 (100.0%) --
+    ALP_ATCC43930_GCA_006738865_1              HGLHFFSYFFPS | GA | PVATAPLIIPIE
+    ALP_Acetobacterales_GCF_009734185_1        QGLKFFAHFMPA | GA | PILMAPLLVPIE
+    ALP_Acetobacterales_GCF_025736875_1        QGFGFFTHFMPE | GA | PKLLAPLLIPIE
+    ALP_Azospirillales_GCF_000016185_1         HGLHFFSFFMPQ | GA | PIWLAPLIVPIE
+    ALP_Bin95_GCA_965222315_1                  HGTHFLRLFFPE | GA | PAWTAVILVPIE
+    ALP_CAAHEQ01_GCA_934234055_1               QKIKWFRTFLPS | GI | PLVLAPIVVPIE
+    ALP_Caedimonadales_GCA_013911655_1         HGLSYFKLLCPQ | GV | PLAAAPLVILIE
+    ALP_Caedimonadales_GCF_002117145_1         HGWHFFRLFFPE | GI | PIGVAPILIPIE
+  -- MAG56_ present=54/54 (100.0%) --
+    MAG56_JADFXB01_GCA_015233935_1             HGLHFFHFFVPS | GV | PAVLLPLIVPIE
+    MAG56_Magnetaquico_GCA_002753505_1         HGLKFLGFFVPS | GL | PVLLLPLMVPIE
+    MAG56_Magnetococca_GCF_036689865_1         HGVKFLGFFVPS | GV | PPVLLLLMVPIE
+    MAG56_JADGCH01_GCA_015228995_1             HGAHFLHFFVPS | GL | PIALLPLMVPIE
+    MAG56_Magnetaquico_GCA_002753185_1         HGWKFLGFFVPH | GL | PPFLLPLIVPIE
+    MAG56_JADFWT01_GCA_015233785_1             HGVGFLKTFAPG | GL | PLALLPLMIPIE
+    MAG56_DC0425bin3_GCA_015231175_1           HGAHYFKFFVPG | GL | PVLLLPLMVPIE
+    MAG56_Magnetaquico_GCA_011089965_1         HGWKFLGFFVPH | GL | PPALLPLMVPIE
+  -- OUT_ present=2/15 (13.3%) --
+    OUT_Acidiferrobacteral_GCF_002355735_1     KGPGYAKELLTH | -- | P-YLFPANLLLN
+    OUT_Burkholderiales_GCF_000743945_1        KHPGFVKELFTA | -- | PILLAPANFLMN
+    OUT_Burkholderiales_GCF_049532965_1        KGLGWGHELIAA | -- | PWALWPFNFLMQ
+    OUT_Burkholderiales_GCF_965184065_1        KGFGWIHELFTA | -- | PVWVWPANFLFN
+    OUT_Chromatiales_GCF_964212655_1           KGIGFAGELTLQ | -- | PILFIPVNFILE
+    OUT_Enterobacterales_GCF_005222225_1       KGVGFLKELYAH | -- | PPWLYWFNFILE
+    OUT_Legionellales_GCF_037013735_1          KNFGFLKEMCLH | -- | PIFLIPFNVILS
+    OUT_MNWR01_GCA_001872725_1                 KGLGYFKTYLFH | -- | P-FLMPVNIVMT
+  -- DIST_ present=6/6 (100.0%) --
+    DIST_Cyanobacteri_GCF_000010625_1          KGLGYFAHYLEP | -I | P-----VLLPIK
+    DIST_Bacillota_GCF_000009045_1             KGLEYSKDYLRP | -V | P-----FMLPMK
+    DIST_Actinomyceto_GCF_000011325_1          YGFKYVSSVVIP | NI | PPALHVLVVPIE
+    DIST_Bacteroidota_GCF_000014145_1          NGYYWKHVLWTP | GV | PLPLRIIILPIE
+    DIST_Planctomycet_GCF_000165715_2          FGPGYLMNFVPH | DL | PWVLAPLIFLIE
+    DIST_Verrucomicro_GCF_000019965_1          VGPLILDLFGNK | ET | PAWLYPLVGFIE
+
+=== Stage1_PreMag | atp6 | 3aa_deletion | cols 367-369 (len=3 aa) | Stage1_PreMag: Derived 3-aa deletion; present in 0/54 Mag56, 13/15 Beta/Gamma Outgroups, 0/6 Distant Phyla ===
+  -- MIT_ present=0/18 (0.0%) --
+    MIT_Andalucia_godoyi_NC_021124_1           HFFSLFLPQGAP | --- | LALAPFLVLIEL
+    MIT_Chondrus_crispus_NC_001677_2           KFFALFLPRGVP | --- | LAIVPLLITIEF
+    MIT_Cyanophora_paradox_NC_017836_1         RFLLLFIPKGVP | --- | IILLPLLFVIES
+    MIT_Dictyostelium_disc_NC_000895_1         KFLNIFVPSGIE | --- | PWLLPLLVFIEI
+    MIT_Diphylleia_rotans_NC_029886_1          HFFSFFVPQGAP | --- | KPLLPLLVVIEL
+    MIT_Hemiselmis_anderse_NC_010637_1         HFFSLFLPPGSP | --- | LMLALLLVPIEL
+    MIT_Histiona_aroides_NC_021125_1           HFFSFFLPQGIS | --- | LALAPFLVLIEL
+    MIT_Jakoba_bahamiensis_NC_021126_1         HFFSFFLPPGAP | --- | LALSPFLVVIEI
+  -- ALP_ present=0/84 (0.0%) --
+    ALP_ATCC43930_GCA_006738865_1              HFFSYFFPSGAP | --- | VATAPLIIPIEI
+    ALP_Acetobacterales_GCF_009734185_1        KFFAHFMPAGAP | --- | ILMAPLLVPIEI
+    ALP_Acetobacterales_GCF_025736875_1        GFFTHFMPEGAP | --- | KLLAPLLIPIEI
+    ALP_Azospirillales_GCF_000016185_1         HFFSFFMPQGAP | --- | IWLAPLIVPIEI
+    ALP_Bin95_GCA_965222315_1                  HFLRLFFPEGAP | --- | AWTAVILVPIEL
+    ALP_CAAHEQ01_GCA_934234055_1               KWFRTFLPSGIP | --- | LVLAPIVVPIEL
+    ALP_Caedimonadales_GCA_013911655_1         SYFKLLCPQGVP | --- | LAAAPLVILIEL
+    ALP_Caedimonadales_GCF_002117145_1         HFFRLFFPEGIP | --- | IGVAPILIPIEI
+  -- MAG56_ present=0/54 (0.0%) --
+    MAG56_JADFXB01_GCA_015233935_1             HFFHFFVPSGVP | --- | AVLLPLIVPIEL
+    MAG56_Magnetaquico_GCA_002753505_1         KFLGFFVPSGLP | --- | VLLLPLMVPIEI
+    MAG56_Magnetococca_GCF_036689865_1         KFLGFFVPSGVP | --- | PVLLLLMVPIEI
+    MAG56_JADGCH01_GCA_015228995_1             HFLHFFVPSGLP | --- | IALLPLMVPIEI
+    MAG56_Magnetaquico_GCA_002753185_1         KFLGFFVPHGLP | --- | PFLLPLIVPIEV
+    MAG56_JADFWT01_GCA_015233785_1             GFLKTFAPGGLP | --- | LALLPLMIPIEV
+    MAG56_DC0425bin3_GCA_015231175_1           HYFKFFVPGGLP | --- | VLLLPLMVPIEI
+    MAG56_Magnetaquico_GCA_011089965_1         KFLGFFVPHGLP | --- | PALLPLMVPIEI
+  -- OUT_ present=13/15 (86.7%) --
+    OUT_Acidiferrobacteral_GCF_002355735_1     GYAKELLTH--P | FGP | -YLFPANLLLNV
+    OUT_Burkholderiales_GCF_000743945_1        GFVKELFTA--P | FHA | ILLAPANFLMNL
+    OUT_Burkholderiales_GCF_049532965_1        GWGHELIAA--P | FGD | WALWPFNFLMQM
+    OUT_Burkholderiales_GCF_965184065_1        GWIHELFTA--P | FGS | VWVWPANFLFNI
+    OUT_Chromatiales_GCF_964212655_1           GFAGELTLQ--P | FSS | ILFIPVNFILEF
+    OUT_Enterobacterales_GCF_005222225_1       GFLKELYAH--P | FNT | PWLYWFNFILEV
+    OUT_Legionellales_GCF_037013735_1          GFLKEMCLH--P | FHN | IFLIPFNVILSF
+    OUT_MNWR01_GCA_001872725_1                 GYFKTYLFH--P | FGK | -FLMPVNIVMTA
+  -- DIST_ present=0/6 (0.0%) --
+    DIST_Cyanobacteri_GCF_000010625_1          GYFAHYLEP-IP | --- | -----VLLPIKI
+    DIST_Bacillota_GCF_000009045_1             EYSKDYLRP-VP | --- | -----FMLPMKI
+    DIST_Actinomyceto_GCF_000011325_1          KYVSSVVIPNIP | --- | PALHVLVVPIEF
+    DIST_Bacteroidota_GCF_000014145_1          YWKHVLWTPGVP | --- | LPLRIIILPIEI
+    DIST_Planctomycet_GCF_000165715_2          GYLMNFVPHDLP | --- | WVLAPLIFLIEI
+    DIST_Verrucomicro_GCF_000019965_1          LILDLFGNKETP | --- | AWLYPLVGFIEV
+
+
+=== Stage2_PostMag | nad11 | 1aa_L_insertion | cols 1155-1155 (len=1 aa) | Stage2_PostMag: Derived 1-aa L insertion; present in 0/55 Mag56, 0/13 Beta/Gamma Outgroups, 0/5 Distant Phyla ===
+  -- MIT_ present=12/13 (92.3%) --
+    MIT_Acanthamoeba_caste_NC_001637_1         NSRIKQLVSKKM | L | PVFVLGFYSNFN
+    MIT_Andalucia_godoyi_NC_021124_1           NTRLRKSVLLNQ | L | SVYSIGNEVDLT
+    MIT_Dictyostelium_disc_NC_000895_1         NIKLRNVFIESV | K | KIGIIG---DWK
+    MIT_Hemiselmis_anderse_NC_010637_1         NLRLRKRYVSGN | F | KAVAFGTALNLT
+    MIT_Histiona_aroides_NC_021125_1           NLRLRKRVLQGG | Y | KIASIGPKANLT
+    MIT_Jakoba_bahamiensis_NC_021126_1         NVRLRKAYLKNQ | L | RIGVIGDQMDLT
+    MIT_Jakoba_libera_NC_021127_1              NTRLRKRYLQGN | F | QMACIGPELNLT
+    MIT_Naegleria_gruberi_NC_002573_1          NARMQSYLNNSF | K | YIFYIG---KHT
+  -- ALP_ present=75/80 (93.8%) --
+    ALP_ATCC43930_GCA_006738865_1              NARLRKRWRRGG | F | QVVRIGATTDTT
+    ALP_Acetobacterales_GCF_009734185_1        NARIRKRWLTEQ | F | PIAFIGELIDPT
+    ALP_Azospirillales_GCF_000016185_1         NARIRKRYLQGG | L | KVAAIGPKVDLT
+    ALP_Azospirillales_GCF_008843145_1         NARIRKRYLMGG | L | KVGVVGEQRDLT
+    ALP_Bin95_GCA_965222315_1                  NARLRKRWLEGG | F | AVGVIGENADLS
+    ALP_CAAHEQ01_GCA_934234055_1               EAALRTVH-TGQ | M | PILGLD---DLI
+    ALP_Caedimonadales_GCA_013911655_1         AARLRKRYGTGA | L | RVSYLGASLDFT
+    ALP_Caedimonadales_GCF_002117145_1         HTRLRKRYGMGD | Y | KVAYLGGKIDLT
+  -- MAG56_ present=0/55 (0.0%) --
+    MAG56_JADFXB01_GCA_015233935_1             NLRIRKAALNGA | - | SVMAINRRMSLR
+    MAG56_Magnetaquico_GCA_002753505_1         NLRLREASLAGT | - | RIFAIHRQLNFS
+    MAG56_Magnetococca_GCF_036689865_1         NLRLRKAARNGS | - | KLIAINSEKGLE
+    MAG56_JADFYX01_GCA_015232795_1             NLRLRQASLAGA | - | KVFGINREIGIT
+    MAG56_JADGCH01_GCA_015228995_1             NLRVRKAAANGA | - | AVFAIYRQLGME
+    MAG56_Magnetaquico_GCA_002753185_1         NFRLRRATQAGA | - | RVFTIQRQLNLT
+    MAG56_JADFWT01_GCA_015233785_1             NLRIRKAVKAGA | - | QTMSVHRRLGLQ
+    MAG56_DC0425bin3_GCA_015231175_1           NWRVRQAALAGA | - | RVFSVNRRLGLE
+  -- OUT_ present=0/13 (0.0%) --
+    OUT_Acidiferrobacteral_GCF_002355735_1     NLRLRKAALKGA | - | KIFAINLDYLAG
+    OUT_Burkholderiales_GCF_000743945_1        TQRLRQAAKSGA | - | KIALIEVGTNIR
+    OUT_Burkholderiales_GCF_049532965_1        AQRLRQAARRGA | - | QIVALGAADVAS
+    OUT_Burkholderiales_GCF_965184065_1        ASRIRKAVNHGA | - | NLFIVNIDTVAE
+    OUT_Chromatiales_GCF_964212655_1           AHRLRKAALAGA | - | DIHLITQQL--R
+    OUT_Legionellales_GCF_037013735_1          GLKVREAFIKGA | - | KLFIINIDYVEK
+    OUT_Methylococcales_GCF_047777895_1        GSMMKRRLRQGA | - | KLIVVDRSIHVY
+    OUT_Pseudomonadales_GCF_042466685_1        GSLMRKRLRQGA | - | KLIVADRRIHLQ
+  -- DIST_ present=0/5 (0.0%) --
+    DIST_Bacillota_GCF_000009045_1             ATRVKRAHKHGQ | - | KLIVADRKNDL-
+    DIST_Actinomyceto_GCF_000011325_1          LTAFKELKENGG | - | KILALNMPEKLE
+    DIST_Bacteroidota_GCF_000014145_1          -------Y---- | - | ------------
+    DIST_Planctomycet_GCF_000165715_2          WERVMRNP-HSP | - | EIIVVDRATTL-
+    DIST_Verrucomicro_GCF_000019965_1          TGLVSKLH-HGA | - | -----------A
+
+=== Stage2_PostMag | nad11 | 1aa_deletion | cols 1170-1170 (len=1 aa) | Stage2_PostMag: Derived 1-aa deletion; present in 52/55 Mag56, 13/13 Beta/Gamma Outgroups, 3/5 Distant Phyla ===
   -- MIT_ present=1/13 (7.7%) --
     MIT_Acanthamoeba_caste_NC_001637_1         VSKKMLPVFVLG | - | FYSNFNYFVKHI
     MIT_Andalucia_godoyi_NC_021124_1           VLLNQLSVYSIG | - | NEVDLTYPHTHL
-    MIT_Dictyostelium_disc_NC_000895_1         NFGDDVKIGIIG | - | NKFDWKHESEYI
+    MIT_Dictyostelium_disc_NC_000895_1         FIESVKKIGIIG | - | ---DWKHESEYI
     MIT_Hemiselmis_anderse_NC_010637_1         YVSGNFKAVAFG | - | TALNLTFPIYNL
     MIT_Histiona_aroides_NC_021125_1           VLQGGYKIASIG | - | PKANLTYNVEDL
     MIT_Jakoba_bahamiensis_NC_021126_1         YLKNQLRIGVIG | - | DQMDLTYSHDYL
     MIT_Jakoba_libera_NC_021127_1              YLQGNFQMACIG | - | PELNLTYPVKHL
-    MIT_Naegleria_gruberi_NC_002573_1          LNNSF-YIFYIG | - | LNIKHTYSVYHI
+    MIT_Naegleria_gruberi_NC_002573_1          LNNSFKYIFYIG | - | ---KHTYSVYHI
   -- ALP_ present=2/80 (2.5%) --
     ALP_ATCC43930_GCA_006738865_1              WRRGGFQVVRIG | - | ATTDTTYAVEEL
-    ALP_Acetobacterales_GCF_009734185_1        WLSLTFPIAFIG | - | ELIDPTYKIENL
+    ALP_Acetobacterales_GCF_009734185_1        WLTEQFPIAFIG | - | ELIDPTYKIENL
     ALP_Azospirillales_GCF_000016185_1         YLQGGLKVAAIG | - | PKVDLTYPVEHL
     ALP_Azospirillales_GCF_008843145_1         YLMGGLKVGVVG | - | EQRDLTYPYAYL
     ALP_Bin95_GCA_965222315_1                  WLEGGFAVGVIG | - | ENADLSYRSTYL
-    ALP_CAAHEQ01_GCA_934234055_1               AITGQVPILGLD | - | ---DLAAVVHGV
+    ALP_CAAHEQ01_GCA_934234055_1               H-TGQMPILGLD | - | ---DLIAVVHGV
     ALP_Caedimonadales_GCA_013911655_1         YGTGALRVSYLG | - | ASLDFTFPVERL
     ALP_Caedimonadales_GCF_002117145_1         YGMGDYKVAYLG | - | GKIDLTFPVDFL
   -- MAG56_ present=52/55 (94.5%) --
@@ -32,28 +525,122 @@
     OUT_Burkholderiales_GCF_000743945_1        AKSGA-KIALIE | S | VGTNIRHHVVSP
     OUT_Burkholderiales_GCF_049532965_1        ARRGA-QIVALG | G | AADVASRITAAP
     OUT_Burkholderiales_GCF_965184065_1        VNHGA-NLFIVN | S | IDTVAEKMIQAS
-    OUT_Chromatiales_GCF_964212655_1           ALAGA-DIHLIT | P | QQL-SRQSICAP
+    OUT_Chromatiales_GCF_964212655_1           ALAGA-DIHLIT | P | QQL--RQSICAP
     OUT_Legionellales_GCF_037013735_1          FIKGA-KLFIIN | P | IDYVEKKIILPI
-    OUT_Methylococcales_GCF_047777895_1        LRQGA-KLIVVD | P | RSIDLVHLKLRP
-    OUT_Pseudomonadales_GCF_042466685_1        LRQGA-KLIVAD | P | RRIDLLHLPLRP
+    OUT_Methylococcales_GCF_047777895_1        LRQGA-KLIVVD | P | RSIHVYHLKLRP
+    OUT_Pseudomonadales_GCF_042466685_1        LRQGA-KLIVAD | P | RRIHLQHLPLRP
+  -- DIST_ present=3/5 (60.0%) --
+    DIST_Bacillota_GCF_000009045_1             HKHGQ-KLIVAD | L | RKNDL-FISPKQ
+    DIST_Actinomyceto_GCF_000011325_1          KENGG-KILALN | P | MPEKLEYLQIRL
+    DIST_Bacteroidota_GCF_000014145_1          Y----------- | - | ------------
+    DIST_Planctomycet_GCF_000165715_2          P-HSP-EIIVVD | P | RATTL-HCPIAP
+    DIST_Verrucomicro_GCF_000019965_1          H-HGA------- | - | -----ATPSSRP
 
-=== nad11 | 6aa_deletion | cols 1373-1378 (len=6 aa) | Derived 6-aa deletion in Mito+CrownAlpha; ancestral segment retained in 52/55 Mag56 + 13/13 Outgroups ===
+=== Stage2_PostMag | nad11 | 1aa_deletion | cols 1174-1174 (len=1 aa) | Stage2_PostMag: Derived 1-aa deletion; present in 52/55 Mag56, 13/13 Beta/Gamma Outgroups, 3/5 Distant Phyla ===
+  -- MIT_ present=0/13 (0.0%) --
+    MIT_Acanthamoeba_caste_NC_001637_1         KMLPVFVLGFYS | - | NFNYFVKHISNS
+    MIT_Andalucia_godoyi_NC_021124_1           NQLSVYSIGNEV | - | DLTYPHTHLGND
+    MIT_Dictyostelium_disc_NC_000895_1         SVKKIGIIG--- | - | DWKHESEYIGAT
+    MIT_Hemiselmis_anderse_NC_010637_1         GNFKAVAFGTAL | - | NLTFPIYNLGST
+    MIT_Histiona_aroides_NC_021125_1           GGYKIASIGPKA | - | NLTYNVEDLGSS
+    MIT_Jakoba_bahamiensis_NC_021126_1         NQLRIGVIGDQM | - | DLTYSHDYLGND
+    MIT_Jakoba_libera_NC_021127_1              GNFQMACIGPEL | - | NLTYPVKHLGND
+    MIT_Naegleria_gruberi_NC_002573_1          SFKYIFYIG--- | - | KHTYSVYHIGNS
+  -- ALP_ present=4/80 (5.0%) --
+    ALP_ATCC43930_GCA_006738865_1              GGFQVVRIGATT | - | DTTYAVEELGND
+    ALP_Acetobacterales_GCF_009734185_1        EQFPIAFIGELI | D | DPTYKIENLGED
+    ALP_Azospirillales_GCF_000016185_1         GGLKVAAIGPKV | - | DLTYPVEHLGAG
+    ALP_Azospirillales_GCF_008843145_1         GGLKVGVVGEQR | - | DLTYPYAYLGAG
+    ALP_Bin95_GCA_965222315_1                  GGFAVGVIGENA | - | DLSYRSTYLGAG
+    ALP_CAAHEQ01_GCA_934234055_1               GQMPILGLD--- | - | DLIAVVHGVGHA
+    ALP_Caedimonadales_GCA_013911655_1         GALRVSYLGASL | P | DFTFPVERLGED
+    ALP_Caedimonadales_GCF_002117145_1         GDYKVAYLGGKI | A | DLTFPVDFLGTD
+  -- MAG56_ present=52/55 (94.5%) --
+    MAG56_JADFXB01_GCA_015233935_1             GA-SVMAINRRM | D | SLRQIILAPGKE
+    MAG56_Magnetaquico_GCA_002753505_1         GT-RIFAIHRQL | K | NFSQIVLQPGAE
+    MAG56_Magnetococca_GCF_036689865_1         GS-KLIAINSEK | D | GLETLVQTPGHE
+    MAG56_JADFYX01_GCA_015232795_1             GA-KVFGINREI | N | GITQSVVTPGAE
+    MAG56_JADGCH01_GCA_015228995_1             GA-AVFAIYRQL | N | GMETVVVYPGNE
+    MAG56_Magnetaquico_GCA_002753185_1         GA-RVFTIQRQL | R | NLTEMVVRPGEE
+    MAG56_JADFWT01_GCA_015233785_1             GA-QTMSVHRRL | N | GLQEALCAPGSE
+    MAG56_DC0425bin3_GCA_015231175_1           GA-RVFSVNRRL | H | GLEELVQPPGLE
+  -- OUT_ present=13/13 (100.0%) --
+    OUT_Acidiferrobacteral_GCF_002355735_1     GA-KIFAINLDY | D | LAGRVVGAPSEM
+    OUT_Burkholderiales_GCF_000743945_1        GA-KIALIEVGT | D | NIRHHVVSPAEM
+    OUT_Burkholderiales_GCF_049532965_1        GA-QIVALGAAD | D | VASRITAAPSAW
+    OUT_Burkholderiales_GCF_965184065_1        GA-NLFIVNIDT | D | VAEKMIQASHKL
+    OUT_Chromatiales_GCF_964212655_1           GA-DIHLITQQL | E | --RQSICAPGEM
+    OUT_Legionellales_GCF_037013735_1          GA-KLFIINIDY | N | VEKKIILPIQDL
+    OUT_Methylococcales_GCF_047777895_1        GA-KLIVVDRSI | D | HVYHLKLRPGTN
+    OUT_Pseudomonadales_GCF_042466685_1        GA-KLIVADRRI | D | HLQHLPLRPGTN
+  -- DIST_ present=3/5 (60.0%) --
+    DIST_Bacillota_GCF_000009045_1             GQ-KLIVADRKN | E | DL-FISPKQGTD
+    DIST_Actinomyceto_GCF_000011325_1          GG-KILALNMPE | T | KLEYLQIRLDGD
+    DIST_Bacteroidota_GCF_000014145_1          ------------ | - | ------------
+    DIST_Planctomycet_GCF_000165715_2          SP-EIIVVDRAT | E | TL-HCPIAPKSD
+    DIST_Verrucomicro_GCF_000019965_1          GA---------- | - | --ATPSSRPAGS
+
+=== Stage2_PostMag | nad11 | 1aa_deletion | cols 1178-1178 (len=1 aa) | Stage2_PostMag: Derived 1-aa deletion; present in 52/55 Mag56, 13/13 Beta/Gamma Outgroups, 3/5 Distant Phyla ===
+  -- MIT_ present=0/13 (0.0%) --
+    MIT_Acanthamoeba_caste_NC_001637_1         KMLPVFVLGFYS | - | NFNYFVKHISNS
+    MIT_Andalucia_godoyi_NC_021124_1           NQLSVYSIGNEV | - | DLTYPHTHLGND
+    MIT_Dictyostelium_disc_NC_000895_1         SVKKIGIIG--- | - | DWKHESEYIGAT
+    MIT_Hemiselmis_anderse_NC_010637_1         GNFKAVAFGTAL | - | NLTFPIYNLGST
+    MIT_Histiona_aroides_NC_021125_1           GGYKIASIGPKA | - | NLTYNVEDLGSS
+    MIT_Jakoba_bahamiensis_NC_021126_1         NQLRIGVIGDQM | - | DLTYSHDYLGND
+    MIT_Jakoba_libera_NC_021127_1              GNFQMACIGPEL | - | NLTYPVKHLGND
+    MIT_Naegleria_gruberi_NC_002573_1          SFKYIFYIG--- | - | KHTYSVYHIGNS
+  -- ALP_ present=4/80 (5.0%) --
+    ALP_ATCC43930_GCA_006738865_1              GGFQVVRIGATT | - | DTTYAVEELGND
+    ALP_Acetobacterales_GCF_009734185_1        EQFPIAFIGELI | - | DPTYKIENLGED
+    ALP_Azospirillales_GCF_000016185_1         GGLKVAAIGPKV | - | DLTYPVEHLGAG
+    ALP_Azospirillales_GCF_008843145_1         GGLKVGVVGEQR | - | DLTYPYAYLGAG
+    ALP_Bin95_GCA_965222315_1                  GGFAVGVIGENA | - | DLSYRSTYLGAG
+    ALP_CAAHEQ01_GCA_934234055_1               GQMPILGLD--- | K | DLIAVVHGVGHA
+    ALP_Caedimonadales_GCA_013911655_1         GALRVSYLGASL | - | DFTFPVERLGED
+    ALP_Caedimonadales_GCF_002117145_1         GDYKVAYLGGKI | - | DLTFPVDFLGTD
+  -- MAG56_ present=52/55 (94.5%) --
+    MAG56_JADFXB01_GCA_015233935_1             GA-SVMAINRRM | P | SLRQIILAPGKE
+    MAG56_Magnetaquico_GCA_002753505_1         GT-RIFAIHRQL | A | NFSQIVLQPGAE
+    MAG56_Magnetococca_GCF_036689865_1         GS-KLIAINSEK | P | GLETLVQTPGHE
+    MAG56_JADFYX01_GCA_015232795_1             GA-KVFGINREI | E | GITQSVVTPGAE
+    MAG56_JADGCH01_GCA_015228995_1             GA-AVFAIYRQL | V | GMETVVVYPGNE
+    MAG56_Magnetaquico_GCA_002753185_1         GA-RVFTIQRQL | L | NLTEMVVRPGEE
+    MAG56_JADFWT01_GCA_015233785_1             GA-QTMSVHRRL | D | GLQEALCAPGSE
+    MAG56_DC0425bin3_GCA_015231175_1           GA-RVFSVNRRL | P | GLEELVQPPGLE
+  -- OUT_ present=13/13 (100.0%) --
+    OUT_Acidiferrobacteral_GCF_002355735_1     GA-KIFAINLDY | K | LAGRVVGAPSEM
+    OUT_Burkholderiales_GCF_000743945_1        GA-KIALIEVGT | K | NIRHHVVSPAEM
+    OUT_Burkholderiales_GCF_049532965_1        GA-QIVALGAAD | P | VASRITAAPSAW
+    OUT_Burkholderiales_GCF_965184065_1        GA-NLFIVNIDT | T | VAEKMIQASHKL
+    OUT_Chromatiales_GCF_964212655_1           GA-DIHLITQQL | K | --RQSICAPGEM
+    OUT_Legionellales_GCF_037013735_1          GA-KLFIINIDY | D | VEKKIILPIQDL
+    OUT_Methylococcales_GCF_047777895_1        GA-KLIVVDRSI | N | HVYHLKLRPGTN
+    OUT_Pseudomonadales_GCF_042466685_1        GA-KLIVADRRI | K | HLQHLPLRPGTN
+  -- DIST_ present=3/5 (60.0%) --
+    DIST_Bacillota_GCF_000009045_1             GQ-KLIVADRKN | R | DL-FISPKQGTD
+    DIST_Actinomyceto_GCF_000011325_1          GG-KILALNMPE | K | KLEYLQIRLDGD
+    DIST_Bacteroidota_GCF_000014145_1          ------------ | - | ------------
+    DIST_Planctomycet_GCF_000165715_2          SP-EIIVVDRAT | Q | TL-HCPIAPKSD
+    DIST_Verrucomicro_GCF_000019965_1          GA---------- | - | --ATPSSRPAGS
+
+=== Stage2_PostMag | nad11 | 6aa_deletion | cols 1449-1454 (len=6 aa) | Stage2_PostMag: Derived 6-aa deletion; present in 52/55 Mag56, 13/13 Beta/Gamma Outgroups, 3/5 Distant Phyla ===
   -- MIT_ present=0/13 (0.0%) --
     MIT_Acanthamoeba_caste_NC_001637_1         NFPINFVLNYDK | ------ | AVLVD-SSAFQI
     MIT_Andalucia_godoyi_NC_021124_1           SVQMTYLLGVDD | -----E | VRQVRQQSEFVV
-    MIT_Dictyostelium_disc_NC_000895_1         --NVLYSIDSNE | ------ | VQVTN-KINYVI
+    MIT_Dictyostelium_disc_NC_000895_1         GGNVLYSIDSNE | ------ | VQVTNK-INYVI
     MIT_Hemiselmis_anderse_NC_010637_1         DIKLLYCLG--E | ------ | ANFKKLKNTFII
     MIT_Histiona_aroides_NC_021125_1           NSSFIYMLGADE | ------ | VRINNPEKHFIV
     MIT_Jakoba_bahamiensis_NC_021126_1         KNDFVYLCGVDD | ------ | YSYDLFSGAFLV
     MIT_Jakoba_libera_NC_021127_1              KNLLLFSIGSDD | ------ | LDIPVDSSNCLV
-    MIT_Naegleria_gruberi_NC_002573_1          DLSYYYKTNVEN | ------ | ------NNSFFI
+    MIT_Naegleria_gruberi_NC_002573_1          ---FSYYYKTNK | ------ | VEN---NNSFFI
   -- ALP_ present=1/80 (1.2%) --
     ALP_ATCC43930_GCA_006738865_1              EIGLVWLLGADE | ------ | FDMARLGRAFVV
     ALP_Acetobacterales_GCF_009734185_1        GTDLLWLLDADE | ------ | IDLSKLADCFVI
     ALP_Azospirillales_GCF_000016185_1         AIEVVYLLGADE | ------ | IPAERLGKAFVI
     ALP_Azospirillales_GCF_008843145_1         QIDVVYLLGADE | ------ | IDTARLGNAFVI
     ALP_Bin95_GCA_965222315_1                  EIEVVYLLGADE | ------ | IDTSKLESAFVV
-    ALP_CAAHEQ01_GCA_934234055_1               ---------GQP | ------ | ------------
+    ALP_CAAHEQ01_GCA_934234055_1               ---------GQ- | ------ | ------------
     ALP_Caedimonadales_GCA_013911655_1         EVDVVYLLGADE | ------ | IETGALQNTFVI
     ALP_Caedimonadales_GCF_002117145_1         DIKVLYIHGADE | ------ | LPFDRFEKAFII
   -- MAG56_ present=52/55 (94.5%) --
@@ -74,16 +661,22 @@
     OUT_Legionellales_GCF_037013735_1          KLKSYILLAVEP | EFDFAN | LALDSIKNAFVV
     OUT_Methylococcales_GCF_047777895_1        SFKGLYVQGEDI | AQSDPD | HVHHALRELCLV
     OUT_Pseudomonadales_GCF_042466685_1        TFKALYVQGEDI | AQSDPN | HVEAALTSLCLI
+  -- DIST_ present=3/5 (60.0%) --
+    DIST_Bacillota_GCF_000009045_1             KMKAMYLVGEDM | ALVDSN | HVHDILSSLFFV
+    DIST_Actinomyceto_GCF_000011325_1          KTKFFLSLGGNL | VRVSSD | VVEKGMESNLTV
+    DIST_Bacteroidota_GCF_000014145_1          ------------ | ------ | ------------
+    DIST_Planctomycet_GCF_000165715_2          EILGLWVIATNP | AHSWIN | RLQRLRDKLFLV
+    DIST_Verrucomicro_GCF_000019965_1          KVKTVVSLGEDL | ----LA | LTAAQLAKVAVV
 
-=== nad11 | 1aa_deletion | cols 1726-1726 (len=1 aa) | Derived 1-aa deletion in Mito+CrownAlpha; ancestral segment retained in 53/55 Mag56 + 13/13 Outgroups ===
+=== Stage2_PostMag | nad11 | 1aa_deletion | cols 1830-1830 (len=1 aa) | Stage2_PostMag: Derived 1-aa deletion; present in 53/55 Mag56, 13/13 Beta/Gamma Outgroups, 3/5 Distant Phyla ===
   -- MIT_ present=1/13 (7.7%) --
-    MIT_Acanthamoeba_caste_NC_001637_1         QL--HFFNSVNN | - | NYYIYDSITRNS
+    MIT_Acanthamoeba_caste_NC_001637_1         QLHFFNYFSVNN | - | NYYIYDSITRNS
     MIT_Andalucia_godoyi_NC_021124_1           SGESQVLGRTLD | - | NFYMTNVISKAS
-    MIT_Dictyostelium_disc_NC_000895_1         KI--KYLTNIIE | - | NYYMTDINIRLS
+    MIT_Dictyostelium_disc_NC_000895_1         KIVNKYLTNII- | E | NYYMTDINIRLS
     MIT_Hemiselmis_anderse_NC_010637_1         FLLKNTFIAKIE | - | NFYLADTVSELS
     MIT_Histiona_aroides_NC_021125_1           RIKKEAIKPLIN | - | NFYLTNAITRAS
     MIT_Jakoba_bahamiensis_NC_021126_1         KIYLSKFTKLIP | - | NFYLTDPVCRAS
-    MIT_Jakoba_libera_NC_021127_1              WICNDPLSVEVD | H | NYYQTDVICRSS
+    MIT_Jakoba_libera_NC_021127_1              WICNDPLSVEVD | - | NYYQTDVICRSS
     MIT_Naegleria_gruberi_NC_002573_1          NLRDSFFASTLR | - | SFYK----IRES
   -- ALP_ present=1/80 (1.2%) --
     ALP_ATCC43930_GCA_006738865_1              PIQARPFALPIA | - | DFYMTDPICRAS
@@ -91,11 +684,11 @@
     ALP_Azospirillales_GCF_000016185_1         AVSRDAFVSPVT | - | DYYLTDPISRAS
     ALP_Azospirillales_GCF_008843145_1         PVDAAPFRCPIE | - | NYYMTDPISRAS
     ALP_Bin95_GCA_965222315_1                  DMDDAAFASAHA | - | NYYHTNAIARAS
-    ALP_CAAHEQ01_GCA_934234055_1               --KAHHLL---- | - | THYHKRPLYKX-
+    ALP_CAAHEQ01_GCA_934234055_1               KA------HLLH | - | THYHKRPLYKX-
     ALP_Caedimonadales_GCA_013911655_1         PLDKDVFVCNKT | - | PSYLSNPVTRAS
     ALP_Caedimonadales_GCF_002117145_1         KLSKEPFAPSLN | - | AYYMTDSISRHS
   -- MAG56_ present=53/55 (96.4%) --
-    MAG56_JADFXB01_GCA_015233935_1             PQ-GDGIVLILE | P | SFLHDDPMAANS
+    MAG56_JADFXB01_GCA_015233935_1             PQ--DGIVLILE | P | SFLHDDPMAANS
     MAG56_Magnetaquico_GCA_002753505_1         QAAGAGLVLVLE | P | TFYQDDAVTRHS
     MAG56_Magnetococca_GCF_036689865_1         PA-AKGLVLTME | L | PFYHSDAMVRRA
     MAG56_JADFYX01_GCA_015232795_1             SK--KGMTLIVE | A | SFYRDNGLARSS
@@ -104,17 +697,111 @@
     MAG56_JADFWT01_GCA_015233785_1             PT-SQGLRLVVE | P | SFYVDDPVARRS
     MAG56_DC0425bin3_GCA_015231175_1           AATRSGLTLVLE | P | SLWRSDTVARAS
   -- OUT_ present=13/13 (100.0%) --
-    OUT_Acidiferrobacteral_GCF_002355735_1     --ASGQLMRLAE | V | PIYTVDPIARRA
-    OUT_Burkholderiales_GCF_000743945_1        --SSQGLQRVGN | I | PVYRSDAMVRRA
-    OUT_Burkholderiales_GCF_049532965_1        ----QGLERLSS | V | PIYAADALVRRA
-    OUT_Burkholderiales_GCF_965184065_1        ----KQFSRIGE | I | HQYLLDPIVRRA
-    OUT_Chromatiales_GCF_964212655_1           --GMDGLQRGGD | T | PLYATDPLVRRA
-    OUT_Legionellales_GCF_037013735_1          --SQKFLVRVGE | W | PLYRVDMIVRNS
-    OUT_Methylococcales_GCF_047777895_1        RFTSSKYPLILT | T | SQYNVGAQTRRT
-    OUT_Pseudomonadales_GCF_042466685_1        RFANRRFPLLLT | T | SQYNVGAQTRRT
+    OUT_Acidiferrobacteral_GCF_002355735_1     PA--GQLMRLAE | V | PIYTVDPIARRA
+    OUT_Burkholderiales_GCF_000743945_1        PTSSQGLQRVGN | I | PVYRSDAMVRRA
+    OUT_Burkholderiales_GCF_049532965_1        PV--QGLERLSS | V | PIYAADALVRRA
+    OUT_Burkholderiales_GCF_965184065_1        --KPKQFSRIGE | I | HQYLLDPIVRRA
+    OUT_Chromatiales_GCF_964212655_1           PRGMDGLQRGGD | T | PLYATDPLVRRA
+    OUT_Legionellales_GCF_037013735_1          PISQKFLVRVGE | W | PLYRVDMIVRNS
+    OUT_Methylococcales_GCF_047777895_1        RFTESKYPLILT | T | SQYNVGAQTRRT
+    OUT_Pseudomonadales_GCF_042466685_1        RFTERRFPLLLT | T | SQYNVGAQTRRT
+  -- DIST_ present=3/5 (60.0%) --
+    DIST_Bacillota_GCF_000009045_1             RFSDEEYDLHIN | N | EHFHEGNMTNKS
+    DIST_Actinomyceto_GCF_000011325_1          --GKAQLTNVIE | K | DYLLMNTVRSHD
+    DIST_Bacteroidota_GCF_000014145_1          ------------ | - | ------------
+    DIST_Planctomycet_GCF_000165715_2          RFEAEKFPFTLL | T | AQWHTQTRTSKS
+    DIST_Verrucomicro_GCF_000019965_1          --------LLLD | - | SAWADQPFVEGE
+
+=== Stage2_PostMag | nad11 | 1aa_G_insertion | cols 1869-1869 (len=1 aa) | Stage2_PostMag: Derived 1-aa G insertion; present in 8/55 Mag56, 1/13 Beta/Gamma Outgroups, 0/5 Distant Phyla ===
+  -- MIT_ present=12/13 (92.3%) --
+    MIT_Acanthamoeba_caste_NC_001637_1         SKIMSLCFNKFK | M | KGYN--------
+    MIT_Andalucia_godoyi_NC_021124_1           SQTMAKCVKLIQ | L | PY----------
+    MIT_Dictyostelium_disc_NC_000895_1         SKNLMITGQLRK | E | ------KKIMEA
+    MIT_Hemiselmis_anderse_NC_010637_1         SSTMSKCSKVIL | N | KSPF--------
+    MIT_Histiona_aroides_NC_021125_1           SQTMAKCSKLYK | I | A-----------
+    MIT_Jakoba_bahamiensis_NC_021126_1         SSIMGRCSVLYH | V | SDKK--------
+    MIT_Jakoba_libera_NC_021127_1              SMTMAKCIKANF | L | NSKS--------
+    MIT_Naegleria_gruberi_NC_002573_1          SRKLSSF----- | - | ------------
+  -- ALP_ present=76/80 (95.0%) --
+    ALP_ATCC43930_GCA_006738865_1              STTMAECSDLYV | R | GDDA---RTGTH
+    ALP_Acetobacterales_GCF_009734185_1        SLTMHECSKTRG | A | NSSV--KAAE--
+    ALP_Azospirillales_GCF_000016185_1         SATMARCSETFI | K | PAAV----TAAA
+    ALP_Azospirillales_GCF_008843145_1         SATMAKCTETFV | L | AGNE---RTGTH
+    ALP_Bin95_GCA_965222315_1                  SATMAQCIEELL | Q | AQNADERVTGTN
+    ALP_CAAHEQ01_GCA_934234055_1               ------------ | - | ------------
+    ALP_Caedimonadales_GCA_013911655_1         SETMVAVMAALK | T | PCTG--KGGCAH
+    ALP_Caedimonadales_GCF_002117145_1         SETMARCFHDID | I | MAKTGEDAA---
+  -- MAG56_ present=8/55 (14.5%) --
+    MAG56_JADFXB01_GCA_015233935_1             SDVLVKQDKG-- | - | --NCSPKMPRPK
+    MAG56_Magnetaquico_GCA_002753505_1         SAILGQLAQGRS | A | AVGSNPQDAARQ
+    MAG56_Magnetococca_GCF_036689865_1         AHVMKSMNGG-- | - | --NVHPDDAAKA
+    MAG56_JADFYX01_GCA_015232795_1             SQTLGLLCDG-- | - | --DSSPSDASKQ
+    MAG56_JADGCH01_GCA_015228995_1             SKIMAQLDGG-- | - | --AVCPGDAARL
+    MAG56_Magnetaquico_GCA_002753185_1         SKVLGKLARE-- | - | --GRHPGDAAGL
+    MAG56_JADFWT01_GCA_015233785_1             SPLMAKLDKG-- | - | --NRNPKDAESA
+    MAG56_DC0425bin3_GCA_015231175_1           SVTMEKLAVR-- | - | --QQNPGDAGRL
+  -- OUT_ present=1/13 (7.7%) --
+    OUT_Acidiferrobacteral_GCF_002355735_1     APALQKTADNPK | - | --PSNAAQAGKL
+    OUT_Burkholderiales_GCF_000743945_1        AEALQKDNHSLP | - | --PKNEWTMGQL
+    OUT_Burkholderiales_GCF_049532965_1        ATSLQLTRDGRD | - | --AALPALWNEL
+    OUT_Burkholderiales_GCF_965184065_1        APSLQIAIKKTK | - | --AFHPLEMKTL
+    OUT_Chromatiales_GCF_964212655_1           ATALQQTKDAGE | - | --AVHPIEAERQ
+    OUT_Legionellales_GCF_037013735_1          SCELQTCPSSDI | D | -KVYNSSTAKKN
+    OUT_Methylococcales_GCF_047777895_1        TENVAWH---EE | - | --DRHPHDAEVL
+    OUT_Pseudomonadales_GCF_042466685_1        TDNQRWH---DE | - | --DVHPSDAELR
+  -- DIST_ present=0/5 (0.0%) --
+    DIST_Bacillota_GCF_000009045_1             SKGIQAKVPN-- | - | --VFSPELAQER
+    DIST_Actinomyceto_GCF_000011325_1          DQYNSTIVRNGR | - | --RVNPQDCKQR
+    DIST_Bacteroidota_GCF_000014145_1          ------------ | - | ------------
+    DIST_Planctomycet_GCF_000165715_2          SAVLRKLPKH-- | - | --IFHPDDAERL
+    DIST_Verrucomicro_GCF_000019965_1          ESLHYKG----- | - | --PSNP-EASKP
+
+=== Stage2_PostMag | nad11 | 1aa_deletion | cols 1875-1875 (len=1 aa) | Stage2_PostMag: Derived 1-aa deletion; present in 51/55 Mag56, 13/13 Beta/Gamma Outgroups, 4/5 Distant Phyla ===
+  -- MIT_ present=1/13 (7.7%) --
+    MIT_Acanthamoeba_caste_NC_001637_1         LCFNKFKMKGYN | - | ---------
+    MIT_Andalucia_godoyi_NC_021124_1           KCVKLIQLPY-- | - | ---------
+    MIT_Dictyostelium_disc_NC_000895_1         ITGQLRKE---- | - | --KKIMEAG
+    MIT_Hemiselmis_anderse_NC_010637_1         KCSKVILNKSPF | - | ---------
+    MIT_Histiona_aroides_NC_021125_1           KCSKLYKIA--- | - | ---------
+    MIT_Jakoba_bahamiensis_NC_021126_1         RCSVLYHVSDKK | - | ---------
+    MIT_Jakoba_libera_NC_021127_1              KCIKANFLNSKS | S | ---------
+    MIT_Naegleria_gruberi_NC_002573_1          SF---------- | - | ---------
+  -- ALP_ present=3/80 (3.8%) --
+    ALP_ATCC43930_GCA_006738865_1              ECSDLYVRGDDA | - | ---RTGTHG
+    ALP_Acetobacterales_GCF_009734185_1        ECSKTRGANSSV | - | --KAAE---
+    ALP_Azospirillales_GCF_000016185_1         RCSETFIKPAAV | - | ----TAAAE
+    ALP_Azospirillales_GCF_008843145_1         KCTETFVLAGNE | - | ---RTGTHG
+    ALP_Bin95_GCA_965222315_1                  QCIEELLQAQNA | - | DERVTGTNG
+    ALP_CAAHEQ01_GCA_934234055_1               ------------ | - | ---------
+    ALP_Caedimonadales_GCA_013911655_1         AVMAALKTPCTG | - | --KGGCAHG
+    ALP_Caedimonadales_GCF_002117145_1         RCFHDIDIMAKT | - | GEDAA----
+  -- MAG56_ present=51/55 (92.7%) --
+    MAG56_JADFXB01_GCA_015233935_1             KQDKG-----NC | L | SPKMPRPKR
+    MAG56_Magnetaquico_GCA_002753505_1         QLAQGRSAAVGS | R | NPQDAARQK
+    MAG56_Magnetococca_GCF_036689865_1         SMNGG-----NV | R | HPDDAAKAK
+    MAG56_JADFYX01_GCA_015232795_1             LLCDG-----DS | Q | SPSDASKQK
+    MAG56_JADGCH01_GCA_015228995_1             QLDGG-----AV | R | CPGDAARLH
+    MAG56_Magnetaquico_GCA_002753185_1         KLARE-----GR | R | HPGDAAGLR
+    MAG56_JADFWT01_GCA_015233785_1             KLDKG-----NR | R | NPKDAESAG
+    MAG56_DC0425bin3_GCA_015231175_1           KLAVR-----QQ | R | NPGDAGRLG
+  -- OUT_ present=13/13 (100.0%) --
+    OUT_Acidiferrobacteral_GCF_002355735_1     KTADNPK---PS | R | NAAQAGKLG
+    OUT_Burkholderiales_GCF_000743945_1        KDNHSLP---PK | Y | NEWTMGQLG
+    OUT_Burkholderiales_GCF_049532965_1        LTRDGRD---AA | V | LPALWNELG
+    OUT_Burkholderiales_GCF_965184065_1        IAIKKTK---AF | K | HPLEMKTLR
+    OUT_Chromatiales_GCF_964212655_1           QTKDAGE---AV | R | HPIEAERQG
+    OUT_Legionellales_GCF_037013735_1          TCPSSDID-KVY | R | NSSTAKKNN
+    OUT_Methylococcales_GCF_047777895_1        WH---EE---DR | E | HPHDAEVLG
+    OUT_Pseudomonadales_GCF_042466685_1        WH---DE---DV | E | HPSDAELRG
+  -- DIST_ present=4/5 (80.0%) --
+    DIST_Bacillota_GCF_000009045_1             AKVPN-----VF | E | SPELAQERG
+    DIST_Actinomyceto_GCF_000011325_1          TIVRNGR---RV | F | NPQDCKQRG
+    DIST_Bacteroidota_GCF_000014145_1          ------------ | - | ---------
+    DIST_Planctomycet_GCF_000165715_2          KLPKH-----IF | E | HPDDAERLE
+    DIST_Verrucomicro_GCF_000019965_1          KG--------PS | A | NP-EASKPS
 
 
-=== rps4 | 1aa_N_insertion | cols 366-366 (len=1 aa) | Derived 1-aa N insertion in Mito+CrownAlpha; absent in 49/49 Mag56 + 15/15 Outgroups ===
+=== Stage2_PostMag | rps4 | 1aa_N_insertion | cols 366-366 (len=1 aa) | Stage2_PostMag: Derived 1-aa N insertion; present in 0/49 Mag56, 0/15 Beta/Gamma Outgroups, 0/0 Distant Phyla ===
   -- MIT_ present=19/19 (100.0%) --
     MIT_Acanthamoeba_caste_NC_001637_1         NIYYKKVSLFFG | F | RKVVDFFKVYNL
     MIT_Andalucia_godoyi_NC_021124_1           LREKQKFKKFYG | E | ISETQFSNLFQK
@@ -152,7 +839,7 @@
     OUT_Legionellales_GCF_037013735_1          LREKQKIKRLYG | - | VLERQFRNYYKK
     OUT_MNWR01_GCA_001872725_1                 LREKQKVRRIYG | - | VLEKQFRKYFEE
 
-=== rps4 | 2aa_YP_insertion | cols 1254-1255 (len=2 aa) | Derived 2-aa YP insertion in Mito+CrownAlpha; absent in 49/49 Mag56 + 14/15 Outgroups ===
+=== Stage2_PostMag | rps4 | 2aa_YP_insertion | cols 1254-1255 (len=2 aa) | Stage2_PostMag: Derived 2-aa YP insertion; present in 0/49 Mag56, 1/15 Beta/Gamma Outgroups, 0/0 Distant Phyla ===
   -- MIT_ present=18/19 (94.7%) --
     MIT_Acanthamoeba_caste_NC_001637_1         MLIRNPDELALT | KP | --LSFNLYTKFL
     MIT_Andalucia_godoyi_NC_021124_1           VFLRQPELYEIP | YG | SSMNLRSVIEFY

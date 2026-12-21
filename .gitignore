@@ -51,6 +51,7 @@ data/trackB_nuclear_egt/
 data/mag56_csi_validation/
 cleanroom_v2/
 cleanroom_v3_agent/
+cleanroom_v4/
 barrnap.bed
 results/trackB_nuclear_egt/trees/*.sitefreq
 results/trackB_nuclear_egt/trees/*.log
