@@ -2,11 +2,14 @@
 
 A transparent, end-to-end reproducible, strictly **CPU-only (`<= 10` CPUs, `<= 24 GiB` RAM)** phylogenomic, Bayesian, statistical-physics, and rare-genomic-change investigation into the bacterial ancestry of the mitochondrion (~1.6–2.0 billion years ago).
 
-* **Start here (Generalists & Specialists):** **[`SUMMARY.md`](SUMMARY.md)** — Investigative claim–evidence–limitations–provenance report (structured after *Claude Conjectures*), with inline citations `[1]`–`[60]`, verified figures, explicit limitations under every claim, surprises, and follow-up experiments.
-* **Quantitative Tables & Model Logs:** **[`RESULTS.md`](RESULTS.md)**
-* **Technical Audit & Methodological Limitations:** **[`docs/AUDIT_AND_LIMITATIONS.md`](docs/AUDIT_AND_LIMITATIONS.md)**
+* **Interactive Offline HTML Reports (Open Directly in Any Browser):**
+  * **[`docs/index.html`](docs/index.html)** — Concise Overview Portal & study graphical abstract
+  * **[`docs/general_report.html`](docs/general_report.html)** — Jargon-free General Audience Report (college biology level)
+  * **[`docs/technical_report.html`](docs/technical_report.html)** — Full Technical Manuscript (10 specialist figures, tables & 60 citations)
+  * **[`docs/validation_appendix.html`](docs/validation_appendix.html)** — Validation & Reproducibility Appendix (clean-room audit & SHA-256 provenance)
+* **Markdown Reports:** **[`SUMMARY.md`](SUMMARY.md)** &middot; **[`RESULTS.md`](RESULTS.md)** &middot; **[`docs/AUDIT_AND_LIMITATIONS.md`](docs/AUDIT_AND_LIMITATIONS.md)**
 * **60 Programmatically Verified Citations (CrossRef / PubMed):** **[`docs/REFERENCES.md`](docs/REFERENCES.md)**
-* **202-Record SHA-256 Cryptographic Data Manifest:** **[`data/DATA_MANIFEST.tsv`](data/DATA_MANIFEST.tsv)** & **[`docs/DATA_SOURCES.md`](docs/DATA_SOURCES.md)**
+* **208-Record SHA-256 Cryptographic Data Manifest:** **[`data/DATA_MANIFEST.tsv`](data/DATA_MANIFEST.tsv)** & **[`docs/DATA_SOURCES.md`](docs/DATA_SOURCES.md)**
 
 ![Two-Stage Conserved Indel Bracket and Multi-Track Convergence on H2](results/figures/fig10_two_stage_csi_bracket.png)
 
@@ -39,6 +42,10 @@ A transparent, end-to-end reproducible, strictly **CPU-only (`<= 10` CPUs, `<= 2
 ├── config/
 │   └── config.yaml                  # CPU/RAM caps, GTDB taxon quotas, 39 core markers, seeds
 ├── docs/
+│   ├── index.html                   # Concise offline Overview Portal + splash graphical abstract
+│   ├── general_report.html          # Standalone offline General Audience Report (5 bespoke figures)
+│   ├── technical_report.html        # Standalone offline Full Technical Manuscript (10 figures)
+│   ├── validation_appendix.html     # Standalone Validation & Reproducibility Appendix
 │   ├── AUDIT_AND_LIMITATIONS.md     # Software/data/figure audit log & methodological caveats
 │   ├── DATA_SOURCES.md              # Primary repositories, timestamps & verification instructions
 │   ├── METHODOLOGY.md               # Theoretical pitfalls & multi-track experimental design
@@ -50,7 +57,7 @@ A transparent, end-to-end reproducible, strictly **CPU-only (`<= 10` CPUs, `<= 2
 │   └── conserved-signature-indel-bracket/SKILL.md
 ├── scripts/
 │   ├── resource_guard.py            # Hard OS RLIMIT_AS (24 GiB) & thread/nice enforcement
-│   ├── 00_verify_data_manifest.py   # Generate or verify 202 SHA-256 dataset digests
+│   ├── 00_verify_data_manifest.py   # Generate or verify 208 SHA-256 dataset digests
 │   ├── 01_select_taxa.py            # Balanced GTDB v232 sampling (51 Alpha orders) + 23 mtDNAs
 │   ├── 02_fetch_proteomes.py        # NCBI Datasets CLI + Prodigal v2.6.3 MAG translation
 │   ├── 03_extract_align_qc.py       # 2-round competitive HMMER3, MAFFT L-INS-i, ML MAD QC, BMGE
@@ -66,13 +73,16 @@ A transparent, end-to-end reproducible, strictly **CPU-only (`<= 10` CPUs, `<= 2
 │   ├── 12_model_pressure_tests.py   # 5-model graft surgery, ASTRAL-IV, PhyloBayes CAT-GTR + PPS
 │   ├── 13_ancestral_thermometer.py  # Exploratory ASR paleothermometry (CvP, IVYWREL_resid, rRNA GC)
 │   ├── 14_validate_magnetococcia_csis.py # Whole-class CSI validation across all 56 Magnetococcia
-│   └── 15_generate_hero_csi_figure.py    # Render & polish verified figures (fig1-fig10)
+│   ├── 15_generate_hero_csi_figure.py    # Unified figure studio (fig1-10, gen_fig1-5 & splash)
+│   ├── 16_compare_cleanroom_v1_v2.py     # Independent 4-tier clean-room replication comparator
+│   ├── 17_build_html_reports.py          # Build all 4 self-contained offline HTML reports
+│   └── 18_programmatic_consistency_audit.py # Zero-tolerance 110+ check programmatic audit gate
 ├── data/
-│   ├── DATA_MANIFEST.tsv            # 202 SHA-256 digests, byte sizes, URLs & UTC timestamps
+│   ├── DATA_MANIFEST.tsv            # 208 SHA-256 digests, byte sizes, URLs & UTC timestamps
 │   ├── selected_prokaryotes.tsv     # 107 core GTDB v232 accessions & CheckM2 metrics
 │   └── selected_mitochondria.tsv    # 23 slow-evolving eukaryotic mtDNA RefSeq accessions
 └── results/
-    ├── figures/                     # 10 visually audited figures (fig1-fig10)
+    ├── figures/                     # 16 visually audited figures (specialist, generalist & splash)
     ├── qc/                          # Marker QC, synteny, & all-56 Magnetococcia CSI slices
     ├── diagnostics/                 # Compositional stats, site chi2 scores & saturation
     ├── trees/                       # Flagship Newick treefiles & 35-run comparison table

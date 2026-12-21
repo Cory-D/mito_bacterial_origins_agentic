@@ -1,0 +1,461 @@
+<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>Validation &amp; Reproducibility Appendix — Mitochondrial Origin Study</title><style>
+:root {
+  --navy: #16324f;
+  --navy-dark: #0e2238;
+  --teal: #0e7490;
+  --teal-soft: #ecfeff;
+  --amber-bg: #fffbeb;
+  --amber-border: #d97706;
+  --rose-bg: #fff1f2;
+  --rose-border: #be123c;
+  --emerald-bg: #ecfdf5;
+  --emerald-border: #047857;
+  --indigo-bg: #eef2ff;
+  --indigo-border: #4338ca;
+  --bg: #ffffff;
+  --surface: #f8fafc;
+  --border: #cbd5e1;
+  --text: #1e293b;
+  --muted: #475569;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Liberation Sans", sans-serif;
+  --font-serif: Georgia, "Times New Roman", "Liberation Serif", Cambria, serif;
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, "Courier New", monospace;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 16.5px;
+  line-height: 1.72;
+}
+
+.topbar {
+  background: var(--navy-dark);
+  color: #f8fafc;
+  padding: 0.75rem 1.6rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-bottom: 3px solid var(--teal);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.topbar-brand {
+  font-weight: 700;
+  font-size: 0.96rem;
+  letter-spacing: 0.01em;
+}
+.topbar-brand a {
+  color: #f8fafc;
+  text-decoration: none;
+}
+.topbar-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+.topbar-nav a {
+  color: #e2e8f0;
+  text-decoration: none;
+  font-size: 0.87rem;
+  padding: 0.32rem 0.74rem;
+  border-radius: 5px;
+  border: 1px solid rgba(255,255,255,0.18);
+  transition: background 0.15s;
+}
+.topbar-nav a:hover { background: rgba(255,255,255,0.12); color: #ffffff; }
+.topbar-nav a.active {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.layout {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 2.1rem 1.6rem 4rem 1.6rem;
+  display: grid;
+  grid-template-columns: 225px minmax(0, 1fr);
+  gap: 2.4rem;
+}
+.layout-single {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 2.0rem 1.6rem 3.5rem 1.6rem;
+}
+@media (max-width: 980px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { position: static !important; border-right: none !important; border-bottom: 1px solid var(--border); padding-bottom: 1rem; }
+}
+
+.sidebar {
+  position: sticky;
+  top: 4.5rem;
+  align-self: start;
+  max-height: calc(100vh - 5.5rem);
+  overflow-y: auto;
+  padding-right: 0.9rem;
+  border-right: 1px solid var(--border);
+  font-size: 0.87rem;
+  line-height: 1.45;
+}
+.sidebar h4 {
+  margin: 0 0 0.65rem 0;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+.sidebar ul { list-style: none; padding: 0; margin: 0; }
+.sidebar li { margin: 0.42rem 0; }
+.sidebar a { color: var(--muted); text-decoration: none; }
+.sidebar a:hover { color: var(--teal); text-decoration: underline; }
+
+main h1 {
+  font-family: var(--font-serif);
+  color: var(--navy);
+  font-size: 2.1rem;
+  line-height: 1.24;
+  margin: 0 0 0.75rem 0;
+}
+main h2 {
+  font-family: var(--font-serif);
+  color: var(--navy);
+  font-size: 1.52rem;
+  margin: 2.4rem 0 0.85rem 0;
+  padding-bottom: 0.35rem;
+  border-bottom: 2px solid #e2e8f0;
+}
+main h3 {
+  color: var(--navy-dark);
+  font-size: 1.18rem;
+  margin: 1.65rem 0 0.55rem 0;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 1.08rem;
+  line-height: 1.55;
+  margin: 0 0 1.25rem 0;
+}
+.meta-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+.badge {
+  display: inline-block;
+  font-size: 0.81rem;
+  font-weight: 600;
+  padding: 0.22rem 0.68rem;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--navy);
+}
+.badge-teal { background: var(--teal-soft); border-color: var(--teal); color: #155e75; }
+.badge-ok { background: var(--emerald-bg); border-color: var(--emerald-border); color: #065f46; }
+
+.callout {
+  padding: 1.05rem 1.25rem;
+  margin: 1.3rem 0;
+  border-radius: 7px;
+  border-left: 4px solid var(--teal);
+  background: var(--surface);
+}
+.callout-title {
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 0.38rem;
+  font-size: 0.94rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.callout-limit { border-left-color: var(--amber-border); background: var(--amber-bg); }
+.callout-limit .callout-title { color: #92400e; }
+.callout-surprise { border-left-color: var(--rose-border); background: var(--rose-bg); }
+.callout-surprise .callout-title { color: #9f1239; }
+.callout-ok { border-left-color: var(--emerald-border); background: var(--emerald-bg); }
+.callout-ok .callout-title { color: #065f46; }
+.callout-novel { border-left-color: var(--indigo-border); background: var(--indigo-bg); }
+.callout-novel .callout-title { color: #3730a3; }
+
+.compare-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.25rem;
+  margin: 1.3rem 0;
+}
+.compare-box {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.15rem 1.3rem;
+  background: var(--surface);
+}
+.compare-box.prior { border-top: 4px solid #475569; }
+.compare-box.novel { border-top: 4px solid var(--teal); background: #f0fdff; }
+.compare-box h3 { margin-top: 0; font-size: 1.08rem; }
+.compare-box ul { padding-left: 1.2rem; margin: 0.5rem 0 0 0; }
+.compare-box li { margin: 0.48rem 0; }
+
+figure {
+  margin: 1.7rem 0;
+  padding: 0.95rem;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+}
+figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  cursor: zoom-in;
+  transition: opacity 0.15s;
+}
+figure img:hover { opacity: 0.97; }
+figcaption {
+  margin-top: 0.8rem;
+  font-size: 0.92rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+figcaption strong { color: var(--navy); }
+.zoom-hint {
+  display: inline-block;
+  margin-left: 0.45rem;
+  font-size: 0.80rem;
+  color: var(--teal);
+  font-weight: 600;
+}
+
+/* Fullscreen Click-to-Zoom Lightbox */
+.lightbox-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.88);
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  cursor: zoom-out;
+}
+.lightbox-backdrop.open { display: flex; }
+.lightbox-backdrop img {
+  max-width: 96vw;
+  max-height: 93vh;
+  background: #ffffff;
+  padding: 0.6rem;
+  border-radius: 8px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.2rem 0;
+  font-size: 0.86rem;
+}
+.table-wrap { overflow-x: auto; margin: 1.2rem 0; }
+th, td {
+  border: 1px solid var(--border);
+  padding: 0.5rem 0.68rem;
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  background: var(--navy);
+  color: #ffffff;
+  font-weight: 600;
+  white-space: nowrap;
+}
+tr:nth-child(even) td { background: var(--surface); }
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  background: #f1f5f9;
+  padding: 0.12rem 0.34rem;
+  border-radius: 4px;
+  color: #0f172a;
+}
+pre {
+  font-family: var(--font-mono);
+  font-size: 0.83rem;
+  line-height: 1.48;
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 1rem 1.15rem;
+  border-radius: 6px;
+  overflow-x: auto;
+}
+
+a.cite {
+  color: var(--teal);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.88em;
+}
+a.cite:hover { text-decoration: underline; }
+
+ol.refs {
+  padding-left: 1.6rem;
+  font-size: 0.89rem;
+  line-height: 1.58;
+}
+ol.refs li { margin: 0.45rem 0; }
+ol.refs a { color: var(--teal); word-break: break-all; }
+
+.portal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 1.35rem;
+  margin: 1.35rem 0 1.6rem 0;
+}
+.portal-card {
+  border: 1px solid var(--border);
+  border-top: 5px solid var(--navy);
+  border-radius: 8px;
+  padding: 1.35rem 1.5rem;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.portal-card.teal-top { border-top-color: var(--teal); background: #f4feff; }
+.portal-card h2 {
+  margin: 0 0 0.55rem 0;
+  border-bottom: none;
+  padding-bottom: 0;
+  font-size: 1.36rem;
+}
+.portal-card p { margin: 0; font-size: 0.97rem; color: #334155; }
+.btn {
+  display: inline-block;
+  margin-top: 1.1rem;
+  padding: 0.65rem 1.15rem;
+  background: var(--navy);
+  color: #ffffff !important;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.94rem;
+  text-align: center;
+  transition: background 0.15s;
+}
+.btn-teal { background: var(--teal); }
+.btn:hover { background: #0c4a6e; }
+
+footer {
+  margin-top: 2.8rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+@media print {
+  .topbar, .sidebar, .zoom-hint, .lightbox-backdrop { display: none !important; }
+  .layout { display: block; max-width: 100%; padding: 0; }
+  figure { break-inside: avoid; }
+}
+</style></head><body><header class="topbar"><div class="topbar-brand"><a href="index.html">Bacterial Origin of Mitochondria &middot; Open Study</a></div><nav class="topbar-nav"><a href="index.html">Overview Portal</a><a href="general_report.html">General Audience Report</a><a href="technical_report.html">Full Technical Manuscript</a><a href="validation_appendix.html" class="active">Validation &amp; Reproducibility Appendix</a></nav></header><div class='layout'>
+<aside class="sidebar">
+  <h4>Validation Appendix</h4>
+  <ul>
+    <li><a href="#a-cleanroom">1. Clean-Room Replication</a></li>
+    <li><a href="#a-manifest">2. SHA-256 Data Manifest</a></li>
+    <li><a href="#a-layers">3. Multi-Layer Audits</a></li>
+    <li><a href="#a-repro">4. Reproduction Commands</a></li>
+  </ul>
+</aside>
+
+<main>
+  <h1>Validation &amp; Reproducibility Appendix</h1>
+  <p class="subtitle">Cryptographic SHA-256 data provenance, firewalled clean-room replication audit, software lockfiles, and zero-tolerance programmatic consistency checks.</p>
+  <div class="meta-strip">
+    <span class="badge badge-teal">Reproducibility Appendix</span>
+    <span class="badge badge-ok">206 SHA-256 Biological Payloads + 2 Container Archives</span>
+    <span class="badge">&le;10 CPUs &middot; &le;24 GiB RAM Cap</span>
+  </div>
+
+  <h2 id="a-cleanroom">1. Independent Firewalled Clean-Room Replication Audit</h2>
+  <p>To verify that an external researcher cloning this repository onto a fresh machine obtains identical biological results without relying on any precomputed files or hidden workspace state, the full 15-stage pipeline is executed inside a firewalled clean-room directory seeded strictly from <code>git archive HEAD</code> (stripping all <code>results/</code> and <code>data/</code> outputs, building a fresh Conda environment from <code>environment.lock.yml</code>, and re-downloading all genomes live from GTDB, NCBI RefSeq/GenBank, and UniProt):</p>
+  <div class="callout callout-ok"><div class="callout-title">Independent Firewalled Clean-Room Replication Verified</div><p>A completely firewalled clean-room replication was executed from scratch starting solely from tracked repository scripts, <code>environment.lock.yml</code>, and <code>data/DATA_MANIFEST.tsv</code> (zero primary-workspace outputs, zero cached trees, fresh public-internet downloads):</p><div class="table-wrap"><table><thead><tr><th>tier</th><th>target</th><th>agreement_metric</th><th>biological_verdict</th><th>status</th></tr></thead><tbody><tr><td>Tier 1 (Bit-Exact Data)</td><td>All 200 biological payload files (GTDB, NCBI, RefSeq, UniProt, Mag56)</td><td>200/200 exact SHA-256 matches</td><td>100% identical input sequences</td><td>IDENTICAL</td></tr><tr><td>Tier 1 (Deterministic)</td><td>Taxon selection: 107 prokaryotes (51 Alpha orders)</td><td>SHA-256 byte-for-byte identical</td><td>Exact match</td><td>BYTE_IDENTICAL</td></tr><tr><td>Tier 1 (Deterministic)</td><td>Taxon selection: 23 slow-evolving mtDNAs</td><td>SHA-256 byte-for-byte identical</td><td>Exact match</td><td>BYTE_IDENTICAL</td></tr><tr><td>Tier 1 (Deterministic)</td><td>Jakobid bacterial operon synteny audit</td><td>SHA-256 byte-for-byte identical</td><td>Exact match</td><td>BYTE_IDENTICAL</td></tr><tr><td>Tier 1 (Deterministic)</td><td>Core-panel Stage-1 &amp; Stage-2 CSI scan (38 markers)</td><td>SHA-256 byte-for-byte identical</td><td>Exact match</td><td>BYTE_IDENTICAL</td></tr><tr><td>Tier 1 (All-56 Mag56 CSIs)</td><td>Primary post-Magnetococcia CSIs (nad11 -8aa, rps4 +2aa YP, rps4 +1aa N)</td><td>3/3 exact counts &amp; columns (v2 also surfaced +1 nad11 1-aa L ins)</td><td>100% complete Mag56 ancestral; favors H2</td><td>EXACT_MATCH</td></tr><tr><td>Tier 2 (Fixed-Topology)</td><td>Zero-Sum Potts DCA chimeric 2-body compatibility (63 clades)</td><td>r = 1.000000, max|diff| = 0.0000</td><td>AT-rich parasites sink below free-living Alpha</td><td>EXACT_MATCH</td></tr><tr><td>Tier 2 (Fixed-Topology)</td><td>5-Model Graft Surgery on frozen backbone (10 grafts, GFmix)</td><td>r = 1.000000, max|diff| = 0.266 lnL (0.00002% of total lnL)</td><td>Identical 10/10 graft ranking</td><td>CONCORDANT</td></tr><tr><td>Tier 3 (Heuristic ML)</td><td>35-Run Model &amp; 3-Axis Perturbation Stability Matrix</td><td>35/35 identical placements (incl. G02_soluble -&gt; H2)</td><td>100% invariant across all 35 runs</td><td>CONCORDANT</td></tr><tr><td>Tier 3 (Heuristic ML)</td><td>Track A Constrained H0-H10 (1D-GFmix, 130 taxa)</td><td>r = 0.9905, max|diff| = 239.3 lnL (0.020% of total lnL)</td><td>H1/H2 &gt;&gt; H4_Rickettsiales &gt;&gt; H8_Iodidimonas</td><td>CONCORDANT</td></tr><tr><td>Tier 3 (Heuristic ML)</td><td>Track B Nuclear-EGT H0-H9 (1D-GFmix, 115 taxa)</td><td>r = 0.9979, max|diff| = 262.5 lnL (0.043% of total lnL)</td><td>H1/H2 &gt;&gt; H4_Rickettsiales &gt;&gt; H8_Iodidimonas</td><td>CONCORDANT</td></tr><tr><td>Tier 3 (Heuristic ML)</td><td>Track C 16S+23S rRNA H0-H9 (GTR+F+I+R4, 116 taxa)</td><td>r = 0.9278, max|diff| = 141.4 lnL (0.112% of total lnL)</td><td>H1/H2 &gt;&gt; H4_Rickettsiales &gt;&gt; H8_Iodidimonas</td><td>CONCORDANT</td></tr><tr><td>Tier 4 (Stochastic MCMC)</td><td>Independent Bayesian PhyloBayes-MPI CAT-GTR+G4 + PPS</td><td>v1: PP=0.84 (PPS Z=+32.8) | v2: PP=0.94 (PPS Z=+21.1)</td><td>Both exclude Rickettsiales; v2 directly recovers H2 (PP=0.94)</td><td>REPLICATED</td></tr></tbody></table></div><p style='font-size:0.87rem; color:#475569; margin-top:0.55rem;'><em>Note on multithreaded floating-point variance:</em> Fixed-topology evaluations (<code>Zero-Sum Potts DCA</code> and <code>5-Model Graft Surgery</code>) agree to <code>0.000</code>–<code>0.266 lnL</code> (<code>&lt;0.00003%</code> of total log-likelihood). In 130-taxon constrained <code>--fast</code> NNI searches under 10 OpenMP threads (<code>-T 10</code>), non-associative parallel floating-point reductions occasionally steer heuristic hill-climbing into slightly different local optima for unrelated bacterial backbone branches (<code>~0.02%</code> of total <code>lnL</code>) while leaving every biological clade placement and hypothesis verdict (<code>H1/H2 &gt;&gt; H4_Rickettsiales &gt;&gt; H8_Iodidimonas</code>) 100% invariant.</p></div>
+
+  <h2 id="a-manifest">2. Cryptographic SHA-256 Data Provenance (<code>data/DATA_MANIFEST.tsv</code>)</h2>
+  <p>In accordance with open-science best practices, raw public sequence downloads (1008.23 MB across 208 tracked records: 206 bit-exact biological sequence/metadata files plus 2 dynamically compressed NCBI Datasets <code>.zip</code> container wrappers) are not stored inside Git. Instead, every file is pinned by its exact public download URL, UTC ISO-8601 retrieval timestamp, byte size, and SHA-256 digest in <code>data/DATA_MANIFEST.tsv</code>.</p>
+  <div class="table-wrap"><table><thead><tr><th>dataset_group</th><th>records</th><th>total_mb</th><th>latest_download_utc</th></tr></thead><tbody><tr><td>Core_107_Prokaryote_Proteome</td><td>107</td><td>132.31</td><td>2026-12-18T00:05:44Z</td></tr><tr><td>Mag56_CSI_Validation_Proteome</td><td>62</td><td>93.38</td><td>2026-12-21T18:16:19Z</td></tr><tr><td>Primary_Archive</td><td>4</td><td>539.32</td><td>2026-12-19T20:40:19Z</td></tr><tr><td>TrackA_TrackC_RefSeq_mtDNA</td><td>23</td><td>3.29</td><td>2026-12-18T00:05:59Z</td></tr><tr><td>TrackB_UniProt_Euk_Proteome</td><td>12</td><td>239.93</td><td>2026-12-19T03:53:45Z</td></tr></tbody></table></div>
+  <p>Verify all local downloads against the cryptographic manifest at any time via:</p>
+  <pre>conda activate mito_origin
+python3 scripts/00_verify_data_manifest.py --verify</pre>
+
+  <h2 id="a-layers">3. Multi-Layer Quality &amp; Integrity Verification</h2>
+  <ul>
+    <li><strong>Independent Read-Only Scientific Invigilator Audit:</strong> Every raw software log (IQ-TREE 3, MAFFT, BMGE, ClipKIT, GFmix, PhyloBayes-MPI, ASTRAL-IV, Barrnap, Prodigal) was audited independently to confirm 100% genuine execution and zero fabricated or interpolated outputs.</li>
+    <li><strong>Fresh Blind Agent Onboarding Test:</strong> An independent clean-context agent followed <code>README.md</code> and <code>skills/*/SKILL.md</code> cold in a blank workspace, reproducing all deterministic stages bit-for-bit and validating compiler portability (<code>make CC="${CC:-gcc}"</code>).</li>
+    <li><strong>Live CrossRef &amp; NCBI PubMed Reference Verification:</strong> All 60 references in <code>docs/REFERENCES.md</code> were programmatically verified against the live CrossRef REST API and NCBI Entrez E-utilities (58 CrossRef DOIs, 1 PubMed PMID, and 2 open-source software repositories).</li>
+    <li><strong>Automated Programmatic Consistency Gate (<code>scripts/18_programmatic_consistency_audit.py</code>):</strong> Asserts 100+ zero-tolerance checks across FASTA matrix dimensions, TSV rankings, citation numbering, local links, base64 HTML figure counts, and skill definitions prior to every commit.</li>
+  </ul>
+
+  <h2 id="a-repro">4. Locked Software Environment &amp; End-to-End Reproduction Protocol</h2>
+  <p>All analyses run strictly on CPUs (<strong>&le;10 threads</strong>, <code>nice -n 10</code>, <code>OPENBLAS_NUM_THREADS=1</code>) under a hard <strong>24 GiB RAM ceiling</strong> enforced by <code>scripts/resource_guard.py</code> and <code>iqtree3 -mem 20G</code>.</p>
+  <pre># 1. Create locked Conda environment (conda-forge + bioconda, zero defaults ToS prompt)
+PKGS=$(awk '/^dependencies:/{f=1;next} f && /^  - / && !/nodefaults/{sub(/^  - /,""); print}' environment.lock.yml)
+conda create -y -n mito_origin --override-channels -c conda-forge -c bioconda $PKGS
+conda activate mito_origin
+
+# 2. Build external GFmix binary (commit aafc235, Roger Lab)
+git clone https://github.com/RogerLab/GFmix.git external_src/gfmix
+cd external_src/gfmix &amp;&amp; git checkout aafc235 &amp;&amp; make CC="${CC:-gcc}" CFLAGS="-O3"
+cp gfmix "$CONDA_PREFIX/bin/" &amp;&amp; cd ../..
+
+# 3. Execute full 15-stage pipeline end-to-end (&le;10 CPUs, &le;24 GiB RAM)
+export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=10
+nice -n 10 ./run_pipeline.sh config/config.yaml
+
+# 4. Verify SHA-256 manifest, rebuild offline HTML reports, and run consistency gate
+python3 scripts/00_verify_data_manifest.py --verify
+python3 scripts/15_generate_hero_csi_figure.py
+python3 scripts/17_build_html_reports.py
+python3 scripts/18_programmatic_consistency_audit.py</pre>
+
+  <footer>
+    <p>Return to the <a href="index.html">Overview Portal</a>, <a href="general_report.html">General Audience Report</a>, or <a href="technical_report.html">Full Technical Manuscript</a>.</p>
+  </footer>
+</main>
+</div>
+<div id="lightbox" class="lightbox-backdrop" role="dialog" aria-label="Enlarged figure view">
+  <img id="lightbox-img" src="" alt="Enlarged scientific figure">
+</div>
+<script>
+(function() {
+  var box = document.getElementById('lightbox');
+  var bimg = document.getElementById('lightbox-img');
+  if (!box || !bimg) return;
+  document.querySelectorAll('figure img').forEach(function(img) {
+    img.addEventListener('click', function() {
+      bimg.src = img.src;
+      bimg.alt = img.alt || 'Enlarged figure';
+      box.classList.add('open');
+    });
+  });
+  box.addEventListener('click', function() { box.classList.remove('open'); });
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') box.classList.remove('open');
+  });
+})();
+</script>
+</body></html>

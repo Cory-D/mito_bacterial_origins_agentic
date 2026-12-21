@@ -99,6 +99,7 @@ def main() -> None:
         root / "docs/index.html",
         root / "docs/general_report.html",
         root / "docs/technical_report.html",
+        root / "docs/validation_appendix.html",
     ]
 
     banned_patterns: List[Tuple[str, str]] = [
@@ -148,6 +149,7 @@ def main() -> None:
         (root / "docs/index.html", 1),
         (root / "docs/general_report.html", 5),
         (root / "docs/technical_report.html", 10),
+        (root / "docs/validation_appendix.html", 0),
     ]:
         ht = html_p.read_text(encoding="utf-8")
         n_figs = ht.count("data:image/png;base64,")
@@ -156,6 +158,24 @@ def main() -> None:
         ids = {int(x) for x in re.findall(r'id="ref-(\d+)"', ht)}
         missing_targets = sorted(set(cites) - ids)
         check(f"{html_p.name} all #ref-N links resolve", len(missing_targets) == 0, f"missing={missing_targets}" if missing_targets else f"{len(cites)} links verified")
+
+    # Verify Overview Portal stays concise & free of clean-room/manifest tables
+    idx_txt = (root / "docs/index.html").read_text(encoding="utf-8")
+    check("index.html delegates clean-room & manifest to validation_appendix.html",
+          "validation_appendix.html" in idx_txt and "<table" not in idx_txt,
+          "concise portal with 0 tables")
+
+    # Verify General Report stays non-expert friendly (before References section, stripping base64 image payloads) & covers prior vs novel
+    gen_txt = (root / "docs/general_report.html").read_text(encoding="utf-8")
+    gen_narrative = re.sub(r"data:image/png;base64,[A-Za-z0-9+/=]+", "", gen_txt.split('id="g-refs"')[0])
+    jargon_hits = [w for w in ("FYMINK", "GARP", "PMSF", "SH-aLRT", "UFBoot", "PhyloBayes", "IVYWREL", "JABCZZ01") if w in gen_narrative]
+    check("general_report.html narrative free of specialist acronyms", len(jargon_hits) == 0, "; ".join(jargon_hits) if jargon_hits else "0 specialist acronyms")
+    check("general_report.html contrasts prior work vs novel findings", "Established by Prior Researchers" in gen_narrative and "Potentially Novel in This Study" in gen_narrative, "present")
+
+    # Verify Technical Report contrasts prior foundations vs novel contributions
+    tec_txt = (root / "docs/technical_report.html").read_text(encoding="utf-8")
+    check("technical_report.html contrasts prior foundations vs novel contributions",
+          "Distinguishing Prior Foundations from Potentially Novel Contributions" in tec_txt, "present")
 
     # ------------------------------------------------------------------
     # 5b. Audit all skills/*/SKILL.md frontmatter, commands & script refs
