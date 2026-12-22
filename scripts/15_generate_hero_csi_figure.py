@@ -248,18 +248,20 @@ def build_fig1(fig_dir: Path) -> None:
     )
 
     ax1.axvspan(0.012, 0.125, color="#fff1f2", alpha=0.75, zorder=0)
-    ax1.axvspan(-0.06, 0.008, color="#f0f9ff", alpha=0.75, zorder=0)
+    ax1.axvspan(-0.065, 0.008, color="#f0f9ff", alpha=0.75, zorder=0)
     ax1.text(
-        0.068, 0.052,
+        0.068, 0.068,
         "AT-Rich Convergence Zone\n(Mitochondria + Parasites share FYMINK bias)",
         ha="center", va="top", fontsize=10.3, fontweight="medium", color="#9f1239",
         bbox=dict(boxstyle="round,pad=0.32", facecolor="#ffffff", edgecolor="#fda4af", alpha=0.95),
+        zorder=5,
     )
     ax1.text(
-        -0.025, 0.052,
+        -0.025, 0.068,
         "GC-Rich Free-Living Zone\n(Magnetococcia + Crown Alpha)",
         ha="center", va="top", fontsize=10.3, fontweight="medium", color="#1e40af",
         bbox=dict(boxstyle="round,pad=0.32", facecolor="#ffffff", edgecolor="#93c5fd", alpha=0.95),
+        zorder=5,
     )
 
     for raw_g, (label_g, col_g, mk_g, sz_g) in grp_map.items():
@@ -284,8 +286,8 @@ def build_fig1(fig_dir: Path) -> None:
         )
 
     clean_axes(ax1, "both")
-    ax1.set_xlim(-0.052, 0.118)
-    ax1.set_ylim(-0.054, 0.058)
+    ax1.set_xlim(min(-0.056, float(sub["pc1"].min()) - 0.005), max(0.118, float(sub["pc1"].max()) + 0.008))
+    ax1.set_ylim(min(-0.056, float(sub["pc2"].min()) - 0.005), 0.072)
     ax1.set_xlabel(f"Amino-Acid Composition PC1 ({var_exp[0]:.1f}% of variance — GC ↔ AT Codon Bias Axis)")
     ax1.set_ylabel(f"Composition PC2 ({var_exp[1]:.1f}% variance)")
     ax1.set_title("A. Amino-Acid Usage Separates Genomes by AT/GC Drift Rather Than Ancestry", loc="left", pad=10)
