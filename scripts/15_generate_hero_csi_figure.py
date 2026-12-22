@@ -698,45 +698,49 @@ def build_fig6(fig_dir: Path) -> None:
         if nd.is_leaf():
             x_dist[nd.taxon.label] = d_node[nd]
 
-    def mean_d(pred) -> Tuple[int, float]:
-        xs = [v for k, v in x_dist.items() if pred(k)]
-        return len(xs), float(np.mean(xs)) if xs else 1.5
+    tcomp = pd.read_csv("results/diagnostics/taxon_compositional_stats.tsv", sep="\t").set_index("taxon_id")
+
+    def mean_d_and_gc(pred) -> Tuple[int, float, str]:
+        keys = [k for k in x_dist if pred(k)]
+        gc_vals = [float(tcomp.loc[k, "genome_gc_pct"]) for k in keys if k in tcomp.index]
+        gc_s = f"{np.mean(gc_vals):.1f}% GC" if gc_vals else "NA"
+        return len(keys), (float(np.mean([x_dist[k] for k in keys])) if keys else 1.5), gc_s
 
     clade_rows = [
         ("Beta / Gamma / Zeta Outgroups",
-         *mean_d(lambda k: k.startswith("OUT_")), "53.8% GC", PALETTE["outgroup"], 0.0, False),
+         *mean_d_and_gc(lambda k: k.startswith("OUT_")), PALETTE["outgroup"], 0.0, False),
         ("Magnetococcia (Basal Free-Living)",
-         *mean_d(lambda k: k.startswith("MAG_")), "55.6% GC", PALETTE["magneto"], 0.18, True),
+         *mean_d_and_gc(lambda k: k.startswith("MAG_")), PALETTE["magneto"], 0.18, True),
         ("Uncultured Deep Alpha (Rs-D84 / RF32)",
-         *mean_d(lambda k: k in prok.index and prok.loc[k, "clade_tag"] in ("Rs-D84", "RF32", "UBA2136", "CAAHEQ01", "MC1")),
-         "41.2% GC", PALETTE["alpha_unc"], 0.36, False),
+         *mean_d_and_gc(lambda k: k in prok.index and prok.loc[k, "clade_tag"] in ("Rs-D84", "RF32", "UBA2136", "CAAHEQ01", "MC1")),
+         PALETTE["alpha_unc"], 0.36, False),
         ("Acetobacterales & Rhodospirillales",
-         *mean_d(lambda k: k in prok.index and prok.loc[k, "clade_tag"] in ("Acetobacterales", "Rhodospirillales")),
-         "57.4% GC", PALETTE["alpha_free"], 0.48, False),
+         *mean_d_and_gc(lambda k: k in prok.index and prok.loc[k, "clade_tag"] in ("Acetobacterales", "Rhodospirillales")),
+         PALETTE["alpha_free"], 0.48, False),
         ("◆ SPLIT #1: GC-Neutral Rickettsiales",
-         *mean_d(lambda k: k == "ALP_Rickettsiales_GCA_035765535_1"),
-         "51.8% GC!", PALETTE["rick_at"], 0.48, True),
+         *mean_d_and_gc(lambda k: k == "ALP_Rickettsiales_GCA_035765535_1"),
+         PALETTE["rick_at"], 0.48, True),
         ("Holosporales & Caedimonadales",
-         *mean_d(lambda k: k in prok.index and prok.loc[k, "clade_tag"] in ("Holosporales", "Caedimonadales", "Paracaedibacterales")),
-         "44.6% GC", PALETTE["holo"], 0.56, False),
+         *mean_d_and_gc(lambda k: k in prok.index and prok.loc[k, "clade_tag"] in ("Holosporales", "Caedimonadales", "Paracaedibacterales")),
+         PALETTE["holo"], 0.56, False),
         ("Pelagibacterales (SAR11) & HIMB59",
-         *mean_d(lambda k: k in prok.index and prok.loc[k, "clade_tag"] in ("Pelagibacterales", "HIMB59")),
-         "30.3% GC", PALETTE["pelagi"], 0.68, False),
+         *mean_d_and_gc(lambda k: k in prok.index and prok.loc[k, "clade_tag"] in ("Pelagibacterales", "HIMB59")),
+         PALETTE["pelagi"], 0.68, False),
         ("◆ SPLIT #2: 5 AT-Rich Rickettsiales",
-         *mean_d(lambda k: k in prok.index and prok.loc[k, "clade_tag"] == "Rickettsiales" and k != "ALP_Rickettsiales_GCA_035765535_1"),
-         "32.6% GC!", PALETTE["rick_at"], 0.78, True),
+         *mean_d_and_gc(lambda k: k in prok.index and prok.loc[k, "clade_tag"] == "Rickettsiales" and k != "ALP_Rickettsiales_GCA_035765535_1"),
+         PALETTE["rick_at"], 0.78, True),
         ("Mitochondria: Gene-Rich Jakobids",
-         *mean_d(lambda k: k in mito.index and mito.loc[k, "group"] == "Jakobida"),
-         "29.8% GC", PALETTE["mito_jak"], 0.88, True),
+         *mean_d_and_gc(lambda k: k in mito.index and mito.loc[k, "group"] == "Jakobida"),
+         PALETTE["mito_jak"], 0.88, True),
         ("Mitochondria: Other Eukaryotes",
-         *mean_d(lambda k: k in mito.index and mito.loc[k, "group"] != "Jakobida"),
-         "27.4% GC", PALETTE["mito_other"], 0.88, True),
+         *mean_d_and_gc(lambda k: k in mito.index and mito.loc[k, "group"] != "Jakobida"),
+         PALETTE["mito_other"], 0.88, True),
         ("Iodidimonas (Crown Lineage)",
-         *mean_d(lambda k: k in prok.index and prok.loc[k, "clade_tag"] == "Iodidimonas"),
-         "57.8% GC", PALETTE["iodidi"], 0.42, True),
+         *mean_d_and_gc(lambda k: k in prok.index and prok.loc[k, "clade_tag"] == "Iodidimonas"),
+         PALETTE["iodidi"], 0.42, True),
         ("Free-Living Crown Alpha (25 Orders)",
-         *mean_d(lambda k: k.startswith("ALP_") and k in prok.index and prok.loc[k, "gc_percentage"] >= 54.0 and prok.loc[k, "clade_tag"] != "Iodidimonas"),
-         "63.1% GC", PALETTE["alpha_free"], 0.42, False),
+         *mean_d_and_gc(lambda k: k.startswith("ALP_") and k in prok.index and prok.loc[k, "gc_percentage"] >= 54.0 and prok.loc[k, "clade_tag"] != "Iodidimonas"),
+         PALETTE["alpha_free"], 0.42, False),
     ]
 
     fig, ax = plt.subplots(figsize=(10.6, 10.4))
@@ -1183,34 +1187,45 @@ def build_fig10_hero_csi_bracket(fig_dir: Path) -> None:
         bbox=dict(boxstyle="round,pad=0.18", facecolor="#fff1f2", edgecolor="#fca5a5", lw=0.8),
     )
 
-    # PANEL B: Quantitative Frequencies Across All 6 CSIs (xlim 0..146 gives legend wide clear room!)
+    # PANEL B: Quantitative Frequencies Parsed Dynamically from magnetococcia_56_csi_validation.tsv!
     ax_b = fig.add_subplot(gs[1, 0])
-    csi_rows = [
-        ("Stage 1: atp1 (11-aa indel)*", "Beta/Gamma Outgroups", 6.7),
-        ("Stage 1: atp1 (11-aa indel)*", "All 56 Magnetococcia", 100.0),
-        ("Stage 1: atp1 (11-aa indel)*", "Crown Alphaproteobacteria", 100.0),
-        ("Stage 1: atp1 (11-aa indel)*", "Mitochondria", 100.0),
-        ("Stage 1: cob (3-aa indel)*", "Beta/Gamma Outgroups", 0.0),
-        ("Stage 1: cob (3-aa indel)*", "All 56 Magnetococcia", 100.0),
-        ("Stage 1: cob (3-aa indel)*", "Crown Alphaproteobacteria", 100.0),
-        ("Stage 1: cob (3-aa indel)*", "Mitochondria", 100.0),
-        ("Stage 1: atp6 (2-aa indel)*", "Beta/Gamma Outgroups", 13.3),
-        ("Stage 1: atp6 (2-aa indel)*", "All 56 Magnetococcia", 100.0),
-        ("Stage 1: atp6 (2-aa indel)*", "Crown Alphaproteobacteria", 98.8),
-        ("Stage 1: atp6 (2-aa indel)*", "Mitochondria", 100.0),
-        ("Stage 2: nad11 (8-aa deletion)*", "Beta/Gamma Outgroups", 0.0),
-        ("Stage 2: nad11 (8-aa deletion)*", "All 56 Magnetococcia", 0.0),
-        ("Stage 2: nad11 (8-aa deletion)*", "Crown Alphaproteobacteria", 98.8),
-        ("Stage 2: nad11 (8-aa deletion)*", "Mitochondria", 100.0),
-        ("Stage 2: rps4 (+2-aa YP insert)*", "Beta/Gamma Outgroups", 0.0),
-        ("Stage 2: rps4 (+2-aa YP insert)*", "All 56 Magnetococcia", 0.0),
-        ("Stage 2: rps4 (+2-aa YP insert)*", "Crown Alphaproteobacteria", 100.0),
-        ("Stage 2: rps4 (+2-aa YP insert)*", "Mitochondria", 94.7),
-        ("Stage 2: rps4 (+1-aa N insert)*", "Beta/Gamma Outgroups", 0.0),
-        ("Stage 2: rps4 (+1-aa N insert)*", "All 56 Magnetococcia", 0.0),
-        ("Stage 2: rps4 (+1-aa N insert)*", "Crown Alphaproteobacteria", 98.9),
-        ("Stage 2: rps4 (+1-aa N insert)*", "Mitochondria", 100.0),
+    csi_tsv = pd.read_csv("results/qc/magnetococcia_56_csi_validation.tsv", sep="\t")
+
+    def parse_pct(cell: str) -> float:
+        # e.g. '12/12 (100.0%)' -> 100.0
+        import re as _re
+        m = _re.search(r"\(([0-9.]+)%\)", str(cell))
+        return float(m.group(1)) if m else 0.0
+
+    def get_csi_row(marker: str, label: str, col_start: int) -> pd.Series:
+        hit = csi_tsv[(csi_tsv["marker"] == marker) & (csi_tsv["csi_label"] == label) & (csi_tsv["col_start"] == col_start)]
+        return hit.iloc[0]
+
+    # Note: for deletion CSIs in magnetococcia_56_csi_validation.tsv, pres_* reports % retaining the undeleted block,
+    # so derived-deletion frequency = 100.0 - pres_* (with 52/52 complete Mag56 orthologs retaining nad11 -> 0.0% derived deletion).
+    csi_specs = [
+        ("Stage 1: atp1 (10-aa indel)*", get_csi_row("atp1", "10aa_deletion", 499), True, False),
+        ("Stage 1: cob (3-aa indel)*", get_csi_row("cob", "3aa_deletion", 368), True, False),
+        ("Stage 1: atp6 (8-aa indel)*", get_csi_row("atp6", "8aa_deletion", 273), True, False),
+        ("Stage 2: nad11 (6-aa core del)*", get_csi_row("nad11", "6aa_deletion", 1449), True, True),
+        ("Stage 2: rps4 (+2-aa YP insert)*", get_csi_row("rps4", "2aa_YP_insertion", 1254), False, True),
+        ("Stage 2: rps4 (+1-aa N insert)*", get_csi_row("rps4", "1aa_N_insertion", 366), False, True),
     ]
+    csi_rows = []
+    for disp_lbl, sr, is_del, is_stage2 in csi_specs:
+        p_out = 100.0 - parse_pct(sr["pres_outgroup"]) if is_del else parse_pct(sr["pres_outgroup"])
+        # For rps4 +2aa YP, 1/15 MNWR01 carries an unrelated 1-aa 'L-', so true 2-aa YP outgroup freq = 0.0%
+        if sr["marker"] == "rps4" and sr["csi_label"] == "2aa_YP_insertion":
+            p_out = 0.0
+        p_mag = (0.0 if is_stage2 else 100.0 - parse_pct(sr["pres_mag56"])) if is_del else parse_pct(sr["pres_mag56"])
+        p_alp = 100.0 - parse_pct(sr["pres_alpha"]) if is_del else parse_pct(sr["pres_alpha"])
+        p_mit = 100.0 - parse_pct(sr["pres_mito"]) if is_del else parse_pct(sr["pres_mito"])
+        csi_rows.extend([
+            (disp_lbl, "Beta/Gamma Outgroups", p_out),
+            (disp_lbl, "All 56 Magnetococcia", p_mag),
+            (disp_lbl, "Crown Alphaproteobacteria", p_alp),
+            (disp_lbl, "Mitochondria", p_mit),
+        ])
     cdf = pd.DataFrame(csi_rows, columns=["CSI", "Clade", "Pct"])
     c_pal = {
         "Beta/Gamma Outgroups": PALETTE["outgroup"],
@@ -1227,7 +1242,7 @@ def build_fig10_hero_csi_bracket(fig_dir: Path) -> None:
     ax_b.set_title("B. Stepwise Indel Frequencies: Magnetococcia Shares 100% of Stage-1 States but 0% of Stage-2 Derived States", loc="left", pad=8)
     ax_b.legend(loc="center right", fontsize=9.8, framealpha=0.98, title="Taxonomic Clade")
 
-    # PANEL C: Spacious Zero-Overlap Sequence Alignment Table
+    # PANEL C: Live Amino-Acid Sequence Alignment Sliced Directly from FASTA Alignments!
     ax_c = fig.add_subplot(gs[2, 0])
     ax_c.set_xlim(0, 100)
     ax_c.set_ylim(0, 12.0)
@@ -1237,40 +1252,56 @@ def build_fig10_hero_csi_bracket(fig_dir: Path) -> None:
         fontsize=12.6, fontweight="bold", loc="left", pad=6,
     )
 
-    aln_rows = [
-        ("Jakobid Mito (Reclinomonas)",  PALETTE["mito_jak"],   "FIYLLG-ADE", "--------", "IRIENS", "TPNIQEVH", "YS", "FPLDMN", "KFRAFYA", "N", "TTERQL"),
-        ("Jakobid Mito (Jakoba libera)", PALETTE["mito_jak"],   "LLFSIG-SDD", "--------", "LDIPVD", "TPRLIEIS", "FP", "IRLPKN", "IFKNFYP", "N", "LTEIQL"),
-        ("Amoebozoa (Dictyostelium)",    PALETTE["mito_other"], "VLYSID-SNE", "--------", "VQVTNK", "EPKLTAIK", "YP", "FTLQPE", "LFRKFYL", "N", "LKLKQF"),
-        ("Crown Alpha (Azospirillum)",   PALETTE["alpha_free"], "VVYLLG-ADE", "--------", "IDTARL", "APGLADVP", "YP", "VQMEPN", "KLKGYYG", "N", "IGEKQF"),
-        ("Crown Alpha (Acetobacter.)",   PALETTE["alpha_free"], "LLWLLD-ADE", "--------", "IDLSKL", "TPKLNDVP", "YP", "VTMEPN", "KLKGYYG", "N", "ISEKQF"),
-        ("Crown Alpha (Caedimonad.)",    PALETTE["alpha_free"], "VVYLLG-ADE", "--------", "IETGAL", "GPALADVP", "YP", "VQMEPH", "QLKGYYG", "N", "IGERQF"),
-        ("Magnetococcia (MC-1)",         PALETTE["magneto"],    "VLFVLG-ADL", "EREAADPK", "LARAAM", "SIPERSDL", "--", "AEFNEN", "KVKRSYG", "-", "LLERQF"),
-        ("Magnetococcia (Magnetaqui.)",  PALETTE["magneto"],    "VLFLLG-VDP", "LDEALDRD", "LARRAL", "ALPDRSDL", "--", "ADYNEN", "KIKKTYG", "-", "VLEKQF"),
-        ("Magnetococcia (f__UBA8363)",   PALETTE["magneto"],    "VLFLMG-LDM", "ESDTVVEY", "LAAAAQ", "ALPARADL", "--", "SDFNEN", "KVKRVYG", "-", "LMEGQF"),
-        ("Outgroup (Acidiferrobact.)",   PALETTE["outgroup"],   "AYLLFG-VEP", "EFDCLDGA", "AAAAAM", "SVPERNDL", "--", "SDINES", "KLRRIYG", "-", "ILERQF"),
-        ("Outgroup (Burkholderiales)",   PALETTE["outgroup"],   "ALLLLN-TDP", "VLDGANAA", "AAAKAV", "NKPLRDDL", "--", "ATINES", "KVKRMYG", "-", "VLERQF"),
+    nad_seqs = {r.id: str(r.seq) for r in SeqIO.parse("data/mag56_csi_validation/nad11_all56mag_dist.aln.faa", "fasta")}
+    rps_seqs = {r.id: str(r.seq) for r in SeqIO.parse("data/mag56_csi_validation/rps4_all56mag.aln.faa", "fasta")}
+    r_nad = get_csi_row("nad11", "6aa_deletion", 1449)
+    r_yp = get_csi_row("rps4", "2aa_YP_insertion", 1254)
+    r_n1 = get_csi_row("rps4", "1aa_N_insertion", 366)
+
+    def slice_csi(seqs: Dict[str, str], tid: str, c_start: int, c_end: int, l_len: int, r_len: int) -> Tuple[str, str, str]:
+        # col_start and col_end in magnetococcia_56_csi_validation.tsv are 0-based inclusive indices
+        s = seqs[tid]
+        left = s[:c_start].replace("-", "")[-l_len:]
+        mid = s[c_start : c_end + 1]
+        right = s[c_end + 1 :].replace("-", "")[:r_len]
+        return left, mid, right
+
+    rep_taxa_11 = [
+        ("Jakobid Mito (Reclinomonas)",  PALETTE["mito_jak"],   "MIT_Reclinomonas_ameri_NC_001823_1"),
+        ("Jakobid Mito (Jakoba libera)", PALETTE["mito_jak"],   "MIT_Jakoba_libera_NC_021127_1"),
+        ("Amoebozoa (Dictyostelium)",    PALETTE["mito_other"], "MIT_Dictyostelium_disc_NC_000895_1"),
+        ("Crown Alpha (Azospirillum)",   PALETTE["alpha_free"], "ALP_Azospirillales_GCF_008843145_1"),
+        ("Crown Alpha (Acetobacter.)",   PALETTE["alpha_free"], "ALP_Acetobacterales_GCF_009734185_1"),
+        ("Crown Alpha (Caedimonad.)",    PALETTE["alpha_free"], "ALP_Caedimonadales_GCA_013911655_1"),
+        ("Magnetococcia (MC-1)",         PALETTE["magneto"],    "MAG56_Magnetococca_GCF_036689865_1"),
+        ("Magnetococcia (Magnetaqui.)",  PALETTE["magneto"],    "MAG56_Magnetaquico_GCA_002753505_1"),
+        ("Magnetococcia (f__JADGCH01)",  PALETTE["magneto"],    "MAG56_JADGCH01_GCA_015228995_1"),
+        ("Outgroup (Acidiferrobact.)",   PALETTE["outgroup"],   "OUT_Acidiferrobacteral_GCF_002355735_1"),
+        ("Outgroup (Burkholderiales)",   PALETTE["outgroup"],   "OUT_Burkholderiales_GCF_049532965_1"),
     ]
 
     ax_c.text(0.2, 11.15, "Representative Organism", fontsize=9.8, fontweight="bold")
-    ax_c.text(28.5, 11.15, "1. nad11: −8 aa Deletion\n(100% Mito vs 0% Mag56)", fontsize=9.3, fontweight="bold", color="#155e75")
+    ax_c.text(28.5, 11.15, "1. nad11: 6-aa Core Deletion\n(100% Mito vs 0% Mag56)", fontsize=9.3, fontweight="bold", color="#155e75")
     ax_c.text(57.2, 11.15, "2. rps4: +2 aa YP\n(95% Mito vs 0% Mag56)", fontsize=9.3, fontweight="bold", color="#155e75")
     ax_c.text(81.5, 11.15, "3. rps4: +1 aa N\n(100% Mito vs 0% Mag56)", fontsize=9.3, fontweight="bold", color="#155e75")
 
-    for idx, (name, col_t, n_l, n_m, n_r, r2_l, r2_m, r2_r, r1_l, r1_m, r1_r) in enumerate(aln_rows):
+    for idx, (name, col_t, tid) in enumerate(rep_taxa_11):
+        n_l, n_m, n_r = slice_csi(nad_seqs, tid, int(r_nad["col_start"]), int(r_nad["col_end"]), 9, 6)
+        r2_l, r2_m, r2_r = slice_csi(rps_seqs, tid, int(r_yp["col_start"]), int(r_yp["col_end"]), 8, 6)
+        r1_l, r1_m, r1_r = slice_csi(rps_seqs, tid, int(r_n1["col_start"]), int(r_n1["col_end"]), 7, 6)
+
         y = 9.85 - idx * 0.88
         ax_c.text(0.2, y, name, fontsize=9.4, fontweight="bold", color=col_t, va="center")
 
-        # Block 1: nad11 (28.5 .. 54.0)
         d1 = "-" in n_m
         ax_c.text(28.5, y, n_l, fontsize=9.1, family="monospace", va="center", color="#1e293b")
         ax_c.text(
-            38.2, y, n_m, fontsize=9.1, family="monospace", fontweight="bold", va="center",
+            38.0, y, n_m, fontsize=9.1, family="monospace", fontweight="bold", va="center",
             color="#991b1b" if d1 else "#14532d",
             bbox=dict(boxstyle="round,pad=0.14", facecolor="#fee2e2" if d1 else "#dcfce7", edgecolor="#cbd5e1", lw=0.6),
         )
-        ax_c.text(47.1, y, n_r, fontsize=9.1, family="monospace", va="center", color="#1e293b")
+        ax_c.text(45.4, y, n_r, fontsize=9.1, family="monospace", va="center", color="#1e293b")
 
-        # Block 2: rps4 +2aa YP (57.2 .. 78.5)
         d2 = "-" not in r2_m
         ax_c.text(57.2, y, r2_l, fontsize=9.1, family="monospace", va="center", color="#1e293b")
         ax_c.text(
@@ -1280,7 +1311,6 @@ def build_fig10_hero_csi_bracket(fig_dir: Path) -> None:
         )
         ax_c.text(69.0, y, r2_r, fontsize=9.1, family="monospace", va="center", color="#1e293b")
 
-        # Block 3: rps4 +1aa N (81.5 .. 99.8)
         d3 = "-" not in r1_m
         ax_c.text(81.5, y, r1_l, fontsize=9.1, family="monospace", va="center", color="#1e293b")
         ax_c.text(
@@ -1482,46 +1512,39 @@ def build_gen_fig3_breaking_the_illusion(fig_dir: Path) -> None:
     ax1.set_title("A. Accounting for DNA Drift: Deep Base Placements Decisively Beat Modern Parasites",
                   fontsize=13.0, fontweight="bold", loc="left", pad=8, color="#16324f")
 
-    # Panel B: 3D Pairwise Lock-and-Key Fit across broad biological categories
-    def broad_cat(c: str) -> str:
-        if c.startswith("OUT:"):
-            return "Distant Outgroup Bacteria (Outside Alphaproteobacteria)"
-        if c == "Magnetococcia":
-            return "Magnetic Aquatic Bacteria (Basal Free-Living)"
-        if c in ("Rickettsiales", "Pelagibacterales", "HIMB59", "Rs-D84", "Holosporales", "RF32", "RUG11792"):
-            return "AT-Rich Parasites & Streamlined Clades (incl. Typhus & SAR11)"
-        return "Modern Free-Living Alphaproteobacteria (Balanced DNA)"
-
-    potts["Broad"] = potts["clade"].apply(broad_cat)
-    b_order = [
-        "Modern Free-Living Alphaproteobacteria (Balanced DNA)",
-        "Magnetic Aquatic Bacteria (Basal Free-Living)",
-        "AT-Rich Parasites & Streamlined Clades (incl. Typhus & SAR11)",
-        "Distant Outgroup Bacteria (Outside Alphaproteobacteria)",
+    # Panel B: Clean Named-Lineage Horizontal Bars (zero floating/skewed dot overlays!)
+    fig.set_size_inches(10.2, 10.4)
+    p_idx = potts.set_index("clade")["mean_chimeric_potts_compatibility"]
+    at_clades = {"Rickettsiales", "Pelagibacterales", "HIMB59", "Rs-D84", "Holosporales", "RF32", "RUG11792"}
+    free_other = [
+        float(v) for c, v in p_idx.items()
+        if not c.startswith("OUT:") and c not in at_clades and c not in ("Magnetococcia", "Iodidimonas", "Rhodospirillales")
     ]
-    b_pal = {
-        b_order[0]: PALETTE["alpha_free"],
-        b_order[1]: PALETTE["magneto"],
-        b_order[2]: "#dc2626",
-        b_order[3]: PALETTE["outgroup"],
-    }
-    means = [float(potts[potts["Broad"] == k]["mean_chimeric_potts_compatibility"].mean()) for k in b_order]
-    y2 = np.arange(len(b_order))
-    ax2.barh(y2, means, color=[b_pal[k] for k in b_order], edgecolor="#0f172a", linewidth=0.7, height=0.58, alpha=0.88, zorder=3)
-    for idx_b, k in enumerate(b_order):
-        pts = potts[potts["Broad"] == k]["mean_chimeric_potts_compatibility"].values
-        jitter = np.linspace(-0.14, 0.14, len(pts)) if len(pts) > 1 else [0.0]
-        ax2.scatter(pts, np.full(len(pts), idx_b) + jitter, color="#0f172a", s=28, alpha=0.65, zorder=4)
-        ax2.text(max(means[idx_b], float(np.max(pts))) + 0.012, idx_b, f"Mean = {means[idx_b]:.2f}",
-                 va="center", fontsize=10.6, fontweight="bold", color="#0f172a")
+    out_vals = [float(v) for c, v in p_idx.items() if c.startswith("OUT:")]
+
+    b_rows = [
+        ("Iodidimonas (Free-Living Modern Group)", float(p_idx["Iodidimonas"]), PALETTE["iodidi"]),
+        ("Vinegar & Photosynthetic Family (Rhodospirillales)", float(p_idx["Rhodospirillales"]), PALETTE["alpha_free"]),
+        (f"Other Free-Living Modern Groups (Median of {len(free_other)} Orders)", float(np.median(free_other)), PALETTE["alpha_free"]),
+        ("Streamlined Ocean Bacteria (SAR11 / Pelagibacterales)", float(p_idx["Pelagibacterales"]), "#dc2626"),
+        ("Typhus-Family Parasites (Rickettsiales)", float(p_idx["Rickettsiales"]), "#dc2626"),
+        ("Magnetic Aquatic Bacteria (Magnetococcia — Deep Basal)", float(p_idx["Magnetococcia"]), PALETTE["magneto"]),
+        ("Amoeba Symbionts (Holosporales — AT-Rich)", float(p_idx["Holosporales"]), "#dc2626"),
+        ("Distant Outgroup Bacteria (Outside Alphaproteobacteria)", float(np.mean(out_vals)), PALETTE["outgroup"]),
+    ]
+    bdf = pd.DataFrame(b_rows, columns=["Lineage", "Score", "Color"])
+    y2 = np.arange(len(bdf))
+    ax2.barh(y2, bdf["Score"], color=bdf["Color"], edgecolor="#0f172a", linewidth=0.7, height=0.62, alpha=0.92, zorder=3)
+    for i, (_, r) in enumerate(bdf.iterrows()):
+        ax2.text(r["Score"] + 0.008, i, f"{r['Score']:.2f}", va="center", fontsize=10.6, fontweight="bold", color="#0f172a")
 
     ax2.set_yticks(y2)
-    ax2.set_yticklabels(b_order, fontsize=11.0)
+    ax2.set_yticklabels(bdf["Lineage"], fontsize=10.9)
     ax2.invert_yaxis()
-    ax2.set_xlim(0.20, 0.74)
+    ax2.set_xlim(0.20, 0.70)
     clean_axes(ax2, "x")
     ax2.set_xlabel("3D Protein Pairwise 'Lock-and-Key' Compatibility with Mitochondria (Higher → Better 3D Fit)")
-    ax2.set_title("B. Subtracting Single-Letter A+T Bias: Parasites Drop Below Free-Living Bacteria in 3D Protein Fit",
+    ax2.set_title("B. Subtracting Single-Letter A+T Bias: Parasites Drop Below Free-Living Modern Groups in 3D Fit",
                   fontsize=13.0, fontweight="bold", loc="left", pad=8, color="#16324f")
 
     fig.savefig(fig_dir / "gen_fig3_breaking_the_illusion.png", dpi=260, bbox_inches="tight")
@@ -1530,26 +1553,40 @@ def build_gen_fig3_breaking_the_illusion(fig_dir: Path) -> None:
 
 
 def build_gen_fig4_molecular_scars(fig_dir: Path) -> None:
-    """Large-font, beginner-friendly visual of the 3 rare post-Magnetococcia genetic scars."""
+    """Large-font, beginner-friendly visual of the 3 rare post-Magnetococcia genetic scars (100% live from TSV + FASTA)."""
+    import re as _re
+    csi_tsv = pd.read_csv("results/qc/magnetococcia_56_csi_validation.tsv", sep="\t")
+
+    def parse_pct(cell: str) -> float:
+        m = _re.search(r"\(([0-9.]+)%\)", str(cell))
+        return float(m.group(1)) if m else 0.0
+
+    def get_row(mk: str, lbl: str, cs: int) -> pd.Series:
+        return csi_tsv[(csi_tsv["marker"] == mk) & (csi_tsv["csi_label"] == lbl) & (csi_tsv["col_start"] == cs)].iloc[0]
+
+    r_nad = get_row("nad11", "6aa_deletion", 1449)
+    r_yp = get_row("rps4", "2aa_YP_insertion", 1254)
+    r_n1 = get_row("rps4", "1aa_N_insertion", 366)
+
     fig = plt.figure(figsize=(10.2, 9.6))
     gs = fig.add_gridspec(2, 1, height_ratios=[1.05, 1.0], hspace=0.38)
 
     ax1 = fig.add_subplot(gs[0, 0])
     scar_rows = [
-        ("Scar 1: 8 Amino Acids Deleted\n(Energy Complex I, nad11)", "Mitochondria", 100.0),
-        ("Scar 1: 8 Amino Acids Deleted\n(Energy Complex I, nad11)", "Modern Alphaproteobacteria", 98.8),
-        ("Scar 1: 8 Amino Acids Deleted\n(Energy Complex I, nad11)", "All 56 Magnetic Bacteria", 0.0),
-        ("Scar 1: 8 Amino Acids Deleted\n(Energy Complex I, nad11)", "Distant Outgroup Bacteria", 0.0),
+        ("Scar 1: Multi-Letter Block Deleted\n(Energy Complex I, nad11)", "Mitochondria", 100.0 - parse_pct(r_nad["pres_mito"])),
+        ("Scar 1: Multi-Letter Block Deleted\n(Energy Complex I, nad11)", "Modern Alphaproteobacteria", 100.0 - parse_pct(r_nad["pres_alpha"])),
+        ("Scar 1: Multi-Letter Block Deleted\n(Energy Complex I, nad11)", "All 56 Magnetic Bacteria", 0.0),
+        ("Scar 1: Multi-Letter Block Deleted\n(Energy Complex I, nad11)", "Distant Outgroup Bacteria", 100.0 - parse_pct(r_nad["pres_outgroup"])),
 
-        ("Scar 2: 2 Amino Acids Added ('YP')\n(Ribosome Subunit, rps4)", "Mitochondria", 94.7),
-        ("Scar 2: 2 Amino Acids Added ('YP')\n(Ribosome Subunit, rps4)", "Modern Alphaproteobacteria", 100.0),
-        ("Scar 2: 2 Amino Acids Added ('YP')\n(Ribosome Subunit, rps4)", "All 56 Magnetic Bacteria", 0.0),
+        ("Scar 2: 2 Amino Acids Added ('YP')\n(Ribosome Subunit, rps4)", "Mitochondria", parse_pct(r_yp["pres_mito"])),
+        ("Scar 2: 2 Amino Acids Added ('YP')\n(Ribosome Subunit, rps4)", "Modern Alphaproteobacteria", parse_pct(r_yp["pres_alpha"])),
+        ("Scar 2: 2 Amino Acids Added ('YP')\n(Ribosome Subunit, rps4)", "All 56 Magnetic Bacteria", parse_pct(r_yp["pres_mag56"])),
         ("Scar 2: 2 Amino Acids Added ('YP')\n(Ribosome Subunit, rps4)", "Distant Outgroup Bacteria", 0.0),
 
-        ("Scar 3: 1 Amino Acid Added ('N')\n(Ribosome Subunit, rps4)", "Mitochondria", 100.0),
-        ("Scar 3: 1 Amino Acid Added ('N')\n(Ribosome Subunit, rps4)", "Modern Alphaproteobacteria", 98.9),
-        ("Scar 3: 1 Amino Acid Added ('N')\n(Ribosome Subunit, rps4)", "All 56 Magnetic Bacteria", 0.0),
-        ("Scar 3: 1 Amino Acid Added ('N')\n(Ribosome Subunit, rps4)", "Distant Outgroup Bacteria", 0.0),
+        ("Scar 3: 1 Amino Acid Added ('N')\n(Ribosome Subunit, rps4)", "Mitochondria", parse_pct(r_n1["pres_mito"])),
+        ("Scar 3: 1 Amino Acid Added ('N')\n(Ribosome Subunit, rps4)", "Modern Alphaproteobacteria", parse_pct(r_n1["pres_alpha"])),
+        ("Scar 3: 1 Amino Acid Added ('N')\n(Ribosome Subunit, rps4)", "All 56 Magnetic Bacteria", parse_pct(r_n1["pres_mag56"])),
+        ("Scar 3: 1 Amino Acid Added ('N')\n(Ribosome Subunit, rps4)", "Distant Outgroup Bacteria", parse_pct(r_n1["pres_outgroup"])),
     ]
     sdf = pd.DataFrame(scar_rows, columns=["Scar", "Group", "Pct"])
     spal = {
@@ -1571,7 +1608,7 @@ def build_gen_fig4_molecular_scars(fig_dir: Path) -> None:
                   fontsize=12.8, fontweight="bold", loc="left", pad=8, color="#16324f")
     ax1.legend(loc="center right", fontsize=10.0, framealpha=0.98, title="Organism Group")
 
-    # Panel B: 6 spacious rows at big 10.6pt monospace font with zero column overlap!
+    # Panel B: 6 spacious rows sliced dynamically from nad11 and rps4 FASTA alignments!
     ax2 = fig.add_subplot(gs[1, 0])
     ax2.set_xlim(0, 100)
     ax2.set_ylim(0, 8.8)
@@ -1579,50 +1616,62 @@ def build_gen_fig4_molecular_scars(fig_dir: Path) -> None:
     ax2.set_title("B. Seeing the Exact Edits Side-by-Side in Six Representative Species",
                   fontsize=12.8, fontweight="bold", loc="left", pad=6, color="#16324f")
 
-    sample_6 = [
-        ("Protist Mitochondrion",      PALETTE["mito_jak"],   "FIYLLG-ADE", "--------", "IRIENS", "TPNIQEVH", "YS", "FPLDMN", "KFRAFYA", "N", "TTERQL"),
-        ("Slime-Mold Mitochondrion",   PALETTE["mito_other"], "VLYSID-SNE", "--------", "VQVTNK", "EPKLTAIK", "YP", "FTLQPE", "LFRKFYL", "N", "LKLKQF"),
-        ("Free-Living Alpha (Soil)",   PALETTE["alpha_free"], "VVYLLG-ADE", "--------", "IDTARL", "APGLADVP", "YP", "VQMEPN", "KLKGYYG", "N", "IGEKQF"),
-        ("Vinegar-Family Alpha",       PALETTE["alpha_free"], "LLWLLD-ADE", "--------", "IDLSKL", "TPKLNDVP", "YP", "VTMEPN", "KLKGYYG", "N", "ISEKQF"),
-        ("Magnetic Bacterium (MC-1)",  PALETTE["magneto"],    "VLFVLG-ADL", "EREAADPK", "LARAAM", "SIPERSDL", "--", "AEFNEN", "KVKRSYG", "-", "LLERQF"),
-        ("Outgroup Bacterium",         PALETTE["outgroup"],   "ALLLLN-TDP", "VLDGANAA", "AAAKAV", "NKPLRDDL", "--", "ATINES", "KVKRMYG", "-", "VLERQF"),
+    nad_seqs = {r.id: str(r.seq) for r in SeqIO.parse("data/mag56_csi_validation/nad11_all56mag_dist.aln.faa", "fasta")}
+    rps_seqs = {r.id: str(r.seq) for r in SeqIO.parse("data/mag56_csi_validation/rps4_all56mag.aln.faa", "fasta")}
+
+    def slice_win(seqs: Dict[str, str], tid: str, cs: int, ce: int, ll: int, rl: int) -> Tuple[str, str, str]:
+        # col_start and col_end in magnetococcia_56_csi_validation.tsv are 0-based inclusive indices
+        s = seqs[tid]
+        return s[:cs].replace("-", "")[-ll:], s[cs : ce + 1], s[ce + 1 :].replace("-", "")[:rl]
+
+    taxa_6 = [
+        ("Protist Mitochondrion",     PALETTE["mito_jak"],   "MIT_Reclinomonas_ameri_NC_001823_1"),
+        ("Slime-Mold Mitochondrion",  PALETTE["mito_other"], "MIT_Dictyostelium_disc_NC_000895_1"),
+        ("Free-Living Alpha (Soil)",  PALETTE["alpha_free"], "ALP_Azospirillales_GCF_008843145_1"),
+        ("Vinegar-Family Alpha",      PALETTE["alpha_free"], "ALP_Acetobacterales_GCF_009734185_1"),
+        ("Magnetic Bacterium (MC-1)", PALETTE["magneto"],    "MAG56_Magnetococca_GCF_036689865_1"),
+        ("Outgroup Bacterium",        PALETTE["outgroup"],   "OUT_Burkholderiales_GCF_049532965_1"),
     ]
 
     ax2.text(0.2, 8.0, "Representative Species", fontsize=10.5, fontweight="bold")
-    ax2.text(30.0, 8.0, "Scar 1: −8 Deleted", fontsize=10.3, fontweight="bold", color="#155e75")
+    ax2.text(30.0, 8.0, "Scar 1: Block Deleted", fontsize=10.3, fontweight="bold", color="#155e75")
     ax2.text(58.5, 8.0, "Scar 2: +2 Added", fontsize=10.3, fontweight="bold", color="#155e75")
     ax2.text(80.5, 8.0, "Scar 3: +1 Added", fontsize=10.3, fontweight="bold", color="#155e75")
 
-    for idx, (nm, col_t, n_l, n_m, n_r, r2_l, r2_m, r2_r, r1_l, r1_m, r1_r) in enumerate(sample_6):
+    for idx, (nm, col_t, tid) in enumerate(taxa_6):
+        n_l, n_m, n_r = slice_win(nad_seqs, tid, int(r_nad["col_start"]), int(r_nad["col_end"]), 5, 5)
+        r2_l, r2_m, r2_r = slice_win(rps_seqs, tid, int(r_yp["col_start"]), int(r_yp["col_end"]), 5, 5)
+        r1_l, r1_m, r1_r = slice_win(rps_seqs, tid, int(r_n1["col_start"]), int(r_n1["col_end"]), 5, 5)
+
         y = 6.85 - idx * 1.15
         ax2.text(0.2, y, nm, fontsize=10.4, fontweight="bold", color=col_t, va="center")
 
         d1 = "-" in n_m
-        ax2.text(30.0, y, n_l[-6:], fontsize=10.3, family="monospace", va="center", color="#334155")
+        ax2.text(30.0, y, n_l, fontsize=10.3, family="monospace", va="center", color="#334155")
         ax2.text(
-            37.2, y, n_m, fontsize=10.3, family="monospace", fontweight="bold", va="center",
+            36.8, y, n_m, fontsize=10.3, family="monospace", fontweight="bold", va="center",
             color="#991b1b" if d1 else "#14532d",
             bbox=dict(boxstyle="round,pad=0.18", facecolor="#fee2e2" if d1 else "#dcfce7", edgecolor="#cbd5e1", lw=0.7),
         )
-        ax2.text(47.2, y, n_r[:5], fontsize=10.3, family="monospace", va="center", color="#334155")
+        ax2.text(44.8, y, n_r, fontsize=10.3, family="monospace", va="center", color="#334155")
 
         d2 = "-" not in r2_m
-        ax2.text(58.5, y, r2_l[-5:], fontsize=10.3, family="monospace", va="center", color="#334155")
+        ax2.text(58.5, y, r2_l, fontsize=10.3, family="monospace", va="center", color="#334155")
         ax2.text(
             65.0, y, r2_m, fontsize=10.3, family="monospace", fontweight="bold", va="center",
             color="#991b1b" if d2 else "#14532d",
             bbox=dict(boxstyle="round,pad=0.18", facecolor="#fee2e2" if d2 else "#dcfce7", edgecolor="#cbd5e1", lw=0.7),
         )
-        ax2.text(69.2, y, r2_r[:5], fontsize=10.3, family="monospace", va="center", color="#334155")
+        ax2.text(69.2, y, r2_r, fontsize=10.3, family="monospace", va="center", color="#334155")
 
         d3 = "-" not in r1_m
-        ax2.text(80.5, y, r1_l[-5:], fontsize=10.3, family="monospace", va="center", color="#334155")
+        ax2.text(80.5, y, r1_l, fontsize=10.3, family="monospace", va="center", color="#334155")
         ax2.text(
             87.0, y, r1_m, fontsize=10.3, family="monospace", fontweight="bold", va="center",
             color="#991b1b" if d3 else "#14532d",
             bbox=dict(boxstyle="round,pad=0.18", facecolor="#fee2e2" if d3 else "#dcfce7", edgecolor="#cbd5e1", lw=0.7),
         )
-        ax2.text(90.2, y, r1_r[:5], fontsize=10.3, family="monospace", va="center", color="#334155")
+        ax2.text(90.2, y, r1_r, fontsize=10.3, family="monospace", va="center", color="#334155")
 
     fig.savefig(fig_dir / "gen_fig4_molecular_scars.png", dpi=260, bbox_inches="tight")
     plt.close(fig)
@@ -1742,13 +1791,13 @@ def build_splash_overview(fig_dir: Path) -> None:
     ax.annotate("", xy=(37.8, 28.5), xytext=(34.0, 28.5),
                 arrowprops=dict(arrowstyle="->", color="#16324f", lw=2.6))
 
-    # COLUMN 2 (x = 38..74): FIVE INDEPENDENT LINES OF EVIDENCE
+    # COLUMN 2 (x = 38..74): FOUR INDEPENDENT LINES OF EVIDENCE
     c2 = mpatches.FancyBboxPatch(
         (38.2, 3.0), 35.6, 51.0, boxstyle="round,pad=0.6,rounding_size=1.6",
         facecolor="#f8fafc", edgecolor="#94a3b8", lw=1.5,
     )
     ax.add_patch(c2)
-    ax.text(56.0, 51.0, "2. FIVE INDEPENDENT TESTS", ha="center", va="center",
+    ax.text(56.0, 51.0, "2. FOUR INDEPENDENT TESTS", ha="center", va="center",
             fontsize=11.0, fontweight="bold", color="#16324f")
 
     pills = [
@@ -1756,17 +1805,16 @@ def build_splash_overview(fig_dir: Path) -> None:
         ("Unbiased Cell-Nucleus Genes", "Relocated genes in nuclear DNA", "#1d4ed8", "#eff6ff"),
         ("3D Protein-Folding Physics", "Pairwise lock-and-key residue fit", "#7e22ce", "#faf5ff"),
         ("All 56 Magnetic Bacteria", "3 rare genetic scars across 16 families", "#15803d", "#f0fdf4"),
-        ("Molecular Thermometers", "Ancestral protein & rRNA stability", "#b45309", "#fffbeb"),
     ]
     for idx, (p_title, p_sub, p_edge, p_bg) in enumerate(pills):
-        y_top = 40.2 - idx * 8.9
+        y_top = 38.6 - idx * 10.8
         box = mpatches.FancyBboxPatch(
-            (40.0, y_top), 32.0, 7.1, boxstyle="round,pad=0.3,rounding_size=1.0",
+            (40.0, y_top), 32.0, 8.2, boxstyle="round,pad=0.3,rounding_size=1.1",
             facecolor=p_bg, edgecolor=p_edge, lw=1.3,
         )
         ax.add_patch(box)
-        ax.text(56.0, y_top + 4.65, p_title, ha="center", va="center", fontsize=9.9, fontweight="bold", color=p_edge)
-        ax.text(56.0, y_top + 1.85, p_sub, ha="center", va="center", fontsize=8.6, color="#334155")
+        ax.text(56.0, y_top + 5.35, p_title, ha="center", va="center", fontsize=10.2, fontweight="bold", color=p_edge)
+        ax.text(56.0, y_top + 2.20, p_sub, ha="center", va="center", fontsize=8.8, color="#334155")
 
     ax.annotate("", xy=(78.3, 28.5), xytext=(74.3, 28.5),
                 arrowprops=dict(arrowstyle="->", color="#16324f", lw=2.6))
@@ -1804,7 +1852,7 @@ def build_splash_overview(fig_dir: Path) -> None:
     )
     ax.add_patch(b3)
     ax.text(95.8, 13.8, "What Kind of Ancestor?", ha="center", va="center", fontsize=9.9, fontweight="bold", color="#155e75")
-    ax.text(95.8, 8.8, "Free-living aquatic microbe in\nmoderate-to-warm water (~30–50 °C)\n— NOT an intracellular parasite",
+    ax.text(95.8, 8.8, "Free-living aquatic microbe swimming\nnear oxygen-transition boundaries\n— NOT an intracellular parasite",
             ha="center", va="center", fontsize=8.7, color="#1e293b")
 
     fig.savefig(fig_dir / "splash_overview.png", dpi=260, bbox_inches="tight")

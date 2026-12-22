@@ -112,11 +112,14 @@ def main() -> None:
         (r"\*\*100%\s+of\s+complete", "Unrendered markdown ** inside HTML"),
         (r"`[^`]+`", "Unrendered markdown backticks inside HTML"),
         (r"--font-serif|Georgia|Times New Roman|Liberation Serif|Cambria", "Serif font stack inside HTML"),
+        (r"Some liked it hot|thermogenic|thermometer|paleothermometry|IVYWREL|\bCvP\b", "Excluded temperature side-quest inside HTML"),
     ]
 
     for doc in public_docs:
         txt = doc.read_text(encoding="utf-8")
         is_html = doc.suffix == ".html"
+        if is_html:
+            txt = re.sub(r"data:image/png;base64,[A-Za-z0-9+/=]+", "", txt)
         for pat, desc in banned_patterns:
             if ("inside HTML" in desc) and not is_html:
                 continue
@@ -148,16 +151,18 @@ def main() -> None:
 
     for html_p, exp_figs in [
         (root / "docs/index.html", 1),
-        (root / "docs/general_report.html", 5),
-        (root / "docs/technical_report.html", 10),
+        (root / "docs/general_report.html", 4),
+        (root / "docs/technical_report.html", 9),
         (root / "docs/validation_appendix.html", 0),
     ]:
         ht = html_p.read_text(encoding="utf-8")
         n_figs = ht.count("data:image/png;base64,")
         check(f"{html_p.name} embedded base64 figures", n_figs == exp_figs, f"{n_figs}/{exp_figs}")
         cites = [int(x) for x in re.findall(r'href="#ref-(\d+)"', ht)]
-        ids = {int(x) for x in re.findall(r'id="ref-(\d+)"', ht)}
-        missing_targets = sorted(set(cites) - ids)
+        ids = [int(x) for x in re.findall(r'id="ref-(\d+)"', ht)]
+        if ids:
+            check(f"{html_p.name} contiguous reference numbering 1..53", ids == list(range(1, 54)), f"count={len(ids)}")
+        missing_targets = sorted(set(cites) - set(ids))
         check(f"{html_p.name} all #ref-N links resolve", len(missing_targets) == 0, f"missing={missing_targets}" if missing_targets else f"{len(cites)} links verified")
 
     # Verify Overview Portal stays concise & free of clean-room/manifest tables
