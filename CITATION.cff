@@ -10,6 +10,8 @@ authors:
 date-released: "2026-12-22"
 version: "1.0.0"
 license: MIT
+repository-code: "https://github.com/Cory-D/mito_bacterial_origins_agentic"
+url: "https://cory-d.github.io/mito_bacterial_origins_agentic/"
 keywords:
   - mitochondrial origin
   - eukaryogenesis
