@@ -171,6 +171,18 @@ def main() -> None:
           "validation_appendix.html" in idx_txt and "<table" not in idx_txt,
           "concise portal with 0 tables")
 
+    # Verify Validation Appendix embeds all 4 SKILL.md modules cleanly
+    app_txt = (root / "docs/validation_appendix.html").read_text(encoding="utf-8")
+    n_skill_cards = app_txt.count('class="skill-card"')
+    check("validation_appendix.html embeds all 4 SKILL.md modules",
+          n_skill_cards == 4 and all(f'id="skill-{s}"' in app_txt for s in (
+              "deep-time-phylogenomics-qc",
+              "nonstationary-gfmix-and-2dgfmix",
+              "zero-sum-potts-epistasis",
+              "conserved-signature-indel-bracket",
+          )),
+          f"{n_skill_cards}/4 skill cards verified")
+
     # Verify General Report stays non-expert friendly (before References section, stripping base64 image payloads) & covers prior vs novel
     gen_txt = (root / "docs/general_report.html").read_text(encoding="utf-8")
     gen_narrative = re.sub(r"data:image/png;base64,[A-Za-z0-9+/=]+", "", gen_txt.split('id="g-refs"')[0])

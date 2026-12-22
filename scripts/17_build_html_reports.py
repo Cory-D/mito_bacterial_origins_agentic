@@ -426,6 +426,60 @@ footer {
   color: var(--muted);
 }
 
+details.skill-card {
+  margin: 1.25rem 0;
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--teal);
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+  overflow: hidden;
+}
+details.skill-card summary {
+  cursor: pointer;
+  padding: 0.95rem 1.2rem;
+  background: var(--surface);
+  font-weight: 700;
+  color: var(--navy);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+details.skill-card summary:hover { background: #f1f5f9; }
+.skill-body {
+  padding: 1.0rem 1.3rem 1.25rem 1.3rem;
+  font-size: 0.94rem;
+}
+.skill-desc {
+  margin: 0 0 0.9rem 0;
+  padding: 0.6rem 0.85rem;
+  background: var(--teal-soft);
+  border-radius: 6px;
+  color: #155e75;
+  font-size: 0.90rem;
+}
+.skill-body h4 {
+  margin: 1.15rem 0 0.45rem 0;
+  color: var(--navy);
+  font-size: 1.03rem;
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 0.2rem;
+}
+.math-block {
+  margin: 0.65rem 0;
+  padding: 0.55rem 0.9rem;
+  background: #f8fafc;
+  border-left: 3px solid #94a3b8;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  color: #0f172a;
+  overflow-x: auto;
+}
+
 @media print {
   .topbar, .sidebar, .zoom-hint, .lightbox-backdrop { display: none !important; }
   .layout { display: block; max-width: 100%; padding: 0; }
@@ -605,6 +659,204 @@ def render_refs_html(refs: List[Tuple[int, str]]) -> str:
     return f'<ol class="refs">{lis}</ol>'
 
 
+def format_tex_math(tex: str) -> str:
+    """Convert lightweight LaTeX math snippets in SKILL.md into clean offline HTML."""
+    s = html.escape(tex.strip())
+    replacements = [
+        (r"\mathbb{I}", "I"),
+        (r"\mathbb{E}", "E"),
+        (r"\text{ZS}", "ZS"),
+        (r"\text{APC}", "APC"),
+        (r"\text{GC}", "GC"),
+        (r"\text{Hyd}", "Hyd"),
+        (r"\text{kept}", "kept"),
+        (r"\text{1-site}", "1-site"),
+        (r"\bar{J}", "J&#772;"),
+        (r"\frac{1}{2}", "&frac12;"),
+        (r"\exp", "exp"),
+        (r"\propto", "&prop;"),
+        (r"\sum", "&Sigma;"),
+        (r"\dots", "&hellip;"),
+        (r"\cdot", "&middot;"),
+        (r"\times", "&times;"),
+        (r"\in", "&isin;"),
+        (r"\ge", "&ge;"),
+        (r"\gg", "&#8811;"),
+        (r"\land", "&and;"),
+        (r"\chi^2", "&chi;&sup2;"),
+        (r"\pi", "&pi;"),
+        (r"\theta", "&theta;"),
+        (r"\alpha", "&alpha;"),
+        (r"\lambda", "&lambda;"),
+        (r"\!", ""),
+        (r"\,", " "),
+        (r"\big(", "("),
+        (r"\big)", ")"),
+        (r"\|", "||"),
+        (r"\{", "{"),
+        (r"\}", "}"),
+    ]
+    for k, v in replacements:
+        s = s.replace(k, v)
+    s = re.sub(r"\^\{([^}]+)\}", r"<sup>\1</sup>", s)
+    s = re.sub(r"_\{([^}]+)\}", r"<sub>\1</sub>", s)
+    s = re.sub(r"\^([A-Za-z0-9+\-]+)", r"<sup>\1</sup>", s)
+    s = re.sub(r"_([A-Za-z0-9]+)", r"<sub>\1</sub>", s)
+    return s
+
+
+def format_inline_md(line: str) -> str:
+    """Render inline code, math, bold, and italic cleanly with zero leftover backticks."""
+    code_stash: List[str] = []
+
+    def save_code(m: re.Match) -> str:
+        code_stash.append(f"<code>{html.escape(m.group(1))}</code>")
+        return f"@@CODE{len(code_stash) - 1}@@"
+
+    s = re.sub(r"`([^`]+)`", save_code, line)
+
+    math_stash: List[str] = []
+
+    def save_math(m: re.Match) -> str:
+        math_stash.append(f"<span class='math-inline'>{format_tex_math(m.group(1))}</span>")
+        return f"@@MATH{len(math_stash) - 1}@@"
+
+    s = re.sub(r"\$([^$]+)\$", save_math, s)
+    s = html.escape(s)
+    s = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", s)
+    s = re.sub(r"\*([^*]+)\*", r"<em>\1</em>", s)
+
+    for idx, val in enumerate(math_stash):
+        s = s.replace(f"@@MATH{idx}@@", val)
+    for idx, val in enumerate(code_stash):
+        s = s.replace(f"@@CODE{idx}@@", val)
+    return s
+
+
+def render_skill_card(skill_path: Path) -> str:
+    """Programmatically convert a skills/<name>/SKILL.md file into an offline HTML card."""
+    raw = skill_path.read_text(encoding="utf-8")
+    name = skill_path.parent.name
+    desc = ""
+    body_text = raw
+    fm = re.match(r"^---\s*\n(.*?)\n---\s*\n(.*)$", raw, flags=re.S)
+    if fm:
+        fm_block, body_text = fm.group(1), fm.group(2)
+        m_n = re.search(r"^name:\s*(.+)$", fm_block, flags=re.M)
+        m_d = re.search(r"^description:\s*(.+)$", fm_block, flags=re.M)
+        if m_n:
+            name = m_n.group(1).strip()
+        if m_d:
+            desc = m_d.group(1).strip()
+
+    title = name
+    out: List[str] = []
+    if desc:
+        out.append(f'<div class="skill-desc"><strong>Purpose:</strong> {format_inline_md(desc)}</div>')
+
+    in_code = False
+    code_lines: List[str] = []
+    list_stack: List[str] = []
+
+    def close_lists(target_depth: int = 0) -> None:
+        while len(list_stack) > target_depth:
+            tag = list_stack.pop()
+            out.append(f"</{tag}>")
+
+    for ln in body_text.splitlines():
+        stripped = ln.strip()
+        if stripped.startswith("```"):
+            if not in_code:
+                in_code = True
+                code_lines = []
+            else:
+                in_code = False
+                out.append(f"<pre>{html.escape(chr(10).join(code_lines))}</pre>")
+            continue
+        if in_code:
+            code_lines.append(ln)
+            continue
+
+        if not stripped:
+            continue
+
+        if stripped.startswith("# "):
+            close_lists(0)
+            title = format_inline_md(stripped[2:].strip())
+            continue
+        if stripped.startswith("## "):
+            close_lists(0)
+            out.append(f"<h4>{format_inline_md(stripped[3:].strip())}</h4>")
+            continue
+        if stripped.startswith("$$") and stripped.endswith("$$") and len(stripped) > 4:
+            out.append(f'<div class="math-block">{format_tex_math(stripped[2:-2])}</div>')
+            continue
+
+        m_ol = re.match(r"^(\d+)\.\s+(.*)$", stripped)
+        if m_ol:
+            close_lists(1 if (list_stack and list_stack[0] == "ol") else 0)
+            if not list_stack:
+                out.append("<ol>")
+                list_stack.append("ol")
+            out.append(f"<li>{format_inline_md(m_ol.group(2))}</li>")
+            continue
+
+        m_ul = re.match(r"^(\s*)\*\s+(.*)$", ln)
+        if m_ul:
+            indent = len(m_ul.group(1))
+            content = format_inline_md(m_ul.group(2))
+            if indent >= 2 and list_stack:
+                target_d = 2 if (len(list_stack) >= 2 and list_stack[1] == "ul") else 1
+                if indent >= 5 and len(list_stack) >= 2:
+                    if len(list_stack) < 3:
+                        out.append("<ul>")
+                        list_stack.append("ul")
+                else:
+                    close_lists(target_d)
+                    if len(list_stack) == 1:
+                        out.append("<ul>")
+                        list_stack.append("ul")
+                out.append(f"<li>{content}</li>")
+            else:
+                close_lists(1 if (list_stack and list_stack[0] == "ul") else 0)
+                if not list_stack:
+                    out.append("<ul>")
+                    list_stack.append("ul")
+                out.append(f"<li>{content}</li>")
+            continue
+
+        leading_spaces = len(ln) - len(ln.lstrip(" "))
+        if leading_spaces >= 2 and list_stack:
+            out.append(f"<p>{format_inline_md(stripped)}</p>")
+        else:
+            close_lists(0)
+            out.append(f"<p>{format_inline_md(stripped)}</p>")
+
+    close_lists(0)
+    rel_p = f"skills/{skill_path.parent.name}/SKILL.md"
+    return (
+        f'<details class="skill-card" id="skill-{html.escape(name)}" open>'
+        f"<summary><span>{title}</span><code>{html.escape(rel_p)}</code></summary>"
+        f'<div class="skill-body">{"".join(out)}</div>'
+        f"</details>"
+    )
+
+
+def render_all_skills_html() -> str:
+    preferred = [
+        "deep-time-phylogenomics-qc",
+        "nonstationary-gfmix-and-2dgfmix",
+        "zero-sum-potts-epistasis",
+        "conserved-signature-indel-bracket",
+    ]
+    cards: List[str] = []
+    for slug in preferred:
+        p = Path("skills") / slug / "SKILL.md"
+        if p.exists():
+            cards.append(render_skill_card(p))
+    return "\n".join(cards)
+
+
 # ---------------------------------------------------------------------------
 # 1. OVERVIEW PORTAL (docs/index.html) — Concise, Timeless Choice + Splash Figure
 # ---------------------------------------------------------------------------
@@ -638,7 +890,7 @@ def build_portal_index() -> str:
   </figure>
 
   <footer>
-    <p>Looking for cryptographic SHA-256 data provenance, software lockfiles, or the firewalled clean-room replication audit? Open the <a href="validation_appendix.html"><strong>Validation &amp; Reproducibility Appendix &rarr;</strong></a></p>
+    <p>Looking for reusable methodological skills (<code>SKILL.md</code>), cryptographic SHA-256 data provenance, software lockfiles, or the firewalled clean-room replication audit? Open the <a href="validation_appendix.html"><strong>Validation &amp; Reproducibility Appendix &rarr;</strong></a></p>
   </footer>
 </main>
 """
@@ -1068,10 +1320,9 @@ PKGS=$(awk '/^dependencies:/{{f=1;next}} f && /^  - / && !/nodefaults/{{sub(/^  
 conda create -y -n mito_origin --override-channels -c conda-forge -c bioconda $PKGS
 conda activate mito_origin
 
-# 2. Build external GFmix binary (commit aafc235, Roger Lab)
-git clone https://github.com/RogerLab/GFmix.git external_src/gfmix
-cd external_src/gfmix &amp;&amp; git checkout aafc235 &amp;&amp; make CC="${{CC:-gcc}}" CFLAGS="-O3"
-cp gfmix "$CONDA_PREFIX/bin/" &amp;&amp; cd ../..
+# 2. Build external GFmix C binaries (commit aafc235, Roger / Brown Lab)
+git clone https://github.com/TheBrownLab/gfmix.git tools/gfmix
+(cd tools/gfmix &amp;&amp; git checkout aafc235 &amp;&amp; make CC="${{CC:-gcc}}" CFLAGS="-O3")
 
 # 3. Execute full 15-stage pipeline end-to-end (&le;10 CPUs, &le;24 GiB RAM)
 export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=10
@@ -1082,6 +1333,10 @@ python3 scripts/00_verify_data_manifest.py --verify
 python3 scripts/15_generate_hero_csi_figure.py
 python3 scripts/17_build_html_reports.py
 python3 scripts/18_programmatic_consistency_audit.py</pre>
+
+  <h2 id="a-skills">5. Reusable Methodological Skills (<code>skills/*/SKILL.md</code>)</h2>
+  <p>The four modular <code>SKILL.md</code> protocols below live in the repository's top-level <code>skills/</code> directory for researchers and AI coding agents, and are rendered directly from disk:</p>
+  {render_all_skills_html()}
 
   <footer>
     <p>Return to the <a href="index.html">Overview Portal</a>, <a href="general_report.html">General Audience Report</a>, or <a href="technical_report.html">Full Technical Manuscript</a>.</p>
@@ -1096,6 +1351,7 @@ python3 scripts/18_programmatic_consistency_audit.py</pre>
     <li><a href="#a-manifest">2. SHA-256 Data Manifest</a></li>
     <li><a href="#a-layers">3. Multi-Layer Audits</a></li>
     <li><a href="#a-repro">4. Reproduction Commands</a></li>
+    <li><a href="#a-skills">5. Reusable Skills (4)</a></li>
   </ul>
 </aside>
 """
