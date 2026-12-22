@@ -111,6 +111,7 @@ def main() -> None:
         (r"\[Missing figure:", "Missing embedded figure placeholder in HTML"),
         (r"\*\*100%\s+of\s+complete", "Unrendered markdown ** inside HTML"),
         (r"`[^`]+`", "Unrendered markdown backticks inside HTML"),
+        (r"--font-serif|Georgia|Times New Roman|Liberation Serif|Cambria", "Serif font stack inside HTML"),
     ]
 
     for doc in public_docs:

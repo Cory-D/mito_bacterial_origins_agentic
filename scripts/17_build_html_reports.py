@@ -30,8 +30,9 @@ and visually verified figures (results/figures/*.png):
                                      CPU/RAM execution protocol).
 
 Design principles:
-  - Uses ONLY universal cross-platform system font stacks (Georgia / Liberation
-    Serif, system-ui / Segoe UI / Arial, Consolas / Liberation Mono) — zero
+  - Uses ONLY universal cross-platform sans-serif & monospace system font stacks
+    (system-ui / -apple-system / Segoe UI / Roboto / Helvetica Neue / Arial /
+    Liberation Sans; Consolas / Liberation Mono) — zero serif headers, zero
     external CDNs, zero proprietary fonts, original marine-slate scientific UI.
   - Wide 1,320 px container (~990 px main figure column) + built-in offline
     click-to-zoom fullscreen figure lightbox so every label is crisp and large.
@@ -71,7 +72,6 @@ SHARED_CSS = """
   --text: #1e293b;
   --muted: #475569;
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Liberation Sans", sans-serif;
-  --font-serif: Georgia, "Times New Roman", "Liberation Serif", Cambria, serif;
   --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, "Courier New", monospace;
 }
 
@@ -174,23 +174,30 @@ body {
 .sidebar a:hover { color: var(--teal); text-decoration: underline; }
 
 main h1 {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
+  font-weight: 750;
+  letter-spacing: -0.02em;
   color: var(--navy);
-  font-size: 2.1rem;
-  line-height: 1.24;
+  font-size: 2.08rem;
+  line-height: 1.22;
   margin: 0 0 0.75rem 0;
 }
 main h2 {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: -0.012em;
   color: var(--navy);
-  font-size: 1.52rem;
+  font-size: 1.48rem;
   margin: 2.4rem 0 0.85rem 0;
   padding-bottom: 0.35rem;
   border-bottom: 2px solid #e2e8f0;
 }
 main h3 {
+  font-family: var(--font-sans);
+  font-weight: 650;
+  letter-spacing: -0.006em;
   color: var(--navy-dark);
-  font-size: 1.18rem;
+  font-size: 1.16rem;
   margin: 1.65rem 0 0.55rem 0;
 }
 
