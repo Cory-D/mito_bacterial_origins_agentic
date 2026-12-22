@@ -4,7 +4,8 @@
   "license": "MIT",
   "creators": [
     {
-      "name": "Dunn, Cory D."
+      "name": "Dunn, Cory D.",
+      "orcid": "0000-0003-2393-5944"
     }
   ],
   "contributors": [
@@ -13,7 +14,7 @@
       "type": "Other"
     }
   ],
-  "description": "Reproducible CPU-only 15-stage phylogenomic, Bayesian, statistical-physics (zero-sum Potts/DCA), and Conserved Signature Indel investigation into the bacterial origin of mitochondria across GTDB v232, RefSeq organelle genomes, UniProt Reference Proteomes, and all 56 Magnetococcia species representatives. Includes a 202-record SHA-256 cryptographic data provenance manifest, 60 CrossRef/PubMed-verified references, 10 verified publication-grade figures, and modular SKILLS protocols.",
+  "description": "Reproducible CPU-only 15-stage phylogenomic, Bayesian, statistical-physics (zero-sum Potts/DCA), and Conserved Signature Indel investigation into the bacterial origin of mitochondria across GTDB v232, RefSeq organelle genomes, UniProt Reference Proteomes, and all 56 Magnetococcia species representatives. Includes a 208-record SHA-256 cryptographic data provenance manifest, 60 CrossRef/PubMed-verified references (53 core manuscript citations), a 5-page offline HTML & Full-PDF reporting suite (Overview Portal, General Audience Report, Full Technical Manuscript, Validation & Reproducibility Appendix, and All-in-One Compendium), verified programmatic figures, and 4 modular SKILL.md protocols.",
   "keywords": [
     "mitochondria",
     "eukaryogenesis",
