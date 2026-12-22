@@ -100,6 +100,7 @@ def main() -> None:
         root / "docs/general_report.html",
         root / "docs/technical_report.html",
         root / "docs/validation_appendix.html",
+        root / "docs/full_compendium.html",
     ]
 
     banned_patterns: List[Tuple[str, str]] = [
@@ -154,6 +155,7 @@ def main() -> None:
         (root / "docs/general_report.html", 4),
         (root / "docs/technical_report.html", 9),
         (root / "docs/validation_appendix.html", 0),
+        (root / "docs/full_compendium.html", 14),
     ]:
         ht = html_p.read_text(encoding="utf-8")
         n_figs = ht.count("data:image/png;base64,")
@@ -164,6 +166,30 @@ def main() -> None:
             check(f"{html_p.name} contiguous reference numbering 1..53", ids == list(range(1, 54)), f"count={len(ids)}")
         missing_targets = sorted(set(cites) - set(ids))
         check(f"{html_p.name} all #ref-N links resolve", len(missing_targets) == 0, f"missing={missing_targets}" if missing_targets else f"{len(cites)} links verified")
+
+        # Verify zero duplicate HTML id="..." attributes
+        all_ids = re.findall(r'\bid="([^"]+)"', ht)
+        dup_ids = sorted({x for x in all_ids if all_ids.count(x) > 1})
+        check(f"{html_p.name} zero duplicate HTML IDs", len(dup_ids) == 0, f"dups={dup_ids}" if dup_ids else f"{len(all_ids)} unique IDs")
+
+        # Verify sidebar TOC anchor targets exist AND appear in strictly monotonic top-to-bottom document order
+        sb_m = re.search(r'<aside class="sidebar">(.*?)</aside>', ht, flags=re.S)
+        if sb_m:
+            toc_targets = re.findall(r'href="#([^"]+)"', sb_m.group(1))
+            positions = [ht.find(f'id="{t}"') for t in toc_targets]
+            missing_toc = [t for t, pos in zip(toc_targets, positions) if pos < 0]
+            in_order = (len(missing_toc) == 0) and all(positions[i] < positions[i + 1] for i in range(len(positions) - 1))
+            check(
+                f"{html_p.name} sidebar TOC links exist & strictly ordered top-to-bottom",
+                in_order,
+                f"missing={missing_toc}; positions={positions}" if not in_order else f"{len(toc_targets)} ordered links",
+            )
+
+    # Verify sequential figure numbering in General Report (1..4) and Technical Report (1..9)
+    gen_fig_nums = [int(x) for x in re.findall(r"<strong>Figure (\d+)\.", (root / "docs/general_report.html").read_text(encoding="utf-8"))]
+    check("general_report.html figures numbered sequentially 1..4", gen_fig_nums == [1, 2, 3, 4], f"nums={gen_fig_nums}")
+    tec_fig_nums = [int(x) for x in re.findall(r"<strong>Figure (\d+)\.", (root / "docs/technical_report.html").read_text(encoding="utf-8"))]
+    check("technical_report.html figures numbered sequentially 1..9", tec_fig_nums == list(range(1, 10)), f"nums={tec_fig_nums}")
 
     # Verify Overview Portal stays concise & free of clean-room/manifest tables
     idx_txt = (root / "docs/index.html").read_text(encoding="utf-8")

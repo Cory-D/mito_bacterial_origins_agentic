@@ -77,6 +77,39 @@ body {
   color: #ffffff;
   font-weight: 600;
 }
+.topbar-nav a.pdf-link {
+  background: rgba(14, 116, 144, 0.28);
+  border-color: #38bdf8;
+  color: #f0f9ff;
+  font-weight: 600;
+}
+.topbar-nav a.pdf-link:hover {
+  background: var(--teal);
+  color: #ffffff;
+}
+.pdf-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.05rem 1.3rem;
+  margin: 0 0 1.6rem 0;
+  border-radius: 8px;
+  border: 2px solid var(--teal);
+  background: #f0fdff;
+}
+.part-header {
+  margin: 2.2rem 0 1.1rem 0;
+  padding: 0.75rem 1.1rem;
+  background: var(--navy);
+  color: #ffffff;
+  border-radius: 6px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
 
 .layout {
   max-width: 1320px;
@@ -426,12 +459,27 @@ details.skill-card summary:hover { background: #f1f5f9; }
   overflow-x: auto;
 }
 
-@media print {
-  .topbar, .sidebar, .zoom-hint, .lightbox-backdrop { display: none !important; }
-  .layout { display: block; max-width: 100%; padding: 0; }
-  figure { break-inside: avoid; }
+@page {
+  size: letter;
+  margin: 0.6in;
 }
-</style></head><body><header class="topbar"><div class="topbar-brand"><a href="index.html">Bacterial Origin of Mitochondria &middot; Open Study</a></div><nav class="topbar-nav"><a href="index.html">Overview Portal</a><a href="general_report.html">General Audience Report</a><a href="technical_report.html">Full Technical Manuscript</a><a href="validation_appendix.html" class="active">Validation &amp; Reproducibility Appendix</a></nav></header><div class='layout'>
+@media print {
+  body {
+    font-size: 10.5pt;
+    line-height: 1.52;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .topbar, .sidebar, .zoom-hint, .lightbox-backdrop, .no-print { display: none !important; }
+  .layout, .layout-single { display: block !important; max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+  .compendium-break { break-before: page; page-break-before: always; }
+  figure, .callout, .compare-box, pre { break-inside: avoid; page-break-inside: avoid; }
+  h1, h2, h3, h4, .part-header { break-after: avoid; page-break-after: avoid; }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; page-break-inside: avoid; }
+  table { font-size: 8.2pt; }
+}
+</style></head><body><header class="topbar"><div class="topbar-brand"><a href="index.html">Bacterial Origin of Mitochondria &middot; Open Study</a></div><nav class="topbar-nav"><a href="index.html">Overview Portal</a><a href="general_report.html">General Audience Report</a><a href="technical_report.html">Full Technical Manuscript</a><a href="validation_appendix.html" class="active">Validation &amp; Reproducibility Appendix</a><a href="full_compendium.html#print" class="pdf-link" title="Open all-in-one printable compendium and save complete PDF">Full PDF (All-in-One)</a></nav></header><div class='layout'>
 <aside class="sidebar">
   <h4>Validation Appendix</h4>
   <ul>

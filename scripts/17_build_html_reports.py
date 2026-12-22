@@ -131,6 +131,39 @@ body {
   color: #ffffff;
   font-weight: 600;
 }
+.topbar-nav a.pdf-link {
+  background: rgba(14, 116, 144, 0.28);
+  border-color: #38bdf8;
+  color: #f0f9ff;
+  font-weight: 600;
+}
+.topbar-nav a.pdf-link:hover {
+  background: var(--teal);
+  color: #ffffff;
+}
+.pdf-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.05rem 1.3rem;
+  margin: 0 0 1.6rem 0;
+  border-radius: 8px;
+  border: 2px solid var(--teal);
+  background: #f0fdff;
+}
+.part-header {
+  margin: 2.2rem 0 1.1rem 0;
+  padding: 0.75rem 1.1rem;
+  background: var(--navy);
+  color: #ffffff;
+  border-radius: 6px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
 
 .layout {
   max-width: 1320px;
@@ -480,10 +513,25 @@ details.skill-card summary:hover { background: #f1f5f9; }
   overflow-x: auto;
 }
 
+@page {
+  size: letter;
+  margin: 0.6in;
+}
 @media print {
-  .topbar, .sidebar, .zoom-hint, .lightbox-backdrop { display: none !important; }
-  .layout { display: block; max-width: 100%; padding: 0; }
-  figure { break-inside: avoid; }
+  body {
+    font-size: 10.5pt;
+    line-height: 1.52;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .topbar, .sidebar, .zoom-hint, .lightbox-backdrop, .no-print { display: none !important; }
+  .layout, .layout-single { display: block !important; max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+  .compendium-break { break-before: page; page-break-before: always; }
+  figure, .callout, .compare-box, pre { break-inside: avoid; page-break-inside: avoid; }
+  h1, h2, h3, h4, .part-header { break-after: avoid; page-break-after: avoid; }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; page-break-inside: avoid; }
+  table { font-size: 8.2pt; }
 }
 """
 
@@ -520,14 +568,14 @@ def embed_png(path: Path) -> str:
     return f"data:image/png;base64,{data}"
 
 
-def fig_block(fig_file: str, fig_num: str, title: str, caption: str) -> str:
+def fig_block(fig_file: str, fig_num: str, title: str, caption: str, id_prefix: str = "fig") -> str:
     p = Path("results/figures") / fig_file
     if not p.exists():
         return f"<p><em>[Missing figure: {html.escape(fig_file)}]</em></p>"
     uri = embed_png(p)
     return (
-        f'<figure id="fig-{fig_num.lower()}">'
-        f'<img src="{uri}" alt="{html.escape(title)}" loading="lazy">'
+        f'<figure id="{html.escape(id_prefix)}-{fig_num.lower()}">'
+        f'<img src="{uri}" alt="{html.escape(title)}">'
         f"<figcaption><strong>Figure {html.escape(fig_num)}. {html.escape(title)}.</strong> "
         f'{caption} <span class="zoom-hint">[Click figure to enlarge]</span></figcaption>'
         f"</figure>"
@@ -642,6 +690,7 @@ def cleanroom_status_card() -> str:
 def topbar(active: str) -> str:
     def cls(name: str) -> str:
         return ' class="active"' if active == name else ""
+    pdf_cls = ' class="active"' if active == "compendium" else ' class="pdf-link"'
     return (
         '<header class="topbar">'
         '<div class="topbar-brand"><a href="index.html">Bacterial Origin of Mitochondria &middot; Open Study</a></div>'
@@ -650,6 +699,7 @@ def topbar(active: str) -> str:
         f'<a href="general_report.html"{cls("general")}>General Audience Report</a>'
         f'<a href="technical_report.html"{cls("technical")}>Full Technical Manuscript</a>'
         f'<a href="validation_appendix.html"{cls("appendix")}>Validation &amp; Reproducibility Appendix</a>'
+        f'<a href="full_compendium.html#print"{pdf_cls} title="Open all-in-one printable compendium and save complete PDF">Full PDF (All-in-One)</a>'
         "</nav></header>"
     )
 
@@ -891,6 +941,7 @@ def build_portal_index() -> str:
 
   <footer>
     <p>Looking for reusable methodological skills (<code>SKILL.md</code>), cryptographic SHA-256 data provenance, software lockfiles, or the firewalled clean-room replication audit? Open the <a href="validation_appendix.html"><strong>Validation &amp; Reproducibility Appendix &rarr;</strong></a></p>
+    <p style="margin-top:0.45rem;">Want a single printable PDF of the entire project (Overview, General Report, Technical Manuscript, Validation Appendix, and all 4 Skills)? <a href="full_compendium.html#print"><strong>Generate Full PDF (All-in-One Compendium) &rarr;</strong></a></p>
   </footer>
 </main>
 """
@@ -906,28 +957,37 @@ def build_portal_index() -> str:
 # ---------------------------------------------------------------------------
 # 2. GENERAL AUDIENCE REPORT (docs/general_report.html) — Clear, Non-Expert, Truthful
 # ---------------------------------------------------------------------------
-def build_general_report(refs: List[Tuple[int, str]], ref_map: Dict[int, int]) -> str:
+def build_general_report(
+    refs: List[Tuple[int, str]],
+    ref_map: Dict[int, int],
+    fig_prefix: str = "fig",
+    include_refs: bool = True,
+) -> str:
     gf1 = fig_block(
         "gen_fig1_where_mitochondria_came_from.png", "1",
         "Where Mitochondria Branch on the Bacterial Family Tree",
-        "Within the large bacterial group called Alphaproteobacteria, free-living magnetic aquatic bacteria (<em>Magnetococcia</em>) branched off first. Three rare multi-letter genetic scars pin the ancestor of mitochondria immediately <em>after</em> magnetic bacteria split off, and <em>before</em> all modern groups divided into free-living species and intracellular parasites."
+        "Within the large bacterial group called Alphaproteobacteria, free-living magnetic aquatic bacteria (<em>Magnetococcia</em>) branched off first. Three rare multi-letter genetic scars pin the ancestor of mitochondria immediately <em>after</em> magnetic bacteria split off, and <em>before</em> all modern groups divided into free-living species and intracellular parasites.",
+        id_prefix=fig_prefix,
     )
     gf2 = fig_block(
         "gen_fig2_dna_spelling_illusion.png", "2",
         "Why Standard Software Got Tricked: Shared A+T Accent, Not Close Kinship",
-        "Mitochondria and several modern parasite families independently drifted toward DNA rich in the letters A and T, which automatically forces their proteins to use more A+T-encoded amino acids (red/purple zone). When we included an unusual parasite relative that kept balanced DNA (52% G+C, highlighted with a diamond), standard tree software kicked it out of its own family—proving the software was grouping microbes by DNA letter bias rather than true ancestry."
+        "Mitochondria and several modern parasite families independently drifted toward DNA rich in the letters A and T, which automatically forces their proteins to use more A+T-encoded amino acids (red/purple zone). When we included an unusual parasite relative that kept balanced DNA (52% G+C, highlighted with a diamond), standard tree software kicked it out of its own family—proving the software was grouping microbes by DNA letter bias rather than true ancestry.",
+        id_prefix=fig_prefix,
     )
     gf3 = fig_block(
         "gen_fig3_breaking_the_illusion.png", "3",
         "Two Independent Ways to Strip Away the DNA Spelling Illusion",
         "<strong>(A)</strong> Once bacterial families are kept intact and evolutionary models account for DNA letter drift over time, deep origins near magnetic bacteria decisively outperform typhus-family parasites and every other modern bacterial group (longer bar = better match to the genetic data). "
-        "<strong>(B)</strong> Using a 3D protein-folding physics method that mathematically subtracts all single-letter A+T bias and measures only whether touching pairs of amino acids fit together like lock and key, AT-rich parasites drop well below free-living modern groups."
+        "<strong>(B)</strong> Using a 3D protein-folding physics method that mathematically subtracts all single-letter A+T bias and measures only whether touching pairs of amino acids fit together like lock and key, AT-rich parasites drop well below free-living modern groups.",
+        id_prefix=fig_prefix,
     )
     gf4 = fig_block(
         "gen_fig4_molecular_scars.png", "4",
         "The Clincher: Three Rare Genetic Scars Checked Across All 56 Species of Magnetic Bacteria",
         "<strong>(A)</strong> Frequency of three rare multi-letter evolutionary edits—a multi-letter block deletion in an energy-chain protein and two small additions (+2 and +1 amino acids) in a ribosome protein. Nearly all mitochondria and modern Alphaproteobacteria share these edits (95–100%), whereas <strong>0% of all 56 known species of magnetic bacteria</strong> carry them. "
-        "<strong>(B)</strong> Side-by-side protein sequences from six representative organisms showing the exact deleted block (red dashes) and added letters (red boxes) compared with the older intact sequence in magnetic and outgroup bacteria (green boxes)."
+        "<strong>(B)</strong> Side-by-side protein sequences from six representative organisms showing the exact deleted block (red dashes) and added letters (red boxes) compared with the older intact sequence in magnetic and outgroup bacteria (green boxes).",
+        id_prefix=fig_prefix,
     )
 
     body = f"""
@@ -1043,15 +1103,15 @@ def build_general_report(refs: List[Tuple[int, str]], ref_map: Dict[int, int]) -
     <p>Every figure and number in this report is generated directly from open public genome databases using locked, reproducible scripts. Specialists can inspect the full statistical models and tables in the <a href="technical_report.html"><strong>Full Technical Manuscript</strong></a>, and anyone can audit the cryptographic data hashes and independent clean-room computer replication in the <a href="validation_appendix.html"><strong>Validation &amp; Reproducibility Appendix</strong></a>.</p>
   </div>
 
-  <h2 id="g-refs">8. Verified Scientific References</h2>
-  <p>Every publication cited in brackets above has been programmatically verified against the CrossRef DOI registry or NCBI PubMed:</p>
-  {render_refs_html(refs)}
+  {"" if not include_refs else f'<h2 id="g-refs">8. Verified Scientific References</h2><p>Every publication cited in brackets above has been programmatically verified against the CrossRef DOI registry or NCBI PubMed:</p>{render_refs_html(refs)}'}
 
   <footer>
     <p><strong>Credits &amp; Open Science:</strong> Scientific direction, evolutionary skepticism, multi-track verification design, and the whole-class <em>Magnetococcia</em> validation directive were led by Cory D. Dunn. Computational pipeline engineering, statistical-physics implementations, and programmatic verification were conducted with Antigravity (Google DeepMind). Released under the MIT License.</p>
   </footer>
 </main>
 """
+    if not include_refs:
+        return link_cites(body.replace("<main>", "<section class='compendium-section'>", 1).rsplit("</main>", 1)[0] + "</section>", ref_map)
     toc = f"""
 <aside class="sidebar">
   <h4>General Report</h4>
@@ -1079,7 +1139,12 @@ def build_general_report(refs: List[Tuple[int, str]], ref_map: Dict[int, int]) -
 # ---------------------------------------------------------------------------
 # 3. FULL TECHNICAL MANUSCRIPT REPORT (docs/technical_report.html)
 # ---------------------------------------------------------------------------
-def build_technical_report(refs: List[Tuple[int, str]], ref_map: Dict[int, int]) -> str:
+def build_technical_report(
+    refs: List[Tuple[int, str]],
+    ref_map: Dict[int, int],
+    fig_prefix: str = "fig",
+    include_refs: bool = True,
+) -> str:
     df_hyp = pd.read_csv("results/hypothesis_tests/topology_test_comparison.tsv", sep="\t")
     df_csi56 = pd.read_csv("results/qc/magnetococcia_56_csi_validation.tsv", sep="\t")
     df_csi_s1 = pd.read_csv("results/qc/conserved_indels_scan.tsv", sep="\t")
@@ -1090,25 +1155,35 @@ def build_technical_report(refs: List[Tuple[int, str]], ref_map: Dict[int, int])
     df_man = pd.read_csv("data/DATA_MANIFEST.tsv", sep="\t")
     n_manifest = len(df_man)
 
+    # Strictly numbered 1..9 in exact sequential order of appearance in Results 2.1..2.5
     figs = {
         1: fig_block("fig1_compositional_landscape.png", "1", "Compositional Non-Stationarity Landscape",
-                     "<strong>(A)</strong> Amino-acid composition PCA across 130 taxa (Track A), highlighting the GC-neutral <em>Rickettsiales</em> internal control (<code>f__JABCZZ01</code>, 51.8% GC) inside the free-living cluster. <strong>(B)</strong> Per-clade GARP/FYMINK distributions illustrating convergence between AT-rich mitochondria (0.528–0.689) and <em>Pelagibacterales</em>/<em>Rickettsiales</em> (0.697–0.781)."),
+                     "<strong>(A)</strong> Amino-acid composition PCA across 130 taxa (Track A), highlighting the GC-neutral <em>Rickettsiales</em> internal control (<code>f__JABCZZ01</code>, 51.8% GC) inside the free-living cluster. <strong>(B)</strong> Per-clade GARP/FYMINK distributions illustrating convergence between AT-rich mitochondria (0.528–0.689) and <em>Pelagibacterales</em>/<em>Rickettsiales</em> (0.697–0.781).",
+                     id_prefix=fig_prefix),
         2: fig_block("fig2_gene_biophysics_and_qc.png", "2", "Per-Gene Compositional Divergence by Biophysical Compartment",
-                     "<strong>(A)</strong> GARP/FYMINK shift (free-living Alphaproteobacteria minus Mitochondria) across all 38 retained Track A markers (25 water-soluble vs. 13 hydrophobic transmembrane). <strong>(B)</strong> Mitochondrial GARP/FYMINK ratio vs. BMGE-trimmed alignment length."),
-        3: fig_block("fig3_hypothesis_tests_stationary_vs_gfmix.png", "3", "Stationary LG+C60+F+G4 AU Tests vs. Branch-Heterogeneous 1D-GFmix",
-                     "Delta log-likelihood across constrained monophyletic-order topologies H1–H10 and unconstrained split-order H0 under stationary <code>LG+C60+F+G4</code> (<strong>A</strong>) and non-stationary <code>C60+F+G4+GFmix</code> (<strong>B</strong>)."),
-        4: fig_block("fig4_saturation_and_simulations.png", "4", "Deep-Time Substitution Saturation & AliSim Parametric Control",
-                     "<strong>(A)</strong> Pairwise uncorrected <em>p</em>-distance vs. ML patristic distance demonstrating severe deep saturation (~2 Gya). <strong>(B)</strong> True-tree recovery rate under stationary <code>AliSim</code> simulations (<em>n</em> = 3 replicates each under H1 and H4 with empirical gap masks)."),
-        5: fig_block("fig5_perturbation_stability_matrix.png", "5", "35-Run Model & 3-Axis Perturbation Stability Matrix",
-                     "Mitochondrial placement and branch support across 6 flagship models and 29 gene-set, clade-jackknife, taxon-subsample, site-stripping, and recoding perturbations. Separating water-soluble proteins (<code>G02_soluble</code>, 25 genes, 7,257 aa) causes unconstrained <code>LG+C60</code> to jump directly to post-<em>Magnetococcia</em> (<code>H2</code>, teal, 89% SH-aLRT)."),
-        6: fig_block("fig6_best_phylogeny_cladogram.png", "6", "Summary Phylogram of the Stationary-Model Compositional Trap (M2b LG+C60+F+G4 PMSF)",
-                     "Collapsed-clade phylogram scaled to empirical root-to-tip distances from <code>M2b</code>, demonstrating how stationary <code>LG+C60+F+G4</code> tears <em>Rickettsiales</em> in half by genomic GC content—pairing Mitochondria exclusively with the 5 AT-rich <em>Rickettsiales</em> (32.6% mean GC) while banishing GC-neutral <em>Rickettsiales</em> (<code>f__JABCZZ01</code>, 51.8% GC) into <em>Acetobacterales</em>."),
-        7: fig_block("fig7_frontier_convergence_divergence.png", "7", "Frontier Methods 1–3: Outgroup-Free NONREV, 2D-GFmix & Zero-Sum Potts DCA",
-                     "<strong>(A)</strong> Outgroup-free <code>NONREV+G4</code> rooting (Full vs. Soluble AA). <strong>(B)</strong> <code>2D-GFmix</code> comparing 0D, 1D-GC, 1D-Hydro, and 2D (GC &times; Hydrophobicity) convex Bregman tilts. <strong>(C)</strong> Zero-sum gauge Potts chimeric 2-body compatibility vs. clade genomic GC%."),
-        8: fig_block("fig8_phase2_pressure_tests.png", "8", "Phase-2 Cross-Track Pressure Tests (Graft Surgery, Track B Nuclear-EGT & Track C rRNA)",
-                     "<strong>(A)</strong> Apples-to-apples graft surgery on the frozen M2b backbone across distinct model families. <strong>(B)</strong> Track B GC-balanced nuclear-EGT constrained AU &amp; GFmix tests (<code>H2</code> #1). <strong>(C)</strong> Track C 16S+23S rRNA DNA constrained tests."),
+                     "<strong>(A)</strong> GARP/FYMINK shift (free-living Alphaproteobacteria minus Mitochondria) across all 38 retained Track A markers (25 water-soluble vs. 13 hydrophobic transmembrane). <strong>(B)</strong> Mitochondrial GARP/FYMINK ratio vs. BMGE-trimmed alignment length.",
+                     id_prefix=fig_prefix),
+        3: fig_block("fig6_best_phylogeny_cladogram.png", "3", "Summary Phylogram of the Stationary-Model Compositional Trap (M2b LG+C60+F+G4 PMSF)",
+                     "Collapsed-clade phylogram scaled to empirical root-to-tip distances from <code>M2b</code>, demonstrating how stationary <code>LG+C60+F+G4</code> tears <em>Rickettsiales</em> in half by genomic GC content—pairing Mitochondria exclusively with the 5 AT-rich <em>Rickettsiales</em> (32.6% mean GC) while banishing GC-neutral <em>Rickettsiales</em> (<code>f__JABCZZ01</code>, 51.8% GC) into <em>Acetobacterales</em>.",
+                     id_prefix=fig_prefix),
+        4: fig_block("fig3_hypothesis_tests_stationary_vs_gfmix.png", "4", "Stationary LG+C60+F+G4 AU Tests vs. Branch-Heterogeneous 1D-GFmix",
+                     "Delta log-likelihood across constrained monophyletic-order topologies H1–H10 and unconstrained split-order H0 under stationary <code>LG+C60+F+G4</code> (<strong>A</strong>) and non-stationary <code>C60+F+G4+GFmix</code> (<strong>B</strong>).",
+                     id_prefix=fig_prefix),
+        5: fig_block("fig4_saturation_and_simulations.png", "5", "Deep-Time Substitution Saturation & AliSim Parametric Control",
+                     "<strong>(A)</strong> Pairwise uncorrected <em>p</em>-distance vs. ML patristic distance demonstrating severe deep saturation (~2 Gya). <strong>(B)</strong> True-tree recovery rate under stationary <code>AliSim</code> simulations (<em>n</em> = 3 replicates each under H1 and H4 with empirical gap masks).",
+                     id_prefix=fig_prefix),
+        6: fig_block("fig5_perturbation_stability_matrix.png", "6", "35-Run Model & 3-Axis Perturbation Stability Matrix",
+                     "Mitochondrial placement and branch support across 6 flagship models and 29 gene-set, clade-jackknife, taxon-subsample, site-stripping, and recoding perturbations. Separating water-soluble proteins (<code>G02_soluble</code>, 25 genes, 7,257 aa) causes unconstrained <code>LG+C60</code> to jump directly to post-<em>Magnetococcia</em> (<code>H2</code>, teal, 89% SH-aLRT).",
+                     id_prefix=fig_prefix),
+        7: fig_block("fig8_phase2_pressure_tests.png", "7", "Phase-2 Cross-Track Pressure Tests (Graft Surgery, Track B Nuclear-EGT & Track C rRNA)",
+                     "<strong>(A)</strong> Apples-to-apples graft surgery on the frozen M2b backbone across distinct model families. <strong>(B)</strong> Track B GC-balanced nuclear-EGT constrained AU &amp; GFmix tests (<code>H2</code> #1). <strong>(C)</strong> Track C 16S+23S rRNA DNA constrained tests.",
+                     id_prefix=fig_prefix),
+        8: fig_block("fig7_frontier_convergence_divergence.png", "8", "Frontier Methods 1–3: Outgroup-Free NONREV, 2D-GFmix & Zero-Sum Potts DCA",
+                     "<strong>(A)</strong> Outgroup-free <code>NONREV+G4</code> rooting (Full vs. Soluble AA). <strong>(B)</strong> <code>2D-GFmix</code> comparing 0D, 1D-GC, 1D-Hydro, and 2D (GC &times; Hydrophobicity) convex Bregman tilts. <strong>(C)</strong> Zero-sum gauge Potts chimeric 2-body compatibility vs. clade genomic GC%.",
+                     id_prefix=fig_prefix),
         9: fig_block("fig10_two_stage_csi_bracket.png", "9", "Two-Stage Conserved Signature Indel (CSI) Bracket Validated Across All 56 GTDB v232 Magnetococcia",
-                     "<strong>(A)</strong> Cladistic bracket uniting Stage-1 pre-<em>Magnetococcia</em> boundary indels and Stage-2 post-<em>Magnetococcia</em> synapomorphies. <strong>(B)</strong> Derived state frequencies across all 6 CSIs. <strong>(C)</strong> Conserved-flank amino-acid alignments of <code>nad11</code> and <code>rps4</code>."),
+                     "<strong>(A)</strong> Cladistic bracket uniting Stage-1 pre-<em>Magnetococcia</em> boundary indels and Stage-2 post-<em>Magnetococcia</em> synapomorphies. <strong>(B)</strong> Derived state frequencies across all 6 CSIs. <strong>(C)</strong> Conserved-flank amino-acid alignments of <code>nad11</code> and <code>rps4</code>.",
+                     id_prefix=fig_prefix),
     }
 
     body = f"""
@@ -1172,41 +1247,41 @@ def build_technical_report(refs: List[Tuple[int, str]], ref_map: Dict[int, int])
 
   <h2 id="t-res1">2. Results</h2>
 
-  <h3>2.1 Severe Compositional Non-Stationarity and the Split-<em>Rickettsiales</em> Trap (Track A)</h3>
-  <p>Across the 130-taxon Track A panel (38 vertically inherited mtDNA-encoded markers, 10,955 BMGE-trimmed aa), <code>112/130</code> taxa (<code>86.2%</code>) fail &chi;&sup2; amino-acid stationarity (<em>p</em> &lt; 0.001; <strong>Figure 1</strong>). Mean <code>GARP/FYMINK</code> drops from <code>1.079</code> in free-living Alphaproteobacteria, <code>1.070</code> in <em>Iodidimonas</em>, and <code>1.038</code> in <em>Magnetococcia</em> to <code>0.781</code> in <em>Rickettsiales</em>, <code>0.697</code> in <em>Pelagibacterales</em>/<em>HIMB59</em>, <code>0.689</code> in jakobid mitochondria, and <code>0.528</code> in non-jakobid mitochondria. Under unconstrained stationary models (<code>M1 LG+F+G4</code>, iterative <code>M2a/M2b LG+C60+F+G4 PMSF</code> [25], <code>M2c ELM+C60+G4</code> [23, 54], and <code>M4 ClipKIT</code>), mitochondria group with <em>Rickettsiales</em> at <code>95–100%</code> support—yet inspection of the <code>M2b</code> phylogram (<strong>Figure 6</strong>) exposes a decisive compositional artifact: the model <strong>splits <em>Rickettsiales</em> by genomic GC%</strong>, pairing mitochondria exclusively with the five AT-rich <em>Rickettsiales</em> (30–35% GC) while pulling our GC-neutral <em>Rickettsiales</em> representative (<code>GCA_035765535.1</code>, <code>f__JABCZZ01</code>, 51.8% GC) into <em>Acetobacterales</em>.</p>
+  <h3 id="t-res-2-1">2.1 Severe Compositional Non-Stationarity and the Split-<em>Rickettsiales</em> Trap (Track A)</h3>
+  <p>Across the 130-taxon Track A panel (38 vertically inherited mtDNA-encoded markers, 10,955 BMGE-trimmed aa), <code>112/130</code> taxa (<code>86.2%</code>) fail &chi;&sup2; amino-acid stationarity (<em>p</em> &lt; 0.001; <strong>Figures 1–2</strong>). Mean <code>GARP/FYMINK</code> drops from <code>1.079</code> in free-living Alphaproteobacteria, <code>1.070</code> in <em>Iodidimonas</em>, and <code>1.038</code> in <em>Magnetococcia</em> to <code>0.781</code> in <em>Rickettsiales</em>, <code>0.697</code> in <em>Pelagibacterales</em>/<em>HIMB59</em>, <code>0.689</code> in jakobid mitochondria, and <code>0.528</code> in non-jakobid mitochondria. Under unconstrained stationary models (<code>M1 LG+F+G4</code>, iterative <code>M2a/M2b LG+C60+F+G4 PMSF</code> [25], <code>M2c ELM+C60+G4</code> [23, 54], and <code>M4 ClipKIT</code>), mitochondria group with <em>Rickettsiales</em> at <code>95–100%</code> support—yet inspection of the <code>M2b</code> phylogram (<strong>Figure 3</strong>) exposes a decisive compositional artifact: the model <strong>splits <em>Rickettsiales</em> by genomic GC%</strong>, pairing mitochondria exclusively with the five AT-rich <em>Rickettsiales</em> (30–35% GC) while pulling our GC-neutral <em>Rickettsiales</em> representative (<code>GCA_035765535.1</code>, <code>f__JABCZZ01</code>, 51.8% GC) into <em>Acetobacterales</em>.</p>
   {figs[1]}
   {figs[2]}
-  {figs[6]}
+  {figs[3]}
 
-  <h3>2.2 35-Run Robustness Suite, Constrained Topology Tests &amp; 1D/2D-GFmix</h3>
-  <p>Across 35 models and 3-axis perturbations (gene sets, clade jackknifing, taxon subsampling, site stripping, and SR4 recoding; <strong>Figure 5</strong>), removing the 13 hydrophobic transmembrane OXPHOS subunits (<code>G02_soluble</code>, 25 soluble genes, 7,257 aa) causes unconstrained <code>LG+C60+F+G4</code> to jump out of <em>Rickettsiales</em> to <strong><code>H2</code> (post-<em>Magnetococcia</em>, sister to all crown Alphaproteobacteria, <code>89.0%</code> SH-aLRT)</strong>, while <code>M3 GHOST LG+FO*H4</code> [27] collapses <em>Rickettsiales</em> support to 45.1% and halves the mitochondrial stem branch length (<code>0.746 &rarr; 0.327</code>). In constrained monophyletic-order topology tests (<code>H1</code>–<code>H10</code>; <strong>Table 2</strong>, <strong>Figure 3</strong>), <code>H1</code> and <code>H2</code> rank #1 and #2 across stationary <code>LG+C60+F+G4</code>, <code>GHOST</code>, <code>1D-GFmix</code>, and <code>2D-GFmix</code>, outperforming monophyletic <em>Rickettsiales</em> (<code>H4</code>) by <code>+814.2</code> to <code>+930.0 lnL</code> in <code>GFmix</code> and placing <em>Iodidimonas</em> (<code>H8</code>) dead last (<code>&minus;2,101.3 GFmix lnL</code>, <code>p-AU = 4.9 &times; 10<sup>&minus;44</sup></code>). Extending <code>GFmix</code> via 2D convex Bregman tilting (<code>GC &times; Kyte-Doolittle Hydrophobicity</code>; <strong>Figure 7B</strong>) demonstrates that 1D branch-wide GC tilting gains <code>+5,165 lnL</code> whereas uniform branch-wide hydrophobicity tilting degrades fit by <code>&minus;1,161</code> to <code>&minus;1,660 lnL</code>—proving GC drift is branch-wide while hydrophobic bias is site-localized.</p>
+  <h3 id="t-res-2-2">2.2 35-Run Robustness Suite, Constrained Topology Tests &amp; 1D/2D-GFmix</h3>
+  <p>Across 35 models and 3-axis perturbations (gene sets, clade jackknifing, taxon subsampling, site stripping, and SR4 recoding; <strong>Figure 6</strong>), removing the 13 hydrophobic transmembrane OXPHOS subunits (<code>G02_soluble</code>, 25 soluble genes, 7,257 aa) causes unconstrained <code>LG+C60+F+G4</code> to jump out of <em>Rickettsiales</em> to <strong><code>H2</code> (post-<em>Magnetococcia</em>, sister to all crown Alphaproteobacteria, <code>89.0%</code> SH-aLRT)</strong>, while <code>M3 GHOST LG+FO*H4</code> [27] collapses <em>Rickettsiales</em> support to 45.1% and halves the mitochondrial stem branch length (<code>0.746 &rarr; 0.327</code>). In constrained monophyletic-order topology tests (<code>H1</code>–<code>H10</code>; <strong>Table 2</strong>, <strong>Figure 4</strong>; deep saturation and parametric <code>AliSim</code> controls in <strong>Figure 5</strong>), <code>H1</code> and <code>H2</code> rank #1 and #2 across stationary <code>LG+C60+F+G4</code>, <code>GHOST</code>, <code>1D-GFmix</code>, and <code>2D-GFmix</code>, outperforming monophyletic <em>Rickettsiales</em> (<code>H4</code>) by <code>+814.2</code> to <code>+930.0 lnL</code> in <code>GFmix</code> and placing <em>Iodidimonas</em> (<code>H8</code>) dead last (<code>&minus;2,101.3 GFmix lnL</code>, <code>p-AU = 4.9 &times; 10<sup>&minus;44</sup></code>). Extending <code>GFmix</code> via 2D convex Bregman tilting (<code>GC &times; Kyte-Doolittle Hydrophobicity</code>; Section 2.4, <strong>Figure 8B</strong>) demonstrates that 1D branch-wide GC tilting gains <code>+5,165 lnL</code> whereas uniform branch-wide hydrophobicity tilting degrades fit by <code>&minus;1,161</code> to <code>&minus;1,660 lnL</code>—proving GC drift is branch-wide while hydrophobic bias is site-localized.</p>
   <p><strong>Table 2. Track A Constrained Hypothesis Comparison (Stationary LG+C60+F+G4 AU, GHOST AU, and Non-Stationary 1D-GFmix).</strong></p>
   {df_to_html_table(df_hyp.round(4))}
-  {figs[3]}
   {figs[4]}
   {figs[5]}
+  {figs[6]}
 
-  <h3>2.3 Orthogonal Tracks: Nuclear-Encoded EGT (Track B), 16S+23S rRNA (Track C), Graft Surgery &amp; Bayesian CAT-GTR+PPS</h3>
-  <p><strong>Track B (Nuclear-Encoded Mitochondrial EGT, 0% mtDNA overlap):</strong> Screening 20 reviewed Human MitoCarta 3.0 [53] seeds across 12 plastid-free UniProt Reference Proteomes [52] excluded <code>atpD</code> and <code>clpX</code> (paralogy), <code>pdhA</code> (non-alphaproteobacterial HGT [11, 12]), and <code>clpP</code>/<code>nuoI</code> (&lt;5 clean eukaryotes), yielding a GC-balanced 15-gene supermatrix (<code>115</code> taxa &times; <code>6,325</code> aa; eukaryotic <code>GARP/FYMINK = 1.040</code>). Under the best-fitting model (<code>Q.pfam+C60+F+R6</code>, <code>+2,300.0 lnL</code> over <code>LG+C60</code>), eukaryotes break out of <em>Rickettsiales</em> (<code>99.8%</code> SH-aLRT, sister to a 54-taxon crown Alphaproteobacteria clade), and across constrained hypotheses <code>H1</code>–<code>H9</code>, <strong><code>H2_Post_Magnetococcia</code> ranks #1</strong> under both stationary <code>LG+C60</code> and <code>GFmix</code> (<strong>Table 3</strong>, <strong>Figure 8B</strong>).</p>
+  <h3 id="t-res-2-3">2.3 Orthogonal Tracks: Nuclear-Encoded EGT (Track B), 16S+23S rRNA (Track C), Graft Surgery &amp; Bayesian CAT-GTR+PPS</h3>
+  <p><strong>Track B (Nuclear-Encoded Mitochondrial EGT, 0% mtDNA overlap):</strong> Screening 20 reviewed Human MitoCarta 3.0 [53] seeds across 12 plastid-free UniProt Reference Proteomes [52] excluded <code>atpD</code> and <code>clpX</code> (paralogy), <code>pdhA</code> (non-alphaproteobacterial HGT [11, 12]), and <code>clpP</code>/<code>nuoI</code> (&lt;5 clean eukaryotes), yielding a GC-balanced 15-gene supermatrix (<code>115</code> taxa &times; <code>6,325</code> aa; eukaryotic <code>GARP/FYMINK = 1.040</code>). Under the best-fitting model (<code>Q.pfam+C60+F+R6</code>, <code>+2,300.0 lnL</code> over <code>LG+C60</code>), eukaryotes break out of <em>Rickettsiales</em> (<code>99.8%</code> SH-aLRT, sister to a 54-taxon crown Alphaproteobacteria clade), and across constrained hypotheses <code>H1</code>–<code>H9</code>, <strong><code>H2_Post_Magnetococcia</code> ranks #1</strong> under both stationary <code>LG+C60</code> and <code>GFmix</code> (<strong>Table 3</strong>, <strong>Figure 7B</strong>).</p>
   <p><strong>Table 3. Track B (Nuclear-Encoded EGT Proteome) Constrained Hypothesis Tests.</strong></p>
   {df_to_html_table(df_tb_hyp.round(4))}
 
-  <p><strong>Track C (16S + 23S rRNA DNA, 116 taxa &times; 3,549 nt):</strong> Even on non-coding rRNA DNA, basal <em>Magnetococcia</em>-neighborhood hypotheses (<code>H3</code> <code>&Delta;lnL = 289.8</code>, <code>H1</code> <code>322.8</code>) outperform monophyletic <code>H4_Rickettsiales</code> (<code>363.3</code>), <code>H5_Pelagibacterales</code> (<code>393.3</code>), and <code>H8_Iodidimonas</code> (<code>468.2</code>; <strong>Table 4</strong>, <strong>Figure 8C</strong>).</p>
+  <p><strong>Track C (16S + 23S rRNA DNA, 116 taxa &times; 3,549 nt):</strong> Even on non-coding rRNA DNA, basal <em>Magnetococcia</em>-neighborhood hypotheses (<code>H3</code> <code>&Delta;lnL = 289.8</code>, <code>H1</code> <code>322.8</code>) outperform monophyletic <code>H4_Rickettsiales</code> (<code>363.3</code>), <code>H5_Pelagibacterales</code> (<code>393.3</code>), and <code>H8_Iodidimonas</code> (<code>468.2</code>; <strong>Table 4</strong>, <strong>Figure 7C</strong>).</p>
   <p><strong>Table 4. Track C (16S + 23S rRNA DNA) Constrained Hypothesis Tests (GTR+F+I+R4).</strong></p>
   {df_to_html_table(df_tc_hyp.round(4))}
 
   <p><strong>Bayesian Infinite-Mixture <code>PhyloBayes-MPI CAT-GTR+G4</code> + Posterior Predictive Simulations:</strong> On a balanced 38-taxon &times; 2,500-aa soluble core (2 chains &times; 5 MPI ranks), <code>CAT-GTR+G4</code> breaks mitochondria completely out of <em>Rickettsiales</em> (<code>PP = 0.84</code>), yet Posterior Predictive Simulations (<code>readpb_mpi -comp</code>) fail compositional homogeneity catastrophically (<strong>Table 5</strong>: <code>Z = +32.78, pp = 0.000</code>), demonstrating that no purely stationary model achieves compositional adequacy.</p>
   <p><strong>Table 5. PhyloBayes-MPI CAT-GTR+G4 Convergence &amp; Posterior Predictive Adequacy.</strong></p>
   {df_to_html_table(df_pb.round(4))}
-  {figs[8]}
-
-  <h3>2.4 Frontier Methods: Outgroup-Free NONREV, 2D-GFmix &amp; Zero-Sum Potts Direct Coupling Analysis</h3>
-  <p>Outgroup-free <code>NONREV+G4</code> and <code>SR4 UNREST+FO+G4</code> Rootstrap [28] (<strong>Figure 7A</strong>) place 57% rootstrap support inside Mitochondria/AT-rich clades due to asymmetric endosymbiotic rate acceleration, showing site-homogeneous non-reversible models cannot reliably root organelle origins. In contrast, training L2/pseudocount-regularized Mean-Field Potts models [34, 35] strictly on the 107 bacterial proteomes across Complex I, OXPHOS CII–CV, and Ribosome SSU/LSU and projecting couplings <em>J<sub>ij</sub>(a,b)</em> into the 20-state <strong>zero-sum gauge</strong> [36] mathematically eliminates 1-site AT/GC marginals. Withheld jakobid mitochondria strongly preserve ancestral bacterial 2-body epistasis against 200 random-pair nulls (<strong>Table 6</strong>: <code>Z = +71.56</code> to <code>+108.19</code>), and chimeric 2-body compatibility scores demote AT-rich parasites (<em>Holosporales</em> 0.421, <em>Rs-D84</em> 0.362, <em>Rickettsiales</em> 0.536, <em>Pelagibacterales</em> 0.538) far below free-living crown Alphaproteobacteria (0.600–0.635; <strong>Figure 7C</strong>).</p>
-  <p><strong>Table 6. Zero-Sum Potts 2-Body Epistasis Preservation in Jakobid Mitochondria vs. 200 Random-Pair Nulls.</strong></p>
-  {df_to_html_table(df_potts_null)}
   {figs[7]}
 
-  <h3>2.5 Whole-Class Validation Across All 56 GTDB v232 <em>Magnetococcia</em> &amp; Distant Phyla Establishes a Two-Stage CSI Bracket for H2</h3>
+  <h3 id="t-res-2-4">2.4 Frontier Methods: Outgroup-Free NONREV, 2D-GFmix &amp; Zero-Sum Potts Direct Coupling Analysis</h3>
+  <p>Outgroup-free <code>NONREV+G4</code> and <code>SR4 UNREST+FO+G4</code> Rootstrap [28] (<strong>Figure 8A</strong>) place 57% rootstrap support inside Mitochondria/AT-rich clades due to asymmetric endosymbiotic rate acceleration, showing site-homogeneous non-reversible models cannot reliably root organelle origins. In contrast, training L2/pseudocount-regularized Mean-Field Potts models [34, 35] strictly on the 107 bacterial proteomes across Complex I, OXPHOS CII–CV, and Ribosome SSU/LSU and projecting couplings <em>J<sub>ij</sub>(a,b)</em> into the 20-state <strong>zero-sum gauge</strong> [36] mathematically eliminates 1-site AT/GC marginals. Withheld jakobid mitochondria strongly preserve ancestral bacterial 2-body epistasis against 200 random-pair nulls (<strong>Table 6</strong>: <code>Z = +71.56</code> to <code>+108.19</code>), and chimeric 2-body compatibility scores demote AT-rich parasites (<em>Holosporales</em> 0.421, <em>Rs-D84</em> 0.362, <em>Rickettsiales</em> 0.536, <em>Pelagibacterales</em> 0.538) far below free-living crown Alphaproteobacteria (0.600–0.635; <strong>Figure 8C</strong>).</p>
+  <p><strong>Table 6. Zero-Sum Potts 2-Body Epistasis Preservation in Jakobid Mitochondria vs. 200 Random-Pair Nulls.</strong></p>
+  {df_to_html_table(df_potts_null)}
+  {figs[8]}
+
+  <h3 id="t-res-2-5">2.5 Whole-Class Validation Across All 56 GTDB v232 <em>Magnetococcia</em> &amp; Distant Phyla Establishes a Two-Stage CSI Bracket for H2</h3>
   <p>Extending Radhey S. Gupta's Conserved Signature Indel framework [14–17] across all 38 untrimmed alignments (<strong>Table 7</strong>) and validating both Stage-1 (<code>atp1</code>, <code>cob</code>, <code>atp6</code>) and Stage-2 (<code>nad11</code>, <code>rps4</code>) markers across <strong>all 56 GTDB v232 <code>c__Magnetococcia</code> species representatives (16 families)</strong> plus <strong>6 distant non-Pseudomonadota bacterial phyla</strong> yields a two-stage phylogenetic bracket (<strong>Table 8</strong>, <strong>Figure 9</strong>). All three Stage-1 markers hold <code>100%</code> across every recovered <em>Magnetococcia</em> ortholog (<code>0/53</code> <code>atp1</code>, <code>0/54</code> <code>cob</code>, <code>0/54</code> <code>atp6</code>, matching mitochondria and crown Alphaproteobacteria against Beta/Gammaproteobacteria, where distant-phyla polarity shows Beta/Gammaproteobacteria-derived insertions). Crucially, Stage-2 indels in two unrelated core genes—<code>nad11</code> (Complex I NuoG: 8-aa deletion [6-aa core] + 1-aa <code>L</code> insertion) and <code>rps4</code> (ribosomal uS4: +2-aa <code>YP</code> and +1-aa <code>N</code> insertions)—are confirmed derived synapomorphies shared by mitochondria and crown Alphaproteobacteria (<code>94.7–100%</code>) while <strong>100% of complete <em>Magnetococcia</em> orthologs across all 16 families</strong> (<code>52/52</code> complete <code>nad11</code>, <code>0/49</code> <code>rps4</code>), Beta/Gammaproteobacteria outgroups, and distant bacterial phyla (<code>60–80%</code> ancestral on <code>nad11</code> deletions; <code>0/5</code> on <code>nad11 +1-aa L</code>; <code>0/6</code> on <code>rps4 +1-aa N</code>) retain the ancestral state. Manual flanking inspection confirms the 3 apparent <code>nad11</code> absences in <code>MAG56</code> are truncated/frameshifted MAG contigs and the 1/80 crown-Alpha exception (<em>Puniceispirillales</em> <code>GCF_047717795.1</code>) is a Gammaproteobacterial HGT.</p>
   <p><strong>Table 7. Stage-1 &amp; Stage-2 Core-Panel CSI Scan (38 Untrimmed Alignments).</strong></p>
   {df_to_html_table(df_csi_s1)}
@@ -1218,7 +1293,7 @@ def build_technical_report(refs: List[Tuple[int, str]], ref_map: Dict[int, int])
   <div class="callout callout-limit">
     <div class="callout-title">Explicit Methodological Caveats</div>
     <ol>
-      <li><strong>Fixed-Topology GFmix vs. De Novo Non-Stationary Tree Search:</strong> Following Mu&ntilde;oz-G&oacute;mez et al. (2022) [1], <code>1D/2D-GFmix</code> evaluates fixed constrained candidate topologies rather than conducting full NNI/SPR tree search. Consequently, when the stationary split-<em>Rickettsiales</em> bacterial backbone (<code>M2b</code>) is frozen in apples-to-apples graft surgery (<strong>Figure 8A</strong>), <code>1D-GFmix</code> cannot undo backbone distortion already baked in during stationary search.</li>
+      <li><strong>Fixed-Topology GFmix vs. De Novo Non-Stationary Tree Search:</strong> Following Mu&ntilde;oz-G&oacute;mez et al. (2022) [1], <code>1D/2D-GFmix</code> evaluates fixed constrained candidate topologies rather than conducting full NNI/SPR tree search. Consequently, when the stationary split-<em>Rickettsiales</em> bacterial backbone (<code>M2b</code>) is frozen in apples-to-apples graft surgery (<strong>Figure 7A</strong>), <code>1D-GFmix</code> cannot undo backbone distortion already baked in during stationary search.</li>
       <li><strong>Track B Nuclear-EGT Mosaicism:</strong> Of 15 retained nuclear-EGT proteins (6,325 aa), 3 (<code>iscU</code>, <code>nuoE</code>, <code>nuoF</code>) resolve strict single-gene <code>Alphaproteobacterial_EGT</code> while 12 classify as <code>Mixed_or_Deep_Proteobacterial</code> on single-gene trees; unconstrained <code>LG+C60</code> still exhibits residual <em>Rickettsiales</em> attraction before upgrading to <code>Q.pfam+C60+F+R6</code> (+2,300 lnL) or constrained H1–H9 testing.</li>
       <li><strong>Potts/DCA Rate-Variance &amp; Phylogenetic Covariance:</strong> Primary chimeric zero-sum compatibility (<em>J<sub>ij</sub></em><sup>ZS</sup>) reflects both 3D contact epistasis and bacterial training-set representation/phylogenetic covariance [41]. Secondary excess pair conservation (<code>I[m<sub>i</sub>=b<sub>i</sub> &amp; m<sub>j</sub>=b<sub>j</sub>] &minus; p<sub>1</sub><sup>2</sup></code>) is mathematically inflated at deep divergences by across-site rate variance (<code>E[p<sub>k</sub><sup>2</sup>] &gt; E[p<sub>k</sub>]<sup>2</sup></code>) and must not be interpreted as a standalone sister-group distance.</li>
       <li><strong>Bayesian Chain Length &amp; AliSim Scope:</strong> <code>PhyloBayes CAT-GTR</code> ran on a 38-taxon &times; 2,500-aa soluble subsample (600 cycles/chain, <code>meandiff = 0.0597</code>); <code>AliSim</code> simulations (<em>n</em> = 3 replicates/hypothesis) simulated stationary LBA + gap masks rather than non-stationary GC drift.</li>
@@ -1228,28 +1303,30 @@ def build_technical_report(refs: List[Tuple[int, str]], ref_map: Dict[int, int])
   <h2 id="t-methods">4. Materials, Software &amp; Reproducibility</h2>
   <p>All pipeline stages execute strictly on CPUs (<code>&lt;= 10</code> threads, <code>nice -n 10</code>, <code>OPENBLAS_NUM_THREADS=1</code>) under a hard <code>24 GiB</code> address-space limit (<code>resource_guard.py</code>, <code>iqtree3 -mem 20G</code>). Exact package versions are locked in <code>environment.lock.yml</code> (<code>IQ-TREE 3.1.4</code> [54], <code>MAFFT 7.526</code> [58], <code>HMMER 3.4</code> [59], <code>BMGE 1.12</code>, <code>ClipKIT 2.17.0</code>, <code>Prodigal 2.6.3</code>, <code>Barrnap 1.10.5</code> [60], <code>ASTRAL-IV 1.25.4.8</code> [57], <code>PhyloBayes-MPI 1.9</code> [56], <code>GFmix aafc235</code> [1], <code>R 4.5.3</code>). Complete SHA-256 data provenance tables ({n_manifest} hashed records in <code>data/DATA_MANIFEST.tsv</code>) and the independent firewalled clean-room replication audit are presented in the <a href="validation_appendix.html"><strong>Validation &amp; Reproducibility Appendix</strong></a>.</p>
 
-  <h2 id="t-refs">5. References (Programmatically Verified via CrossRef &amp; NCBI PubMed)</h2>
-  {render_refs_html(refs)}
+  {"" if not include_refs else f'<h2 id="t-refs">5. References (Programmatically Verified via CrossRef &amp; NCBI PubMed)</h2>{render_refs_html(refs)}'}
 
   <footer>
     <p><strong>Intellectual Credit &amp; AI-Assisted Research Provenance:</strong> Scientific conception, methodological skepticism of deep-time substitution models and LBA, resource governance, multi-track verification design, and the all-56 <em>Magnetococcia</em> CSI validation directive were led by Cory D. Dunn. Pipeline engineering, frontier method implementations (<code>NONREV</code>, <code>2D-GFmix</code>, Zero-Sum <code>Potts-DCA</code>), and automated bibliographic/code auditing were performed with Antigravity (Google DeepMind). MIT License.</p>
   </footer>
 </main>
 """
+    if not include_refs:
+        return link_cites(body.replace("<main>", "<section class='compendium-section'>", 1).rsplit("</main>", 1)[0] + "</section>", ref_map)
+
     toc = f"""
 <aside class="sidebar">
   <h4>Technical Manuscript</h4>
   <ul>
     <li><a href="#t-abstract">Abstract</a></li>
-    <li><a href="#t-intro">1. Intro &amp; Prior vs. Novel</a></li>
+    <li><a href="#t-intro">1. Introduction</a></li>
+    <li><a href="#t-novelty">&nbsp;&nbsp;1.1 Prior vs. Novel (Table 1)</a></li>
     <li><a href="#t-res1">2. Results</a></li>
-    <li><a href="#fig-1">&nbsp;&nbsp;Fig. 1–2 Compositional Bias</a></li>
-    <li><a href="#fig-6">&nbsp;&nbsp;Fig. 6 Split-Order Trap</a></li>
-    <li><a href="#fig-3">&nbsp;&nbsp;Fig. 3–5 C60, GFmix &amp; Suite</a></li>
-    <li><a href="#fig-8">&nbsp;&nbsp;Fig. 8 Tracks B &amp; C</a></li>
-    <li><a href="#fig-7">&nbsp;&nbsp;Fig. 7 Frontier 1–3 &amp; Potts</a></li>
-    <li><a href="#fig-9">&nbsp;&nbsp;Fig. 9 All-56 Mag56 CSIs</a></li>
-    <li><a href="#t-limits">3. Limitations</a></li>
+    <li><a href="#t-res-2-1">&nbsp;&nbsp;2.1 Compositional Trap (Figs. 1–3)</a></li>
+    <li><a href="#t-res-2-2">&nbsp;&nbsp;2.2 C60, GFmix &amp; Suite (Figs. 4–6)</a></li>
+    <li><a href="#t-res-2-3">&nbsp;&nbsp;2.3 Tracks B, C &amp; CAT-GTR (Fig. 7)</a></li>
+    <li><a href="#t-res-2-4">&nbsp;&nbsp;2.4 NONREV, 2D-GFmix &amp; Potts (Fig. 8)</a></li>
+    <li><a href="#t-res-2-5">&nbsp;&nbsp;2.5 All-56 Mag56 CSIs (Fig. 9)</a></li>
+    <li><a href="#t-limits">3. Discussion &amp; Limitations</a></li>
     <li><a href="#t-methods">4. Methods &amp; Appendix Link</a></li>
     <li><a href="#t-refs">5. Verified References ({len(refs)})</a></li>
   </ul>
@@ -1267,7 +1344,7 @@ def build_technical_report(refs: List[Tuple[int, str]], ref_map: Dict[int, int])
 # ---------------------------------------------------------------------------
 # 4. VALIDATION & REPRODUCIBILITY APPENDIX (docs/validation_appendix.html)
 # ---------------------------------------------------------------------------
-def build_validation_appendix() -> str:
+def build_validation_appendix(inner_only: bool = False) -> str:
     df_man = pd.read_csv("data/DATA_MANIFEST.tsv", sep="\t")
     n_total = len(df_man)
     n_payload = int((~df_man["local_relpath"].str.endswith(".zip")).sum())
@@ -1343,6 +1420,8 @@ python3 scripts/18_programmatic_consistency_audit.py</pre>
   </footer>
 </main>
 """
+    if inner_only:
+        return body.replace("<main>", "<section class='compendium-section'>", 1).rsplit("</main>", 1)[0] + "</section>"
     toc = """
 <aside class="sidebar">
   <h4>Validation Appendix</h4>
@@ -1364,6 +1443,92 @@ python3 scripts/18_programmatic_consistency_audit.py</pre>
     )
 
 
+# ---------------------------------------------------------------------------
+# 5. ALL-IN-ONE PRINTABLE / FULL-PDF COMPENDIUM (docs/full_compendium.html)
+# ---------------------------------------------------------------------------
+def build_full_compendium(refs: List[Tuple[int, str]], ref_map: Dict[int, int]) -> str:
+    splash_uri = embed_png(Path("results/figures/splash_overview.png"))
+    gen_sec = build_general_report(refs, ref_map, fig_prefix="gen-fig", include_refs=False)
+    tec_sec = build_technical_report(refs, ref_map, fig_prefix="tec-fig", include_refs=False)
+    app_sec = build_validation_appendix(inner_only=True)
+
+    autoprint_js = """
+<script>
+(function() {
+  if (window.location.hash === '#print') {
+    window.addEventListener('load', function() {
+      var decodes = Array.from(document.images).map(function(img) {
+        return img.decode ? img.decode().catch(function() {}) : Promise.resolve();
+      });
+      Promise.all(decodes).then(function() {
+        setTimeout(function() { window.print(); }, 200);
+      });
+    });
+  }
+})();
+</script>
+"""
+
+    body = f"""
+<main>
+  <div class="pdf-banner no-print">
+    <div style="max-width:680px;">
+      <strong style="color:var(--navy); font-size:1.05rem;">Complete All-in-One Study Compendium (Full PDF Generator)</strong>
+      <p style="margin:0.25rem 0 0 0; font-size:0.91rem; color:var(--muted);">Combines the Overview Graphical Abstract, General Audience Report, Full Technical Manuscript, Validation &amp; Reproducibility Appendix (including all 4 <code>SKILL.md</code> modules), and a unified 53-reference bibliography with clean print page breaks. Choose <strong>Save as PDF</strong> in the Print dialog.</p>
+    </div>
+    <button type="button" class="btn btn-teal" style="margin-top:0; border:none; cursor:pointer;" onclick="window.print()">Save / Print Full PDF Now</button>
+  </div>
+
+  <div class="part-header" id="part-overview">Part I &middot; Study Overview &amp; Graphical Abstract</div>
+  <h1>Tracing the Bacterial Origin of Mitochondria — Complete Study Compendium</h1>
+  <p class="subtitle">Unified archival edition combining the General Audience Report, Full Specialist Technical Manuscript, Validation &amp; Reproducibility Appendix, Reusable <code>SKILL.md</code> Methodological Protocols, and CrossRef/PubMed-Verified Bibliography.</p>
+  <figure id="comp-splash">
+    <img src="{splash_uri}" alt="Study At a Glance: The 25-year A+T illusion, four independent tests, and a free-living post-Magnetococcia origin of mitochondria">
+    <figcaption><strong>Graphical Abstract.</strong> How convergent DNA letter drift created an optical illusion linking mitochondria to intracellular parasites, and how four independent tests converge on a free-living aquatic ancestor branching immediately after magnetic bacteria (<em>Magnetococcia</em>).</figcaption>
+  </figure>
+
+  <div class="part-header compendium-break" id="part-general">Part II &middot; General Audience Report</div>
+  {gen_sec}
+
+  <div class="part-header compendium-break" id="part-technical">Part III &middot; Full Technical Manuscript</div>
+  {tec_sec}
+
+  <div class="part-header compendium-break" id="part-appendix">Part IV &middot; Validation &amp; Reproducibility Appendix (incl. All 4 Skills)</div>
+  {app_sec}
+
+  <div class="part-header compendium-break" id="part-refs">Part V &middot; Unified Verified Scientific References ({len(refs)})</div>
+  <p>Every publication cited across the General Audience Report and Full Technical Manuscript has been programmatically verified against the CrossRef DOI registry or NCBI PubMed:</p>
+  {render_refs_html(refs)}
+</main>
+"""
+    toc = f"""
+<aside class="sidebar">
+  <h4>Complete Compendium</h4>
+  <ul>
+    <li><a href="#part-overview">Part I. Overview &amp; Abstract</a></li>
+    <li><a href="#part-general">Part II. General Audience Report</a></li>
+    <li><a href="#g-mystery">&nbsp;&nbsp;1–3. Cold Case &amp; Illusion</a></li>
+    <li><a href="#g-clues">&nbsp;&nbsp;4–7. Four Clues &amp; Novelty</a></li>
+    <li><a href="#part-technical">Part III. Technical Manuscript</a></li>
+    <li><a href="#t-abstract">&nbsp;&nbsp;Abstract &amp; 1. Intro</a></li>
+    <li><a href="#t-res1">&nbsp;&nbsp;2. Results (Figs. 1–9)</a></li>
+    <li><a href="#t-limits">&nbsp;&nbsp;3–4. Limits &amp; Methods</a></li>
+    <li><a href="#part-appendix">Part IV. Validation &amp; Skills</a></li>
+    <li><a href="#a-cleanroom">&nbsp;&nbsp;1–4. Audits &amp; Protocol</a></li>
+    <li><a href="#a-skills">&nbsp;&nbsp;5. Reusable Skills (4)</a></li>
+    <li><a href="#part-refs">Part V. Unified References ({len(refs)})</a></li>
+  </ul>
+</aside>
+"""
+    return (
+        "<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'>"
+        "<meta name='viewport' content='width=device-width, initial-scale=1'>"
+        "<title>Bacterial Origin of Mitochondria — Complete Printable / PDF Compendium</title>"
+        f"<style>{SHARED_CSS}</style></head><body>"
+        f"{topbar('compendium')}<div class='layout'>{toc}{body}</div>{LIGHTBOX_HTML_JS}{autoprint_js}</body></html>"
+    )
+
+
 def main() -> None:
     refs, ref_map = parse_references(Path("docs/REFERENCES.md"))
     out_dir = Path("docs")
@@ -1373,13 +1538,15 @@ def main() -> None:
     p_gen = out_dir / "general_report.html"
     p_tec = out_dir / "technical_report.html"
     p_app = out_dir / "validation_appendix.html"
+    p_cmp = out_dir / "full_compendium.html"
 
     p_idx.write_text(build_portal_index(), encoding="utf-8")
     p_gen.write_text(build_general_report(refs, ref_map), encoding="utf-8")
     p_tec.write_text(build_technical_report(refs, ref_map), encoding="utf-8")
     p_app.write_text(build_validation_appendix(), encoding="utf-8")
+    p_cmp.write_text(build_full_compendium(refs, ref_map), encoding="utf-8")
 
-    for p in (p_idx, p_gen, p_tec, p_app):
+    for p in (p_idx, p_gen, p_tec, p_app, p_cmp):
         print(f"[OK] Wrote {p} ({p.stat().st_size / 1e6:.2f} MB) | {len(refs)} verified refs available")
 
 

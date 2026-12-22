@@ -5,8 +5,9 @@ A transparent, end-to-end reproducible, strictly **CPU-only (`<= 10` CPUs, `<= 2
 * **Interactive Offline HTML Reports (Open Directly in Any Browser):**
   * **[`docs/index.html`](docs/index.html)** — Concise Overview Portal & study graphical abstract
   * **[`docs/general_report.html`](docs/general_report.html)** — Jargon-free General Audience Report (college biology level)
-  * **[`docs/technical_report.html`](docs/technical_report.html)** — Full Technical Manuscript (10 specialist figures, tables & 60 citations)
-  * **[`docs/validation_appendix.html`](docs/validation_appendix.html)** — Validation & Reproducibility Appendix (clean-room audit & SHA-256 provenance)
+  * **[`docs/technical_report.html`](docs/technical_report.html)** — Full Technical Manuscript (9 specialist figures, tables & 53 citations)
+  * **[`docs/validation_appendix.html`](docs/validation_appendix.html)** — Validation & Reproducibility Appendix (clean-room audit, SHA-256 provenance & 4 `SKILL.md` modules)
+  * **[`docs/full_compendium.html`](docs/full_compendium.html)** — All-in-One Printable / Full-PDF Compendium combining every report & appendix
 * **Markdown Reports:** **[`SUMMARY.md`](SUMMARY.md)** &middot; **[`RESULTS.md`](RESULTS.md)** &middot; **[`docs/AUDIT_AND_LIMITATIONS.md`](docs/AUDIT_AND_LIMITATIONS.md)**
 * **60 Programmatically Verified Citations (CrossRef / PubMed):** **[`docs/REFERENCES.md`](docs/REFERENCES.md)**
 * **208-Record SHA-256 Cryptographic Data Manifest:** **[`data/DATA_MANIFEST.tsv`](data/DATA_MANIFEST.tsv)** & **[`docs/DATA_SOURCES.md`](docs/DATA_SOURCES.md)**
@@ -43,9 +44,10 @@ A transparent, end-to-end reproducible, strictly **CPU-only (`<= 10` CPUs, `<= 2
 │   └── config.yaml                  # CPU/RAM caps, GTDB taxon quotas, 39 core markers, seeds
 ├── docs/
 │   ├── index.html                   # Concise offline Overview Portal + splash graphical abstract
-│   ├── general_report.html          # Standalone offline General Audience Report (5 bespoke figures)
-│   ├── technical_report.html        # Standalone offline Full Technical Manuscript (10 figures)
-│   ├── validation_appendix.html     # Standalone Validation & Reproducibility Appendix
+│   ├── general_report.html          # Standalone offline General Audience Report (4 bespoke figures)
+│   ├── technical_report.html        # Standalone offline Full Technical Manuscript (9 figures)
+│   ├── validation_appendix.html     # Standalone Validation, SHA-256 & 4-Skill Appendix
+│   ├── full_compendium.html         # All-in-One Printable / Full-PDF Compendium
 │   ├── AUDIT_AND_LIMITATIONS.md     # Software/data/figure audit log & methodological caveats
 │   ├── DATA_SOURCES.md              # Primary repositories, timestamps & verification instructions
 │   ├── METHODOLOGY.md               # Theoretical pitfalls & multi-track experimental design
