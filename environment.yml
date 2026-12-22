@@ -29,3 +29,6 @@ dependencies:
   - gcc_linux-64
   - gxx_linux-64
   - make
+  - font-ttf-roboto
+  - font-ttf-ibm-plex-sans
+  - font-ttf-source-sans-3

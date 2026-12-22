@@ -39,8 +39,11 @@ dependencies:
   - diamond=2.2.9
   - double-conversion=3.4.0
   - font-ttf-dejavu-sans-mono=2.37
+  - font-ttf-ibm-plex-sans=1.1.0
   - font-ttf-inconsolata=3.000
+  - font-ttf-roboto=3.016
   - font-ttf-source-code-pro=2.038
+  - font-ttf-source-sans-3=3.052
   - font-ttf-ubuntu=0.83
   - fontconfig=2.18.4
   - fonts-conda-ecosystem=1
