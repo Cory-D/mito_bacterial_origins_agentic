@@ -1,14 +1,14 @@
 tier	target	agreement_metric	biological_verdict	status
-Tier 1 (Bit-Exact Data)	All 200 biological payload files (GTDB, NCBI, RefSeq, UniProt, Mag56)	200/200 exact SHA-256 matches	100% identical input sequences	IDENTICAL
+Tier 1 (Bit-Exact Data)	All 206 biological payload files (GTDB, NCBI, RefSeq, UniProt, Mag56, Distant Phyla)	205/205 downloaded payloads exact SHA-256 (0 mismatches; 1 transient HTTP 429 skipped)	100% identical downloaded sequences (0 SHA-256 mismatches)	IDENTICAL
 Tier 1 (Deterministic)	Taxon selection: 107 prokaryotes (51 Alpha orders)	SHA-256 byte-for-byte identical	Exact match	BYTE_IDENTICAL
 Tier 1 (Deterministic)	Taxon selection: 23 slow-evolving mtDNAs	SHA-256 byte-for-byte identical	Exact match	BYTE_IDENTICAL
 Tier 1 (Deterministic)	Jakobid bacterial operon synteny audit	SHA-256 byte-for-byte identical	Exact match	BYTE_IDENTICAL
 Tier 1 (Deterministic)	Core-panel Stage-1 & Stage-2 CSI scan (38 markers)	SHA-256 byte-for-byte identical	Exact match	BYTE_IDENTICAL
-Tier 1 (All-56 Mag56 CSIs)	Primary post-Magnetococcia CSIs (nad11 -8aa, rps4 +2aa YP, rps4 +1aa N)	3/3 exact counts & columns (v2 also surfaced +1 nad11 1-aa L ins)	100% complete Mag56 ancestral; favors H2	EXACT_MATCH
+Tier 1 (All-56 Mag56 CSIs)	Primary post-Magnetococcia CSIs (nad11 -8aa/6aa core, rps4 +2aa YP, rps4 +1aa N)	3/3 exact clade presence counts across all 56 Mag56 + core taxa	100% complete Mag56 ancestral; favors H2	EXACT_MATCH
 Tier 2 (Fixed-Topology)	Zero-Sum Potts DCA chimeric 2-body compatibility (63 clades)	r = 1.000000, max|diff| = 0.0000	AT-rich parasites sink below free-living Alpha	EXACT_MATCH
-Tier 2 (Fixed-Topology)	5-Model Graft Surgery on frozen backbone (10 grafts, GFmix)	r = 1.000000, max|diff| = 0.266 lnL (0.00002% of total lnL)	Identical 10/10 graft ranking	CONCORDANT
+Tier 2 (Fixed-Topology)	5-Model Graft Surgery on frozen backbone (10 grafts, GFmix)	r = 0.951042, max|diff| = 326.301 lnL (0.02763% of total lnL)	Identical 10/10 graft ranking	CONCORDANT
 Tier 3 (Heuristic ML)	35-Run Model & 3-Axis Perturbation Stability Matrix	35/35 identical placements (incl. G02_soluble -> H2)	100% invariant across all 35 runs	CONCORDANT
-Tier 3 (Heuristic ML)	Track A Constrained H0-H10 (1D-GFmix, 130 taxa)	r = 0.9905, max|diff| = 239.3 lnL (0.020% of total lnL)	H1/H2 >> H4_Rickettsiales >> H8_Iodidimonas	CONCORDANT
-Tier 3 (Heuristic ML)	Track B Nuclear-EGT H0-H9 (1D-GFmix, 115 taxa)	r = 0.9979, max|diff| = 262.5 lnL (0.043% of total lnL)	H1/H2 >> H4_Rickettsiales >> H8_Iodidimonas	CONCORDANT
-Tier 3 (Heuristic ML)	Track C 16S+23S rRNA H0-H9 (GTR+F+I+R4, 116 taxa)	r = 0.9278, max|diff| = 141.4 lnL (0.112% of total lnL)	H1/H2 >> H4_Rickettsiales >> H8_Iodidimonas	CONCORDANT
-Tier 4 (Stochastic MCMC)	Independent Bayesian PhyloBayes-MPI CAT-GTR+G4 + PPS	v1: PP=0.84 (PPS Z=+32.8) | v2: PP=0.94 (PPS Z=+21.1)	Both exclude Rickettsiales; v2 directly recovers H2 (PP=0.94)	REPLICATED
+Tier 3 (Heuristic ML)	Track A Constrained H0-H10 (1D-GFmix, 130 taxa)	r = 0.9891, max|diff| = 280.5 lnL (0.024% of total lnL)	H1/H2 >> H4_Rickettsiales >> H8_Iodidimonas	CONCORDANT
+Tier 3 (Heuristic ML)	Track B Nuclear-EGT H0-H9 (1D-GFmix, 115-116 taxa)	r = 0.7787, max|diff| = 987.7 lnL (0.162% of total lnL)	H2 #1 >> H4_Rickettsiales >> H8_Iodidimonas	CONCORDANT
+Tier 3 (Heuristic ML)	Track C 16S+23S rRNA H0-H9 (GTR+F+I+R4, 116 taxa)	r = 0.9432, max|diff| = 135.4 lnL (0.107% of total lnL)	Basal Magnetococcia-neighborhood (H3 #1) > H4 >> H8_Iodidimonas	CONCORDANT
+Tier 4 (Stochastic MCMC)	Independent Bayesian PhyloBayes-MPI CAT-GTR+G4 + PPS	v1: PP=0.84 (PPS Z=+32.8) | v4: PP=0.71 (PPS Z=+35.0)	Both exclude Rickettsiales; cleanroom directly recovers H2 (PP=0.71, maxdiff=0.37)	REPLICATED

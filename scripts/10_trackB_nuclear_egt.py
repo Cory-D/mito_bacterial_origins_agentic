@@ -126,18 +126,36 @@ def run_cmd(cmd: List[str], stdout_path: Optional[Path] = None, max_cpus: int = 
     return subprocess.run(cmd, capture_output=True, text=True, env=low_prio_env(max_cpus))
 
 
+def _uniprot_get(url: str, params: Dict[str, object], stream: bool = False, timeout: int = 60, max_retries: int = 5) -> requests.Response:
+    """GET helper with exponential backoff for UniProt HTTP 429 / 5xx rate limits."""
+    last_exc: Optional[Exception] = None
+    for attempt in range(max_retries):
+        try:
+            resp = requests.get(url, params=params, stream=stream, timeout=timeout)
+            if resp.status_code in (429, 500, 502, 503, 504):
+                wait_s = int(resp.headers.get("Retry-After", 3 * (2 ** attempt)))
+                resp.close()
+                time.sleep(min(wait_s, 45))
+                continue
+            resp.raise_for_status()
+            return resp
+        except Exception as exc:
+            last_exc = exc
+            time.sleep(min(3 * (2 ** attempt), 30))
+    raise RuntimeError(f"UniProt request failed after {max_retries} attempts: {last_exc}")
+
+
 def fetch_human_mitocarta_seeds(seed_faa: Path) -> Dict[str, SeqRecord]:
     """Fetch all 20 reviewed Human Swiss-Prot mitochondrial reference proteins in 1 batch request."""
     sym_to_mk = {sym: mk for mk, sym, _ in NUCLEAR_EGT_MARKERS}
     if not (seed_faa.exists() and seed_faa.stat().st_size > 2000):
         or_clause = " OR ".join(f"gene_exact:{sym}" for _, sym, _ in NUCLEAR_EGT_MARKERS)
         q = f"({or_clause}) AND organism_id:9606 AND reviewed:true"
-        r = requests.get(
+        r = _uniprot_get(
             "https://rest.uniprot.org/uniprotkb/stream",
             params={"query": q, "format": "fasta"},
             timeout=60,
         )
-        r.raise_for_status()
         seed_faa.write_text(r.text)
 
     seeds: Dict[str, SeqRecord] = {}
@@ -165,18 +183,16 @@ def download_euk_proteomes(prot_dir: Path) -> Dict[str, Path]:
             out_files[tid] = faa_p
             continue
 
-        # Resolve Reference Proteome UPID for this taxid
+        # Resolve Reference Proteome UPID for this taxid (with HTTP 429 retry/backoff)
         try:
-            rp = requests.get(
+            rp = _uniprot_get(
                 "https://rest.uniprot.org/proteomes/search",
                 params={"query": f"organism_id:{taxid} AND proteome_type:1", "format": "tsv", "fields": "upid,protein_count", "size": 3},
                 timeout=30,
             )
-            rp.raise_for_status()
             lines = [ln.strip() for ln in rp.text.splitlines() if ln.strip()]
             if len(lines) < 2:
-                # Fallback to any proteome for taxid
-                rp = requests.get(
+                rp = _uniprot_get(
                     "https://rest.uniprot.org/proteomes/search",
                     params={"query": f"organism_id:{taxid}", "format": "tsv", "fields": "upid,protein_count", "size": 3},
                     timeout=30,
@@ -188,13 +204,12 @@ def download_euk_proteomes(prot_dir: Path) -> Dict[str, Path]:
             upid = lines[1].split("\t")[0]
             print(f"  [DL]   {sp_name:26s} ({supergrp:13s}) -> {upid} ...")
             gz_p = prot_dir / f"{tid}.faa.gz"
-            with requests.get(
+            with _uniprot_get(
                 "https://rest.uniprot.org/uniprotkb/stream",
                 params={"query": f"proteome:{upid}", "format": "fasta", "compressed": "true"},
                 stream=True,
                 timeout=180,
             ) as resp:
-                resp.raise_for_status()
                 with open(gz_p, "wb") as out_fh:
                     for chunk in resp.iter_content(chunk_size=1 << 16):
                         out_fh.write(chunk)
@@ -206,7 +221,7 @@ def download_euk_proteomes(prot_dir: Path) -> Dict[str, Path]:
             out_files[tid] = faa_p
         except Exception as exc:
             print(f"  [WARN] Failed fetching {sp_name}: {exc}")
-        time.sleep(0.5)
+        time.sleep(1.5)
     return out_files
 
 

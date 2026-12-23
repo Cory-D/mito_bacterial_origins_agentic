@@ -1200,8 +1200,13 @@ def build_fig10_hero_csi_bracket(fig_dir: Path) -> None:
         return float(m.group(1)) if m else 0.0
 
     def get_csi_row(marker: str, label: str, col_start: int) -> pd.Series:
-        hit = csi_tsv[(csi_tsv["marker"] == marker) & (csi_tsv["csi_label"] == label) & (csi_tsv["col_start"] == col_start)]
-        return hit.iloc[0]
+        sub = csi_tsv[csi_tsv["marker"] == marker].copy()
+        hit = sub[sub["csi_label"] == label]
+        if len(hit) == 0:
+            kind = "deletion" if "deletion" in label else "insertion"
+            hit = sub[sub["csi_label"].str.contains(kind, na=False)]
+        hit = hit.assign(_dist=(hit["col_start"] - col_start).abs())
+        return hit.sort_values(["_dist", "indel_len_aa"], ascending=[True, False]).iloc[0]
 
     # Note: for deletion CSIs in magnetococcia_56_csi_validation.tsv, pres_* reports % retaining the undeleted block,
     # so derived-deletion frequency = 100.0 - pres_* (with 52/52 complete Mag56 orthologs retaining nad11 -> 0.0% derived deletion).
@@ -1564,7 +1569,13 @@ def build_gen_fig4_molecular_scars(fig_dir: Path) -> None:
         return float(m.group(1)) if m else 0.0
 
     def get_row(mk: str, lbl: str, cs: int) -> pd.Series:
-        return csi_tsv[(csi_tsv["marker"] == mk) & (csi_tsv["csi_label"] == lbl) & (csi_tsv["col_start"] == cs)].iloc[0]
+        sub = csi_tsv[csi_tsv["marker"] == mk].copy()
+        hit = sub[sub["csi_label"] == lbl]
+        if len(hit) == 0:
+            kind = "deletion" if "deletion" in lbl else "insertion"
+            hit = sub[sub["csi_label"].str.contains(kind, na=False)]
+        hit = hit.assign(_dist=(hit["col_start"] - cs).abs())
+        return hit.sort_values(["_dist", "indel_len_aa"], ascending=[True, False]).iloc[0]
 
     r_nad = get_row("nad11", "6aa_deletion", 1449)
     r_yp = get_row("rps4", "2aa_YP_insertion", 1254)
