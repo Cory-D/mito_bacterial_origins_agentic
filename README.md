@@ -1,8 +1,8 @@
 # Tracing the Bacterial Origin of Mitochondria
 
-As a fun experience, and following on the spirit of the recent Claude Conjectures release (https://www.anthropic.com/conjectures), I 'conjured up' a transparent, end-to-end reproducible, strictly **CPU-only (`<= 10` CPUs, `<= 24 GiB` RAM)** phylogenomic, Bayesian, statistical-physics, and rare-genomic-change investigation into the bacterial ancestry of the mitochondrion (~1.6–2.0 billion years ago).
+As a fun experience, and following on the spirit of the recent Claude Conjectures release (https://www.anthropic.com/conjectures), I 'conjured up' a transparent, end-to-end reproducible, strictly **CPU-only** phylogenomic, Bayesian, statistical-physics, and rare-genomic-change investigation into the bacterial ancestry of the mitochondrion (~1.6–2.0 billion years ago).
 
-Note that while I have worked on mitochondria in the past, and deployed phylogenetic approaches in some of my previous studies, I cannot speak in detail on some of the ways that models and approaches were deployed here. This is exploratory, proof-of-principal work testing the limits of agentic approaches when exploring questions and surveying the literature, and it is not necessarily something that would pass peer review. That said, I do not have reason to doubt, currently, the correctness of the conclusions and workflows.
+Note that while I have worked on mitochondria in the past, and deployed phylogenetic methodologies in some of my previous studies, I cannot speak in detail on some of the ways that models and software packages were deployed here. This is **exploratory, proof-of-principal work testing the limits of agentic approaches when exploring interesting questions and surveying the literature**, and it is not necessarily something that would pass peer review. That said, I do not have reason to doubt, currently, the correctness of the conclusions and workflows.
 
 * **Interactive Offline HTML Reports (Open Directly in Any Browser):**
   * **[`docs/index.html`](docs/index.html)** — Concise Overview Portal & study graphical abstract
