@@ -949,6 +949,7 @@ def build_portal_index() -> str:
   <footer>
     <p>Looking for reusable methodological skills (<code>SKILL.md</code>), cryptographic SHA-256 data provenance, software lockfiles, or the firewalled clean-room replication audit? Open the <a href="validation_appendix.html"><strong>Validation &amp; Reproducibility Appendix &rarr;</strong></a></p>
     <p style="margin-top:0.45rem;">Want a single printable PDF of the entire project (Overview, General Report, Technical Manuscript, Validation Appendix, and all 4 Skills)? <a href="full_compendium.html#print"><strong>Generate Full PDF (All-in-One Compendium) &rarr;</strong></a></p>
+    <p style="margin-top:0.45rem;">Archival DOI (Zenodo <code>v1.0.0</code>): <a href="https://doi.org/10.5281/zenodo.25550937" target="_blank" rel="noopener noreferrer"><code>10.5281/zenodo.25550937</code></a> &middot; Source repository: <a href="https://github.com/Cory-D/mito_bacterial_origins_agentic" target="_blank" rel="noopener noreferrer"><code>Cory-D/mito_bacterial_origins_agentic</code></a></p>
   </footer>
 </main>
 """
@@ -1375,6 +1376,7 @@ def build_validation_appendix(inner_only: bool = False) -> str:
   <div class="meta-strip">
     <span class="badge badge-teal">Reproducibility Appendix</span>
     <span class="badge badge-ok">{n_payload} SHA-256 Biological Payloads + {n_zip} Container Archives</span>
+    <span class="badge">Zenodo DOI: 10.5281/zenodo.25550937</span>
     <span class="badge">&le;10 CPUs &middot; &le;24 GiB RAM Cap</span>
   </div>
 

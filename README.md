@@ -1,5 +1,7 @@
 # Tracing the Bacterial Origin of Mitochondria
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25550937.svg)](https://doi.org/10.5281/zenodo.25550937)
+
 As a fun experience, and following on the spirit of the recent Claude Conjectures release (https://www.anthropic.com/conjectures), I 'conjured up' a transparent, end-to-end reproducible, strictly **CPU-only** phylogenomic, Bayesian, statistical-physics, and rare-genomic-change investigation into the bacterial ancestry of the mitochondrion (~1.6–2.0 billion years ago).
 
 Note that while I have worked on mitochondria in the past, and deployed phylogenetic methodologies in some of my previous studies, I cannot speak in detail on some of the ways that models and software packages were deployed here. This is **exploratory, proof-of-principal work testing the limits of agentic approaches when exploring interesting questions and surveying the literature**, and it is not necessarily something that would pass peer review. That said, I do not have reason to doubt, currently, the correctness of the conclusions and workflows.
@@ -117,7 +119,7 @@ git clone https://github.com/TheBrownLab/gfmix.git tools/gfmix
 # 3. Execute the full 15-stage pipeline (strictly capped at <=10 CPUs, <=24 GiB RAM)
 ./run_pipeline.sh config/config.yaml
 
-# 4. Verify SHA-256 integrity of all 202 downloaded primary records
+# 4. Verify SHA-256 integrity of all 208 tracked manifest records
 python3 scripts/00_verify_data_manifest.py --verify
 ```
 
@@ -135,3 +137,11 @@ python3 scripts/00_verify_data_manifest.py --verify
 * [`fig7_frontier_convergence_divergence.png`](results/figures/fig7_frontier_convergence_divergence.png) — Frontier 1 (`NONREV`), Frontier 2 (`2D-GFmix`), and Frontier 3 (`Zero-Sum Potts DCA`).
 * [`fig8_phase2_pressure_tests.png`](results/figures/fig8_phase2_pressure_tests.png) — Cross-track synthesis: 5-model graft surgery (Track A), nuclear-EGT proteome (Track B), and `16S+23S` rRNA (Track C).
 * [`fig9_ancestral_thermometer.png`](results/figures/fig9_ancestral_thermometer.png) — Exploratory extant & ML-ASR molecular thermometers (`CvP`, GC-residualized `IVYWREL`, `16S+23S` rRNA GC%).
+
+---
+
+## Citation & Archival DOI
+
+* **Release `v1.0.0` (Zenodo Archive):** [`https://doi.org/10.5281/zenodo.25550937`](https://doi.org/10.5281/zenodo.25550937)
+* **All Versions (Zenodo Concept DOI):** [`https://doi.org/10.5281/zenodo.25550936`](https://doi.org/10.5281/zenodo.25550936)
+* Machine-readable citation metadata is provided in [`CITATION.cff`](CITATION.cff) (ORCID [`0000-0003-2393-5944`](https://orcid.org/0000-0003-2393-5944)).

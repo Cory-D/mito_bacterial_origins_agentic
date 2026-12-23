@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use or adapt this phylogenomic pipeline, dataset manifest, or findings, please cite this repository (and its Zenodo archive DOI once minted) alongside the primary methodological literature listed in docs/REFERENCES.md."
+message: "If you use or adapt this phylogenomic pipeline, dataset manifest, or findings, please cite this repository and its Zenodo archive DOI (10.5281/zenodo.25550937) alongside the primary methodological literature listed in docs/REFERENCES.md."
 title: "Tracing the Bacterial Origin of Mitochondria: Multi-Track Phylogenomics, Non-Stationary Mixtures, Zero-Sum Potts Coevolution, and Whole-Class Magnetococcia Conserved Signature Indels"
 type: software
 authors:
@@ -7,8 +7,16 @@ authors:
     given-names: Cory D.
     orcid: "https://orcid.org/0000-0003-2393-5944"
   - name: "Antigravity AI Research Assistant (Google DeepMind)"
-date-released: "2026-12-22"
+date-released: "2026-12-23"
 version: "1.0.0"
+doi: "10.5281/zenodo.25550937"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25550937"
+    description: "Zenodo archival DOI for release v1.0.0"
+  - type: doi
+    value: "10.5281/zenodo.25550936"
+    description: "Zenodo Concept DOI representing all versions of this archive"
 license: MIT
 repository-code: "https://github.com/Cory-D/mito_bacterial_origins_agentic"
 url: "https://cory-d.github.io/mito_bacterial_origins_agentic/"
