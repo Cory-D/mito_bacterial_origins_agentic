@@ -1295,8 +1295,8 @@ def build_fig10_hero_csi_bracket(fig_dir: Path) -> None:
         ("Magnetococcia (MC-1)",         PALETTE["magneto"],    "MAG56_Magnetococca_GCF_036689865_1"),
         ("Magnetococcia (Magnetaqui.)",  PALETTE["magneto"],    "MAG56_Magnetaquico_GCA_002753505_1"),
         ("Magnetococcia (f__JADGCH01)",  PALETTE["magneto"],    "MAG56_JADGCH01_GCA_015228995_1"),
-        ("Outgroup (Acidiferrobact.)",   PALETTE["outgroup"],   "OUT_Acidiferrobacteral_GCF_002355735_1"),
-        ("Outgroup (Burkholderiales)",   PALETTE["outgroup"],   "OUT_Burkholderiales_GCF_049532965_1"),
+        ("Outgroup (Chromatiales)",      PALETTE["outgroup"],   "OUT_Chromatiales_GCF_964212655_1"),
+        ("Outgroup (Burkholderiales)",   PALETTE["outgroup"],   "OUT_Burkholderiales_GCF_000743945_1"),
     ]
 
     ax_c.text(0.2, 11.15, "Representative Organism", fontsize=9.8, fontweight="bold")
@@ -1655,7 +1655,7 @@ def build_gen_fig4_molecular_scars(fig_dir: Path) -> None:
         ("Free-Living Alpha (Soil)",  PALETTE["alpha_free"], "ALP_Azospirillales_GCF_008843145_1"),
         ("Vinegar-Family Alpha",      PALETTE["alpha_free"], "ALP_Acetobacterales_GCF_009734185_1"),
         ("Magnetic Bacterium (MC-1)", PALETTE["magneto"],    "MAG56_Magnetococca_GCF_036689865_1"),
-        ("Outgroup Bacterium",        PALETTE["outgroup"],   "OUT_Burkholderiales_GCF_049532965_1"),
+        ("Outgroup Bacterium",        PALETTE["outgroup"],   "OUT_Chromatiales_GCF_964212655_1"),
     ]
 
     ax2.text(0.2, 8.0, "Representative Species", fontsize=10.5, fontweight="bold")
