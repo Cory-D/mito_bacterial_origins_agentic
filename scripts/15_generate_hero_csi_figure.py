@@ -1409,16 +1409,6 @@ def build_gen_fig1_family_tree(fig_dir: Path) -> None:
     ax.text(5.25, 1.30, "Modern Intracellular Parasites (e.g., Typhus Family)", va="center", fontsize=11.0, fontweight="bold", color="#581c87")
     ax.text(5.25, 0.74, "Evolved later; independently drifted to A+T-heavy DNA", va="center", fontsize=10.0, color="#475569")
 
-    # Dashed illusion arrow
-    ax.annotate(
-        "", xy=(5.00, 1.25), xytext=(5.00, 4.70),
-        arrowprops=dict(arrowstyle="<->", linestyle="--", color="#dc2626", lw=2.2, connectionstyle="arc3,rad=0.28"),
-    )
-    ax.text(
-        4.55, 3.85, "DNA Spelling\nIllusion", fontsize=9.4, fontweight="bold", color="#991b1b", ha="center",
-        bbox=dict(boxstyle="round,pad=0.2", facecolor="#fff1f2", edgecolor="#fca5a5", lw=0.9),
-    )
-
     fig.savefig(fig_dir / "gen_fig1_where_mitochondria_came_from.png", dpi=260, bbox_inches="tight")
     plt.close(fig)
     print("[OK] Rendered gen_fig1_where_mitochondria_came_from.png")
