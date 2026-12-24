@@ -2240,7 +2240,7 @@ def build_gen_fig5_protein_import_proof(fig_dir: Path) -> None:
     ax1 = fig.add_subplot(gs[0])
     cats = [
         "Distant Outside\nBacteria (40 + 19)",
-        "Magnetic Bacteria\n(All 55 Species)",
+        "Basal Magnetic Bacteria\n(Magnetococcia, 55 Species)",
         "Modern Alpha-\nproteobacteria (36 + 24)",
     ]
     out_b = mat_b[(mat_b["domain"] == "Bacteria") & (~mat_b["supergroup_or_phylum"].isin(["Magnetococcia", "Alphaproteobacteria"]))]
