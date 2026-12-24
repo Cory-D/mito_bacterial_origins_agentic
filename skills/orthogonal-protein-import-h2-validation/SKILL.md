@@ -22,7 +22,7 @@ Use this protocol to independently corroborate deep mitochondrial placement (`H2
    * Audit per-gene `Delta lnL`, Leave-One-Gene-Out 5-gene jackknifes, and automated co-culture feeder-bacterium screening (masking Tier-2 eukaryotic transcriptome sequences with `> 55%` identity to non-Alphaproteobacterial bacterial outgroups, e.g., *Aliarcobacter* feeder `YidC` transcripts in anaerobic protist co-cultures).
    * Infer `LG+C60+F+G4` PMSF, `Dayhoff-6`, `10,000`-replicate RELL AU topology tests across the harmonized `H1`–`H8` hypothesis set, strictly marker-disjoint `Core5_NoHsp70` (`0` marker overlap with Tracks A–C), and 2-chain `PhyloBayes-MPI CAT-GTR+G4`.
 
-4. **Independent Matrix Processing Peptidase (`MPP`, `M16AB`: `PF00675 + PF05193`) Exclusion of *Magnetococcia*:**
+4. **Independent Matrix Processing Peptidase (`MPP`, `M16AB`: `PF00675 + PF05193`) Exclusion of Magnetococcia:**
    * Audit two-domain `M16AB` presence (`320–700` aa) and catalytic `HxxEH` vs. degenerate clamp motifs across Archaea (`0%`), *Magnetococcia* (`100%` Tier-1), Crown Alphaproteobacteria, and Eukaryotes.
    * Infer the `LG+C60+F+G4` PMSF phylogeny and verify programmatically via `DendroPy` bipartitions that 100% of mitochondrial `MPPalpha/MPPbeta` (and Complex III `Core1/Core2`) sequences unite exclusively with Crown Alphaproteobacteria to the exclusion of all *Magnetococcia* sequences (`0` *Magnetococcia* inside the clade).
 

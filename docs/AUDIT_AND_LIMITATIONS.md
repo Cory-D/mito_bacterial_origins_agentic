@@ -29,7 +29,7 @@ All analyses run **strictly on CPUs** (`<= 10` threads, `nice -n 10`, `OPENBLAS_
 
 Every primary archive, Pfam HMM, GFF3 annotation, and extracted proteome/GenBank record on disk (`~1.84 GB` across `547` files) was hashed with SHA-256 and verified (`547/547` bit-exact matches, `0` corrupt or missing files) via [`scripts/00_verify_data_manifest.py`](../scripts/00_verify_data_manifest.py):
 
-* **Primary bundles (`4` records, `539.3 MB`):** `data/gtdb/bac120_metadata.tsv.gz` (GTDB v232), `data/genomes/downloads/prok_genomes.zip` (107 core bacteria), `data/mag56_csi_validation/mag56.zip` (all 56 `c__Magnetococcia` species reps), and `data/trackB_nuclear_egt/human_20_seeds.faa`.
+* **Primary bundles (`4` records, `539.3 MB`):** `data/gtdb/bac120_metadata.tsv.gz` (GTDB v232), `data/genomes/downloads/prok_genomes.zip` (107 core bacteria), `data/mag56_csi_validation/mag56.zip` (all 56 class *Magnetococcia* species reps), and `data/trackB_nuclear_egt/human_20_seeds.faa`.
 * **23 RefSeq mitochondrial GenBank records (`3.29 MB`):** `7` jakobids + `16` slow-evolving eukaryotes across major supergroups (`data/mitochondria/genbank/*.gbk`).
 * **12 Plastid-free UniProt Reference Proteomes (`239.9 MB`):** `UP000005640` (*Homo sapiens*) through `UP000011083` (*Acanthamoeba castellanii*) (`data/trackB_nuclear_egt/euk_proteomes/*.faa`).
 * **107 Core GTDB v232 bacterial proteomes (`132.3 MB`):** `data/genomes/proteomes/*.faa`.
