@@ -1,0 +1,7 @@
+jackknife_dataset	retained_cols	best_hypothesis	deltaL_H1_Sister_All_Alpha_incl_Mag	deltaL_H2_Post_Magnetococcia	deltaL_H3_Sister_Magnetococcia	deltaL_H4_Sister_Rickettsiales	deltaL_H5_Sister_Pelagibacterales	deltaL_H6_Sister_Rhodospirillales	deltaL_H7_Sister_Caulobacteridae	deltaL_H8_NonAlpha_Outgroup_HGT
+LeaveOut_Sam50_BamA	2248	H8_NonAlpha_Outgroup_HGT	-203.04	-130.1	-252.15	-225.99	-349.27	-311.01	-235.19	0.0
+LeaveOut_Oxa1_YidC	2037	H8_NonAlpha_Outgroup_HGT	-156.87	-69.02	-171.59	-120.31	-271.07	-249.15	-200.57	0.0
+LeaveOut_Tim44_TimA	2236	H8_NonAlpha_Outgroup_HGT	-185.86	-133.5	-212.47	-220.34	-380.57	-335.86	-330.91	0.0
+LeaveOut_Pam18_TimB	2425	H8_NonAlpha_Outgroup_HGT	-119.41	-141.48	-147.35	-141.5	-321.95	-213.2	-305.61	0.0
+LeaveOut_Mge1_GrpE	2470	H8_NonAlpha_Outgroup_HGT	-164.58	-97.06	-181.29	-177.96	-333.76	-289.54	-277.51	0.0
+LeaveOut_mtHsp70_DnaK	2094	H2_Post_Magnetococcia	-75.07	0.0	-86.05	-102.64	-233.38	-172.49	-129.63	-113.14

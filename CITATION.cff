@@ -1,22 +1,22 @@
 cff-version: 1.2.0
-message: "If you use or adapt this phylogenomic pipeline, dataset manifest, or findings, please cite this repository and its Zenodo archive DOI (10.5281/zenodo.25550937) alongside the primary methodological literature listed in docs/REFERENCES.md."
-title: "Tracing the Bacterial Origin of Mitochondria: Multi-Track Phylogenomics, Non-Stationary Mixtures, Zero-Sum Potts Coevolution, and Whole-Class Magnetococcia Conserved Signature Indels"
+message: "If you use or adapt this phylogenomic pipeline, dataset manifest, or findings, please cite this repository via its Zenodo Concept DOI (10.5281/zenodo.25550936; v1.0.0: 10.5281/zenodo.25550937) alongside the primary methodological literature listed in docs/REFERENCES.md."
+title: "Tracing the Bacterial Origin of Mitochondria: Multi-Track Phylogenomics, Non-Stationary Mixtures, Zero-Sum Potts Coevolution, Whole-Class Magnetococcia CSIs, and Orthogonal Protein-Import Machinery"
 type: software
 authors:
   - family-names: Dunn
     given-names: Cory D.
     orcid: "https://orcid.org/0000-0003-2393-5944"
   - name: "Antigravity AI Research Assistant (Google DeepMind)"
-date-released: "2026-12-23"
-version: "1.0.0"
-doi: "10.5281/zenodo.25550937"
+date-released: "2026-12-24"
+version: "2.0.0"
+doi: "10.5281/zenodo.25550936"
 identifiers:
-  - type: doi
-    value: "10.5281/zenodo.25550937"
-    description: "Zenodo archival DOI for release v1.0.0"
   - type: doi
     value: "10.5281/zenodo.25550936"
     description: "Zenodo Concept DOI representing all versions of this archive"
+  - type: doi
+    value: "10.5281/zenodo.25550937"
+    description: "Zenodo archival DOI for release v1.0.0"
 license: MIT
 repository-code: "https://github.com/Cory-D/mito_bacterial_origins_agentic"
 url: "https://cory-d.github.io/mito_bacterial_origins_agentic/"
@@ -31,14 +31,21 @@ keywords:
   - Potts model
   - Direct Coupling Analysis
   - Conserved Signature Indels
+  - mitochondrial protein import
+  - Mic60
+  - matrix processing peptidase
 abstract: >-
   An end-to-end reproducible, strictly CPU-only (<=10 CPUs, <=24 GiB RAM)
-  computational investigation into the bacterial ancestry of mitochondria across
-  GTDB Release v232, 23 slow-evolving eukaryotic mitochondrial genomes (anchored
-  on 7 jakobid protists), 12 plastid-free eukaryotic nuclear Reference Proteomes,
-  and all 56 GTDB v232 Magnetococcia species representatives. Integrates
-  site-heterogeneous profile mixtures, 1D/2D non-stationary GFmix, Bayesian
-  PhyloBayes CAT-GTR with posterior predictive adequacy tests, zero-sum gauge
-  Potts residue coevolution, and a two-stage Conserved Signature Indel bracket
-  pinpointing an origin immediately post-Magnetococcia as sister to all crown
-  Alphaproteobacteria (H2).
+  16-stage computational investigation into the bacterial ancestry of mitochondria
+  across GTDB Release v232, 23 slow-evolving eukaryotic mitochondrial genomes
+  (anchored on 7 jakobid protists), 12 plastid-free eukaryotic nuclear Reference
+  Proteomes, all 56 GTDB v232 Magnetococcia species representatives, and an
+  orthogonal Track D panel of 221 Cohort A + 103 base-genus-disjoint Cohort B
+  cellular proteomes (EukProt v3, UniProt, NCBI/GTDB). Integrates site-heterogeneous
+  profile mixtures, 1D/2D non-stationary GFmix, Bayesian PhyloBayes CAT-GTR with
+  posterior predictive adequacy tests, zero-sum gauge Potts residue coevolution,
+  a whole-class two-stage Conserved Signature Indel bracket, and four orthogonal
+  protein-import/processing proofs (TimA->alpha-Mic60 HH-suite3/GFF3 synteny
+  staircase, competing-HMM mtHsp70 purity, feeder-decontaminated Core6/Core5
+  import supermatrices, and M16AB MPP exclusion of Magnetococcia) converging on
+  an origin immediately post-Magnetococcia as sister to all crown Alphaproteobacteria (H2).

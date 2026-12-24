@@ -1,0 +1,9 @@
+tree_index	hypothesis_id	description	logL	delta_logL	bp_rell	p_KH	p_SH	c_ELW	p_AU	rejected_at_0_05
+1	H1_Sister_All_Alpha_incl_Mag	Pre-Magnetococcia: Mitochondria sister to Magnetococcia + all Crown Alphaproteobacteria	-244259.4119	100.69	0.0002	0.001	0.0399	0.000213	0.00413	True
+2	H2_Post_Magnetococcia	Post-Magnetococcia (H2): Mitochondria sister to all Crown Alphaproteobacteria, Magnetococcia basal	-244158.7229	0.0	0.812	0.899	1.0	0.812	1.0	False
+3	H3_Sister_Magnetococcia	Sister/Within Magnetococcia: Mitochondria + Magnetococcia clade sister to Crown Alphaproteobacteria	-244230.4232	71.7	0.002	0.0051	0.14	0.00221	0.00889	True
+4	H4_Sister_Rickettsiales	Mitochondria nested inside Crown Alphaproteobacteria as sister to Rickettsiales	-244202.7471	44.024	0.0737	0.101	0.4	0.0735	0.166	False
+5	H5_Sister_Pelagibacterales	Mitochondria nested inside Crown Alphaproteobacteria as sister to Pelagibacterales (SAR11)	-244218.4135	59.691	0.0164	0.022	0.24	0.0163	0.0307	True
+6	H6_Sister_Rhodospirillales	Mitochondria nested inside Crown Alphaproteobacteria as sister to Rhodospirillales	-244307.9927	149.27	0.0004	0.0006	0.0041	0.000328	0.00173	True
+7	H7_Sister_Caulobacteridae	Mitochondria nested inside Crown Alphaproteobacteria as sister to Caulobacteridae	-244237.5633	78.84	0.0064	0.0203	0.102	0.00649	0.0305	True
+8	H8_NonAlpha_Outgroup_HGT	Non-Alphaproteobacterial Outgroup HGT: Mitochondria outside Magnetococcia + Crown Alphaproteobacteria	-244204.2608	45.538	0.089	0.106	0.377	0.0893	0.147	False

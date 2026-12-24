@@ -1,0 +1,7 @@
+gene_id	trimmed_cols	best_hypothesis	deltaL_H1_Sister_All_Alpha_incl_Mag	deltaL_H2_Post_Magnetococcia	deltaL_H3_Sister_Magnetococcia	deltaL_H4_Sister_Rickettsiales	deltaL_H5_Sister_Pelagibacterales	deltaL_H6_Sister_Rhodospirillales	deltaL_H7_Sister_Caulobacteridae	deltaL_H8_NonAlpha_Outgroup_HGT
+Sam50_BamA	454	H2_Post_Magnetococcia	-20.15	0.0	-0.07	-44.0	-26.35	-85.0	-62.84	-34.33
+Oxa1_YidC	665	H6_Sister_Rhodospirillales	-32.87	-50.37	-37.46	-63.54	-56.21	0.0	-44.79	-59.15
+Tim44_TimA	466	H2_Post_Magnetococcia	-34.89	0.0	-33.64	-9.64	-15.65	-26.47	-23.63	-28.07
+Pam18_TimB	277	H8_NonAlpha_Outgroup_HGT	-54.74	-56.27	-53.94	-47.14	-32.8	-82.64	-24.42	0.0
+Mge1_GrpE	232	H4_Sister_Rickettsiales	-22.51	-7.55	-26.73	0.0	-28.1	-37.7	-5.86	-1.03
+mtHsp70_DnaK	608	H4_Sister_Rickettsiales	-55.82	-6.09	-40.14	0.0	-20.86	-37.76	-37.59	-43.26

@@ -174,6 +174,83 @@ def generate_manifest(out_tsv: Path) -> pd.DataFrame:
             }
         )
 
+    # Track D: Official InterPro/Pfam HMMs, PF09731 seed, Swiss-Prot seeds, Cohort A+B Proteomes, and NCBI GFF3 Synteny files
+    td_root = Path("data/trackD_protein_import")
+    if td_root.exists():
+        for hp in sorted((td_root / "hmm_db").glob("PF*.hmm")):
+            pf = hp.stem
+            rows.append(
+                {
+                    "dataset_group": "TrackD_Pfam_HMM",
+                    "record_id": f"TD_HMM_{pf}",
+                    "local_relpath": str(hp),
+                    "source_url_or_accession": f"https://www.ebi.ac.uk/interpro/wwwapi//entry/pfam/{pf}?annotation=hmm",
+                    "size_bytes": hp.stat().st_size,
+                    "downloaded_utc": iso_mtime(hp),
+                    "sha256": sha256_file(hp),
+                    "notes": f"Official InterPro/Pfam profile-HMM {pf} (Track D)",
+                }
+            )
+        sto_p = td_root / "seeds/PF09731_pfam_seed.sto"
+        if sto_p.exists():
+            rows.append(
+                {
+                    "dataset_group": "TrackD_Pfam_HMM",
+                    "record_id": "TD_SEED_PF09731",
+                    "local_relpath": str(sto_p),
+                    "source_url_or_accession": "https://www.ebi.ac.uk/interpro/wwwapi//entry/pfam/PF09731?annotation=alignment:seed",
+                    "size_bytes": sto_p.stat().st_size,
+                    "downloaded_utc": iso_mtime(sto_p),
+                    "sha256": sha256_file(sto_p),
+                    "notes": "Official Pfam PF09731 Mitofilin Stockholm seed alignment (C-terminal alpha-Mic60 profile)",
+                }
+            )
+        for cohort_tsv, grp_lbl in [
+            (Path("data/trackD_cohort_a_taxa.tsv"), "TrackD_CohortA_Proteome"),
+            (Path("data/trackD_cohort_b_taxa.tsv"), "TrackD_CohortB_Disjoint_Proteome"),
+        ]:
+            if cohort_tsv.exists():
+                cdf = pd.read_csv(cohort_tsv, sep="\t")
+                for _, cr in cdf.iterrows():
+                    rel = str(cr["local_relpath"])
+                    if grp_lbl == "TrackD_CohortB_Disjoint_Proteome" and "proteomes_cohort_a" in rel:
+                        continue
+                    fp = Path(rel)
+                    if fp.exists():
+                        rows.append(
+                            {
+                                "dataset_group": grp_lbl,
+                                "record_id": str(cr["taxon_id"]),
+                                "local_relpath": rel,
+                                "source_url_or_accession": str(cr["source_url"]),
+                                "size_bytes": fp.stat().st_size,
+                                "downloaded_utc": iso_mtime(fp),
+                                "sha256": sha256_file(fp),
+                                "notes": f"{cr['organism_name']} ({cr['domain']}; {cr['supergroup_or_phylum']}; {cr['quality_tier']})",
+                            }
+                        )
+        a_url_map = (
+            dict(zip(pd.read_csv("data/trackD_cohort_a_taxa.tsv", sep="\t")["taxon_id"], pd.read_csv("data/trackD_cohort_a_taxa.tsv", sep="\t")["source_url"]))
+            if Path("data/trackD_cohort_a_taxa.tsv").exists()
+            else {}
+        )
+        for gff in sorted((td_root / "gff_synteny").glob("*_genomic.gff.gz")):
+            tid = gff.name.replace("_genomic.gff.gz", "")
+            f_url = str(a_url_map.get(tid, ""))
+            g_url = f_url.replace("_protein.faa.gz", "_genomic.gff.gz") if f_url else "NCBI_Assembly_FTP_GFF3"
+            rows.append(
+                {
+                    "dataset_group": "TrackD_Chromosomal_Synteny_GFF3",
+                    "record_id": f"GFF3_{tid}",
+                    "local_relpath": str(gff),
+                    "source_url_or_accession": g_url,
+                    "size_bytes": gff.stat().st_size,
+                    "downloaded_utc": iso_mtime(gff),
+                    "sha256": sha256_file(gff),
+                    "notes": f"NCBI GFF3 chromosomal synteny annotation for {tid}",
+                }
+            )
+
     df = pd.DataFrame(rows)
     out_tsv.parent.mkdir(parents=True, exist_ok=True)
     df.to_csv(out_tsv, sep="\t", index=False)

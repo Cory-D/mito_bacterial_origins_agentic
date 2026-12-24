@@ -1,0 +1,6 @@
+n_taxa	n_euk	n_alpha	n_mag	n_out	euk_monophyletic_support	h2_euk_plus_crown_alpha_exact	h2_euk_plus_crown_alpha_support	euk_alpha_mag_monophyletic_support	model_or_dataset
+84	24	28	16	16	NON_MONO	False	ABSENT	ABSENT	Core6_Raw_LG_C60_PMSF
+84	24	28	16	16	100/100	True	99.9/100	99.5/100	Core6_Clean_LG_C60_PMSF
+84	24	28	16	16	100/100	True	93.9/95	98.2/100	Core6_Clean_Dayhoff6_MK
+84	24	28	16	16	100/100	True	69/48	ABSENT	Core5_NoHsp70_Clean_LG_C60_PMSF
+84	24	28	16	16	1	True	1	1	Core6_Clean_PhyloBayes_CAT_GTR

@@ -70,3 +70,20 @@ results/pressure_tests/gene_trees_trackA/*.log
 results/pressure_tests/gene_trees_trackB/*.log
 results/thermometer/*.state
 results/thermometer/*.log
+
+# Phase 3 / Track D large downloaded proteomes, archives & intermediates
+data/trackD_protein_import/
+cleanroom_v5/
+results/trackD_protein_import/tmp_work/
+results/trackD_protein_import/trackD_run.log
+results/trackD_protein_import/**/*.sitefreq
+results/trackD_protein_import/**/*.log
+results/trackD_protein_import/**/*.chain
+results/trackD_protein_import/**/*.treelist
+results/trackD_protein_import/**/*.phy
+results/trackD_protein_import/**/*.raw.faa
+results/trackD_protein_import/**/*.aln.faa
+results/trackD_protein_import/**/*.tbl
+results/trackD_protein_import/**/*.hmm
+results/trackD_protein_import/**/*.hhm
+results/trackD_protein_import/**/*.hhr

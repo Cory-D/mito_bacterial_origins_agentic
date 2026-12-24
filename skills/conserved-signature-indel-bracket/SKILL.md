@@ -18,7 +18,7 @@ Use this protocol (building on Radhey S. Gupta's CSI framework) to obtain **disc
    * Small sampling (`n = 3–5` species) of the `Basal_Pivot` clade can be misled by lineage-specific secondary loss. Extract **every species representative** of the `Basal_Pivot` class/order from GTDB metadata (e.g., all `56` `c__Magnetococcia` species across `16` families).
    * Download all assemblies via `datasets download genome accession`, run `Prodigal` on unannotated MAGs, extract target orthologs using Round-2 HMMs (`E < 1e-10`), and re-align de novo with `mafft --localpair --maxiterate 1000`.
 
-3. **Mandatory Manual Flanking-Sequence & Exception Audit:**
+3. **Mandatory Manual Flanking-Sequence and Exception Audit:**
    * Never accept column occupancy percentages blindly. Output ASCII alignment slices showing `>=10–12` nearest conserved (`>=50%` occupancy) flanking residues on both sides (`results/qc/magnetococcia_56_csi_alignment_slices.txt`).
    * Inspect **every single exception** individually:
      * *Truncated MAG contigs* (`---- | -------- | ----` spanning flanks) are missing data, not deletions.

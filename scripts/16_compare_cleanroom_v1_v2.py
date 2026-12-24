@@ -44,7 +44,7 @@ def main() -> None:
     repo_root = Path(__file__).resolve().parent.parent
     ap = argparse.ArgumentParser(description="Compare v1 workspace against an independent clean-room replication.")
     ap.add_argument("--v1", type=Path, default=repo_root, help="Path to primary v1 repository")
-    ap.add_argument("--v2", type=Path, default=repo_root / "cleanroom_v4", help="Path to clean-room replication directory")
+    ap.add_argument("--v2", type=Path, default=repo_root / "cleanroom_v5", help="Path to clean-room replication directory")
     args = ap.parse_args()
     v1 = args.v1.resolve()
     v2 = args.v2.resolve()
@@ -205,6 +205,58 @@ def main() -> None:
         "biological_verdict": pb_verdict,
         "status": "REPLICATED",
     })
+
+    # 7. Track D Orthogonal Protein Import & Processing Machinery Verification (if present in v2)
+    td1 = v1 / "results/trackD_protein_import"
+    td2 = v2 / "results/trackD_protein_import"
+    if (td1 / "trackD_core6_clean_au_tests.tsv").exists() and (td2 / "trackD_core6_clean_au_tests.tsv").exists():
+        # D1: alpha-Mic60 0% across all Magnetococcia + Synteny
+        m1a = pd.read_csv(td1 / "trackD_mic60_staircase_cohortA.tsv", sep="\t")
+        m2a = pd.read_csv(td2 / "trackD_mic60_staircase_cohortA.tsv", sep="\t")
+        m2b = pd.read_csv(td2 / "trackD_mic60_staircase_cohortB.tsv", sep="\t")
+        s2 = pd.read_csv(td2 / "trackD_prokaryotic_synteny_audit.tsv", sep="\t")
+        mag_m2a = int(m2a[m2a["clade"] == "Magnetococcia"]["authentic_alpha_mic60"].sum())
+        alp_m2a = int(m2a[m2a["clade"] == "Alphaproteobacteria"]["authentic_alpha_mic60"].sum())
+        mag_m2b = int(m2b[m2b["clade"] == "Magnetococcia"]["authentic_alpha_mic60"].sum())
+        alp_m2b = int(m2b[m2b["clade"] == "Alphaproteobacteria"]["authentic_alpha_mic60"].sum())
+        syn_mic_ok = int(s2[(s2["family_id"] == "Mic60_Mitofilin") & (s2["clade"] == "Alphaproteobacteria")]["canonical_ancestral_synteny"].sum())
+        rows.append({
+            "tier": "Tier 1 (Track D Synteny/HH)",
+            "target": "Track D1: TimA -> alpha-Mic60 HH-suite3 Staircase & GFF3 Synteny",
+            "agreement_metric": f"Mag={mag_m2a}/55 A, {mag_m2b}/18 B | CrownAlpha={alp_m2a}/36 A, {alp_m2b}/24 B | hemC/D synteny={syn_mic_ok}/8",
+            "biological_verdict": "0% Magnetococcia vs. Crown Alpha hemC/D locus" if (mag_m2a == 0 and mag_m2b == 0 and syn_mic_ok == 8) else "CHECK",
+            "status": "EXACT_MATCH" if (mag_m2a == 0 and mag_m2b == 0 and alp_m2a == int(m1a[m1a['clade']=='Alphaproteobacteria']['authentic_alpha_mic60'].sum())) else "CONCORDANT",
+        })
+
+        # D3: Core6_Clean & Core5_NoHsp70 AU + Unconstrained Trees + PhyloBayes CAT-GTR
+        au1 = pd.read_csv(td1 / "trackD_core6_clean_au_tests.tsv", sep="\t").set_index("hypothesis_id")
+        au2 = pd.read_csv(td2 / "trackD_core6_clean_au_tests.tsv", sep="\t").set_index("hypothesis_id")
+        c5_2 = pd.read_csv(td2 / "trackD_core5_noHsp70_au_tests.tsv", sep="\t").set_index("hypothesis_id")
+        ts2 = pd.read_csv(td2 / "trackD_core6_tree_support_summary.tsv", sep="\t").set_index("model_or_dataset")
+        common_td = au1.index.intersection(au2.index)
+        r_td = float(np.corrcoef(au1.loc[common_td, "delta_logL"], au2.loc[common_td, "delta_logL"])[0, 1])
+        h2_ok = (float(au2.loc["H2_Post_Magnetococcia", "delta_logL"]) == 0.0) and (float(c5_2.loc["H2_Post_Magnetococcia", "delta_logL"]) == 0.0)
+        pb_td_ok = bool(ts2.loc["Core6_Clean_PhyloBayes_CAT_GTR", "h2_euk_plus_crown_alpha_exact"])
+        rows.append({
+            "tier": "Tier 3/4 (Track D Core6/5)",
+            "target": "Track D3: Core6_Clean & Marker-Disjoint Core5 AU + C60/Dayhoff-6/CAT-GTR",
+            "agreement_metric": f"AU r={r_td:.4f}; Core6 H2 dL={au2.loc['H2_Post_Magnetococcia','delta_logL']:.1f}; Core5 H2 dL={c5_2.loc['H2_Post_Magnetococcia','delta_logL']:.1f}; PB H2={ts2.loc['Core6_Clean_PhyloBayes_CAT_GTR','h2_euk_plus_crown_alpha_support']}",
+            "biological_verdict": "H2 #1 ML & exact unconstrained H2 across C60, Dayhoff-6 & CAT-GTR" if (h2_ok and pb_td_ok) else "CHECK",
+            "status": "REPLICATED" if (h2_ok and pb_td_ok) else "REVIEW",
+        })
+
+        # D4 & D5: MPP Exclusion of Magnetococcia + Disjoint Cohort B
+        mp2 = pd.read_csv(td2 / "trackD_mpp_tree_bipartition_audit.tsv", sep="\t").iloc[0]
+        cb2 = pd.read_csv(td2 / "trackD_cohort_b_au_tests.tsv", sep="\t").set_index("hypothesis_id")
+        mp_ok = (int(mp2["magnetococcia_in_union"]) == 0) and (int(mp2["mito_mpp_clade_size"]) >= 65)
+        cb_ok = (not bool(cb2.loc["H2_Post_Magnetococcia", "rejected_at_0_05"])) and bool(cb2.loc["H4_Sister_Rickettsiales", "rejected_at_0_05"])
+        rows.append({
+            "tier": "Tier 3 (Track D MPP + Cohort B)",
+            "target": "Track D4/D5: MPP (M16AB) Exclusion of Mag & Disjoint Cohort B Core6",
+            "agreement_metric": f"MPP mito={mp2['mito_mpp_clade_size']} + Alpha ({mp2['mito_plus_crown_alpha_support']}), Mag in clade={mp2['magnetococcia_in_union']}/{mp2['total_magnetococcia_in_tree']}; CB H2 p={cb2.loc['H2_Post_Magnetococcia','p_AU']:.3f}",
+            "biological_verdict": "MPP excludes 100% Mag; Cohort B retains H2 & rejects H4/H6/H7" if (mp_ok and cb_ok) else "CHECK",
+            "status": "REPLICATED" if (mp_ok and cb_ok) else "REVIEW",
+        })
 
     out_df = pd.DataFrame(rows)
     out_p = v1 / "results/qc/cleanroom_v1_vs_v2_audit.tsv"

@@ -27,6 +27,6 @@ forces $\sum_a J_{ij}^{\text{ZS}}(a,b) = \sum_b J_{ij}^{\text{ZS}}(a,b) = 0$, pu
 3. **Benchmark Focal Clade Against Random-Pair Nulls:**
    * Compare empirical focal-clade coupling score $\sum_{(i,j)} w_{ij}^{\text{APC}} J_{ij}^{\text{ZS}}(m_i, m_j)$ against 200 random non-coevolving column-pair draws ($Z$-score check; expect $Z \gg +10$ if 3D bacterial fold epistasis is preserved).
 
-4. **Score Chimeric 2-Body Compatibility & Respect Rate-Variance Limits:**
+4. **Score Chimeric 2-Body Compatibility and Respect Rate-Variance Limits:**
    * Score each candidate sister taxon $b$ via **chimeric coupling compatibility** $\frac{1}{2}[J_{ij}^{\text{ZS}}(m_i, b_j) + J_{ij}^{\text{ZS}}(b_i, m_j)]$ weighted by $w_{ij}^{\text{APC}}$.
    * **Audit Warning:** Do *not* rely on raw excess pair identity $\mathbb{I}[m_i=b_i \land m_j=b_j] - p_{\text{1-site}}^2$ across clades of unequal divergence, because across-site rate variance inflates $\mathbb{E}[p_k^2] - \mathbb{E}[p_k]^2$ at large distances. Also note that $J_{ij}^{\text{ZS}}$ reflects bacterial training-set representation and phylogenetic covariance alongside physical contacts.

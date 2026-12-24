@@ -3,11 +3,11 @@ name: deep-time-phylogenomics-qc
 description: Execute CPU-safe deep-time phylogenomic ortholog extraction, paralog/contaminant QC, GARP/FYMINK compositional diagnostics, iterative PMSF mixture inference, GHOST heterotachy, and constrained AU topology tests.
 ---
 
-# Deep-Time Phylogenomics & Compositional Artifact Audit Skill
+# Deep-Time Phylogenomics and Compositional Artifact Audit Skill
 
 Use this protocol whenever testing ancient (>1 Gya) endosymbiotic or prokaryotic divergences (e.g., mitochondria, plastids, archaeal host origins, deep bacterial phyla) where **compositional non-stationarity** and **long-branch attraction (LBA)** routinely produce 100%-bootstrapped artifacts.
 
-## Prerequisites & Resource Guardrails
+## Prerequisites and Resource Guardrails
 * Environment (ToS-free, exact lockfile):
   ```bash
   conda create -y -n mito_origin --override-channels -c conda-forge -c bioconda \
@@ -23,16 +23,16 @@ Use this protocol whenever testing ancient (>1 Gya) endosymbiotic or prokaryotic
    * **Critical diagnostic control:** Whenever a candidate sister clade is AT-rich (e.g., *Rickettsiales*), deliberately include *both* AT-rich and highest-GC members of that clade. If a substitution model splits a monophyletic order in half by GC%, compositional attraction is occurring.
    * For organelles, anchor on slow-evolving, gene-rich lineages (e.g., jakobid mtDNAs) and exclude ultra-accelerated animal/fungal mtDNAs.
 
-2. **Two-Round Competitive HMMER3 Ortholog Extraction & Single-Gene ML QC (`scripts/03_extract_align_qc.py`):**
+2. **Two-Round Competitive HMMER3 Ortholog Extraction and Single-Gene ML QC (`scripts/03_extract_align_qc.py`):**
    * Concatenate all marker HMMs into a single competitive library (`hmmsearch --tblout`): assign each protein **exclusively** to its highest-bitscore marker to prevent cross-paralog capture (`nad2`/`nad4`/`nad5`, `atpA`/`atpD`, `rpoB`/`rpoC`).
    * Refine Round-1 seed HMMs into Round-2 taxonomically balanced HMMs so high-GC and low-GC clades are extracted with equal sensitivity.
    * Align with `mafft --localpair --maxiterate 1000`, infer single-gene ML trees, prune terminal branch-length outliers (`> median + 5 * MAD`), and trim with both `BMGE` (`-m BLOSUM30 -h 0.55`) and `ClipKIT` (`-m smart-gap`).
 
-3. **Compositional & Biophysical Diagnostics (`scripts/04_diagnostics_and_bias.py`):**
+3. **Compositional and Biophysical Diagnostics (`scripts/04_diagnostics_and_bias.py`):**
    * Compute per-taxon `GARP/FYMINK`, `RCFV`, and $\chi^2$ stationarity $p$-values.
    * Partition concatenated alignments biophysically into **Soluble** vs. **Transmembrane** proteins and generate 10%–40% $\chi^2$ compositionally stripped matrices.
 
-4. **Multi-Model Inference & Constrained AU Testing (`scripts/05_phylogenomic_inference.py`, `scripts/05b_robustness_suite.py`, `scripts/06_hypothesis_tests_gfmix.py`):**
+4. **Multi-Model Inference and Constrained AU Testing (`scripts/05_phylogenomic_inference.py`, `scripts/05b_robustness_suite.py`, `scripts/06_hypothesis_tests_gfmix.py`):**
    * Run site-homogeneous `LG+F+G4`, two-iteration `LG+C60+F+G4` (`PMSF` to prevent guide-tree inheritance bias), `Q.pfam+C60+F+R6`, and `GHOST` (`LG+FO*H4`).
    * Construct multifurcating Newick constraints enforcing monophyly of each candidate sister clade (`H1`..`Hk`), optimize under `LG+C60+F+G4`, and evaluate with `iqtree3 -z candidates.trees -zb 10000 -au -zw`.
 

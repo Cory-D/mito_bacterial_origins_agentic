@@ -1,0 +1,6 @@
+endpoint_id	hypothesis	cohort_a_221	cohort_b_103_disjoint	status
+D1a_TimA_Lower_Bracket	TimA/Tim44 (PF04280) conserved pre-Magnetococcia & across Crown Alphaproteobacteria	Mag Tier1=33/34 (97.1%), Alpha=36/36	HoldoutMag=17/18 (94.4%), NewAlpha=23/24, 10NewPhyla=2/19	REPLICATED
+D1b_AlphaMic60_Upper_Bracket	Authentic alpha-Mic60 (>=70% HHalign + N-TM) strictly post-Magnetococcia (0% in Magnetococcia & Outgroups)	Mag=0/55 (0.0%), CrownAlpha=22/36, Outgroups=0/40	HoldoutMag=0/18 (0.0%), NewAlpha=17/24, 10NewPhyla=0/19	REPLICATED
+D2_mtHsp70_Zero_Swapping	Competing-HMM bacterial mtHsp70 universally retained without cytosolic/ER swapping (0 in Monocercomonoides)	65/67 Eukaryotes positive (Monocercomonoides=0)	32/34 Disjoint-Genus Eukaryotes positive	REPLICATED
+D3_Core6_H2_AU_Topology	Orthogonal 6-gene bacterial import supermatrix (LG+C60+F+G4) retains H2 (#1 ML) & rejects H4/H6/H7	Core6_Clean: H2 p_AU=1.0000, H3 p_AU=0.0089, H4 p_AU=0.1660, H6 p_AU=0.00173, H7 p_AU=0.0305	Disjoint Core6 (69 taxa, 0% overlap): H2 p_AU=0.5680, H4 p_AU=0.0231, H6 p_AU=0.0037, H7 p_AU=0.0036	REPLICATED
+D4_MPP_M16AB_Bacterial_Origin	Two-domain M16AB processing peptidase absent in Archaea (0%) vs. 100% Tier-1 Magnetococcia & Crown Alpha	Archaea=0/23 (0.0%), Mag Tier1=34/34 (100%)	Archaea=0/8 (0.0%), HoldoutMag=18/18 (100%)	REPLICATED

@@ -8,6 +8,7 @@ dependencies:
   - iqtree>=3.0
   - mafft
   - hmmer>=3.4
+  - hhsuite>=3.3
   - bmge
   - clipkit
   - prodigal

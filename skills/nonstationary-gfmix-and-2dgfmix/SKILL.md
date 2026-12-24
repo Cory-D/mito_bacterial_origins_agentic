@@ -3,7 +3,7 @@ name: nonstationary-gfmix-and-2dgfmix
 description: Evaluate branch-specific GC/AT (GARP/FYMINK) and 2D (GC x Hydrophobicity) non-stationary profile mixture likelihoods using GFmix and apples-to-apples topological graft surgery.
 ---
 
-# Non-Stationary `1D-GFmix`, `2D-GFmix` & Graft Surgery Skill
+# Non-Stationary `1D-GFmix`, `2D-GFmix`, and Graft Surgery Skill
 
 Use this protocol to test whether competing deep phylogenetic hypotheses owe their stationary likelihood support to **lineage-specific GARP/FYMINK (GC/AT) compositional drift** or **transmembrane hydrophobicity bias**.
 
@@ -13,7 +13,7 @@ Use this protocol to test whether competing deep phylogenetic hypotheses owe the
 
 ## Step-by-Step Procedure
 
-1. **Clone (Pinned Commit `aafc235`) & Compile `GFmix` C Engine:**
+1. **Clone (Pinned Commit `aafc235`) and Compile `GFmix` C Engine:**
    ```bash
    git clone https://github.com/TheBrownLab/gfmix.git tools/gfmix
    (cd tools/gfmix && git checkout aafc235 && make CC="${CC:-gcc}" CFLAGS="-O3")

@@ -1,0 +1,104 @@
+taxon_id	domain	supergroup_or_phylum	class_or_order	organism_name	quality_tier	Sam50_BamA_Omp85	Oxa1_YidC_Alb3_Cox18	Tim44_TimA	Pam18_TimB	Mge1_GrpE	Hsp70_DnaK	has_authentic_mthsp70	alpha_mic60_hhalign_prob	authentic_alpha_mic60	MPP_M16AB_Total	MPP_M16AB_HxxEHpos	MPP_M16AB_HxxEHneg
+MAG_Magnetaquiglobus_sp011089965_GCA_011089965_1	Bacteria	Magnetococcia	c__Magnetococcia|o__Magnetococcales	Magnetaquiglobus sp011089965	Tier1_HQ_Prokaryote	4	1	1	1	0	2	False	0.79	False	3	2	1
+MAG_Magnetaquiglobus_sp015231375_GCA_015231375_1	Bacteria	Magnetococcia	c__Magnetococcia|o__Magnetococcales	Magnetaquiglobus sp015231375	Tier1_HQ_Prokaryote	2	1	1	1	1	3	False	4.45	False	3	2	1
+MAG_Magnetaquiglobus_sp015231755_GCA_015231755_1	Bacteria	Magnetococcia	c__Magnetococcia|o__Magnetococcales	Magnetaquiglobus sp015231755	Tier1_HQ_Prokaryote	2	1	1	1	1	3	False	7.07	False	2	2	0
+MAG_Magnetaquiglobus_sp015231775_GCA_015231775_1	Bacteria	Magnetococcia	c__Magnetococcia|o__Magnetococcales	Magnetaquiglobus sp015231775	Tier1_HQ_Prokaryote	2	1	1	1	2	3	False	0.48	False	3	2	1
+MAG_Magnetaquiglobus_sp039908105_GCA_039908105_1	Bacteria	Magnetococcia	c__Magnetococcia|o__Magnetococcales	Magnetaquiglobus sp039908105	Tier1_HQ_Prokaryote	2	0	0	1	1	3	False	2.52	False	3	2	1
+MAG_Magnetococcus_marinus_GCF_000014865_1	Bacteria	Magnetococcia	c__Magnetococcia|o__Magnetococcales	Magnetococcus marinus	Tier1_HQ_Prokaryote	2	1	1	1	1	2	False	17.53	False	3	2	1
+MAG_Magnetococcus_sp036689865_GCF_036689865_1	Bacteria	Magnetococcia	c__Magnetococcia|o__Magnetococcales	Magnetococcus sp036689865	Tier1_HQ_Prokaryote	2	1	1	1	1	2	False	11.02	False	3	2	1
+MAG_Magnetofaba_australis_GCF_002109495_1	Bacteria	Magnetococcia	c__Magnetococcia|o__Magnetococcales	Magnetofaba australis	Tier1_HQ_Prokaryote	2	0	1	1	1	2	False	8.01	False	3	2	1
+MAG_UBA8363_sp002753515_GCA_015232815_1	Bacteria	Magnetococcia	c__Magnetococcia|o__Magnetococcales	UBA8363 sp002753515	Tier1_HQ_Prokaryote	2	1	1	1	1	3	False	0.41	False	2	1	1
+MAG_UBA8363_sp002753615_GCA_015234035_1	Bacteria	Magnetococcia	c__Magnetococcia|o__Magnetococcales	UBA8363 sp002753615	Tier1_HQ_Prokaryote	3	1	1	1	1	2	False	3.72	False	2	1	1
+MAG_UBA8363_sp002753735_GCA_015229035_1	Bacteria	Magnetococcia	c__Magnetococcia|o__Magnetococcales	UBA8363 sp002753735	Tier1_HQ_Prokaryote	2	1	1	2	2	4	False	0.18	False	2	1	1
+MAG_UBA8363_sp002753735_GCA_015229055_1	Bacteria	Magnetococcia	c__Magnetococcia|o__Magnetococcales	UBA8363 sp002753735	Tier1_HQ_Prokaryote	1	1	1	2	2	4	False	0.18	False	2	1	1
+MAG_UBA8363_sp002753735_GCA_015231205_1	Bacteria	Magnetococcia	c__Magnetococcia|o__Magnetococcales	UBA8363 sp002753735	Tier1_HQ_Prokaryote	2	1	1	2	2	4	False	0.18	False	2	1	1
+MAG_UBA8363_sp002753735_GCA_015234015_1	Bacteria	Magnetococcia	c__Magnetococcia|o__Magnetococcales	UBA8363 sp002753735	Tier1_HQ_Prokaryote	2	1	1	2	2	4	False	0.18	False	2	1	1
+MAG_UBA8363_sp013349385_GCA_015660855_1	Bacteria	Magnetococcia	c__Magnetococcia|o__Magnetococcales	UBA8363 sp013349385	Tier1_HQ_Prokaryote	2	1	1	1	2	4	False	3.92	False	2	1	1
+MAG_UBA8363_sp015228815_GCA_015228815_1	Bacteria	Magnetococcia	c__Magnetococcia|o__Magnetococcales	UBA8363 sp015228815	Tier1_HQ_Prokaryote	2	1	1	2	2	5	False	0.12	False	2	1	1
+MAG_UBA8363_sp015228925_GCA_015228925_1	Bacteria	Magnetococcia	c__Magnetococcia|o__Magnetococcales	UBA8363 sp015228925	Tier1_HQ_Prokaryote	2	1	1	2	2	4	False	0.11	False	2	1	1
+MAG_UBA8363_sp015228925_GCA_039908385_1	Bacteria	Magnetococcia	c__Magnetococcia|o__Magnetococcales	UBA8363 sp015228925	Tier1_HQ_Prokaryote	2	1	2	1	1	3	False	6.24	False	2	1	1
+CB_EUK_Vermamoeba_vermiformis_EP00029	Eukaryota	Amoebozoa	Tubulinea	Vermamoeba vermiformis	Tier2_Deep_Lineage_Rescue	1	2	0	4	1	12	True	0.0	False	3	1	2
+CB_EUK_Danio_rerio_EP00067	Eukaryota	Opisthokonta	Metazoa	Danio rerio	Tier1_Complete_Genome	2	4	3	25	2	23	True	0.0	False	5	1	4
+CB_EUK_Gallus_gallus_EP00076	Eukaryota	Opisthokonta	Metazoa	Gallus gallus	Tier1_Complete_Genome	2	5	2	14	2	12	True	0.0	False	7	2	5
+CB_EUK_Neurospora_crassa_EP00134	Eukaryota	Opisthokonta	Fungi	Neurospora crassa	Tier1_Complete_Genome	3	2	1	1	1	10	True	0.0	False	3	1	2
+CB_EUK_Chondrus_crispus_EP00176	Eukaryota	Rhodophyta	Eurhodophytina	Chondrus crispus	Tier2_Deep_Lineage_Rescue	2	2	1	0	2	8	True	0.0	False	1	1	0
+CB_EUK_Rhodosorus_marinus_EP00189	Eukaryota	Rhodophyta	Proteorhodophytina	Rhodosorus marinus	Tier2_Deep_Lineage_Rescue	1	1	2	9	5	9	True	0.0	False	4	3	1
+CB_EUK_Marchantia_polymorpha_EP00248	Eukaryota	Chloroplastida	Streptophyta	Marchantia polymorpha	Tier1_Complete_Genome	7	3	2	10	2	11	True	0.0	False	4	2	2
+CB_EUK_Populus_trichocarpa_EP00258	Eukaryota	Chloroplastida	Streptophyta	Populus trichocarpa	Tier1_Complete_Genome	21	12	3	41	8	36	True	0.0	False	5	2	3
+CB_EUK_Selaginella_moellendorffii_EP00269	Eukaryota	Chloroplastida	Streptophyta	Selaginella moellendorffii	Tier1_Complete_Genome	8	11	4	40	4	23	True	0.0	False	9	4	5
+CB_EUK_Geminigera_cryophila_EP00277	Eukaryota	Cryptophyceae	Cryptomonadales	Geminigera cryophila	Tier2_Deep_Lineage_Rescue	5	5	4	29	3	23	True	0.0	False	5	4	1
+CB_EUK_Goniomonas_pacifica_EP00295	Eukaryota	Cryptophyceae	Goniomonas	Goniomonas pacifica	Tier2_Deep_Lineage_Rescue	2	2	2	16	2	20	True	0.0	False	2	1	1
+CB_EUK_Acanthocystis_sp_HF_20_EP00298	Eukaryota	Centroplasthelida	Centroplasthelida	Acanthocystis sp HF-20	Tier2_Deep_Lineage_Rescue	2	6	2	16	1	11	True	0.0	False	6	4	2
+CB_EUK_Pterocystis_sp_00344_EP00299	Eukaryota	Centroplasthelida	Centroplasthelida	Pterocystis sp 00344	Tier2_Deep_Lineage_Rescue	1	3	2	10	1	10	True	0.0	False	7	5	2
+CB_EUK_Raphidiophrys_heterophryoidea_EP00301	Eukaryota	Centroplasthelida	Centroplasthelida	Raphidiophrys heterophryoidea	Tier2_Deep_Lineage_Rescue	2	4	2	8	1	20	True	0.0	False	2	1	1
+CB_EUK_Emiliania_huxleyi_EP00314	Eukaryota	Haptophyta	Prymnesiophyceae	Emiliania huxleyi	Tier2_Deep_Lineage_Rescue	0	7	2	70	5	17	True	0.0	False	3	2	1
+CB_EUK_Gephyrocapsa_oceanica_EP00315	Eukaryota	Haptophyta	Prymnesiophyceae	Gephyrocapsa oceanica	Tier2_Deep_Lineage_Rescue	1	8	3	37	5	25	True	0.0	False	3	2	1
+CB_EUK_Vitrella_brassicaformis_EP00390	Eukaryota	Alveolata	Colpodellida	Vitrella brassicaformis	Tier2_Deep_Lineage_Rescue	1	3	1	11	2	11	True	0.0	False	2	1	1
+CB_EUK_Lapot_gusevi_EP00455	Eukaryota	Rhizaria	eorhiza	Lapot gusevi	Tier2_Deep_Lineage_Rescue	1	3	0	21	2	29	True	0.0	False	10	2	8
+CB_EUK_Mataza_sp_D1_EP00462	Eukaryota	Rhizaria	Cercozoa	Mataza sp D1	Tier2_Deep_Lineage_Rescue	1	2	1	15	1	17	True	0.0	False	3	3	0
+CB_EUK_Bigelowiella_natans_EP00466	Eukaryota	Rhizaria	Cercozoa	Bigelowiella natans	Tier2_Deep_Lineage_Rescue	2	5	1	18	4	14	True	0.0	False	2	1	1
+CB_EUK_Phytopythium_vexans_EP00648	Eukaryota	Stramenopiles	other_Gyrista	Phytopythium vexans	Tier1_Complete_Genome	1	2	1	7	1	13	True	0.0	False	4	2	2
+CB_EUK_Plasmopara_halstedii_EP00649	Eukaryota	Stramenopiles	other_Gyrista	Plasmopara halstedii	Tier1_Complete_Genome	1	2	1	5	1	12	True	0.0	False	3	2	1
+CB_EUK_Saprolegnia_diclina_EP00654	Eukaryota	Stramenopiles	other_Gyrista	Saprolegnia diclina	Tier1_Complete_Genome	1	2	2	6	1	17	True	0.0	False	3	2	1
+CB_EUK_Mastigamoeba_balamuthi_EP00727	Eukaryota	Amoebozoa	Archamoebea	Mastigamoeba balamuthi	Tier2_Deep_Lineage_Rescue	0	0	0	0	2	8	False	0.0	False	1	1	0
+CB_EUK_Colponemidia_sp_Colp_10_EP00742	Eukaryota	Alveolata	colponemids	Colponemidia sp Colp-10	Tier2_Deep_Lineage_Rescue	3	3	1	7	2	18	True	0.0	False	4	2	2
+CB_EUK_Colponemidia_sp_Colp_15_EP00743	Eukaryota	Alveolata	colponemids	Colponemidia sp Colp-15	Tier2_Deep_Lineage_Rescue	2	2	1	7	1	10	False	0.0	False	4	2	2
+CB_EUK_Rhynchopus_humris_EP00754	Eukaryota	Euglenozoa	Diplonemea	Rhynchopus humris	Tier2_Deep_Lineage_Rescue	1	1	1	20	4	20	True	0.0	False	2	1	1
+CB_EUK_Hemistasia_phaeocysticola_EP00756	Eukaryota	Euglenozoa	Diplonemea	Hemistasia phaeocysticola	Tier2_Deep_Lineage_Rescue	2	3	3	31	3	36	True	0.0	False	4	1	3
+CB_EUK_Pharyngomonas_kirbyi_EP00761	Eukaryota	Heterolobosea	Heterolobosea	Pharyngomonas kirbyi	Tier2_Deep_Lineage_Rescue	1	1	2	7	1	12	True	0.0	False	3	1	2
+CB_EUK_Percolomonas_sp_WS_EP00818	Eukaryota	Heterolobosea	Heterolobosea	Percolomonas sp WS	Tier2_Deep_Lineage_Rescue	2	0	1	3	1	12	True	0.0	False	4	1	3
+CB_EUK_Gracilariopsis_chorda_EP00872	Eukaryota	Rhodophyta	Eurhodophytina	Gracilariopsis chorda	Tier2_Deep_Lineage_Rescue	2	3	1	5	2	6	True	0.0	False	2	1	1
+CB_EUK_Entosiphon_sulcatum_EP01012	Eukaryota	Euglenozoa	Euglenida	Entosiphon sulcatum	Tier2_Deep_Lineage_Rescue	9	7	4	36	8	29	True	0.0	False	5	2	3
+CB_EUK_Neovahlkampfia_damariscottae_EP01080	Eukaryota	Heterolobosea	Heterolobosea	Neovahlkampfia damariscottae	Tier1_Complete_Genome	1	1	2	6	1	15	True	0.0	False	3	1	2
+CB_EUK_Arcella_intermedia_EP01124	Eukaryota	Amoebozoa	Tubulinea	Arcella intermedia	Tier2_Deep_Lineage_Rescue	2	4	1	11	2	21	True	0.0	False	4	1	3
+CB_BAC_Sphingobium_soli_GCF_020782245_1	Bacteria	Alphaproteobacteria	o__Sphingomonadales	Sphingobium soli	Tier1_HQ_Prokaryote	3	1	1	2	1	2	False	98.47	True	0	0	0
+CB_BAC_Novosphingobium_sp__APW14_GCF_032337075_1	Bacteria	Alphaproteobacteria	o__Sphingomonadales	Novosphingobium sp. APW14	Tier1_HQ_Prokaryote	2	1	1	2	1	1	False	97.26	True	0	0	0
+CB_BAC_Bradyrhizobium_sp__NAS80_1_GCF_001908205_1	Bacteria	Alphaproteobacteria	o__Rhizobiales	Bradyrhizobium sp. NAS80.1	Tier1_HQ_Prokaryote	0	1	2	1	1	2	False	98.89	True	5	3	2
+CB_BAC_Rhizobium_sp__G21_GCF_014158035_1	Bacteria	Alphaproteobacteria	o__Rhizobiales	Rhizobium sp. G21	Tier1_HQ_Prokaryote	1	0	0	0	0	2	False	99.83	True	1	1	0
+CB_BAC_Tardiphaga_robiniae_GCF_013359755_1	Bacteria	Alphaproteobacteria	o__Rhizobiales	Tardiphaga robiniae	Tier1_HQ_Prokaryote	1	1	2	1	1	1	False	98.49	True	2	2	0
+CB_BAC_Pseudotabrizicola_sp__L79_GCF_036553525_1	Bacteria	Alphaproteobacteria	o__Rhodobacterales	Pseudotabrizicola sp. L79	Tier1_HQ_Prokaryote	2	1	1	1	1	2	False	99.57	True	3	2	1
+CB_BAC_Qipengyuania_mesophila_GCF_019711655_1	Bacteria	Alphaproteobacteria	o__Sphingomonadales	Qipengyuania mesophila	Tier1_HQ_Prokaryote	3	1	1	2	1	1	False	95.74	True	0	0	0
+CB_BAC_Nisaea_denitrificans_DSM_18348_GCF_000426505_1	Bacteria	Alphaproteobacteria	o__Thalassobaculales	Nisaea denitrificans DSM 18348	Tier1_HQ_Prokaryote	2	1	1	2	1	1	False	99.51	True	2	2	0
+CB_BAC_Tritonibacter_aquimaris_GCF_009617595_1	Bacteria	Alphaproteobacteria	o__Rhodobacterales	Tritonibacter aquimaris	Tier1_HQ_Prokaryote	2	2	1	1	1	1	False	99.47	True	3	2	1
+CB_BAC_Loktanella_sp__SALINAS62_GCF_018263905_1	Bacteria	Alphaproteobacteria	o__Rhodobacterales	Loktanella sp. SALINAS62	Tier1_HQ_Prokaryote	2	1	1	1	1	1	False	99.53	False	3	2	1
+CB_BAC_Parvularcula_marina_GCF_003399445_1	Bacteria	Alphaproteobacteria	o__Caulobacterales	Parvularcula marina	Tier1_HQ_Prokaryote	2	1	1	3	1	1	False	99.65	True	0	0	0
+CB_BAC_Telmatospirillum_siberiense_GCF_002845745_1	Bacteria	Alphaproteobacteria	o__Rhodospirillales	Telmatospirillum siberiense	Tier1_HQ_Prokaryote	2	1	2	3	1	2	False	99.36	True	2	2	0
+CB_BAC_Rubritepida_flocculans_DSM_14296_GCF_000425365_1	Bacteria	Alphaproteobacteria	o__Acetobacterales	Rubritepida flocculans DSM 14296	Tier1_HQ_Prokaryote	1	1	2	2	1	1	False	97.74	True	2	2	0
+CB_BAC_Rickettsiales_endosymbiont_of_Pera_GCF_004210275_1	Bacteria	Alphaproteobacteria	o__Rickettsiales	Rickettsiales endosymbiont of Peranema trichophorum	Tier1_HQ_Prokaryote	1	1	1	1	1	2	False	16.07	False	2	2	0
+CB_BAC_Candidatus_Viadribacter_manganicus_GCF_001679665_1	Bacteria	Alphaproteobacteria	o__Caulobacterales	Candidatus Viadribacter manganicus	Tier1_HQ_Prokaryote	2	1	1	1	1	3	False	99.48	True	2	2	0
+CB_BAC_Hirschia_maritima_DSM_19733_GCF_000378345_1	Bacteria	Alphaproteobacteria	o__Caulobacterales	Hirschia maritima DSM 19733	Tier1_HQ_Prokaryote	2	1	1	0	1	1	False	96.47	True	1	1	0
+CB_BAC_Ehrlichia_canis_str__Jake_GCF_000012565_1	Bacteria	Alphaproteobacteria	o__Rickettsiales	Ehrlichia canis str. Jake	Tier1_HQ_Prokaryote	1	1	1	2	1	2	False	0.83	False	3	2	1
+CB_BAC_Swaminathania_salitolerans_LMG_212_GCF_025994315_1	Bacteria	Alphaproteobacteria	o__Acetobacterales	Swaminathania salitolerans LMG 21291	Tier1_HQ_Prokaryote	2	1	2	0	1	1	False	0.43	False	1	1	0
+CB_BAC_Magnetospirillum_sp__LM_5_GCF_902729445_1	Bacteria	Alphaproteobacteria	o__Rhodospirillales	Magnetospirillum sp. LM-5	Tier1_HQ_Prokaryote	1	1	2	2	1	2	False	99.29	False	3	2	1
+CB_BAC_Zavarzinia_marina_GCF_021568905_1	Bacteria	Alphaproteobacteria	o__Zavarziniales	Zavarzinia marina	Tier1_HQ_Prokaryote	3	1	1	1	1	2	False	99.62	True	1	1	0
+CB_BAC_Limimonas_halophila_GCF_900100655_1	Bacteria	Alphaproteobacteria	o__Kiloniellales	Limimonas halophila	Tier1_HQ_Prokaryote	2	1	1	1	1	1	False	99.49	False	2	2	0
+CB_BAC_Oceanibaculum_nanhaiense_GCF_002148795_1	Bacteria	Alphaproteobacteria	o__Oceanibaculales	Oceanibaculum nanhaiense	Tier1_HQ_Prokaryote	2	1	1	2	1	1	False	99.74	False	2	2	0
+CB_BAC_Rhodovarius_lipocyclicus_GCF_009900765_1	Bacteria	Alphaproteobacteria	o__Acetobacterales	Rhodovarius lipocyclicus	Tier1_HQ_Prokaryote	2	1	2	3	1	1	False	98.84	True	2	2	0
+CB_BAC_Roseospirillum_parvum_GCF_900100455_1	Bacteria	Alphaproteobacteria	o__Rhodospirillales	Roseospirillum parvum	Tier1_HQ_Prokaryote	2	1	1	1	1	1	False	99.32	True	3	2	1
+CB_BAC_Acidobacterium_capsulatum_ATCC_511_GCF_000022565_1	Bacteria	p__Acidobacteriota	o__Terriglobales	Acidobacterium capsulatum ATCC 51196	Tier1_HQ_Prokaryote	2	1	0	0	2	2	False	33.07	False	1	1	0
+CB_BAC_Tunturiibacter_gelidiferens_GCF_014201335_1	Bacteria	p__Acidobacteriota	o__Terriglobales	Tunturiibacter gelidiferens	Tier1_HQ_Prokaryote	3	1	0	0	1	3	False	0.5	False	2	2	0
+CB_BAC_Meiothermus_sp__QL_1_GCF_003351145_1	Bacteria	p__Deinococcota	o__Deinococcales	Meiothermus sp. QL-1	Tier1_HQ_Prokaryote	1	1	0	0	1	1	False	0.28	False	4	1	3
+CB_BAC_Thermus_caliditerrae_GCF_021462525_1	Bacteria	p__Deinococcota	o__Deinococcales	Thermus caliditerrae	Tier1_HQ_Prokaryote	1	1	0	0	1	1	False	0.41	False	2	1	1
+CB_BAC_Chloroflexus_sp_GCF_034435895_1	Bacteria	p__Chloroflexota	o__Chloroflexales	Chloroflexus sp.	Tier1_HQ_Prokaryote	0	1	0	0	1	3	False	36.56	False	1	1	0
+CB_BAC_Caldilinea_aerophila_DSM_14535___N_GCF_000281175_1	Bacteria	p__Chloroflexota	o__Caldilineales	Caldilinea aerophila DSM 14535 = NBRC 104270	Tier1_HQ_Prokaryote	0	1	0	0	2	1	False	8.22	False	2	1	1
+CB_BAC_Leptotrichia_shahii_GCF_008327825_1	Bacteria	p__Fusobacteriota	o__Fusobacteriales	Leptotrichia shahii	Tier1_HQ_Prokaryote	1	1	0	2	2	2	False	0.44	False	1	1	0
+CB_BAC_Fusobacterium_watanabei_GCF_965119615_1	Bacteria	p__Fusobacteriota	o__Fusobacteriales	Fusobacterium watanabei	Tier1_HQ_Prokaryote	2	1	0	1	1	1	False	1.27	False	1	1	0
+CB_BAC_Thermotoga_sp__Mc24_GCF_000784835_1	Bacteria	p__Thermotogota	o__Thermotogales	Thermotoga sp. Mc24	Tier1_HQ_Prokaryote	1	1	0	1	1	1	False	0.17	False	1	1	0
+CB_BAC_Defluviitoga_tunisiensis_GCF_000953715_1	Bacteria	p__Thermotogota	o__Petrotogales	Defluviitoga tunisiensis	Tier1_HQ_Prokaryote	1	1	0	0	1	1	False	0.1	False	1	1	0
+CB_BAC_Pampinifervens_florentissimum_GCF_011006175_1	Bacteria	p__Aquificota	o__Aquificales	Pampinifervens florentissimum	Tier1_HQ_Prokaryote	2	1	0	1	1	1	False	0.2	False	2	1	1
+CB_BAC_Hydrogenobaculum_sp__3684_GCF_000213785_1	Bacteria	p__Aquificota	o__Aquificales	Hydrogenobaculum sp. 3684	Tier1_HQ_Prokaryote	2	1	0	0	1	1	False	1.0	False	2	1	1
+CB_BAC_Dissulfurispira_thermophila_GCF_014701235_1	Bacteria	p__Nitrospirota	o__Thermodesulfovibrionales	Dissulfurispira thermophila	Tier1_HQ_Prokaryote	2	0	0	0	1	1	False	0.59	False	3	2	1
+CB_BAC_Thermodesulfovibrio_aggregans_GCF_001514535_1	Bacteria	p__Nitrospirota	o__Thermodesulfovibrionales	Thermodesulfovibrio aggregans	Tier1_HQ_Prokaryote	2	0	1	0	1	1	False	2.92	False	3	2	1
+CB_BAC_Gemmatimonadota_bacterium_GCA_009692185_1	Bacteria	p__Gemmatimonadota	o__Gemmatimonadales	Gemmatimonadota bacterium	Tier1_HQ_Prokaryote	4	1	0	0	1	1	False	39.46	False	3	2	1
+CB_BAC_Aminivibrio_sp_GCF_016756745_1	Bacteria	p__Synergistota	o__Synergistales	Aminivibrio sp.	Tier1_HQ_Prokaryote	1	1	0	2	1	3	False	0.55	False	0	0	0
+CB_BAC_uncultured_Fretibacterium_sp_GCF_938030725_1	Bacteria	p__Synergistota	o__Synergistales	uncultured Fretibacterium sp.	Tier1_HQ_Prokaryote	1	1	1	0	1	3	False	0.1	False	0	0	0
+CB_BAC_Fibrobacter_sp__UWB15_GCF_900177705_1	Bacteria	p__Fibrobacterota	o__Fibrobacterales	Fibrobacter sp. UWB15	Tier1_HQ_Prokaryote	7	1	0	0	1	1	False	0.2	False	2	2	0
+CB_BAC_Hallerella_succinigenes_GCF_002797675_1	Bacteria	p__Fibrobacterota	o__Fibrobacterales	Hallerella succinigenes	Tier1_HQ_Prokaryote	5	1	0	0	2	3	False	1.62	False	2	2	0
+CB_ARC_Candidatus_Jordarchaeaceae_archaeo_GCA_038871775_1	Archaea	Archaea_Asgard	o__Jordiarchaeales	Candidatus Jordarchaeaceae archaeon	Tier1_HQ_Prokaryote	0	0	0	0	1	1	False	0.0	False	0	0	0
+CB_ARC_Candidatus_Jordarchaeaceae_archaeo_GCA_038825615_1	Archaea	Archaea_Asgard	o__Jordiarchaeales	Candidatus Jordarchaeaceae archaeon	Tier1_HQ_Prokaryote	0	0	0	0	1	1	False	0.0	False	0	0	0
+CB_ARC_Candidatus_Jordarchaeia_archaeon_GCA_018383815_1	Archaea	Archaea_Asgard	o__Jordiarchaeales	Candidatus Jordarchaeia archaeon	Tier1_HQ_Prokaryote	0	0	0	0	1	1	False	0.0	False	0	0	0
+CB_ARC_Methanomethylovorans_hollandica_DS_GCF_000328665_1	Archaea	p__Halobacteriota	o__Methanosarcinales	Methanomethylovorans hollandica DSM 15978	Tier1_HQ_Prokaryote	0	0	0	0	1	1	False	0.0	False	0	0	0
+CB_ARC_Halorientalis_persicus_GCF_900110215_1	Archaea	p__Halobacteriota	o__Halobacteriales	Halorientalis persicus	Tier1_HQ_Prokaryote	0	1	0	2	1	1	False	0.0	False	0	0	0
+CB_ARC_Natronococcus_amylolyticus_DSM_105_GCF_000337675_1	Archaea	p__Halobacteriota	o__Halobacteriales	Natronococcus amylolyticus DSM 10524	Tier1_HQ_Prokaryote	0	0	0	0	1	1	False	0.0	False	0	0	0
+CB_ARC_Candidatus_Acidianus_copahuensis_GCF_000632495_1	Archaea	p__Thermoproteota	o__Sulfolobales	Candidatus Acidianus copahuensis	Tier1_HQ_Prokaryote	0	0	0	0	0	0	False	0.0	False	0	0	0
+CB_ARC_Natronolimnohabitans_sp__A_GB9_GCF_030848565_1	Archaea	p__Halobacteriota	o__Halobacteriales	Natronolimnohabitans sp. A-GB9	Tier1_HQ_Prokaryote	0	0	0	0	1	1	False	0.0	False	0	0	0

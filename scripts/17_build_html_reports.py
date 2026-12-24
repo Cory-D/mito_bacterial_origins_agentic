@@ -612,6 +612,9 @@ def parse_references(ref_md: Path) -> Tuple[List[Tuple[int, str]], Dict[int, int
         new_idx += 1
         ref_map[num] = new_idx
         s = raw
+        s = s.replace("Nature Ecology & Evolution", "__JOURNAL_NEE__")
+        s = s.replace(" & ", " and ")
+        s = s.replace("__JOURNAL_NEE__", "Nature Ecology &amp; Evolution")
         s = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", s)
         s = re.sub(r"\*([^*]+)\*", r"<em>\1</em>", s)
         s = re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
@@ -649,10 +652,10 @@ def link_cites(text_html: str, ref_map: Dict[int, int]) -> str:
 
 def df_to_html_table(df: pd.DataFrame, max_rows: Optional[int] = None) -> str:
     sub = df.head(max_rows) if max_rows else df
-    ths = "".join(f"<th>{html.escape(str(c))}</th>" for c in sub.columns)
+    ths = "".join(f"<th>{html.escape(str(c).replace(' & ', ' and '))}</th>" for c in sub.columns)
     trs = []
     for _, row in sub.iterrows():
-        tds = "".join(f"<td>{html.escape(str(v))}</td>" for v in row.values)
+        tds = "".join(f"<td>{html.escape(str(v).replace(' & ', ' and '))}</td>" for v in row.values)
         trs.append(f"<tr>{tds}</tr>")
     return f'<div class="table-wrap"><table><thead><tr>{ths}</tr></thead><tbody>{"".join(trs)}</tbody></table></div>'
 
@@ -681,7 +684,11 @@ def cleanroom_status_card() -> str:
             "<code>scripts/10_trackB_nuclear_egt.py</code>), yet Track B still independently ranked <code>H2_Post_Magnetococcia</code> #1 "
             "under both stationary <code>LG+C60</code> and non-stationary <code>1D-GFmix</code>. Additionally, an IQ-TREE <code>+R6</code> FreeRate "
             "EM memory spike on <code>TrackB_Qpfam_C60_R6_PMSF</code> was caught safely by the 24 GiB <code>RLIMIT_AS</code> guard and hardened "
-            "with <code>-mem 12G</code> for <code>+R6</code> sitefreq runs in <code>scripts/05_phylogenomic_inference.py</code>.</p>"
+            "with <code>-mem 12G</code> for <code>+R6</code> sitefreq runs in <code>scripts/05_phylogenomic_inference.py</code>. "
+            "<strong>Ongoing <code>v2.0.0</code> Clean-Room Update (<code>cleanroom_v5</code>):</strong> An expanded 16-stage firewalled "
+            "clean-room replication incorporating Track D (<code>324</code> cellular proteomes, <code>TimA &rarr; &alpha;-Mic60</code> synteny, "
+            "<code>Core6_Clean</code>/<code>Core5_NoHsp70</code>, <code>MPP</code>, and disjoint Cohort B) is currently executing from scratch "
+            "and will update this table prior to minting the immutable <code>v2.0.0</code> Zenodo release.</p>"
             "</div>"
         )
     return (
@@ -705,7 +712,7 @@ def topbar(active: str) -> str:
         f'<a href="index.html"{cls("index")}>Overview Portal</a>'
         f'<a href="general_report.html"{cls("general")}>General Audience Report</a>'
         f'<a href="technical_report.html"{cls("technical")}>Full Technical Manuscript</a>'
-        f'<a href="validation_appendix.html"{cls("appendix")}>Validation &amp; Reproducibility Appendix</a>'
+        f'<a href="validation_appendix.html"{cls("appendix")}>Validation and Reproducibility Appendix</a>'
         f'<a href="full_compendium.html#print"{pdf_cls} title="Open all-in-one printable compendium and save complete PDF">Full PDF (All-in-One)</a>'
         "</nav></header>"
     )
@@ -905,6 +912,7 @@ def render_all_skills_html() -> str:
         "nonstationary-gfmix-and-2dgfmix",
         "zero-sum-potts-epistasis",
         "conserved-signature-indel-bracket",
+        "orthogonal-protein-import-h2-validation",
     ]
     cards: List[str] = []
     for slug in preferred:
@@ -922,34 +930,34 @@ def build_portal_index() -> str:
     body = f"""
 <main class="layout-single">
   <h1>Where Did Mitochondria Come From?</h1>
-  <p class="subtitle">An open computational investigation into the two-billion-year-old bacterial ancestor of complex cells—combining evolutionary genomics, 3D protein-folding physics, and rare genetic scars. Choose the report written for your background below.</p>
+  <p class="subtitle">An open computational investigation pinpointing where mitochondria branched off at the deep base of Alphaproteobacteria—resolving the exact branching order relative to magnetic bacteria (<em>Magnetococcia</em>) across five independent lines of evidence.</p>
 
   <div class="portal-grid">
     <div class="portal-card teal-top">
       <div>
         <h2>General Audience Report</h2>
-        <p>For readers with a college background and an interest in biology and evolution. Explains in plain English why computer models mistook mitochondria for intracellular parasites for 25 years, how four independent clues point instead to a free-living aquatic microbe branching right after magnetic bacteria, and what was already known versus what is new here.</p>
+        <p>For readers with a college background and an interest in biology and evolution. Explains in plain English how five independent clues—led by rare genetic scars across all 56 magnetic bacteria and mitochondrial protein-import machinery—pin mitochondria immediately after magnetic bacteria, building on prior work that ruled out modern parasites.</p>
       </div>
       <a class="btn btn-teal" href="general_report.html">Read General Audience Report &rarr;</a>
     </div>
     <div class="portal-card">
       <div>
         <h2>Full Technical Manuscript</h2>
-        <p>For evolutionary biologists, bioinformaticians, and mitochondrial specialists. Presents the complete quantitative manuscript across Tracks A/B/C, 35 perturbation trees, 1D/2D-GFmix, PhyloBayes CAT-GTR adequacy, zero-sum Potts coevolution, whole-class <em>Magnetococcia</em> conserved signature indels, and 53 verified citations.</p>
+        <p>For evolutionary biologists, bioinformaticians, and mitochondrial specialists. Presents the complete quantitative manuscript across Tracks A/B/C/D, 35 perturbation trees, 1D/2D-GFmix, PhyloBayes CAT-GTR adequacy, zero-sum Potts coevolution, whole-class <em>Magnetococcia</em> conserved signature indels, orthogonal protein-import and processing validation (with 103-proteome disjoint Cohort B replication), and 66 verified citations.</p>
       </div>
       <a class="btn" href="technical_report.html">Read Full Technical Manuscript &rarr;</a>
     </div>
   </div>
 
   <figure id="fig-splash">
-    <img src="{splash_uri}" alt="Graphical overview: The 25-year A+T illusion, four independent tests, and a free-living post-Magnetococcia origin of mitochondria">
-    <figcaption><strong>Study At a Glance.</strong> How convergent DNA letter drift created an optical illusion linking mitochondria to intracellular parasites, and how four independent tests converge on a free-living aquatic ancestor branching immediately after magnetic bacteria (<em>Magnetococcia</em>). <span class="zoom-hint">[Click figure to enlarge]</span></figcaption>
+    <img src="{splash_uri}" alt="Graphical overview: Resolving the deep branching order between magnetic bacteria (Magnetococcia) and mitochondria across five independent tests">
+    <figcaption><strong>Study At a Glance.</strong> Building on prior work that placed mitochondria deep in Alphaproteobacteria rather than inside modern parasites, five independent genomic and biophysical tests resolve the exact branching order: magnetic bacteria (<em>Magnetococcia</em>) branched off first, followed immediately by mitochondria, and then all modern crown Alphaproteobacteria. <span class="zoom-hint">[Click figure to enlarge]</span></figcaption>
   </figure>
 
   <footer>
-    <p>Looking for reusable methodological skills (<code>SKILL.md</code>), cryptographic SHA-256 data provenance, software lockfiles, or the firewalled clean-room replication audit? Open the <a href="validation_appendix.html"><strong>Validation &amp; Reproducibility Appendix &rarr;</strong></a></p>
-    <p style="margin-top:0.45rem;">Want a single printable PDF of the entire project (Overview, General Report, Technical Manuscript, Validation Appendix, and all 4 Skills)? <a href="full_compendium.html#print"><strong>Generate Full PDF (All-in-One Compendium) &rarr;</strong></a></p>
-    <p style="margin-top:0.45rem;">Archival DOI (Zenodo <code>v1.0.0</code>): <a href="https://doi.org/10.5281/zenodo.25550937" target="_blank" rel="noopener noreferrer"><code>10.5281/zenodo.25550937</code></a> &middot; Source repository: <a href="https://github.com/Cory-D/mito_bacterial_origins_agentic" target="_blank" rel="noopener noreferrer"><code>Cory-D/mito_bacterial_origins_agentic</code></a></p>
+    <p>Looking for reusable methodological skills (<code>SKILL.md</code>), cryptographic SHA-256 data provenance, software lockfiles, or the firewalled clean-room replication audit? Open the <a href="validation_appendix.html"><strong>Validation and Reproducibility Appendix &rarr;</strong></a></p>
+    <p style="margin-top:0.45rem;">Want a single printable PDF of the entire project (Overview, General Report, Technical Manuscript, Validation Appendix, and all 5 Skills)? <a href="full_compendium.html#print"><strong>Generate Full PDF (All-in-One Compendium) &rarr;</strong></a></p>
+    <p style="margin-top:0.45rem;">Zenodo Concept DOI (all versions): <a href="https://doi.org/10.5281/zenodo.25550936" target="_blank" rel="noopener noreferrer"><code>10.5281/zenodo.25550936</code></a> (<code>v1.0.0</code>: <a href="https://doi.org/10.5281/zenodo.25550937" target="_blank" rel="noopener noreferrer"><code>10.5281/zenodo.25550937</code></a>; preparing <code>v2.0.0</code>) &middot; Source repository: <a href="https://github.com/Cory-D/mito_bacterial_origins_agentic" target="_blank" rel="noopener noreferrer"><code>Cory-D/mito_bacterial_origins_agentic</code></a></p>
   </footer>
 </main>
 """
@@ -973,120 +981,131 @@ def build_general_report(
 ) -> str:
     gf1 = fig_block(
         "gen_fig1_where_mitochondria_came_from.png", "1",
-        "Where Mitochondria Branch on the Bacterial Family Tree",
-        "Within the large bacterial group called Alphaproteobacteria, free-living magnetic aquatic bacteria (<em>Magnetococcia</em>) branched off first. Three rare multi-letter genetic scars pin the ancestor of mitochondria immediately <em>after</em> magnetic bacteria split off, and <em>before</em> all modern groups divided into free-living species and intracellular parasites.",
+        "Where Mitochondria Branch Relative to Magnetic Bacteria",
+        "At the deep base of the Alphaproteobacteria family tree, free-living magnetic aquatic bacteria (<em>Magnetococcia</em>) branched off first. Five independent genomic and biophysical tests—anchored by three rare multi-letter genetic scars and a two-step protein-import staircase—pin the ancestor of mitochondria immediately <em>after</em> magnetic bacteria split off, and <em>before</em> all modern crown groups diversified.",
         id_prefix=fig_prefix,
     )
     gf2 = fig_block(
         "gen_fig2_dna_spelling_illusion.png", "2",
-        "Why Standard Software Got Tricked: Shared A+T Accent, Not Close Kinship",
-        "Mitochondria and several modern parasite families independently drifted toward DNA rich in the letters A and T, which automatically forces their proteins to use more A+T-encoded amino acids (red/purple zone). When we included an unusual parasite relative that kept balanced DNA (52% G+C, highlighted with a diamond), standard tree software kicked it out of its own family—proving the software was grouping microbes by DNA letter bias rather than true ancestry.",
+        "A Built-in Diagnostic Check: Why Standard Sequence Models Still Get Pulled Off Course",
+        "As prior researchers established [1, 2], mitochondria and several parasite families independently drifted toward A+T-rich DNA, forcing their proteins to share a similar amino-acid composition (red/purple zone). Including a newly cataloged <em>Rickettsiales</em> relative that kept balanced DNA (52% G+C, highlighted with a diamond) shows standard software kicking it out of its own family—confirming why bias-aware models and non-sequence markers are needed to resolve deep branching around magnetic bacteria.",
         id_prefix=fig_prefix,
     )
     gf3 = fig_block(
-        "gen_fig3_breaking_the_illusion.png", "3",
-        "Two Independent Ways to Strip Away the DNA Spelling Illusion",
-        "<strong>(A)</strong> Once bacterial families are kept intact and evolutionary models account for DNA letter drift over time, deep origins near magnetic bacteria decisively outperform typhus-family parasites and every other modern bacterial group (longer bar = better match to the genetic data). "
-        "<strong>(B)</strong> Using a 3D protein-folding physics method that mathematically subtracts all single-letter A+T bias and measures only whether touching pairs of amino acids fit together like lock and key, AT-rich parasites drop well below free-living modern groups.",
+        "gen_fig4_molecular_scars.png", "3",
+        "Clue 1: Three Rare Genetic Scars Checked Across All 56 Species of Magnetic Bacteria",
+        "<strong>(A)</strong> Frequency of three rare multi-letter evolutionary edits—a multi-letter block deletion in an energy-chain protein and two small additions (+2 and +1 amino acids) in a ribosome protein. Nearly all mitochondria and modern Alphaproteobacteria share these edits (95–100%), whereas <strong>0% of all 56 known species of magnetic bacteria</strong> carry them. "
+        "<strong>(B)</strong> Side-by-side protein sequences from six representative organisms showing the exact deleted block (red dashes) and added letters (red boxes) compared with the older intact sequence in magnetic and outgroup bacteria (green boxes).",
         id_prefix=fig_prefix,
     )
     gf4 = fig_block(
-        "gen_fig4_molecular_scars.png", "4",
-        "The Clincher: Three Rare Genetic Scars Checked Across All 56 Species of Magnetic Bacteria",
-        "<strong>(A)</strong> Frequency of three rare multi-letter evolutionary edits—a multi-letter block deletion in an energy-chain protein and two small additions (+2 and +1 amino acids) in a ribosome protein. Nearly all mitochondria and modern Alphaproteobacteria share these edits (95–100%), whereas <strong>0% of all 56 known species of magnetic bacteria</strong> carry them. "
-        "<strong>(B)</strong> Side-by-side protein sequences from six representative organisms showing the exact deleted block (red dashes) and added letters (red boxes) compared with the older intact sequence in magnetic and outgroup bacteria (green boxes).",
+        "gen_fig5_protein_import_proof.png", "4",
+        "Clue 2: Independent Confirmation from Mitochondrial Protein-Import and Processing Machinery",
+        "<strong>(A)</strong> A second independent genomic staircase built from bacterial organelle-shaping and protein-import tools across 324 cellular proteomes: the import-motor anchor (<em>TimA</em>) evolved before magnetic bacteria split off (97% of high-quality magnetic bacteria and 98% of modern Alphaproteobacteria), whereas the internal-membrane organizer (<em>Mic60</em>) is present in <strong>0 of all 55 known magnetic bacteria</strong> yet widespread across modern Alphaproteobacteria (61–71%) and inherited by mitochondria. "
+        "<strong>(B)</strong> A six-gene family tree of bacterial-derived protein-import machines ranks branching right after magnetic bacteria #1 after removing four laboratory feeder-bacteria contaminants, while the signal-trimming scissors enzyme (<em>MPP</em>) independently unites all 66 mitochondrial copies with modern Alphaproteobacteria and excludes all 20 magnetic bacteria tested.",
+        id_prefix=fig_prefix,
+    )
+    gf5 = fig_block(
+        "gen_fig3_breaking_the_illusion.png", "5",
+        "Clues 4 and 5: Drift-Aware Sequence Models and Bias-Stripped 3D Protein-Folding Physics",
+        "<strong>(A)</strong> Keeping bacterial families intact and accounting for DNA letter drift over time confirms that deep origins adjacent to magnetic bacteria decisively outperform all modern bacterial orders (longer bar = better match to the genetic data). "
+        "<strong>(B)</strong> A 3D protein-folding physics method that mathematically subtracts all single-letter A+T bias and measures only whether touching pairs of amino acids fit together like lock and key independently demotes A+T-rich parasites below free-living modern groups.",
         id_prefix=fig_prefix,
     )
 
     body = f"""
 <main>
-  <h1>Where Did Mitochondria Come From?</h1>
-  <p class="subtitle">How researchers and new physics-and-genome tools traced the two-billion-year-old bacterial ancestor of our cells' powerhouses—and uncovered why computer models pointed to the wrong suspects for decades.</p>
+  <h1>Where Did Mitochondria Branch Off?</h1>
+  <p class="subtitle">How five independent lines of genomic and biophysical evidence resolve the exact deep branching order between magnetic bacteria (<em>Magnetococcia</em>) and mitochondria.</p>
   <div class="meta-strip">
     <span class="badge badge-teal">General Audience Report</span>
     <span class="badge">College Biology Level &middot; Jargon-Free</span>
     <span class="badge">{len(refs)} Verified Scientific Citations</span>
   </div>
 
-  <h2 id="g-mystery">1. A Two-Billion-Year-Old Cold Case</h2>
-  <p>Look inside almost any complex living cell—whether in a human brain, an oak leaf, a mushroom, or a pond amoeba—and you will find hundreds of microscopic power plants called <strong>mitochondria</strong>. Nearly two billion years ago, the ancestor of mitochondria was a free-standing bacterium. At a pivotal moment in Earth's history, that bacterium entered into a permanent partnership inside another single-celled microbe (an archaeon), supplying the chemical energy that allowed complex life to evolve [5, 6].</p>
-  <p>Because mitochondria still carry a small scrap of their own bacterial DNA, evolutionary biologists realized decades ago that mitochondria descend from a major class of bacteria called <strong>Alphaproteobacteria</strong> [7, 10]. Today, Alphaproteobacteria are everywhere: some are peaceful, free-living microbes floating in oceans and soils, while others—such as the germs responsible for typhus and Rocky Mountain spotted fever (<em>Rickettsiales</em>)—are obligate <strong>intracellular parasites</strong> that invade host cells and steal energy.</p>
-  <p>That raised a captivating question about our own beginnings: <strong>Did the partnership that created complex life start with a predatory or parasitic germ invading a host, or with a free-living aquatic bacterium trading useful chemistry with a neighbor?</strong></p>
+  <h2 id="g-mystery">1. An Unsettled Split at the Base of Alphaproteobacteria</h2>
+  <p>Look inside almost any complex living cell—whether in a human brain, an oak leaf, a mushroom, or a pond amoeba—and you will find microscopic power plants called <strong>mitochondria</strong>. Nearly two billion years ago, the ancestor of mitochondria was a free-standing bacterium belonging to the class <strong>Alphaproteobacteria</strong> that entered into a permanent partnership inside an archaeal host cell [5–7].</p>
+  <p>For years, early computer trees grouped mitochondria with intracellular parasites such as typhus-causing <em>Rickettsiales</em> [3, 10]. However, landmark studies over the past decade—including work by Joran Martijn, Thijs Ettema, Sergio Mu&ntilde;oz-G&oacute;mez, Andrew Roger, Edward Susko, and colleagues [1, 2, 8, 9]—already demonstrated that this parasite pairing was an artifact of shared A+T-rich DNA drift and pushed the mitochondrial ancestor deep to the very base of Alphaproteobacteria.</p>
+  <p>That advance left a sharp, unresolved question right at the bottom of the Alphaproteobacteria tree. Sitting at that deep base is a remarkable group of free-living aquatic swimmers called <strong>magnetic bacteria</strong> (<em>Magnetococcia</em>), which build tiny chains of magnetic iron crystals to navigate oxygen boundaries in water and sediment [18–20]. <strong>Did the mitochondrial ancestor branch off <em>before</em> magnetic bacteria split off, directly <em>alongside or within</em> magnetic bacteria, or immediately <em>after</em> magnetic bacteria—just before all modern Alphaproteobacteria diversified?</strong></p>
 
-  <h2 id="g-answer">2. What We Found, in Plain Language</h2>
-  <p>To test every leading candidate fairly, we analyzed nearly two hundred bacterial and complex-cell genomes using four completely different lines of evidence. All four point away from modern parasites and converge on a deep, free-living origin (<strong>Figure 1</strong>):</p>
+  <h2 id="g-answer">2. What We Found: Magnetic Bacteria First, Then Mitochondria</h2>
+  <p>To resolve that deep branching order, we tested hundreds of bacterial, archaeal, and complex-cell genomes using five independent lines of evidence. Together, they pin down the exact sequence of early splits (<strong>Figure 1</strong>):</p>
   <ul>
-    <li><strong>Mitochondria did not come from typhus-like parasites—or from any other modern bacterial order.</strong> Every modern group proposed over the past 25 years (intracellular <em>Rickettsiales</em> parasites [3, 10], streamlined SAR11 ocean bacteria [8], or iodide-oxidizing <em>Iodidimonas</em> bacteria [4]) evolved <em>after</em> the mitochondrial lineage had already gone its own way [1, 2].</li>
-    <li><strong>The mitochondrial ancestor branched off right after magnetic aquatic bacteria (<em>Magnetococcia</em>).</strong> At the very bottom of the Alphaproteobacteria family tree sits a fascinating group of free-living swimmers called magnetic bacteria, which build tiny chains of magnetic crystals to orient themselves along oxygen boundaries in water and mud [18–20]. Magnetic bacteria branched off first. Right after them—and <em>before</em> all modern Alphaproteobacteria split into dozens of free-living and parasitic families—the ancestor of mitochondria branched off.</li>
+    <li><strong>Magnetic bacteria (<em>Magnetococcia</em>) branched off first, followed immediately by mitochondria, and then all modern Alphaproteobacteria.</strong> Both rare multi-letter genetic scars checked across all 56 known species of magnetic bacteria and an independent suite of mitochondrial protein-import, membrane-shaping, and signal-processing genes place mitochondria squarely <em>after</em> magnetic bacteria diverged, as the sister lineage to all modern crown Alphaproteobacteria.</li>
+    <li><strong>Full consistency with prior work excluding modern bacterial orders.</strong> Across all expanded datasets and models, our study independently confirms earlier conclusions [1, 2] that mitochondria did not arise from <em>Rickettsiales</em> parasites, SAR11 ocean bacteria [8], <em>Iodidimonas</em> [4], or any other modern crown order.</li>
   </ul>
   {gf1}
 
-  <h2 id="g-illusion">3. Why Computers Got Tricked: The "DNA Spelling Illusion"</h2>
-  <p>If mitochondria branched off before modern parasites even existed, why did so many computer-generated family trees over the past 25 years group mitochondria right next to typhus-family parasites?</p>
-  <p>The culprit is an evolutionary optical illusion caused by <strong>convergent DNA letter drift</strong> [1, 2, 21]. All DNA is written in a four-letter chemical alphabet: <code>A</code>, <code>T</code>, <code>G</code>, and <code>C</code>. Cells read those letters in three-letter words to string together 20 kinds of amino acids into proteins. Free-living bacteria maintain large populations and full toolkits of DNA-repair enzymes, keeping a healthy balance of all four DNA letters.</p>
-  <p>When a microbe moves permanently inside a host cell, however, it often loses DNA-repair genes. Over hundreds of millions of years, uncorrected copying typos cause its DNA to drift heavily toward <code>A</code> and <code>T</code> letters (often exceeding 70% <code>A+T</code>). Because three-letter DNA words made mostly of <code>A</code> and <code>T</code> automatically code for a specific subset of amino acids, <em>any</em> lineage whose DNA drifts toward <code>A+T</code> begins spelling its proteins with the exact same "A+T accent."</p>
-  <p>Mitochondria and typhus-family parasites both live inside host cells, and both independently drifted toward <code>A+T</code>-heavy DNA. Standard tree-building software looked at their proteins, saw the same <code>A+T</code>-driven amino acids everywhere, and mistook a shared accent for close family kinship.</p>
+  <h2 id="g-illusion">3. Why the Deep Base Is Hard to Read (and a Built-in Software Check)</h2>
+  <p>Why did resolving the exact split around magnetic bacteria remain difficult even after prior studies pushed mitochondria to the base of Alphaproteobacteria? Over nearly two billion years of evolution, standard letter-by-letter protein trees face two compounding obstacles [1, 2, 21]: heavy mutational drift toward <code>A</code> and <code>T</code> DNA letters inside mitochondria (which automatically biases proteins toward A+T-encoded amino acids), and tight physical constraints on oily membrane-embedded respiratory proteins.</p>
+  <p>Whenever standard software ignores DNA letter drift, it still pulls A+T-rich mitochondria artificially toward unrelated A+T-rich lineages and blurs the short evolutionary stem around magnetic bacteria. A natural control in newly expanded public genome catalogs makes this bias easy to see directly:</p>
 
   <div class="callout callout-surprise">
-    <div class="callout-title">How We Caught the Software Red-Handed</div>
-    <p>Public genome catalogs recently added an unusual wild cousin inside the <em>Rickettsiales</em> parasite family that never suffered <code>A+T</code> drift—its DNA is balanced (52% <code>G+C</code>). When we ran standard tree-building models, the software <strong>literally tore the parasite family in two</strong>: it paired mitochondria with the five <code>A+T</code>-heavy parasites while banishing the balanced-DNA cousin into an unrelated free-living family (<strong>Figure 2</strong>). That built-in control proved the software was sorting organisms by DNA letter bias, not true ancestry.</p>
+    <div class="callout-title">A Built-in Diagnostic Check on Standard Tree Software</div>
+    <p>Public genome catalogs recently added an unusual wild relative inside the <em>Rickettsiales</em> family that never suffered A+T drift—its DNA remains balanced (52% <code>G+C</code>). When we ran standard stationary tree software, the program <strong>split the <em>Rickettsiales</em> family in two</strong>: pairing mitochondria with the five A+T-rich members while moving the balanced-DNA member into an unrelated free-living family (<strong>Figure 2</strong>). This confirms why resolving the deeper split around magnetic bacteria requires both bias-aware models and completely independent, non-sequence genetic markers.</p>
   </div>
   {gf2}
 
-  <h2 id="g-clues">4. Four Independent Clues That Break the Illusion</h2>
-  <p>Once you know an optical illusion is at work, how do you see past it? Rather than trusting any single method, we attacked the problem from four independent angles:</p>
+  <h2 id="g-clues">4. Five Independent Clues Pinning Mitochondria Right After Magnetic Bacteria</h2>
+  <p>Rather than relying on any single gene set or statistical model, we tested the branching order around magnetic bacteria from five independent angles—starting with two decisive tie-breakers that directly separate branching before versus after <em>Magnetococcia</em>:</p>
 
-  <h3>Clue 1: Drift-Aware Evolutionary Models &amp; Water-Soluble Proteins</h3>
-  <p>First, we kept every real bacterial family intact and evaluated ten competing origin points using an evolutionary model (developed by Andrew Roger and colleagues [1]) that explicitly allows DNA letter balance to shift along different branches over time. Once letter drift is accounted for, deep origins at the base of the tree near magnetic bacteria decisively beat typhus-family parasites, streamlined ocean bacteria, and every other modern candidate (<strong>Figure 3A</strong>).</p>
-  <p>We also discovered why certain genes amplified the illusion. Thirteen mitochondrial genes build <strong>oily membrane proteins</strong> that sit embedded inside fatty membranes, severely limiting which amino acids they can use. The other 25 genes build ordinary <strong>water-soluble proteins</strong>. Simply setting aside the 13 oily membrane proteins and building a tree from the 25 water-soluble proteins alone was enough to break the parasite attraction—placing mitochondria right after magnetic bacteria as the sister group to all modern Alphaproteobacteria.</p>
-
-  <h3>Clue 2: Mitochondrial Genes Preserved Safely in the Cell's Nucleus</h3>
-  <p>Early in the history of complex cells, hundreds of genes moved out of the mitochondrion and relocated into the host cell's <strong>nucleus</strong> [11, 53]. Because nuclear DNA kept a balanced mix of <code>A, T, G,</code> and <code>C</code> letters, those relocated mitochondrial proteins never developed an <code>A+T</code> accent! When we analyzed 15 of these relocated water-soluble mitochondrial proteins across 12 diverse complex organisms (including humans, fungi, amoebae, and single-celled protists)—using <em>zero</em> mitochondrial DNA—the branch <strong>immediately after magnetic bacteria ranked #1</strong> among all candidate origins.</p>
-
-  <h3>Clue 3: 3D Protein "Lock-and-Key" Physics</h3>
-  <p>Standard evolutionary software reads proteins one column at a time, as if amino acids were independent beads on a string. In reality, a protein folds up into a tight 3D machine where two amino acids far apart in the chain physically touch each other—for example, a positively charged letter latching onto a negatively charged partner to hold two loops together. If one partner mutates, the other must change to match or the protein falls apart.</p>
-  <p>Borrowing a tool from statistical physics [34–36], we learned this network of 3D touching partnerships across bacterial proteins and applied a mathematical transformation that <strong>subtracts out 100% of single-letter <code>A+T</code> bias</strong>, leaving only pure two-letter "lock-and-key" compatibility. When single-letter bias was erased, <code>A+T</code>-rich parasites dropped sharply below free-living modern groups (<strong>Figure 3B</strong>).</p>
+  <h3>Clue 1: Three Rare Genetic "Scars" Checked Across All 56 Species of Magnetic Bacteria</h3>
+  <p>While single amino acids mutate back and forth constantly over two billion years, cleanly deleting or inserting an entire multi-letter block inside a vital enzyme—without destroying the enzyme—is a rare historical accident that almost never repeats identically by chance. Extending Radhey Gupta's conserved signature insertion/deletion ("scar") framework [14–17], we checked <strong>all 56 known species of magnetic bacteria</strong> (spanning all 16 families in the global genome catalog [49]) alongside distant outside bacteria, modern Alphaproteobacteria, and mitochondria. Three unambiguous scars emerged across two completely unrelated cellular machines (<strong>Figure 3</strong>):</p>
+  <ol>
+    <li><strong>A multi-letter block deletion</strong> inside a core respiratory energy protein (<code>nad11</code>), shared by 100% of mitochondria and 99% of modern Alphaproteobacteria—but present in <strong>0% of all 56 magnetic bacteria</strong>.</li>
+    <li><strong>A 2-amino-acid addition</strong> inside a protein-building ribosome subunit (<code>rps4</code>), shared by 95% of mitochondria and 100% of modern Alphaproteobacteria—but <strong>0% of all 56 magnetic bacteria</strong>.</li>
+    <li><strong>A 1-amino-acid addition</strong> nearby in the same ribosome subunit, shared by 100% of mitochondria and 99% of modern Alphaproteobacteria—but <strong>0% of all 56 magnetic bacteria</strong>.</li>
+  </ol>
+  <p>Because magnetic bacteria retain the older, unedited ancestral versions of both genes (matching distant outside bacteria), while mitochondria and modern Alphaproteobacteria share all three new edits, the mitochondrial ancestor must have branched off <strong>after magnetic bacteria diverged, and before modern Alphaproteobacteria diversified</strong>.</p>
   {gf3}
 
-  <h3>Clue 4: The Clincher—Rare Genetic "Scars" Across All 56 Magnetic Bacteria</h3>
-  <p>Even after correcting for DNA drift, standard letter-by-letter trees still leave a close race between two neighboring spots at the deep base of the tree: branching <em>just before</em> magnetic bacteria split off, or branching <em>right after</em> they split off.</p>
-  <p>To settle that photo-finish, we searched for <strong>rare multi-letter genetic scars</strong> (formally called conserved signature insertions and deletions [14–17]). While single amino acids mutate back and forth constantly over two billion years, cleanly deleting an entire multi-letter block inside a vital enzyme—without destroying the enzyme—is a rare historical accident that almost never repeats identically by chance.</p>
-  <p>We checked <strong>all 56 known species of magnetic bacteria</strong> (spanning 16 families in the global genome catalog [49]) alongside distant outside bacteria, modern Alphaproteobacteria, and mitochondria. Three striking genetic scars emerged in two completely unrelated cellular machines (<strong>Figure 4</strong>):</p>
+  <h3>Clue 2: Independent Verification from Mitochondrial Protein-Import and Processing Machinery</h3>
+  <p>Because complex cells relocated most mitochondrial genes into the cell nucleus, they evolved molecular gates, pulling motors, and signal-trimming scissors to import over a thousand proteins back into mitochondria [61–64, 70]. Several core parts of this import toolkit were repurposed directly from the bacterial ancestor, providing a completely independent test across 324 cellular genomes—including 103 brand-new species held out for out-of-sample replication:</p>
   <ol>
-    <li><strong>A multi-letter block deletion</strong> inside a core respiratory energy protein (<code>nad11</code>), present in 100% of mitochondria and 99% of modern Alphaproteobacteria—but <strong>0% of all 56 magnetic bacteria</strong>.</li>
-    <li><strong>A 2-amino-acid addition</strong> inside a protein-building ribosome subunit (<code>rps4</code>), present in 95% of mitochondria and 100% of modern Alphaproteobacteria—but <strong>0% of all 56 magnetic bacteria</strong>.</li>
-    <li><strong>A 1-amino-acid addition</strong> nearby in the same ribosome subunit, present in 100% of mitochondria and 99% of modern Alphaproteobacteria—but <strong>0% of all 56 magnetic bacteria</strong>.</li>
+    <li><strong>A second two-step genomic staircase (<code>TimA &rarr; Mic60</code>):</strong> An inner-membrane motor anchor (<code>TimA</code> [64]) was already present <em>before</em> magnetic bacteria split off (found in 97% of high-quality magnetic bacteria and 98% of modern Alphaproteobacteria inside the exact same chromosomal gene neighborhood). By contrast, the internal-membrane organizer protein <code>Mic60</code> [65–69] is present in <strong>0 of all 55 known magnetic bacteria</strong>—yet appears in 61–71% of modern Alphaproteobacteria locked inside their heme-making gene cluster, and was inherited directly by mitochondria (<strong>Figure 4A</strong>).</li>
+    <li><strong>A six-gene protein-import family tree (plus quality audits):</strong> Combining six bacterial-derived import genes confirms that complex cells kept genuine bacterial mitochondrial heat-shock chaperones without swapping in cytosolic copies (zero bacterial copies appear in the mitochondria-free protist <em>Monocercomonoides</em> [71]). Once four stray bacterial transcripts from laboratory co-culture feeder microbes were filtered out, the six-gene tree placed mitochondria <strong>immediately after magnetic bacteria as #1</strong>—and removing the single gene shared with Clue 3 left the exact same post-magnetic-bacteria winner (<strong>Figure 4B</strong>).</li>
+    <li><strong>Signal-trimming scissors (<code>MPP</code>) exclude all magnetic bacteria:</strong> The enzyme that snips delivery tags off incoming mitochondrial proteins [70] is absent from 0 of 31 Archaea, confirming its bacterial origin. On its own family tree, all 66 mitochondrial copies unite exclusively with modern Alphaproteobacteria while excluding all 20 magnetic bacteria tested.</li>
   </ol>
-  <p>Because magnetic bacteria still carry the older, unedited versions of both genes (matching distant outside bacteria), while mitochondria and modern Alphaproteobacteria share all three new scars, the ancestor of mitochondria must have branched off <strong>after magnetic bacteria diverged, and before modern Alphaproteobacteria split apart</strong>.</p>
   {gf4}
 
+  <h3>Clue 3: Mitochondrial Genes Preserved Safely in the Cell's Nucleus</h3>
+  <p>Early in the history of complex cells, hundreds of bacterial genes moved out of the mitochondrion into the host cell's <strong>nucleus</strong> [11, 53]. Because nuclear DNA kept a balanced mix of <code>A, T, G,</code> and <code>C</code> letters, those relocated mitochondrial proteins escaped mitochondrial A+T drift. When we analyzed 15 of these relocated water-soluble proteins across 12 diverse complex organisms (humans, fungi, amoebae, and single-celled protists)—using <em>zero</em> mitochondrial DNA—branching <strong>immediately after magnetic bacteria ranked #1</strong> among all candidate origins.</p>
+
+  <h3>Clue 4: Water-Soluble Mitochondrial Proteins and Drift-Aware Models</h3>
+  <p>Returning to mitochondrial DNA itself, we found a sharp physical divide between two classes of genes. Thirteen genes build <strong>oily membrane proteins</strong> embedded inside fatty membranes, severely restricting which amino acids they can use, whereas 25 genes build ordinary <strong>water-soluble proteins</strong>. Simply setting aside the 13 oily membrane proteins and building an unconstrained tree from the 25 water-soluble proteins alone caused mitochondria to jump directly to the branch <strong>immediately after magnetic bacteria</strong>. Likewise, keeping bacterial families intact and using branch-drift models developed by Andrew Roger and colleagues [1] confirmed that deep placements around magnetic bacteria decisively beat every modern bacterial order (<strong>Figure 5A</strong>).</p>
+
+  <h3>Clue 5: 3D Protein "Lock-and-Key" Physics</h3>
+  <p>Standard evolutionary software reads proteins one column at a time, as if amino acids were independent beads on a string. In reality, proteins fold into 3D machines where distant amino acids physically touch and coevolve like locks and keys. Borrowing a statistical-physics framework [34–36], we mapped these bacterial 3D touching partnerships and applied a mathematical transformation that <strong>subtracts out 100% of single-letter A+T bias</strong>. Once single-letter bias was erased, mitochondrial proteins still matched conserved bacterial 3D partnerships while A+T-rich parasites fell well below free-living modern groups (<strong>Figure 5B</strong>).</p>
+  {gf5}
+
   <h2 id="g-ecology">5. What Was This Ancestor Like?</h2>
-  <p>Knowing where the ancestor sat on the family tree tells us a great deal about how it lived. Living magnetic bacteria are free-living, fast-swimming aquatic microbes that gather at the narrow boundary where oxygen-rich surface water meets oxygen-poor sediment, using diverse forms of respiration and chemical energy [18–20]. Meanwhile, true obligate intracellular parasites evolved much later within specialized modern branches. Everything points to the mitochondrial ancestor being a <strong>free-living, oxygen-respiring aquatic microbe</strong> that navigated chemical gradients on its own before partnering with the host cell that gave rise to complex life.</p>
+  <p>Pinpointing the mitochondrial ancestor between magnetic bacteria and modern crown Alphaproteobacteria offers a clearer picture of its early lifestyle. Living magnetic bacteria are free-living, fast-swimming aquatic microbes that thrive along narrow oxygen gradients between oxygenated water and oxygen-poor sediment [18–20], whereas obligate intracellular parasitism evolved later within specialized modern branches. Together with the ancestral respiration and internal-membrane toolkit shared with crown Alphaproteobacteria, this branching order supports a <strong>free-living, oxygen-respiring aquatic bacterium</strong> that lived independently before entering the partnership that gave rise to complex cells.</p>
 
   <h2 id="g-novelty">6. Standing on Shoulders: What Was Known Before vs. What Is New Here</h2>
-  <p>Science builds cumulatively, and most of the foundational ideas tested in this project come from decades of careful work by evolutionary biologists and biophysicists. To keep intellectual credit crystal clear, here is how prior discoveries compare with what appears to be new in our investigation:</p>
+  <p>Science builds cumulatively, and the central groundwork ruling out modern parasites was laid by earlier teams. To keep intellectual credit crystal clear, here is how prior discoveries compare with the main new contributions of this study:</p>
 
   <div class="compare-grid">
     <div class="compare-box prior">
       <h3>Established by Prior Researchers</h3>
       <ul>
-        <li><strong>Diagnosing the A+T bias trap &amp; pushing mitochondria deeper:</strong> Researchers including Andrew Roger, Sergio Mu&ntilde;oz-G&oacute;mez, Edward Susko, Joran Martijn, Thijs Ettema, and colleagues [1, 2, 8, 9] showed that <code>A+T</code> drift pulls mitochondria toward parasites and developed branch-drift models (<code>GFmix</code> [1]) pointing to the deep base of Alphaproteobacteria.</li>
+        <li><strong>Ruling out <em>Rickettsiales</em> parasites and diagnosing A+T bias:</strong> Researchers including Joran Martijn, Thijs Ettema, Andrew Roger, Sergio Mu&ntilde;oz-G&oacute;mez, Edward Susko, and colleagues [1, 2, 8, 9] already showed that pairing mitochondria with <em>Rickettsiales</em> parasites is an A+T drift artifact and developed drift-aware models (<code>GFmix</code> [1]) placing mitochondria at the deep base of Alphaproteobacteria.</li>
         <li><strong>Gene-rich protist mitochondria:</strong> Franz Lang and colleagues discovered that microscopic jakobid protists retain the most bacteria-like mitochondrial genomes on Earth [7].</li>
-        <li><strong>Foundational toolkits:</strong> Radhey Gupta pioneered conserved insertion/deletion ("scar") mapping in bacteria [14–17], and Martin Weigt, Faruck Morcos, and Magnus Ekeberg developed 3D pairwise protein-coevolution physics [34–36].</li>
+        <li><strong>Foundational toolkits and bacterial import precursors:</strong> Radhey Gupta pioneered conserved insertion/deletion ("scar") mapping in bacteria [14–17]; Martin Weigt, Faruck Morcos, and Magnus Ekeberg developed 3D pairwise protein-coevolution physics [34–36]; and Trevor Lithgow, Pavel Dolezal, Sergio Mu&ntilde;oz-G&oacute;mez, Martijn Huynen, and colleagues discovered the bacterial ancestors of <code>Sam50</code>, <code>TimA/TimB</code>, <code>Mic60</code>, and <code>MPP</code> [61–70].</li>
       </ul>
     </div>
     <div class="compare-box novel">
       <h3>Potentially Novel in This Study</h3>
       <ul>
-        <li><strong>Three post-<em>Magnetococcia</em> genetic scars across all 56 magnetic bacteria:</strong> Discovering and validating the <code>nad11</code> and <code>rps4</code> multi-letter edits across <em>every</em> known species of magnetic bacteria (56 genomes, 16 families) and distant bacterial phyla to break the sequence tie between branching just before vs. right after magnetic bacteria.</li>
-        <li><strong>First bias-stripped 3D protein-physics test of mitochondrial origins:</strong> Applying single-letter-subtracted pairwise folding physics ("zero-sum Potts coevolution") to test mitochondrial ancestry through 3D lock-and-key residue partnerships.</li>
-        <li><strong>Built-in "split-parasite" control:</strong> Using a newly cataloged balanced-DNA <em>Rickettsiales</em> genome (52% <code>G+C</code>) to catch standard models splitting the parasite order in half by DNA letter balance.</li>
-        <li><strong>Separating 2D membrane oiliness from DNA drift:</strong> Testing two-dimensional drift-and-oiliness models, showing that the 25 water-soluble mtDNA proteins escape the parasite trap on their own, and verifying why drift models must be evaluated before freezing a distorted family tree.</li>
+        <li><strong>Resolving the <em>Magnetococcia</em>–mitochondria branching order across all 56 magnetic bacteria:</strong> Discovering and validating three post-<em>Magnetococcia</em> multi-letter genetic scars (<code>nad11</code> and <code>rps4</code>) across <em>every</em> known species of magnetic bacteria (56 genomes, 16 families) and distant bacterial phyla to separate branching before versus right after magnetic bacteria.</li>
+        <li><strong>Orthogonal protein-import and processing confirmation (Track D):</strong> Establishing the exhaustive <code>TimA &rarr; Mic60</code> chromosomal-synteny staircase (0/55 magnetic bacteria carrying <code>Mic60</code>), proving <code>MPP</code> signal-peptidase exclusion of all 20 magnetic bacteria, catching and cleaning co-culture feeder-bacteria transcripts in the six-gene import tree, and replicating every checkpoint on 103 brand-new species.</li>
+        <li><strong>First bias-stripped 3D protein-physics test of mitochondrial origins:</strong> Applying single-letter-subtracted pairwise folding physics ("zero-sum Potts coevolution") to evaluate mitochondrial ancestry through 3D lock-and-key residue partnerships.</li>
+        <li><strong>Water-soluble gene partitioning and 2D drift/oiliness models:</strong> Showing that the 25 water-soluble mitochondrial DNA proteins jump directly to the post-<em>Magnetococcia</em> branch on their own, and verifying why drift models must be evaluated before freezing a distorted backbone tree.</li>
+        <li><strong>Built-in balanced-DNA diagnostic control:</strong> Using a newly cataloged balanced-DNA <em>Rickettsiales</em> genome (52% <code>G+C</code>) to directly observe standard models splitting the order in half by DNA letter balance.</li>
       </ul>
     </div>
   </div>
 
-  <h2 id="g-surprises">7. Three Surprises &amp; Three Honest Limitations</h2>
+  <h2 id="g-surprises">7. Three Surprises and Three Honest Limitations</h2>
 
   <div class="callout callout-surprise">
     <div class="callout-title">Three Surprises Along the Way</div>
@@ -1100,21 +1119,21 @@ def build_general_report(
   <div class="callout callout-limit">
     <div class="callout-title">Three Honest Limitations</div>
     <ul>
-      <li><strong>Without the rare genetic scars, letter-by-letter trees leave a close photo-finish at the base:</strong> While all corrected methods reject modern parasites, continuous sequence models alone still score "just before magnetic bacteria" and "right after magnetic bacteria" fairly close together—making the three multi-letter genetic scars crucial for breaking the tie.</li>
-      <li><strong>Rare genetic scars can occasionally be overwritten by horizontal gene transfer:</strong> As that single gene-swapping bacterium out of 80 showed, bacteria occasionally trade genes across distant groups—which is why checking two completely unrelated cellular machines (respiratory Complex I and the ribosome) across all 16 families of magnetic bacteria was essential rather than relying on one gene.</li>
+      <li><strong>Letter-by-letter mitochondrial DNA trees alone still leave a close race around magnetic bacteria:</strong> On standard mitochondrial DNA alignments alone, drift-aware sequence models still score "just before magnetic bacteria" and "right after magnetic bacteria" relatively close together—which is why the three all-56 magnetic-bacteria genetic scars and the independent protein-import (<code>TimA &rarr; Mic60</code>, six-gene import tree, and <code>MPP</code>) machinery are decisive for resolving the branching order.</li>
+      <li><strong>Rare genetic scars can occasionally be overwritten by horizontal gene transfer:</strong> As that single gene-swapping bacterium out of 80 showed, bacteria occasionally trade genes across distant groups—which is why checking two completely unrelated cellular machines (respiratory Complex I and the ribosome) across all 16 families of magnetic bacteria, plus completely independent protein-import loci, was essential rather than relying on one gene.</li>
       <li><strong>3D physics scores still feel database representation:</strong> Even after single-letter <code>A+T</code> bias is mathematically erased, pairwise protein-folding scores are gently influenced by how many species represent each bacterial group in public databases [41].</li>
     </ul>
   </div>
 
   <div class="callout">
     <div class="callout-title">Want to Dive Deeper or Verify Every Step?</div>
-    <p>Every figure and number in this report is generated directly from open public genome databases using locked, reproducible scripts. Specialists can inspect the full statistical models and tables in the <a href="technical_report.html"><strong>Full Technical Manuscript</strong></a>, and anyone can audit the cryptographic data hashes and independent clean-room computer replication in the <a href="validation_appendix.html"><strong>Validation &amp; Reproducibility Appendix</strong></a>.</p>
+    <p>Every figure and number in this report is generated directly from open public genome databases using locked, reproducible scripts. Specialists can inspect the full statistical models and tables in the <a href="technical_report.html"><strong>Full Technical Manuscript</strong></a>, and anyone can audit the cryptographic data hashes and independent clean-room computer replication in the <a href="validation_appendix.html"><strong>Validation and Reproducibility Appendix</strong></a>.</p>
   </div>
 
   {"" if not include_refs else f'<h2 id="g-refs">8. Verified Scientific References</h2><p>Every publication cited in brackets above has been programmatically verified against the CrossRef DOI registry or NCBI PubMed:</p>{render_refs_html(refs)}'}
 
   <footer>
-    <p><strong>Credits &amp; Open Science:</strong> Scientific direction, evolutionary skepticism, multi-track verification design, and the whole-class <em>Magnetococcia</em> validation directive were led by Cory D. Dunn. Computational pipeline engineering, statistical-physics implementations, and programmatic verification were conducted with Antigravity (Google DeepMind). Released under the MIT License.</p>
+    <p><strong>Credits and Open Science:</strong> Scientific direction, evolutionary skepticism, multi-track verification design, and the whole-class <em>Magnetococcia</em> validation directive were led by Cory D. Dunn. Computational pipeline engineering, statistical-physics implementations, and programmatic verification were conducted with Antigravity (Google DeepMind). Released under the MIT License.</p>
   </footer>
 </main>
 """
@@ -1124,13 +1143,13 @@ def build_general_report(
 <aside class="sidebar">
   <h4>General Report</h4>
   <ul>
-    <li><a href="#g-mystery">1. A 2-Billion-Year Cold Case</a></li>
-    <li><a href="#g-answer">2. What We Found</a></li>
-    <li><a href="#g-illusion">3. The DNA Spelling Illusion</a></li>
-    <li><a href="#g-clues">4. Four Clues That Break It</a></li>
+    <li><a href="#g-mystery">1. The Unsettled Deep Split</a></li>
+    <li><a href="#g-answer">2. Magnetic Bacteria First</a></li>
+    <li><a href="#g-illusion">3. Deep-Time Fog and Check</a></li>
+    <li><a href="#g-clues">4. Five Independent Clues</a></li>
     <li><a href="#g-ecology">5. Ancestral Lifestyle</a></li>
     <li><a href="#g-novelty">6. Known Before vs. New Here</a></li>
-    <li><a href="#g-surprises">7. Surprises &amp; Limitations</a></li>
+    <li><a href="#g-surprises">7. Surprises and Limitations</a></li>
     <li><a href="#g-refs">8. Verified References ({len(refs)})</a></li>
   </ul>
 </aside>
@@ -1160,10 +1179,13 @@ def build_technical_report(
     df_tc_hyp = pd.read_csv("results/trackC_rrna_dna/trackC_hypothesis_tests.tsv", sep="\t")
     df_potts_null = pd.read_csv("results/frontier/frontier3_potts_mito_vs_null.tsv", sep="\t")
     df_pb = pd.read_csv("results/pressure_tests/phylobayes_catgtr_summary.tsv", sep="\t")
+    df_td_au = pd.read_csv("results/trackD_protein_import/trackD_core6_clean_au_tests.tsv", sep="\t")
+    df_td_rep = pd.read_csv("results/trackD_protein_import/trackD_cohort_a_vs_cohort_b_replication.tsv", sep="\t")
+    df_td_feeder = pd.read_csv("results/trackD_protein_import/trackD_coculture_feeder_audit.tsv", sep="\t")
     df_man = pd.read_csv("data/DATA_MANIFEST.tsv", sep="\t")
     n_manifest = len(df_man)
 
-    # Strictly numbered 1..9 in exact sequential order of appearance in Results 2.1..2.5
+    # Strictly numbered 1..11 in exact sequential order of appearance in Results 2.1..2.6
     figs = {
         1: fig_block("fig1_compositional_landscape.png", "1", "Compositional Non-Stationarity Landscape",
                      "<strong>(A)</strong> Amino-acid composition PCA across 130 taxa (Track A), highlighting the GC-neutral <em>Rickettsiales</em> internal control (<code>f__JABCZZ01</code>, 51.8% GC) inside the free-living cluster. <strong>(B)</strong> Per-clade GARP/FYMINK distributions illustrating convergence between AT-rich mitochondria (0.528–0.689) and <em>Pelagibacterales</em>/<em>Rickettsiales</em> (0.697–0.781).",
@@ -1177,42 +1199,52 @@ def build_technical_report(
         4: fig_block("fig3_hypothesis_tests_stationary_vs_gfmix.png", "4", "Stationary LG+C60+F+G4 AU Tests vs. Branch-Heterogeneous 1D-GFmix",
                      "Delta log-likelihood across constrained monophyletic-order topologies H1–H10 and unconstrained split-order H0 under stationary <code>LG+C60+F+G4</code> (<strong>A</strong>) and non-stationary <code>C60+F+G4+GFmix</code> (<strong>B</strong>).",
                      id_prefix=fig_prefix),
-        5: fig_block("fig4_saturation_and_simulations.png", "5", "Deep-Time Substitution Saturation & AliSim Parametric Control",
+        5: fig_block("fig4_saturation_and_simulations.png", "5", "Deep-Time Substitution Saturation and AliSim Parametric Control",
                      "<strong>(A)</strong> Pairwise uncorrected <em>p</em>-distance vs. ML patristic distance demonstrating severe deep saturation (~2 Gya). <strong>(B)</strong> True-tree recovery rate under stationary <code>AliSim</code> simulations (<em>n</em> = 3 replicates each under H1 and H4 with empirical gap masks).",
                      id_prefix=fig_prefix),
-        6: fig_block("fig5_perturbation_stability_matrix.png", "6", "35-Run Model & 3-Axis Perturbation Stability Matrix",
+        6: fig_block("fig5_perturbation_stability_matrix.png", "6", "35-Run Model and 3-Axis Perturbation Stability Matrix",
                      "Mitochondrial placement and branch support across 6 flagship models and 29 gene-set, clade-jackknife, taxon-subsample, site-stripping, and recoding perturbations. Separating water-soluble proteins (<code>G02_soluble</code>, 25 genes, 7,257 aa) causes unconstrained <code>LG+C60</code> to jump directly to post-<em>Magnetococcia</em> (<code>H2</code>, teal, 89% SH-aLRT).",
                      id_prefix=fig_prefix),
-        7: fig_block("fig8_phase2_pressure_tests.png", "7", "Phase-2 Cross-Track Pressure Tests (Graft Surgery, Track B Nuclear-EGT & Track C rRNA)",
-                     "<strong>(A)</strong> Apples-to-apples graft surgery on the frozen M2b backbone across distinct model families. <strong>(B)</strong> Track B GC-balanced nuclear-EGT constrained AU &amp; GFmix tests (<code>H2</code> #1). <strong>(C)</strong> Track C 16S+23S rRNA DNA constrained tests.",
+        7: fig_block("fig8_phase2_pressure_tests.png", "7", "Phase-2 Cross-Track Pressure Tests (Graft Surgery, Track B Nuclear-EGT, and Track C rRNA)",
+                     "<strong>(A)</strong> Apples-to-apples graft surgery on the frozen M2b backbone across distinct model families. <strong>(B)</strong> Track B GC-balanced nuclear-EGT constrained AU and GFmix tests (<code>H2</code> #1). <strong>(C)</strong> Track C 16S+23S rRNA DNA constrained tests.",
                      id_prefix=fig_prefix),
-        8: fig_block("fig7_frontier_convergence_divergence.png", "8", "Frontier Methods 1–3: Outgroup-Free NONREV, 2D-GFmix & Zero-Sum Potts DCA",
+        8: fig_block("fig7_frontier_convergence_divergence.png", "8", "Frontier Methods 1–3: Outgroup-Free NONREV, 2D-GFmix, and Zero-Sum Potts DCA",
                      "<strong>(A)</strong> Outgroup-free <code>NONREV+G4</code> rooting (Full vs. Soluble AA). <strong>(B)</strong> <code>2D-GFmix</code> comparing 0D, 1D-GC, 1D-Hydro, and 2D (GC &times; Hydrophobicity) convex Bregman tilts. <strong>(C)</strong> Zero-sum gauge Potts chimeric 2-body compatibility vs. clade genomic GC%.",
                      id_prefix=fig_prefix),
         9: fig_block("fig10_two_stage_csi_bracket.png", "9", "Two-Stage Conserved Signature Indel (CSI) Bracket Validated Across All 56 GTDB v232 Magnetococcia",
                      "<strong>(A)</strong> Cladistic bracket uniting Stage-1 pre-<em>Magnetococcia</em> boundary indels and Stage-2 post-<em>Magnetococcia</em> synapomorphies. <strong>(B)</strong> Derived state frequencies across all 6 CSIs. <strong>(C)</strong> Conserved-flank amino-acid alignments of <code>nad11</code> and <code>rps4</code>.",
                      id_prefix=fig_prefix),
+        10: fig_block("fig11_trackD_import_synteny_and_core6.png", "10", "Track D: Two-Step TimA → α-Mic60 Chromosomal Synteny Staircase and Orthogonal Core6 / Marker-Disjoint Core5 AU Tests",
+                      "<strong>(A)</strong> Presence of pre-<em>Magnetococcia</em> <code>TimA/Tim44</code> (<code>PF04280</code>) vs. post-<em>Magnetococcia</em> authentic <code>&alpha;-Mic60</code> (<code>HHalign &ge; 70% + N-TM</code>) across Cohort A (221 cellular proteomes, all 55 <em>Magnetococcia</em>) and taxon-disjoint Cohort B (103 proteomes, 18 holdout Tier-1 <em>Magnetococcia</em>, 10 new bacterial phyla), annotated with NCBI GFF3 chromosomal synteny (<code>mltA&ndash;timA&ndash;Fe-S</code> vs. <code>hemC/D&ndash;&alpha;-Mic60&ndash;hemY</code>). "
+                      "<strong>(B)</strong> Harmonized <code>H1</code>&ndash;<code>H8</code> 10,000-replicate RELL AU tests on feeder-decontaminated <code>Core6_Clean</code> (84 taxa &times; 2,702 aa) and strictly marker-disjoint <code>Core5_NoHsp70</code> (2,094 aa, 0% overlap with Tracks A&ndash;C), both ranking <code>H2</code> #1 ML outright (<code>p_AU = 1.000</code>), alongside unconstrained <code>LG+C60</code> (99.9/100), <code>Dayhoff-6</code> (93.9/95), <code>PhyloBayes CAT-GTR</code> (<code>PP = 1.00</code>), and 6/6 Leave-One-Gene-Out stability.",
+                      id_prefix=fig_prefix),
+        11: fig_block("fig12_trackD_mpp_and_cohort_b.png", "11", "Track D: Matrix Processing Peptidase (MPP, M16AB) Exclusion of Magnetococcia, mtHsp70 Paralog Purity, and Disjoint Cohort B Replication",
+                      "<strong>(A)</strong> Two-domain <code>M16AB</code> (<code>PF00675 + PF05193</code>) census across Cohort A and Cohort B (0/31 Archaea, 0/1 amitochondriate <em>Monocercomonoides</em> vs. 100% Tier-1 <em>Magnetococcia</em> and 83.3% Crown Alphaproteobacteria). "
+                      "<strong>(B)</strong> DendroPy bipartition summary of the 123-sequence <code>LG+C60+F+G4</code> PMSF <code>MPP</code> phylogeny uniting 66/66 mitochondrial <code>MPP&alpha;/MPP&beta;</code> (99.9/100) with 17 Crown Alphaproteobacteria at <code>96.3/97</code> while excluding all 20/20 <em>Magnetococcia</em> (0/20 inside). "
+                      "<strong>(C)</strong> Competing-profile <code>mtHsp70</code> paralog purity audit showing a 369.6-bit gulf separating bacterial-derived <code>mtHsp70</code> from cytosolic/ER <code>Hsp70</code> (0/7 in <em>Monocercomonoides</em>). "
+                      "<strong>(D)</strong> Independent 69-taxon disjoint Cohort B <code>Core6</code> AU test retaining <code>H2</code> (<code>p_AU = 0.568</code>) and rejecting <code>H4</code>/<code>H6</code>/<code>H7</code> (<code>p &lt; 0.05</code>).",
+                      id_prefix=fig_prefix),
     }
 
     body = f"""
 <main>
-  <h1>Multi-Track Phylogenomics, Zero-Sum Potts Epistasis, and Whole-Class <em>Magnetococcia</em> Conserved Signature Indels Support a Post-<em>Magnetococcia</em> Origin of Mitochondria</h1>
-  <p class="subtitle">Full Technical Manuscript &middot; End-to-End CPU-Reproducible Computational Study (&le;10 CPUs, &le;24 GiB RAM)</p>
+  <h1>Multi-Track Phylogenomics, Zero-Sum Potts Epistasis, Whole-Class <em>Magnetococcia</em> CSIs, and Orthogonal Protein-Import Machinery Support a Post-<em>Magnetococcia</em> Origin of Mitochondria</h1>
+  <p class="subtitle">Full Technical Manuscript (<code>v2.0.0</code>) &middot; End-to-End CPU-Reproducible Computational Study (&le;10 CPUs, &le;24 GiB RAM)</p>
   <div class="meta-strip">
     <span class="badge badge-teal">Technical Manuscript Edition</span>
-    <span class="badge">GTDB v232 &middot; RefSeq &middot; UniProt</span>
+    <span class="badge">GTDB v232 &middot; RefSeq &middot; UniProt &middot; EukProt v3</span>
     <span class="badge">{n_manifest} SHA-256 Hashed Records</span>
     <span class="badge">{len(refs)} CrossRef/PubMed-Verified Citations</span>
   </div>
 
   <h2 id="t-abstract">Abstract</h2>
-  <p>Pinpointing the bacterial sister lineage of mitochondria (~1.6–2.0 Gya) remains confounded by extreme organellar AT mutational drift, deep substitution saturation, transmembrane hydrophobicity bias, and endosymbiosis-induced heterotachy [1–5]. Here we execute a strictly CPU-reproducible, 15-stage multi-track investigation across <strong>GTDB Release v232</strong> (107 bacterial species representatives spanning all 31 named and 20 major uncultured <code>c__Alphaproteobacteria</code> orders, <em>Iodidimonas</em>, <code>c__Magnetococcia</code>, <code>c__MNWR01</code>, and Beta/Gamma/Zetaproteobacteria outgroups), <strong>23 slow-evolving eukaryotic mitochondrial genomes</strong> anchored on 7 jakobid protists [7], <strong>12 plastid-free eukaryotic nuclear Reference Proteomes</strong> [52], <strong>all 56 GTDB v232 <code>c__Magnetococcia</code> species representatives across 16 families</strong>, and <strong>6 distant non-Pseudomonadota outgroup phyla</strong>. Across Track A (38 mtDNA proteins, 10,955 aa), Track B (15 nuclear-encoded soluble EGT proteins, 6,325 aa, 0% mtDNA overlap), and Track C (16S + 23S rRNA, 3,549 nt), monophyletic <em>Rickettsiales</em> (<code>H4</code>), <em>Pelagibacterales</em> (<code>H5</code>), <em>HIMB59</em> (<code>H6</code>), <em>Holosporales</em> (<code>H7</code>), <em>Rhodospirillales</em> (<code>H9</code>), and <em>Iodidimonas</em> (<code>H8</code>) are decisively outperformed by deep stem placements around <em>Magnetococcia</em> (<code>H1</code>/<code>H2</code>). Crucially, stationary models split <em>Rickettsiales</em> by GC content (pairing mitochondria only with AT-rich <em>Rickettsiales</em> while displacing GC-neutral <code>f__JABCZZ01</code> into <em>Acetobacterales</em>), and even infinite-mixture Bayesian <code>PhyloBayes-MPI CAT-GTR+G4</code> (which excludes mitochondria from <em>Rickettsiales</em>, <code>PP = 0.84</code>) fails posterior predictive compositional adequacy (<code>Z = +32.78</code>). Projecting bacterial multi-subunit Potts couplings into the 20-state zero-sum gauge mathematically strips 1-site AT/GC drift, confirming conserved bacterial 2-body epistasis in jakobid mitochondria (<code>Z = +71.6</code> to <code>+108.2</code>) while demoting AT-rich parasites below free-living crown Alphaproteobacteria. Finally, whole-class validation across all 56 <em>Magnetococcia</em> genomes and distant phyla establishes a <strong>two-stage Conserved Signature Indel (CSI) bracket</strong>: three Stage-1 markers (<code>atp1</code>, <code>cob</code>, <code>atp6</code>) separate Beta/Gammaproteobacteria from <em>Magnetococcia</em> + crown Alphaproteobacteria + mitochondria, whereas Stage-2 derived synapomorphies across Complex I (<code>nad11</code> &minus;8 aa deletion [6-aa core] + 1-aa <code>L</code> insertion) and ribosomal protein uS4 (<code>rps4</code> +2 aa <code>YP</code> and +1 aa <code>N</code> insertions) unite mitochondria + crown Alphaproteobacteria (<code>94.7–100%</code>) to the exclusion of <strong>100% of complete <em>Magnetococcia</em> orthologs</strong> (<code>52/52</code> and <code>0/49</code>) and outgroups (<code>13/13</code> retain <code>nad11</code>; <code>0/15</code> carry the 2-aa <code>rps4</code> insertion, with <code>1/15</code> <code>MNWR01</code> carrying an unrelated 1-aa residue, and <code>0/15</code> carry the 1-aa <code>N</code> insertion). Together, these independent sequence, biophysical, statistical-physics, and discrete cladistic lines of evidence favor <strong><code>H2</code>: an origin of mitochondria immediately post-<em>Magnetococcia</em> as sister to all crown Alphaproteobacteria</strong>.</p>
+  <p>Landmark phylogenomic studies over the past decade established that pairing mitochondria with intracellular <em>Rickettsiales</em> parasites is an AT compositional artifact and placed the mitochondrial ancestor near the deep base of Alphaproteobacteria [1, 2, 8, 9]. Yet the exact deep branching order relative to the basal magnetic bacterial class <code>c__Magnetococcia</code>—whether mitochondria diverged <strong>before</strong> <em>Magnetococcia</em> (<code>H1</code>), <strong>immediately after</strong> <em>Magnetococcia</em> as sister to all crown Alphaproteobacteria (<code>H2</code>), or <strong>as sister to</strong> <em>Magnetococcia</em> (<code>H3</code>)—has remained unresolved because extreme organellar AT drift, deep saturation, transmembrane hydrophobicity bias, and heterotachy confound sequence-only trees [1–5]. Here we execute a strictly CPU-reproducible, 16-stage multi-track investigation across <strong>GTDB Release v232</strong> (107 bacterial species representatives spanning all 31 named and 20 major uncultured <code>c__Alphaproteobacteria</code> orders, <em>Iodidimonas</em>, <code>c__Magnetococcia</code>, <code>c__MNWR01</code>, and Beta/Gamma/Zetaproteobacteria outgroups), <strong>23 slow-evolving eukaryotic mitochondrial genomes</strong> anchored on 7 jakobid protists [7], <strong>12 plastid-free eukaryotic nuclear Reference Proteomes</strong> [52], <strong>all 56 GTDB v232 <code>c__Magnetococcia</code> species representatives across 16 families</strong>, and an expanded <strong>Track D</strong> panel of <strong>221 Cohort A cellular proteomes + 103 taxon-disjoint Cohort B proteomes</strong> (EukProt v3 [72], UniProt, NCBI/GTDB). Across all four independent genomic compartments, our results confirm prior exclusions of modern crown orders (<em>Rickettsiales</em> <code>H4</code>, <em>Pelagibacterales</em> <code>H5</code>, <em>HIMB59</em> <code>H6</code>, <em>Holosporales</em> <code>H7</code>, <em>Rhodospirillales</em> <code>H9</code>, and <em>Iodidimonas</em> <code>H8</code>) and decisively resolve the <em>Magnetococcia</em>–mitochondria split in favor of <strong><code>H2</code></strong>. First, whole-class Conserved Signature Indel (CSI) validation establishes a <strong>two-stage rare-genomic-change bracket</strong> uniting mitochondria + crown Alphaproteobacteria (<code>nad11</code> &minus;8 aa deletion; <code>rps4</code> +2 aa <code>YP</code> and +1 aa <code>N</code> insertions; <code>94.7–100%</code>) to the exclusion of <strong>100% of complete <em>Magnetococcia</em> orthologs across all 16 families</strong> (<code>52/52</code> and <code>0/49</code>). Second, <strong>Track D</strong> independently corroborates <code>H2</code> via mitochondrial protein-import, crista-bridging, and signal-processing machinery: (i) a second two-step genomic and chromosomal-synteny staircase (<code>TimA/Tim44</code> conserved pre-<em>Magnetococcia</em> in the <code>mltA&ndash;timA&ndash;Fe-S</code> operon vs. authentic <code>&alpha;-Mic60</code> present in <code>0/55</code> Cohort A and <code>0/18</code> holdout <em>Magnetococcia</em> vs. <code>22/36</code> Cohort A and <code>17/24</code> Cohort B Crown Alphaproteobacteria inside the <code>hemC/D&ndash;&alpha;-Mic60&ndash;hemY</code> locus); (ii) feeder-decontaminated <code>Core6_Clean</code> (84 taxa &times; 2,702 aa; competing-HMM <code>mtHsp70</code> purity <code>369.6</code>-bit gulf; <code>0/7</code> in amitochondriate <em>Monocercomonoides</em>) recovering exact <code>H2</code> under <code>LG+C60</code> PMSF (<code>99.9/100</code>), <code>Dayhoff-6</code> (<code>93.9/95</code>), <code>PhyloBayes CAT-GTR</code> (<code>PP = 1.00</code>), <code>6/6</code> leave-one-gene-out jackknifes, and harmonized AU testing (<code>H2</code> #1, <code>p_AU = 1.000</code>; <code>H1</code> <code>p = 0.0041</code>, <code>H3</code> <code>p = 0.0089</code>), replicated on strictly marker-disjoint <code>Core5_NoHsp70</code> (<code>0%</code> overlap with Tracks A&ndash;C; <code>H2</code> #1, <code>H1/H4/H5/H6/H7</code> all rejected <code>p &lt; 0.05</code>); (iii) <code>MPP</code> (<code>M16AB</code>, <code>0/31</code> Archaea) uniting <code>66/66</code> mitochondrial <code>MPP&alpha;/&beta;</code> with Crown Alphaproteobacteria at <code>96.3/97</code> while excluding all <code>20/20</code> <em>Magnetococcia</em> (<code>0/20</code> inside); and (iv) full out-of-sample replication on <code>103</code> taxon-disjoint Cohort B proteomes. Third, GC-balanced nuclear-encoded metabolic EGT proteins (Track B, 15 genes, 6,325 aa, 0% mtDNA overlap) rank <code>H2</code> #1 under both stationary <code>LG+C60</code> and non-stationary <code>1D-GFmix</code>, while soluble mtDNA proteins alone (Track A <code>G02_soluble</code>, 7,257 aa) place mitochondria at <code>H2</code> (<code>89.0%</code> SH-aLRT). Finally, diagnosing stationary-model failure on full mtDNA (Track A, 38 genes, 10,955 aa) via a newly cataloged GC-neutral <em>Rickettsiales</em> internal control (<code>f__JABCZZ01</code>, 51.8% GC), infinite-mixture Bayesian <code>CAT-GTR+PPS</code> (<code>Z = +32.78</code>), and 20-state zero-sum-gauge Potts Direct Coupling Analysis (<code>Z = +71.6</code> to <code>+108.2</code>) explains why sequence-only stationary trees distort deep branching and demonstrates why converging on <strong><code>H2</code> (<em>Magnetococcia</em> &rarr; Mitochondria &rarr; Crown Alphaproteobacteria)</strong> requires model-independent indels, synteny, and orthogonal nuclear-encoded machinery.</p>
 
-  <h2 id="t-intro">1. Introduction &amp; Prior Literature vs. Potentially Novel Contributions</h2>
-  <p>Competing phylogenomic investigations have placed the mitochondrial endosymbiont inside or sister to <em>Rickettsiales</em> [3, 10], sister to marine <em>Pelagibacterales</em>/SAR11 [8], sister to aerobic iodide-oxidizing <em>Iodidimonas</em> [4], or near the deep base of Alphaproteobacteria (<code>H1</code>/<code>H2</code>) once compositional heterogeneity is mitigated via stationary site-stripping or branch-heterogeneous <code>GFmix</code> profile mixtures [1, 2]. Rather than relying on any single locus class or substitution model, we treat mitochondrial placement as a <strong>multi-axis falsification study</strong> evaluating where stationary profile mixtures, heterotachy mixtures (<code>GHOST</code> [27]), branch-nonstationary <code>1D/2D-GFmix</code> [1], outgroup-free non-reversible models (<code>NONREV</code> [28]), infinite-mixture Bayesian <code>CAT-GTR+PPS</code> [56], quartet coalescent summary (<code>ASTRAL-IV</code> [57]), zero-sum-gauge statistical-physics coevolution (Potts DCA [34–36]), and whole-class Conserved Signature Indels (CSIs [14–17]) converge or diverge.</p>
+  <h2 id="t-intro">1. Introduction and Prior Literature vs. Potentially Novel Contributions</h2>
+  <p>Early phylogenomic analyses grouped mitochondria with intracellular <em>Rickettsiales</em> parasites [3, 10] or streamlined marine <em>Pelagibacterales</em>/SAR11 [8], whereas more recent trait-based work proposed aerobic iodide-oxidizing <em>Iodidimonas</em> [4]. Crucially, however, landmark studies by Martijn, Ettema, Mu&ntilde;oz-G&oacute;mez, Susko, Roger, and colleagues [1, 2, 8, 9] already dismantled the <em>Rickettsiales</em>/SAR11 pairing as an AT compositional artifact and pushed the mitochondrial ancestor to the deep base of Alphaproteobacteria. What has remained an open, decisive phylogenetic question is the <strong>exact branching order between mitochondria and the deepest-branching magnetic alphaproteobacterial class, <code>c__Magnetococcia</code></strong>: did mitochondria branch <em>before</em> <em>Magnetococcia</em> (<code>H1</code>), <em>immediately after</em> <em>Magnetococcia</em> as sister to all crown Alphaproteobacteria (<code>H2</code>), or <em>as sister to</em> <em>Magnetococcia</em> (<code>H3</code>)? Resolving this deep split is the primary contribution of the present study. Rather than relying on any single locus class or substitution model, we treat mitochondrial placement as a <strong>four-track falsification study</strong> combining whole-class Conserved Signature Indels (CSIs [14–17]) across all 56 GTDB v232 <em>Magnetococcia</em> species, orthogonal bacterial-derived mitochondrial protein-import and processing machinery (Track D, 324 cellular proteomes [61–73]), GC-balanced nuclear metabolic EGT (Track B), 16S+23S rRNA (Track C), and bias-aware mtDNA phylogenomics (<code>GHOST</code> [27], <code>1D/2D-GFmix</code> [1], <code>NONREV</code> [28], <code>CAT-GTR+PPS</code> [56], <code>ASTRAL-IV</code> [57], and zero-sum-gauge Potts DCA [34–36]).</p>
 
   <h3 id="t-novelty">1.1 Distinguishing Prior Foundations from Potentially Novel Contributions</h3>
-  <p>Because this study integrates established phylogenomic frameworks with newly designed cross-disciplinary tests, <strong>Table 1</strong> explicitly delineates prior published discoveries and methodologies from elements that, to our knowledge, represent potentially novel contributions of the present investigation.</p>
+  <p>Because this study builds directly on prior work that ruled out <em>Rickettsiales</em> parasites and integrates newly designed tests focused on the <em>Magnetococcia</em>–mitochondria split, <strong>Table 1</strong> explicitly delineates prior published discoveries and methodologies from elements that, to our knowledge, represent potentially novel contributions of the present investigation.</p>
 
   <div class="table-wrap">
     <table>
@@ -1225,9 +1257,19 @@ def build_technical_report(
       </thead>
       <tbody>
         <tr>
-          <td><strong>Compositional LBA &amp; Deep Placement</strong></td>
-          <td>Recognition of convergent AT/FYMINK attraction toward <em>Rickettsiales</em>/SAR11 [8, 9, 21]; site-stripping [2] and 1D branch-heterogeneous <code>GFmix</code> [1] pointing outside crown Alphaproteobacteria.</td>
-          <td>Exploiting newly cataloged GC-neutral <em>Rickettsiales</em> (<code>f__JABCZZ01</code>, 51.8% GC in GTDB v232) as an <strong>internal split-order control</strong> exposing stationary <code>LG+C60</code> sorting by GC%; demonstrating that isolating the <strong>25 water-soluble mtDNA genes</strong> alone shifts unconstrained <code>LG+C60</code> directly to <code>H2</code>.</td>
+          <td><strong>Whole-Class <em>Magnetococcia</em> CSIs (Primary H2 Proof 1)</strong></td>
+          <td>Cladistic CSI framework across cultured Alphaproteobacteria orders and single-genome <em>Magnetococcus</em> MC-1 comparisons (Gupta and colleagues [14–17]).</td>
+          <td><strong>Whole-class CSI validation across all 56 GTDB v232 <code>c__Magnetococcia</code> species (16 families) + 6 distant bacterial phyla</strong>: establishing Stage-2 post-<em>Magnetococcia</em> derived synapomorphies in <code>nad11</code> (&minus;8 aa deletion; +1 aa <code>L</code>) and <code>rps4</code> (+2 aa <code>YP</code>; +1 aa <code>N</code>) that decisively resolve the <code>H1</code>-vs-<code>H2</code> sequence tie in favor of <code>H2</code>.</td>
+        </tr>
+        <tr>
+          <td><strong>Orthogonal Track D Protein-Import and Processing Machinery (Primary H2 Proof 2)</strong></td>
+          <td>Individual discovery and characterization of bacterial <code>Sam50/BamA</code>, <code>TimA/B</code>, <code>&alpha;-Mic60</code>, and <code>MPP</code> homologs [61–70].</td>
+          <td><strong>Unified 4-track synthesis adding Track D across 324 cellular proteomes (221 Cohort A + 103 taxon-disjoint Cohort B)</strong>: exhaustive <code>TimA &rarr; &alpha;-Mic60</code> <code>HH-suite3</code>/GFF3 chromosomal-synteny staircase across all 55 <em>Magnetococcia</em>, competing-HMM <code>mtHsp70</code> purity, automated co-culture feeder decontamination on <code>Core6_Clean</code> and strictly marker-disjoint <code>Core5_NoHsp70</code>, <code>MPP</code> exclusion of 20/20 <em>Magnetococcia</em>, plus SHA-256 pinning and <strong>end-to-end firewalled clean-room replication</strong>.</td>
+        </tr>
+        <tr>
+          <td><strong>3D Protein Epistasis (Zero-Sum Potts / DCA)</strong></td>
+          <td>Mean-field and pseudolikelihood Potts DCA for contact prediction and protein fitness [34, 35, 37]; 20-state zero-sum gauge mathematics (Ekeberg et al. 2013 [36]).</td>
+          <td><strong>First application of zero-sum-gauge Potts DCA to mitochondrial sister-group placement</strong>: training bacterial multi-subunit Potts Hamiltonians and scoring chimeric 2-body couplings <em>J<sub>ij</sub></em><sup>ZS</sup>(<em>m<sub>i</sub>, b<sub>j</sub></em>) with 1-site AT/GC fields mathematically zeroed out.</td>
         </tr>
         <tr>
           <td><strong>Non-Stationary Mixture Modeling</strong></td>
@@ -1235,19 +1277,9 @@ def build_technical_report(
           <td><strong>2D-GFmix</strong> (joint convex Bregman tilting across <code>GC &times; Kyte-Doolittle hydrophobicity</code>) proving GC drift is branch-wide (<code>+5,165 lnL</code>) while hydrophobic bias is site-specific (<code>&minus;1,660 lnL</code> if tilted uniformly); plus <strong>frozen-backbone graft surgery</strong> quantifying why fixed-tree <code>GFmix</code> cannot undo prior stationary backbone distortion.</td>
         </tr>
         <tr>
-          <td><strong>3D Protein Epistasis (Potts / DCA)</strong></td>
-          <td>Mean-field &amp; pseudolikelihood Potts DCA for contact prediction and protein fitness [34, 35, 37]; 20-state zero-sum gauge mathematics (Ekeberg et al. 2013 [36]).</td>
-          <td><strong>First application of zero-sum-gauge Potts DCA to mitochondrial sister-group placement</strong>: training bacterial multi-subunit Potts Hamiltonians and scoring chimeric 2-body couplings <em>J<sub>ij</sub></em><sup>ZS</sup>(<em>m<sub>i</sub>, b<sub>j</sub></em>) with 1-site AT/GC fields mathematically zeroed out.</td>
-        </tr>
-        <tr>
-          <td><strong>Conserved Signature Indels (CSIs)</strong></td>
-          <td>Cladistic CSI framework across cultured Alphaproteobacteria orders (Gupta &amp; colleagues [14–17]).</td>
-          <td><strong>Whole-class CSI validation across all 56 GTDB v232 <code>c__Magnetococcia</code> species (16 families) + 6 distant bacterial phyla</strong>: identifying Stage-2 post-<em>Magnetococcia</em> derived synapomorphies in <code>nad11</code> (&minus;8 aa deletion; +1 aa <code>L</code>) and <code>rps4</code> (+2 aa <code>YP</code>; +1 aa <code>N</code>) that resolve the <code>H1</code>-vs-<code>H2</code> sequence tie in favor of <code>H2</code>.</td>
-        </tr>
-        <tr>
-          <td><strong>Multi-Track &amp; Clean-Room Verification</strong></td>
-          <td>Separate analyses of mtDNA supermatrices [1–3], nuclear EGT trees [11, 12], or rRNA [29].</td>
-          <td><strong>Unified 3-track orthogonal synthesis</strong> (mtDNA + zero-overlap nuclear EGT + rRNA DNA) plus outgroup-free <code>NONREV</code> falsification, Bayesian <code>CAT-GTR+PPS</code> adequacy testing, SHA-256 data pinning, and <strong>end-to-end firewalled clean-room replication</strong>.</td>
+          <td><strong>Diagnostic Control Confirming Prior Compositional Critiques</strong></td>
+          <td>Landmark demonstrations that <em>Rickettsiales</em>/SAR11 attraction is an AT/FYMINK artifact [8, 9, 21] and that site-stripping [2] and <code>GFmix</code> [1] point to the alphaproteobacterial base.</td>
+          <td>Exploiting newly cataloged GC-neutral <em>Rickettsiales</em> (<code>f__JABCZZ01</code>, 51.8% GC in GTDB v232) as an <strong>internal split-order diagnostic control</strong> exposing stationary <code>LG+C60</code> sorting by GC%; demonstrating that isolating the <strong>25 water-soluble mtDNA genes</strong> alone shifts unconstrained <code>LG+C60</code> directly to <code>H2</code>.</td>
         </tr>
       </tbody>
     </table>
@@ -1255,13 +1287,13 @@ def build_technical_report(
 
   <h2 id="t-res1">2. Results</h2>
 
-  <h3 id="t-res-2-1">2.1 Severe Compositional Non-Stationarity and the Split-<em>Rickettsiales</em> Trap (Track A)</h3>
-  <p>Across the 130-taxon Track A panel (38 vertically inherited mtDNA-encoded markers, 10,955 BMGE-trimmed aa), <code>112/130</code> taxa (<code>86.2%</code>) fail &chi;&sup2; amino-acid stationarity (<em>p</em> &lt; 0.001; <strong>Figures 1–2</strong>). Mean <code>GARP/FYMINK</code> drops from <code>1.079</code> in free-living Alphaproteobacteria, <code>1.070</code> in <em>Iodidimonas</em>, and <code>1.038</code> in <em>Magnetococcia</em> to <code>0.781</code> in <em>Rickettsiales</em>, <code>0.697</code> in <em>Pelagibacterales</em>/<em>HIMB59</em>, <code>0.689</code> in jakobid mitochondria, and <code>0.528</code> in non-jakobid mitochondria. Under unconstrained stationary models (<code>M1 LG+F+G4</code>, iterative <code>M2a/M2b LG+C60+F+G4 PMSF</code> [25], <code>M2c ELM+C60+G4</code> [23, 54], and <code>M4 ClipKIT</code>), mitochondria group with <em>Rickettsiales</em> at <code>95–100%</code> support—yet inspection of the <code>M2b</code> phylogram (<strong>Figure 3</strong>) exposes a decisive compositional artifact: the model <strong>splits <em>Rickettsiales</em> by genomic GC%</strong>, pairing mitochondria exclusively with the five AT-rich <em>Rickettsiales</em> (30–35% GC) while pulling our GC-neutral <em>Rickettsiales</em> representative (<code>GCA_035765535.1</code>, <code>f__JABCZZ01</code>, 51.8% GC) into <em>Acetobacterales</em>.</p>
+  <h3 id="t-res-2-1">2.1 Confirming Compositional Non-Stationarity and Diagnosing Stationary-Model Bias (Track A)</h3>
+  <p>Consistent with prior critiques of stationary mitochondrial phylogenetics [1, 2, 8, 9], across the 130-taxon Track A panel (38 vertically inherited mtDNA-encoded markers, 10,955 BMGE-trimmed aa), <code>112/130</code> taxa (<code>86.2%</code>) fail &chi;&sup2; amino-acid stationarity (<em>p</em> &lt; 0.001; <strong>Figures 1–2</strong>). Mean <code>GARP/FYMINK</code> drops from <code>1.079</code> in free-living Alphaproteobacteria, <code>1.070</code> in <em>Iodidimonas</em>, and <code>1.038</code> in <em>Magnetococcia</em> to <code>0.781</code> in <em>Rickettsiales</em>, <code>0.697</code> in <em>Pelagibacterales</em>/<em>HIMB59</em>, <code>0.689</code> in jakobid mitochondria, and <code>0.528</code> in non-jakobid mitochondria. Under unconstrained stationary models (<code>M1 LG+F+G4</code>, iterative <code>M2a/M2b LG+C60+F+G4 PMSF</code> [25], <code>M2c ELM+C60+G4</code> [23, 54], and <code>M4 ClipKIT</code>), mitochondria group with <em>Rickettsiales</em> at <code>95–100%</code> support—yet inspection of the <code>M2b</code> phylogram (<strong>Figure 3</strong>) provides a crisp internal diagnostic control confirming why stationary models fail: the model <strong>splits <em>Rickettsiales</em> by genomic GC%</strong>, pairing mitochondria exclusively with the five AT-rich <em>Rickettsiales</em> (30–35% GC) while pulling our newly cataloged GC-neutral <em>Rickettsiales</em> representative (<code>GCA_035765535.1</code>, <code>f__JABCZZ01</code>, 51.8% GC) into <em>Acetobacterales</em>.</p>
   {figs[1]}
   {figs[2]}
   {figs[3]}
 
-  <h3 id="t-res-2-2">2.2 35-Run Robustness Suite, Constrained Topology Tests &amp; 1D/2D-GFmix</h3>
+  <h3 id="t-res-2-2">2.2 35-Run Robustness Suite, Constrained Topology Tests, and 1D/2D-GFmix</h3>
   <p>Across 35 models and 3-axis perturbations (gene sets, clade jackknifing, taxon subsampling, site stripping, and SR4 recoding; <strong>Figure 6</strong>), removing the 13 hydrophobic transmembrane OXPHOS subunits (<code>G02_soluble</code>, 25 soluble genes, 7,257 aa) causes unconstrained <code>LG+C60+F+G4</code> to jump out of <em>Rickettsiales</em> to <strong><code>H2</code> (post-<em>Magnetococcia</em>, sister to all crown Alphaproteobacteria, <code>89.0%</code> SH-aLRT)</strong>, while <code>M3 GHOST LG+FO*H4</code> [27] collapses <em>Rickettsiales</em> support to 45.1% and halves the mitochondrial stem branch length (<code>0.746 &rarr; 0.327</code>). In constrained monophyletic-order topology tests (<code>H1</code>–<code>H10</code>; <strong>Table 2</strong>, <strong>Figure 4</strong>; deep saturation and parametric <code>AliSim</code> controls in <strong>Figure 5</strong>), <code>H1</code> and <code>H2</code> rank #1 and #2 across stationary <code>LG+C60+F+G4</code>, <code>GHOST</code>, <code>1D-GFmix</code>, and <code>2D-GFmix</code>, outperforming monophyletic <em>Rickettsiales</em> (<code>H4</code>) by <code>+814.2</code> to <code>+930.0 lnL</code> in <code>GFmix</code> and placing <em>Iodidimonas</em> (<code>H8</code>) dead last (<code>&minus;2,101.3 GFmix lnL</code>, <code>p-AU = 4.9 &times; 10<sup>&minus;44</sup></code>). Extending <code>GFmix</code> via 2D convex Bregman tilting (<code>GC &times; Kyte-Doolittle Hydrophobicity</code>; Section 2.4, <strong>Figure 8B</strong>) demonstrates that 1D branch-wide GC tilting gains <code>+5,165 lnL</code> whereas uniform branch-wide hydrophobicity tilting degrades fit by <code>&minus;1,161</code> to <code>&minus;1,660 lnL</code>—proving GC drift is branch-wide while hydrophobic bias is site-localized.</p>
   <p><strong>Table 2. Track A Constrained Hypothesis Comparison (Stationary LG+C60+F+G4 AU, GHOST AU, and Non-Stationary 1D-GFmix).</strong></p>
   {df_to_html_table(df_hyp.round(4))}
@@ -1269,7 +1301,7 @@ def build_technical_report(
   {figs[5]}
   {figs[6]}
 
-  <h3 id="t-res-2-3">2.3 Orthogonal Tracks: Nuclear-Encoded EGT (Track B), 16S+23S rRNA (Track C), Graft Surgery &amp; Bayesian CAT-GTR+PPS</h3>
+  <h3 id="t-res-2-3">2.3 Orthogonal Tracks: Nuclear-Encoded EGT (Track B), 16S+23S rRNA (Track C), Graft Surgery, and Bayesian CAT-GTR+PPS</h3>
   <p><strong>Track B (Nuclear-Encoded Mitochondrial EGT, 0% mtDNA overlap):</strong> Screening 20 reviewed Human MitoCarta 3.0 [53] seeds across 12 plastid-free UniProt Reference Proteomes [52] excluded <code>atpD</code> and <code>clpX</code> (paralogy), <code>pdhA</code> (non-alphaproteobacterial HGT [11, 12]), and <code>clpP</code>/<code>nuoI</code> (&lt;5 clean eukaryotes), yielding a GC-balanced 15-gene supermatrix (<code>115</code> taxa &times; <code>6,325</code> aa; eukaryotic <code>GARP/FYMINK = 1.040</code>). Under the best-fitting model (<code>Q.pfam+C60+F+R6</code>, <code>+2,300.0 lnL</code> over <code>LG+C60</code>), eukaryotes break out of <em>Rickettsiales</em> (<code>99.8%</code> SH-aLRT, sister to a 54-taxon crown Alphaproteobacteria clade), and across constrained hypotheses <code>H1</code>–<code>H9</code>, <strong><code>H2_Post_Magnetococcia</code> ranks #1</strong> under both stationary <code>LG+C60</code> and <code>GFmix</code> (<strong>Table 3</strong>, <strong>Figure 7B</strong>).</p>
   <p><strong>Table 3. Track B (Nuclear-Encoded EGT Proteome) Constrained Hypothesis Tests.</strong></p>
   {df_to_html_table(df_tb_hyp.round(4))}
@@ -1279,42 +1311,62 @@ def build_technical_report(
   {df_to_html_table(df_tc_hyp.round(4))}
 
   <p><strong>Bayesian Infinite-Mixture <code>PhyloBayes-MPI CAT-GTR+G4</code> + Posterior Predictive Simulations:</strong> On a balanced 38-taxon &times; 2,500-aa soluble core (2 chains &times; 5 MPI ranks), <code>CAT-GTR+G4</code> breaks mitochondria completely out of <em>Rickettsiales</em> (<code>PP = 0.84</code>), yet Posterior Predictive Simulations (<code>readpb_mpi -comp</code>) fail compositional homogeneity catastrophically (<strong>Table 5</strong>: <code>Z = +32.78, pp = 0.000</code>), demonstrating that no purely stationary model achieves compositional adequacy.</p>
-  <p><strong>Table 5. PhyloBayes-MPI CAT-GTR+G4 Convergence &amp; Posterior Predictive Adequacy.</strong></p>
+  <p><strong>Table 5. PhyloBayes-MPI CAT-GTR+G4 Convergence and Posterior Predictive Adequacy.</strong></p>
   {df_to_html_table(df_pb.round(4))}
   {figs[7]}
 
-  <h3 id="t-res-2-4">2.4 Frontier Methods: Outgroup-Free NONREV, 2D-GFmix &amp; Zero-Sum Potts Direct Coupling Analysis</h3>
+  <h3 id="t-res-2-4">2.4 Frontier Methods: Outgroup-Free NONREV, 2D-GFmix, and Zero-Sum Potts Direct Coupling Analysis</h3>
   <p>Outgroup-free <code>NONREV+G4</code> and <code>SR4 UNREST+FO+G4</code> Rootstrap [28] (<strong>Figure 8A</strong>) place 57% rootstrap support inside Mitochondria/AT-rich clades due to asymmetric endosymbiotic rate acceleration, showing site-homogeneous non-reversible models cannot reliably root organelle origins. In contrast, training L2/pseudocount-regularized Mean-Field Potts models [34, 35] strictly on the 107 bacterial proteomes across Complex I, OXPHOS CII–CV, and Ribosome SSU/LSU and projecting couplings <em>J<sub>ij</sub>(a,b)</em> into the 20-state <strong>zero-sum gauge</strong> [36] mathematically eliminates 1-site AT/GC marginals. Withheld jakobid mitochondria strongly preserve ancestral bacterial 2-body epistasis against 200 random-pair nulls (<strong>Table 6</strong>: <code>Z = +71.56</code> to <code>+108.19</code>), and chimeric 2-body compatibility scores demote AT-rich parasites (<em>Holosporales</em> 0.421, <em>Rs-D84</em> 0.362, <em>Rickettsiales</em> 0.536, <em>Pelagibacterales</em> 0.538) far below free-living crown Alphaproteobacteria (0.600–0.635; <strong>Figure 8C</strong>).</p>
   <p><strong>Table 6. Zero-Sum Potts 2-Body Epistasis Preservation in Jakobid Mitochondria vs. 200 Random-Pair Nulls.</strong></p>
   {df_to_html_table(df_potts_null)}
   {figs[8]}
 
-  <h3 id="t-res-2-5">2.5 Whole-Class Validation Across All 56 GTDB v232 <em>Magnetococcia</em> &amp; Distant Phyla Establishes a Two-Stage CSI Bracket for H2</h3>
+  <h3 id="t-res-2-5">2.5 Whole-Class Validation Across All 56 GTDB v232 <em>Magnetococcia</em> and Distant Phyla Establishes a Two-Stage CSI Bracket for H2</h3>
   <p>Extending Radhey S. Gupta's Conserved Signature Indel framework [14–17] across all 38 untrimmed alignments (<strong>Table 7</strong>) and validating both Stage-1 (<code>atp1</code>, <code>cob</code>, <code>atp6</code>) and Stage-2 (<code>nad11</code>, <code>rps4</code>) markers across <strong>all 56 GTDB v232 <code>c__Magnetococcia</code> species representatives (16 families)</strong> plus <strong>6 distant non-Pseudomonadota bacterial phyla</strong> yields a two-stage phylogenetic bracket (<strong>Table 8</strong>, <strong>Figure 9</strong>). All three Stage-1 markers hold <code>100%</code> across every recovered <em>Magnetococcia</em> ortholog (<code>0/53</code> <code>atp1</code>, <code>0/54</code> <code>cob</code>, <code>0/54</code> <code>atp6</code>, matching mitochondria and crown Alphaproteobacteria against Beta/Gammaproteobacteria, where distant-phyla polarity shows Beta/Gammaproteobacteria-derived insertions). Crucially, Stage-2 indels in two unrelated core genes—<code>nad11</code> (Complex I NuoG: 8-aa deletion [6-aa core] + 1-aa <code>L</code> insertion) and <code>rps4</code> (ribosomal uS4: +2-aa <code>YP</code> and +1-aa <code>N</code> insertions)—are confirmed derived synapomorphies shared by mitochondria and crown Alphaproteobacteria (<code>94.7–100%</code>) while <strong>100% of complete <em>Magnetococcia</em> orthologs across all 16 families</strong> (<code>52/52</code> complete <code>nad11</code>, <code>0/49</code> <code>rps4</code>), Beta/Gammaproteobacteria outgroups, and distant bacterial phyla (<code>60–80%</code> ancestral on <code>nad11</code> deletions; <code>0/5</code> on <code>nad11 +1-aa L</code>; <code>0/6</code> on <code>rps4 +1-aa N</code>) retain the ancestral state. Manual flanking inspection confirms the 3 apparent <code>nad11</code> absences in <code>MAG56</code> are truncated/frameshifted MAG contigs and the 1/80 crown-Alpha exception (<em>Puniceispirillales</em> <code>GCF_047717795.1</code>) is a Gammaproteobacterial HGT.</p>
-  <p><strong>Table 7. Stage-1 &amp; Stage-2 Core-Panel CSI Scan (38 Untrimmed Alignments).</strong></p>
+  <p><strong>Table 7. Stage-1 and Stage-2 Core-Panel CSI Scan (38 Untrimmed Alignments).</strong></p>
   {df_to_html_table(df_csi_s1)}
-  <p><strong>Table 8. Exhaustive All-56 GTDB v232 <em>Magnetococcia</em> &amp; Distant-Phyla Whole-Class CSI Validation.</strong></p>
+  <p><strong>Table 8. Exhaustive All-56 GTDB v232 <em>Magnetococcia</em> and Distant-Phyla Whole-Class CSI Validation.</strong></p>
   {df_to_html_table(df_csi56)}
   {figs[9]}
 
-  <h2 id="t-limits">3. Discussion &amp; Methodological Limitations</h2>
+  <h3 id="t-res-2-6">2.6 Track D: Orthogonal Protein-Import, Crista-Bridging, and Signal-Processing Validation Across 324 Cellular Proteomes</h3>
+  <p>To test whether a completely distinct functional compartment—nuclear-encoded mitochondrial protein-import, crista-bridging, and presequence-processing machinery [61–70]—independently recovers <code>H2</code> across deep eukaryotic diversity (EukProt v3 [72], UniProt [52], NCBI/GTDB [49]), we executed five integrated modules across <strong>221 Cohort A cellular proteomes</strong> (all 55 GTDB v232 <code>c__Magnetococcia</code>, 36 Crown Alphaproteobacteria, 40 bacterial outgroups, 23 Archaea, 67 Eukaryotes including amitochondriate <em>Monocercomonoides exilis</em> [71]) plus <strong>103 base-genus-disjoint Cohort B proteomes</strong> (18 held-out Tier-1 <em>Magnetococcia</em> excluded from Cohort A's supermatrix, 24 disjoint Crown Alphaproteobacteria, 19 outgroups across 10 brand-new bacterial phyla, 8 disjoint Archaea, and 34 disjoint-genus Eukaryotes; <code>scripts/14b_trackD_protein_import_h2_validation.py</code>):</p>
+  <ul>
+    <li><strong>D1 — Two-Step Genomic and Chromosomal Synteny Bracket (<code>TimA &rarr; &alpha;-Mic60</code>):</strong> The PAM motor scaffold <code>TimA/Tim44</code> (<code>PF04280</code> [64]) is conserved pre-<em>Magnetococcia</em> across <code>33/34</code> (<code>97.1%</code>) Cohort A Tier-1 <em>Magnetococcia</em>, <code>17/18</code> (<code>94.4%</code>) holdout Cohort B <em>Magnetococcia</em>, <code>36/36</code> (<code>100%</code>) Cohort A and <code>23/24</code> (<code>95.8%</code>) Cohort B Crown Alphaproteobacteria, locked inside a conserved <code>mltA&ndash;timA&ndash;Fe-S</code> chromosomal operon (NCBI GFF3 &plusmn;3 CDS: <code>8/8</code> <em>Magnetococcia</em>, <code>6/8</code> Crown Alpha vs. <code>0/6</code> non-syntenic outgroup HGTs). Conversely, exhaustive C-terminal mitofilin <code>HH-suite3</code> [73] + N-terminal TM screening (benchmark <code>Alpha_Mic60</code> vs. <code>Euk_Mic60</code> <code>HHalign Prob = 99.4%</code>, <code>E = 6.3 &times; 10<sup>&minus;22</sup></code>) confirms authentic <code>&alpha;-Mic60</code> [65–69] in <strong><code>0/55</code> (<code>0.0%</code>) Cohort A and <code>0/18</code> (<code>0.0%</code>) Cohort B <em>Magnetococcia</em></strong> (<code>max Prob = 32.9%</code>; <code>0/40</code> and <code>0/19</code> outgroups) versus <strong><code>22/36</code> (<code>61.1%</code>) Cohort A and <code>17/24</code> (<code>70.8%</code>) Cohort B Crown Alphaproteobacteria</strong>, residing <code>8/8</code> inside the conserved <code>hemC/D&ndash;&alpha;-Mic60&ndash;hemY</code> heme-biosynthesis locus (<strong>Figure 10A</strong>).</li>
+    <li><strong>D2 — Core6 QC Proof #1 (<code>mtHsp70</code> Paralog Purity):</strong> Competing profile-HMMs (<code>AlphaMag_DnaK</code> vs. <code>CytoER_EukHsp70</code> vs. <code>Cyano_DnaK</code>) anchored on Gupta's ~24-aa diderm DnaK insertion [14] separate bacterial-derived mitochondrial <code>mtHsp70</code> (median <code>+181.3</code> bits) from eukaryotic cytosolic/ER <code>Hsp70</code> (median <code>&minus;188.3</code> bits) by a <strong><code>369.6</code>-bit gulf</strong>—identifying authentic bacterial <code>mtHsp70</code> in <code>65/67</code> Cohort A and <code>32/34</code> Cohort B eukaryotes with <code>0/7</code> in amitochondriate <em>Monocercomonoides exilis</em> [71], proving zero cytosolic paralog swapping inside <code>Core6</code> (<strong>Figure 11C</strong>).</li>
+    <li><strong>D3 — Orthogonal 6-Gene Import Supermatrix (<code>Core6</code>), Co-Culture Feeder Audit (QC Proof #2), Marker-Disjoint <code>Core5_NoHsp70</code>, and Bayesian <code>CAT-GTR</code>:</strong> Five of the six <code>Core6</code> markers (<code>Sam50/BamA</code>, <code>Oxa1/YidC</code>, <code>Tim44/TimA</code>, <code>Pam18/TimB</code>, <code>Mge1/GrpE</code>) have <strong>zero gene overlap</strong> with Tracks A, B, or C (only <code>mtHsp70/DnaK</code> overlaps 1/20 markers in Track B). Auditing raw <code>Core6</code> exposed exactly <strong>4 bacterial co-culture/ectosymbiont contaminant transcripts</strong> in two Tier-2 anaerobic protist transcriptomes (<strong>Table 9</strong>: <em>Anaeramoeba ignava</em> carrying 83.9%-identical <em>Aliarcobacter</em> <code>YidC</code>, 58.3% <em>Spirochaeta</em> <code>GrpE</code>, and 89.4% <em>Desulfobacter</em> <code>DnaK</code>; <em>Nutomonas longa</em> carrying 73.6% <em>Chitinophaga</em> <code>DnaK</code>), which broke eukaryotic monophyly in raw <code>Core6</code> and falsely pulled <code>H8_NonAlpha_Outgroup_HGT</code> to #1. Masking solely those 4 bacterial feeder transcripts (<code>Core6_Clean</code>, 84 taxa &times; 2,702 aa) restores <code>100/100</code> eukaryotic monophyly and recovers <strong>exact <code>H2</code> across every inference engine</strong>: unconstrained <code>LG+C60+F+G4</code> PMSF (<code>99.9/100</code>), <code>Dayhoff-6</code> recoding (<code>93.9/95</code>), 2-chain <code>PhyloBayes-MPI CAT-GTR+G4</code> (<code>PP = 1.00</code>, <code>meandiff = 0.079</code>), <strong><code>6/6</code> Leave-One-Gene-Out 5-gene jackknifes</strong>, and harmonized 10,000-replicate RELL AU tests (<strong>Table 10</strong>, <strong>Figure 10B</strong>: <code>H2</code> #1 ML, <code>p_AU = 1.000</code>, <code>bp-RELL = 0.812</code>; rejecting <code>H1</code> pre-<em>Magnetococcia</em> <code>p = 0.0041</code>, <code>H3</code> <em>Magnetococcia</em>-sister <code>p = 0.0089</code>, <code>H5</code> <em>Pelagibacterales</em> <code>p = 0.0307</code>, <code>H6</code> <em>Rhodospirillales</em> <code>p = 0.0017</code>, and <code>H7</code> <em>Caulobacteridae</em> <code>p = 0.0305</code>). Crucially, removing <code>mtHsp70</code> to form strictly marker-disjoint <strong><code>Core5_NoHsp70</code></strong> (2,094 aa, <code>0%</code> gene overlap with Tracks A&ndash;C) likewise recovers exact <code>H2</code> #1 ML (<code>p_AU = 1.000</code>, <code>bp-RELL = 0.813</code>) and rejects <code>H1</code> (<code>p = 0.0307</code>), <code>H4_Rickettsiales</code> (<code>p = 0.0478</code>), <code>H5</code> (<code>p = 0.0414</code>), <code>H6</code> (<code>p = 0.0086</code>), and <code>H7</code> (<code>p = 0.0208</code>).</li>
+    <li><strong>D4 — Independent Matrix Processing Peptidase (<code>MPP</code>, <code>M16AB</code>) Exclusion of <em>Magnetococcia</em>:</strong> Two-domain <code>M16AB</code> peptidases (<code>PF00675 + PF05193</code> [70]) are absent in <strong><code>0/31</code> Archaea</strong> (<code>0/23</code> Cohort A, <code>0/8</code> Cohort B; <code>0/1</code> <em>Monocercomonoides</em>) versus <code>100%</code> of Tier-1 <em>Magnetococcia</em> (<code>34/34</code> A, <code>18/18</code> B) and <code>83.3%</code> of Crown Alphaproteobacteria (<strong>Figure 11A</strong>). In the 123-sequence <code>LG+C60+F+G4</code> PMSF phylogeny (362 trimmed aa; <strong>Figure 11B</strong>), <strong>all <code>66/66</code> (<code>100%</code>) mitochondrial <code>MPP&alpha;/MPP&beta;</code></strong> (and respiratory Complex III <code>Core1/Core2</code>; 33 catalytic <code>HxxEH+</code> + 33 inactive clamp, <code>99.9/100</code> clade) unite exclusively with 17 Crown Alphaproteobacteria at <strong><code>96.3% SH-aLRT / 97% UFBoot</code></strong>, excluding <strong>all <code>20/20</code> <em>Magnetococcia</em> sequences in the tree</strong> (<code>0/20</code> inside; 14 canonical <code>HxxEH+</code> <em>Magnetococcia</em> form an external <code>99.2/99</code> clade).</li>
+    <li><strong>D5 — Out-of-Sample Taxon-Disjoint Cohort B Replication (103 Proteomes, 0% Supermatrix Overlap):</strong> Every Track D endpoint replicates independently on Cohort B (<strong>Table 11</strong>, <strong>Figure 11D</strong>), including <code>TimA</code> (<code>17/18</code> holdout Mag, <code>23/24</code> disjoint Alpha), <code>&alpha;-Mic60</code> (<code>0/18</code> holdout Mag vs. <code>17/24</code> disjoint Alpha, <code>0/19</code> across 10 new phyla), <code>mtHsp70</code> (<code>32/34</code>), <code>MPP</code> (<code>0/8</code> Archaea vs. <code>18/18</code> holdout Mag), and the 69-taxon disjoint <code>Core6</code> AU test retaining <code>H2</code> (<code>&Delta;lnL = 0.90</code>, highest <code>bp-RELL = 0.410</code>, <code>p_AU = 0.568</code>) while rejecting <code>H4_Rickettsiales</code> (<code>p = 0.0231</code>), <code>H6_Rhodospirillales</code> (<code>p = 0.0037</code>), and <code>H7_Caulobacteridae</code> (<code>p = 0.0036</code>).</li>
+  </ul>
+  <p><strong>Table 9. Track D Automated Co-Culture Feeder/Symbiont Transcript Quarantine Audit (Core6 QC Proof #2).</strong></p>
+  {df_to_html_table(df_td_feeder)}
+  <p><strong>Table 10. Track D Feeder-Decontaminated Core6_Clean Harmonized H1&ndash;H8 AU Topology Tests (84 Taxa &times; 2,702 aa, LG+C60+F+G4).</strong></p>
+  {df_to_html_table(df_td_au.round(4))}
+  {figs[10]}
+  <p><strong>Table 11. Track D Out-of-Sample Cohort A (221 Proteomes) vs. Disjoint Cohort B (103 Proteomes) Biological Replication Audit.</strong></p>
+  {df_to_html_table(df_td_rep)}
+  {figs[11]}
+
+  <h2 id="t-limits">3. Discussion and Methodological Limitations</h2>
+  <p>Building on landmark studies that already ruled out <em>Rickettsiales</em> parasites and placed the mitochondrial ancestor near the base of Alphaproteobacteria [1, 2, 8, 9], the central contribution of this four-track investigation is resolving the deep branching order between <code>c__Magnetococcia</code> and mitochondria. Whereas continuous sequence substitution models on mtDNA remain closely poised between pre-<em>Magnetococcia</em> (<code>H1</code>) and post-<em>Magnetococcia</em> (<code>H2</code>), five orthogonal lines of evidence—(1) Stage-2 derived Conserved Signature Indels in <code>nad11</code> and <code>rps4</code> across all 56 GTDB v232 <em>Magnetococcia</em> species (16 families), (2) the Track D <code>TimA &rarr; &alpha;-Mic60</code> chromosomal-synteny staircase (<code>0/55</code> Cohort A and <code>0/18</code> Cohort B <em>Magnetococcia</em> vs. <code>22/36</code> and <code>17/24</code> Crown Alphaproteobacteria), (3) feeder-decontaminated <code>Core6_Clean</code> and strictly marker-disjoint <code>Core5_NoHsp70</code> (<code>H2</code> #1 across <code>LG+C60</code>, <code>Dayhoff-6</code>, <code>CAT-GTR</code>, <code>6/6</code> leave-one-gene-out, and harmonized AU tests), (4) <code>MPP</code> (<code>M16AB</code>) uniting <code>66/66</code> mitochondrial copies with Crown Alphaproteobacteria (<code>96.3/97</code>) while excluding <code>20/20</code> <em>Magnetococcia</em>, and (5) GC-balanced nuclear metabolic EGT (Track B <code>H2</code> #1) plus soluble mtDNA (<code>G02_soluble</code>)—converge decisively on <strong><code>H2</code>: <em>Magnetococcia</em> diverged first, followed immediately by mitochondria as sister to all crown Alphaproteobacteria</strong>.</p>
   <div class="callout callout-limit">
     <div class="callout-title">Explicit Methodological Caveats</div>
     <ol>
       <li><strong>Fixed-Topology GFmix vs. De Novo Non-Stationary Tree Search:</strong> Following Mu&ntilde;oz-G&oacute;mez et al. (2022) [1], <code>1D/2D-GFmix</code> evaluates fixed constrained candidate topologies rather than conducting full NNI/SPR tree search. Consequently, when the stationary split-<em>Rickettsiales</em> bacterial backbone (<code>M2b</code>) is frozen in apples-to-apples graft surgery (<strong>Figure 7A</strong>), <code>1D-GFmix</code> cannot undo backbone distortion already baked in during stationary search.</li>
       <li><strong>Track B Nuclear-EGT Mosaicism:</strong> Of 15 retained nuclear-EGT proteins (6,325 aa), 3 (<code>iscU</code>, <code>nuoE</code>, <code>nuoF</code>) resolve strict single-gene <code>Alphaproteobacterial_EGT</code> while 12 classify as <code>Mixed_or_Deep_Proteobacterial</code> on single-gene trees; unconstrained <code>LG+C60</code> still exhibits residual <em>Rickettsiales</em> attraction before upgrading to <code>Q.pfam+C60+F+R6</code> (+2,300 lnL) or constrained H1–H9 testing.</li>
-      <li><strong>Potts/DCA Rate-Variance &amp; Phylogenetic Covariance:</strong> Primary chimeric zero-sum compatibility (<em>J<sub>ij</sub></em><sup>ZS</sup>) reflects both 3D contact epistasis and bacterial training-set representation/phylogenetic covariance [41]. Secondary excess pair conservation (<code>I[m<sub>i</sub>=b<sub>i</sub> &amp; m<sub>j</sub>=b<sub>j</sub>] &minus; p<sub>1</sub><sup>2</sup></code>) is mathematically inflated at deep divergences by across-site rate variance (<code>E[p<sub>k</sub><sup>2</sup>] &gt; E[p<sub>k</sub>]<sup>2</sup></code>) and must not be interpreted as a standalone sister-group distance.</li>
-      <li><strong>Bayesian Chain Length &amp; AliSim Scope:</strong> <code>PhyloBayes CAT-GTR</code> ran on a 38-taxon &times; 2,500-aa soluble subsample (600 cycles/chain, <code>meandiff = 0.0597</code>); <code>AliSim</code> simulations (<em>n</em> = 3 replicates/hypothesis) simulated stationary LBA + gap masks rather than non-stationary GC drift.</li>
+      <li><strong>Potts/DCA Rate-Variance and Phylogenetic Covariance:</strong> Primary chimeric zero-sum compatibility (<em>J<sub>ij</sub></em><sup>ZS</sup>) reflects both 3D contact epistasis and bacterial training-set representation/phylogenetic covariance [41]. Secondary excess pair conservation (<code>I[m<sub>i</sub>=b<sub>i</sub>, m<sub>j</sub>=b<sub>j</sub>] &minus; p<sub>1</sub><sup>2</sup></code>) is mathematically inflated at deep divergences by across-site rate variance (<code>E[p<sub>k</sub><sup>2</sup>] &gt; E[p<sub>k</sub>]<sup>2</sup></code>) and must not be interpreted as a standalone sister-group distance.</li>
+      <li><strong>Bayesian Chain Length and AliSim Scope:</strong> Track A <code>PhyloBayes CAT-GTR</code> ran on a 38-taxon &times; 2,500-aa soluble subsample (600 cycles/chain, <code>meandiff = 0.0597</code>) and Track D <code>Core6_Clean</code> <code>CAT-GTR</code> ran for 260 cycles/chain (<code>meandiff = 0.079</code>, <code>PP = 1.00</code> for <code>H2</code>); <code>AliSim</code> simulations (<em>n</em> = 3 replicates/hypothesis) simulated stationary LBA + gap masks rather than non-stationary GC drift.</li>
+      <li><strong>Track D Single-Gene Resolution and Co-Culture Sensitivity:</strong> The single-gene <code>MPP</code> (<code>M16AB</code>, 362 aa) phylogeny robustly proves exclusion of all 20/20 <em>Magnetococcia</em> (<code>96.3/97</code>) from the mitochondrial + Crown Alphaproteobacteria clade, but as a single gene does not on its own resolve deep crown-order branching (which is addressed by multi-gene <code>Core6_Clean</code>, <code>Core5_NoHsp70</code>, and Tracks A&ndash;B). Similarly, while <code>Core6_Clean</code> rejects <code>H1</code>, <code>H3</code>, <code>H5</code>, <code>H6</code>, and <code>H7</code> (<code>p &lt; 0.05</code>), <code>H4_Rickettsiales</code> falls inside the <code>Core6_Clean</code> 95% AU set (<code>&Delta;lnL = 44.0, p = 0.166</code>) before being rejected outright in both strictly marker-disjoint <code>Core5_NoHsp70</code> (<code>p = 0.0478</code>) and disjoint <code>Cohort B Core6</code> (<code>p = 0.0231</code>).</li>
     </ol>
   </div>
 
-  <h2 id="t-methods">4. Materials, Software &amp; Reproducibility</h2>
-  <p>All pipeline stages execute strictly on CPUs (<code>&lt;= 10</code> threads, <code>nice -n 10</code>, <code>OPENBLAS_NUM_THREADS=1</code>) under a hard <code>24 GiB</code> address-space limit (<code>resource_guard.py</code>, <code>iqtree3 -mem 20G</code>). Exact package versions are locked in <code>environment.lock.yml</code> (<code>IQ-TREE 3.1.4</code> [54], <code>MAFFT 7.526</code> [58], <code>HMMER 3.4</code> [59], <code>BMGE 1.12</code>, <code>ClipKIT 2.17.0</code>, <code>Prodigal 2.6.3</code>, <code>Barrnap 1.10.5</code> [60], <code>ASTRAL-IV 1.25.4.8</code> [57], <code>PhyloBayes-MPI 1.9</code> [56], <code>GFmix aafc235</code> [1], <code>R 4.5.3</code>). Complete SHA-256 data provenance tables ({n_manifest} hashed records in <code>data/DATA_MANIFEST.tsv</code>) and the independent firewalled clean-room replication audit are presented in the <a href="validation_appendix.html"><strong>Validation &amp; Reproducibility Appendix</strong></a>.</p>
+  <h2 id="t-methods">4. Materials, Software, and Reproducibility</h2>
+  <p>All 16 pipeline stages execute strictly on CPUs (<code>&lt;= 10</code> threads, <code>nice -n 10</code>, <code>OPENBLAS_NUM_THREADS=1</code>) under a hard <code>24 GiB</code> address-space limit (<code>resource_guard.py</code>, <code>iqtree3 -mem 20G</code>). Exact package versions are locked in <code>environment.lock.yml</code> (<code>IQ-TREE 3.1.4</code> [54], <code>MAFFT 7.526</code> [58], <code>HMMER 3.4</code> [59], <code>HH-suite3 3.3.0</code> [73], <code>BMGE 1.12</code>, <code>ClipKIT 2.17.0</code>, <code>Prodigal 2.6.3</code>, <code>Barrnap 1.10.5</code> [60], <code>ASTRAL-IV 1.25.4.8</code> [57], <code>PhyloBayes-MPI 1.9</code> [56], <code>GFmix aafc235</code> [1], <code>R 4.5.3</code>). Complete SHA-256 data provenance tables ({n_manifest} hashed records in <code>data/DATA_MANIFEST.tsv</code>) and the independent firewalled clean-room replication audit are presented in the <a href="validation_appendix.html"><strong>Validation and Reproducibility Appendix</strong></a>.</p>
 
-  {"" if not include_refs else f'<h2 id="t-refs">5. References (Programmatically Verified via CrossRef &amp; NCBI PubMed)</h2>{render_refs_html(refs)}'}
+  {"" if not include_refs else f'<h2 id="t-refs">5. References (Programmatically Verified via CrossRef and NCBI PubMed)</h2>{render_refs_html(refs)}'}
 
   <footer>
-    <p><strong>Intellectual Credit &amp; AI-Assisted Research Provenance:</strong> Scientific conception, methodological skepticism of deep-time substitution models and LBA, resource governance, multi-track verification design, and the all-56 <em>Magnetococcia</em> CSI validation directive were led by Cory D. Dunn. Pipeline engineering, frontier method implementations (<code>NONREV</code>, <code>2D-GFmix</code>, Zero-Sum <code>Potts-DCA</code>), and automated bibliographic/code auditing were performed with Antigravity (Google DeepMind). MIT License.</p>
+    <p><strong>Intellectual Credit and AI-Assisted Research Provenance:</strong> Scientific conception, methodological skepticism of deep-time substitution models and LBA, resource governance, multi-track verification design, and the all-56 <em>Magnetococcia</em> CSI validation directive were led by Cory D. Dunn. Pipeline engineering, frontier method implementations (<code>NONREV</code>, <code>2D-GFmix</code>, Zero-Sum <code>Potts-DCA</code>), and automated bibliographic/code auditing were performed with Antigravity (Google DeepMind). MIT License.</p>
   </footer>
 </main>
 """
@@ -1329,13 +1381,14 @@ def build_technical_report(
     <li><a href="#t-intro">1. Introduction</a></li>
     <li><a href="#t-novelty">&nbsp;&nbsp;1.1 Prior vs. Novel (Table 1)</a></li>
     <li><a href="#t-res1">2. Results</a></li>
-    <li><a href="#t-res-2-1">&nbsp;&nbsp;2.1 Compositional Trap (Figs. 1–3)</a></li>
-    <li><a href="#t-res-2-2">&nbsp;&nbsp;2.2 C60, GFmix &amp; Suite (Figs. 4–6)</a></li>
-    <li><a href="#t-res-2-3">&nbsp;&nbsp;2.3 Tracks B, C &amp; CAT-GTR (Fig. 7)</a></li>
-    <li><a href="#t-res-2-4">&nbsp;&nbsp;2.4 NONREV, 2D-GFmix &amp; Potts (Fig. 8)</a></li>
+    <li><a href="#t-res-2-1">&nbsp;&nbsp;2.1 Bias Control (Figs. 1–3)</a></li>
+    <li><a href="#t-res-2-2">&nbsp;&nbsp;2.2 C60, GFmix, and Suite (Figs. 4–6)</a></li>
+    <li><a href="#t-res-2-3">&nbsp;&nbsp;2.3 Tracks B, C, and CAT-GTR (Fig. 7)</a></li>
+    <li><a href="#t-res-2-4">&nbsp;&nbsp;2.4 NONREV, 2D-GFmix, and Potts (Fig. 8)</a></li>
     <li><a href="#t-res-2-5">&nbsp;&nbsp;2.5 All-56 Mag56 CSIs (Fig. 9)</a></li>
-    <li><a href="#t-limits">3. Discussion &amp; Limitations</a></li>
-    <li><a href="#t-methods">4. Methods &amp; Appendix Link</a></li>
+    <li><a href="#t-res-2-6">&nbsp;&nbsp;2.6 Track D Import/MPP (Figs. 10–11)</a></li>
+    <li><a href="#t-limits">3. Discussion and Limitations</a></li>
+    <li><a href="#t-methods">4. Methods and Appendix Link</a></li>
     <li><a href="#t-refs">5. Verified References ({len(refs)})</a></li>
   </ul>
 </aside>
@@ -1371,7 +1424,7 @@ def build_validation_appendix(inner_only: bool = False) -> str:
 
     body = f"""
 <main>
-  <h1>Validation &amp; Reproducibility Appendix</h1>
+  <h1>Validation and Reproducibility Appendix</h1>
   <p class="subtitle">Cryptographic SHA-256 data provenance, firewalled clean-room replication audit, software lockfiles, and zero-tolerance programmatic consistency checks.</p>
   <div class="meta-strip">
     <span class="badge badge-teal">Reproducibility Appendix</span>
@@ -1381,7 +1434,7 @@ def build_validation_appendix(inner_only: bool = False) -> str:
   </div>
 
   <h2 id="a-cleanroom">1. Independent Firewalled Clean-Room Replication Audit</h2>
-  <p>To verify that an external researcher cloning this repository onto a fresh machine obtains identical biological results without relying on any precomputed files or hidden workspace state, the full 15-stage pipeline is executed inside a firewalled clean-room directory seeded strictly from <code>git archive HEAD</code> (stripping all <code>results/</code> and <code>data/</code> outputs, building a fresh Conda environment from <code>environment.lock.yml</code>, and re-downloading all genomes live from GTDB, NCBI RefSeq/GenBank, and UniProt):</p>
+  <p>To verify that an external researcher cloning this repository onto a fresh machine obtains identical biological results without relying on any precomputed files or hidden workspace state, the full 16-stage pipeline is executed inside a firewalled clean-room directory seeded strictly from <code>git archive HEAD</code> (stripping all <code>results/</code> and <code>data/</code> outputs, building a fresh Conda environment from <code>environment.lock.yml</code>, and re-downloading all genomes live from GTDB, NCBI RefSeq/GenBank, UniProt, EukProt v3, and EBI InterPro):</p>
   {cleanroom_status_card()}
 
   <h2 id="a-manifest">2. Cryptographic SHA-256 Data Provenance (<code>data/DATA_MANIFEST.tsv</code>)</h2>
@@ -1391,18 +1444,18 @@ def build_validation_appendix(inner_only: bool = False) -> str:
   <pre>conda activate mito_origin
 python3 scripts/00_verify_data_manifest.py --verify</pre>
 
-  <h2 id="a-layers">3. Multi-Layer Quality &amp; Integrity Verification</h2>
+  <h2 id="a-layers">3. Multi-Layer Quality and Integrity Verification</h2>
   <ul>
     <li><strong>Independent Read-Only Scientific Invigilator Audit:</strong> Every raw software log (IQ-TREE 3, MAFFT, BMGE, ClipKIT, GFmix, PhyloBayes-MPI, ASTRAL-IV, Barrnap, Prodigal) was audited independently to confirm 100% genuine execution and zero fabricated or interpolated outputs.</li>
     <li><strong>Fresh Blind Agent Onboarding Test:</strong> An independent clean-context agent followed <code>README.md</code> and <code>skills/*/SKILL.md</code> cold in a blank workspace, reproducing all deterministic stages bit-for-bit and validating compiler portability (<code>make CC="${{CC:-gcc}}"</code>).</li>
-    <li><strong>Live CrossRef &amp; NCBI PubMed Reference Verification:</strong> All 60 references in <code>docs/REFERENCES.md</code> were programmatically verified against the live CrossRef REST API and NCBI Entrez E-utilities (58 CrossRef DOIs, 1 PubMed PMID, and 2 open-source software repositories).</li>
+    <li><strong>Live CrossRef and NCBI PubMed Reference Verification:</strong> All 73 references in <code>docs/REFERENCES.md</code> were programmatically verified against the live CrossRef REST API and NCBI Entrez E-utilities (71 CrossRef DOIs, 1 PubMed PMID, and open-source software repositories).</li>
     <li><strong>Automated Programmatic Consistency Gate (<code>scripts/18_programmatic_consistency_audit.py</code>):</strong> Asserts 100+ zero-tolerance checks across FASTA matrix dimensions, TSV rankings, citation numbering, local links, base64 HTML figure counts, and skill definitions prior to every commit.</li>
   </ul>
 
-  <h2 id="a-repro">4. Locked Software Environment &amp; End-to-End Reproduction Protocol</h2>
+  <h2 id="a-repro">4. Locked Software Environment and End-to-End Reproduction Protocol</h2>
   <p>All analyses run strictly on CPUs (<strong>&le;10 threads</strong>, <code>nice -n 10</code>, <code>OPENBLAS_NUM_THREADS=1</code>) under a hard <strong>24 GiB RAM ceiling</strong> enforced by <code>scripts/resource_guard.py</code> and <code>iqtree3 -mem 20G</code>.</p>
   <pre># 1. Create locked Conda environment (conda-forge + bioconda, zero defaults ToS prompt)
-PKGS=$(awk '/^dependencies:/{{f=1;next}} f && /^  - / && !/nodefaults/{{sub(/^  - /,""); print}}' environment.lock.yml)
+PKGS=$(awk '/^dependencies:/{{f=1;next}} f &amp;&amp; /^  - / &amp;&amp; !/nodefaults/{{sub(/^  - /,""); print}}' environment.lock.yml)
 conda create -y -n mito_origin --override-channels -c conda-forge -c bioconda $PKGS
 conda activate mito_origin
 
@@ -1410,7 +1463,7 @@ conda activate mito_origin
 git clone https://github.com/TheBrownLab/gfmix.git tools/gfmix
 (cd tools/gfmix &amp;&amp; git checkout aafc235 &amp;&amp; make CC="${{CC:-gcc}}" CFLAGS="-O3")
 
-# 3. Execute full 15-stage pipeline end-to-end (&le;10 CPUs, &le;24 GiB RAM)
+# 3. Execute full 16-stage pipeline end-to-end (&le;10 CPUs, &le;24 GiB RAM)
 export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=10
 nice -n 10 ./run_pipeline.sh config/config.yaml
 
@@ -1421,7 +1474,7 @@ python3 scripts/17_build_html_reports.py
 python3 scripts/18_programmatic_consistency_audit.py</pre>
 
   <h2 id="a-skills">5. Reusable Methodological Skills (<code>skills/*/SKILL.md</code>)</h2>
-  <p>The four modular <code>SKILL.md</code> protocols below live in the repository's top-level <code>skills/</code> directory for researchers and AI coding agents, and are rendered directly from disk:</p>
+  <p>The five modular <code>SKILL.md</code> protocols below live in the repository's top-level <code>skills/</code> directory for researchers and AI coding agents, and are rendered directly from disk:</p>
   {render_all_skills_html()}
 
   <footer>
@@ -1439,14 +1492,14 @@ python3 scripts/18_programmatic_consistency_audit.py</pre>
     <li><a href="#a-manifest">2. SHA-256 Data Manifest</a></li>
     <li><a href="#a-layers">3. Multi-Layer Audits</a></li>
     <li><a href="#a-repro">4. Reproduction Commands</a></li>
-    <li><a href="#a-skills">5. Reusable Skills (4)</a></li>
+    <li><a href="#a-skills">5. Reusable Skills (5)</a></li>
   </ul>
 </aside>
 """
     return (
         "<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'>"
         "<meta name='viewport' content='width=device-width, initial-scale=1'>"
-        "<title>Validation &amp; Reproducibility Appendix — Mitochondrial Origin Study</title>"
+        "<title>Validation and Reproducibility Appendix — Mitochondrial Origin Study</title>"
         f"<style>{SHARED_CSS}</style></head><body>"
         f"{topbar('appendix')}<div class='layout'>{toc}{body}</div>{LIGHTBOX_HTML_JS}</body></html>"
     )
@@ -1483,17 +1536,17 @@ def build_full_compendium(refs: List[Tuple[int, str]], ref_map: Dict[int, int]) 
   <div class="pdf-banner no-print">
     <div style="max-width:680px;">
       <strong style="color:var(--navy); font-size:1.05rem;">Complete All-in-One Study Compendium (Full PDF Generator)</strong>
-      <p style="margin:0.25rem 0 0 0; font-size:0.91rem; color:var(--muted);">Combines the Overview Graphical Abstract, General Audience Report, Full Technical Manuscript, Validation &amp; Reproducibility Appendix (including all 4 <code>SKILL.md</code> modules), and a unified 53-reference bibliography with clean print page breaks. Choose <strong>Save as PDF</strong> in the Print dialog.</p>
+      <p style="margin:0.25rem 0 0 0; font-size:0.91rem; color:var(--muted);">Combines the Overview Graphical Abstract, General Audience Report, Full Technical Manuscript, Validation and Reproducibility Appendix (including all 5 <code>SKILL.md</code> modules), and a unified {len(refs)}-reference bibliography with clean print page breaks. Choose <strong>Save as PDF</strong> in the Print dialog.</p>
     </div>
     <button type="button" class="btn btn-teal" style="margin-top:0; border:none; cursor:pointer;" onclick="window.print()">Save / Print Full PDF Now</button>
   </div>
 
-  <div class="part-header" id="part-overview">Part I &middot; Study Overview &amp; Graphical Abstract</div>
+  <div class="part-header" id="part-overview">Part I &middot; Study Overview and Graphical Abstract</div>
   <h1>Tracing the Bacterial Origin of Mitochondria — Complete Study Compendium</h1>
-  <p class="subtitle">Unified archival edition combining the General Audience Report, Full Specialist Technical Manuscript, Validation &amp; Reproducibility Appendix, Reusable <code>SKILL.md</code> Methodological Protocols, and CrossRef/PubMed-Verified Bibliography.</p>
+  <p class="subtitle">Unified archival edition combining the General Audience Report, Full Specialist Technical Manuscript, Validation and Reproducibility Appendix, Reusable <code>SKILL.md</code> Methodological Protocols, and CrossRef/PubMed-Verified Bibliography.</p>
   <figure id="comp-splash">
-    <img src="{splash_uri}" alt="Study At a Glance: The 25-year A+T illusion, four independent tests, and a free-living post-Magnetococcia origin of mitochondria">
-    <figcaption><strong>Graphical Abstract.</strong> How convergent DNA letter drift created an optical illusion linking mitochondria to intracellular parasites, and how four independent tests converge on a free-living aquatic ancestor branching immediately after magnetic bacteria (<em>Magnetococcia</em>).</figcaption>
+    <img src="{splash_uri}" alt="Study At a Glance: Resolving the deep branching order between magnetic bacteria (Magnetococcia) and mitochondria across five independent tests">
+    <figcaption><strong>Graphical Abstract.</strong> Building on prior work that placed mitochondria deep in Alphaproteobacteria rather than inside modern parasites, five independent genomic and biophysical tests resolve the exact branching order: magnetic bacteria (<em>Magnetococcia</em>) branched off first, followed immediately by mitochondria, and then all modern crown Alphaproteobacteria.</figcaption>
   </figure>
 
   <div class="part-header compendium-break" id="part-general">Part II &middot; General Audience Report</div>
@@ -1502,7 +1555,7 @@ def build_full_compendium(refs: List[Tuple[int, str]], ref_map: Dict[int, int]) 
   <div class="part-header compendium-break" id="part-technical">Part III &middot; Full Technical Manuscript</div>
   {tec_sec}
 
-  <div class="part-header compendium-break" id="part-appendix">Part IV &middot; Validation &amp; Reproducibility Appendix (incl. All 4 Skills)</div>
+  <div class="part-header compendium-break" id="part-appendix">Part IV &middot; Validation and Reproducibility Appendix (incl. All 5 Skills)</div>
   {app_sec}
 
   <div class="part-header compendium-break" id="part-refs">Part V &middot; Unified Verified Scientific References ({len(refs)})</div>
@@ -1514,17 +1567,17 @@ def build_full_compendium(refs: List[Tuple[int, str]], ref_map: Dict[int, int]) 
 <aside class="sidebar">
   <h4>Complete Compendium</h4>
   <ul>
-    <li><a href="#part-overview">Part I. Overview &amp; Abstract</a></li>
+    <li><a href="#part-overview">Part I. Overview and Abstract</a></li>
     <li><a href="#part-general">Part II. General Audience Report</a></li>
-    <li><a href="#g-mystery">&nbsp;&nbsp;1–3. Cold Case &amp; Illusion</a></li>
-    <li><a href="#g-clues">&nbsp;&nbsp;4–7. Four Clues &amp; Novelty</a></li>
+    <li><a href="#g-mystery">&nbsp;&nbsp;1–3. Deep Split and Check</a></li>
+    <li><a href="#g-clues">&nbsp;&nbsp;4–7. Five Clues and Novelty</a></li>
     <li><a href="#part-technical">Part III. Technical Manuscript</a></li>
-    <li><a href="#t-abstract">&nbsp;&nbsp;Abstract &amp; 1. Intro</a></li>
-    <li><a href="#t-res1">&nbsp;&nbsp;2. Results (Figs. 1–9)</a></li>
-    <li><a href="#t-limits">&nbsp;&nbsp;3–4. Limits &amp; Methods</a></li>
-    <li><a href="#part-appendix">Part IV. Validation &amp; Skills</a></li>
-    <li><a href="#a-cleanroom">&nbsp;&nbsp;1–4. Audits &amp; Protocol</a></li>
-    <li><a href="#a-skills">&nbsp;&nbsp;5. Reusable Skills (4)</a></li>
+    <li><a href="#t-abstract">&nbsp;&nbsp;Abstract and 1. Intro</a></li>
+    <li><a href="#t-res1">&nbsp;&nbsp;2. Results (Figs. 1–11)</a></li>
+    <li><a href="#t-limits">&nbsp;&nbsp;3–4. Limits and Methods</a></li>
+    <li><a href="#part-appendix">Part IV. Validation and Skills</a></li>
+    <li><a href="#a-cleanroom">&nbsp;&nbsp;1–4. Audits and Protocol</a></li>
+    <li><a href="#a-skills">&nbsp;&nbsp;5. Reusable Skills (5)</a></li>
     <li><a href="#part-refs">Part V. Unified References ({len(refs)})</a></li>
   </ul>
 </aside>

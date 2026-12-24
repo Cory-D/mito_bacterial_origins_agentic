@@ -85,6 +85,41 @@ def main() -> None:
     csi56 = pd.read_csv(root / "results/qc/magnetococcia_56_csi_validation.tsv", sep="\t")
     check("All-56 Magnetococcia CSI table rows (>=5)", len(csi56) >= 5, f"{len(csi56)} validated Stage-1 & Stage-2 indels")
 
+    # Track D quantitative verification directly against verified TSVs
+    td_dir = root / "results/trackD_protein_import"
+    td_mic_a = pd.read_csv(td_dir / "trackD_mic60_staircase_cohortA.tsv", sep="\t")
+    td_mic_b = pd.read_csv(td_dir / "trackD_mic60_staircase_cohortB.tsv", sep="\t")
+    td_au_c6 = pd.read_csv(td_dir / "trackD_core6_clean_au_tests.tsv", sep="\t").set_index("hypothesis_id")
+    td_au_c5 = pd.read_csv(td_dir / "trackD_core5_noHsp70_au_tests.tsv", sep="\t").set_index("hypothesis_id")
+    td_tsum = pd.read_csv(td_dir / "trackD_core6_tree_support_summary.tsv", sep="\t").set_index("model_or_dataset")
+    td_mpp = pd.read_csv(td_dir / "trackD_mpp_tree_bipartition_audit.tsv", sep="\t").iloc[0]
+    td_cb_au = pd.read_csv(td_dir / "trackD_cohort_b_au_tests.tsv", sep="\t").set_index("hypothesis_id")
+
+    n_mic_mag_a = int(td_mic_a[td_mic_a["clade"] == "Magnetococcia"]["authentic_alpha_mic60"].sum())
+    n_mic_mag_b = int(td_mic_b[td_mic_b["clade"] == "Magnetococcia"]["authentic_alpha_mic60"].sum())
+    check("Track D alpha-Mic60 0% across all Magnetococcia (A & B)", n_mic_mag_a == 0 and n_mic_mag_b == 0,
+          f"MagA={n_mic_mag_a}/55, MagB={n_mic_mag_b}/18")
+    check("Track D Core6_Clean & Core5_NoHsp70 rank H2 #1 (p_AU=1.0)",
+          float(td_au_c6.loc["H2_Post_Magnetococcia", "delta_logL"]) == 0.0 and
+          float(td_au_c5.loc["H2_Post_Magnetococcia", "delta_logL"]) == 0.0 and
+          bool(td_au_c6.loc["H1_Sister_All_Alpha_incl_Mag", "rejected_at_0_05"]) and
+          bool(td_au_c6.loc["H3_Sister_Magnetococcia", "rejected_at_0_05"]),
+          f"Core6 H2 dL=0 (H1 p={td_au_c6.loc['H1_Sister_All_Alpha_incl_Mag','p_AU']}, H3 p={td_au_c6.loc['H3_Sister_Magnetococcia','p_AU']}); Core5 H2 dL=0")
+    check("Track D unconstrained Core6_Clean recovers exact H2 across C60, Dayhoff-6 & CAT-GTR",
+          bool(td_tsum.loc["Core6_Clean_LG_C60_PMSF", "h2_euk_plus_crown_alpha_exact"]) and
+          bool(td_tsum.loc["Core6_Clean_Dayhoff6_MK", "h2_euk_plus_crown_alpha_exact"]) and
+          bool(td_tsum.loc["Core6_Clean_PhyloBayes_CAT_GTR", "h2_euk_plus_crown_alpha_exact"]),
+          f"C60={td_tsum.loc['Core6_Clean_LG_C60_PMSF','h2_euk_plus_crown_alpha_support']}, D6={td_tsum.loc['Core6_Clean_Dayhoff6_MK','h2_euk_plus_crown_alpha_support']}, PB={td_tsum.loc['Core6_Clean_PhyloBayes_CAT_GTR','h2_euk_plus_crown_alpha_support']}")
+    check("Track D MPP phylogeny excludes 0/20 Magnetococcia & unites 66/66 mito with Crown Alpha",
+          int(td_mpp["mito_mpp_clade_size"]) == 66 and int(td_mpp["magnetococcia_in_union"]) == 0,
+          f"mito={td_mpp['mito_mpp_clade_size']}, mag_in_union={td_mpp['magnetococcia_in_union']}/{td_mpp['total_magnetococcia_in_tree']}, sup={td_mpp['mito_plus_crown_alpha_support']}")
+    check("Track D disjoint Cohort B retains H2 & rejects H4/H6/H7",
+          not bool(td_cb_au.loc["H2_Post_Magnetococcia", "rejected_at_0_05"]) and
+          bool(td_cb_au.loc["H4_Sister_Rickettsiales", "rejected_at_0_05"]) and
+          bool(td_cb_au.loc["H6_Sister_Rhodospirillales", "rejected_at_0_05"]) and
+          bool(td_cb_au.loc["H7_Sister_Caulobacteridae", "rejected_at_0_05"]),
+          f"Cohort B H2 p={td_cb_au.loc['H2_Post_Magnetococcia','p_AU']}, H4 p={td_cb_au.loc['H4_Sister_Rickettsiales','p_AU']}")
+
     # ------------------------------------------------------------------
     # 3. Scan ALL public Markdown & HTML documents for banned/stale text
     # ------------------------------------------------------------------
@@ -114,6 +149,7 @@ def main() -> None:
         (r"`[^`]+`", "Unrendered markdown backticks inside HTML"),
         (r"--font-serif|Georgia|Times New Roman|Liberation Serif|Cambria", "Serif font stack inside HTML"),
         (r"Some liked it hot|thermogenic|thermometer|paleothermometry|IVYWREL|\bCvP\b", "Excluded temperature side-quest inside HTML"),
+        (r"&amp;[A-Za-z0-9#]+;", "Double-escaped HTML entity inside HTML"),
     ]
 
     for doc in public_docs:
@@ -121,6 +157,10 @@ def main() -> None:
         is_html = doc.suffix == ".html"
         if is_html:
             txt = re.sub(r"data:image/png;base64,[A-Za-z0-9+/=]+", "", txt)
+            prose_only = re.sub(r"<pre>.*?</pre>", "", txt, flags=re.S)
+            prose_only = prose_only.replace("Nature Ecology &amp; Evolution", "")
+            m_amp = re.search(r"&amp;| & ", prose_only)
+            check(f"No prose ampersands in {doc.name}", m_amp is None, f"Matched '{m_amp.group(0)}' in {doc.name}" if m_amp else "clean")
         for pat, desc in banned_patterns:
             if ("inside HTML" in desc) and not is_html:
                 continue
@@ -144,18 +184,18 @@ def main() -> None:
     check("All relative Markdown links & images resolve", len(broken_links) == 0, "; ".join(broken_links) if broken_links else "0 broken links")
 
     # ------------------------------------------------------------------
-    # 5. Verify ALL inline [N] citations & HTML #ref-N anchors (1..60)
+    # 5. Verify ALL inline [N] citations & HTML #ref-N anchors (1..73)
     # ------------------------------------------------------------------
     ref_txt = (root / "docs/REFERENCES.md").read_text(encoding="utf-8")
     ref_nums = [int(x) for x in re.findall(r"^(\d+)\.\s+", ref_txt, flags=re.M)]
-    check("REFERENCES.md contiguous numbering 1..60", ref_nums == list(range(1, 61)), f"count={len(ref_nums)}")
+    check("REFERENCES.md contiguous numbering 1..73", ref_nums == list(range(1, 74)), f"count={len(ref_nums)}")
 
     for html_p, exp_figs in [
         (root / "docs/index.html", 1),
-        (root / "docs/general_report.html", 4),
-        (root / "docs/technical_report.html", 9),
+        (root / "docs/general_report.html", 5),
+        (root / "docs/technical_report.html", 11),
         (root / "docs/validation_appendix.html", 0),
-        (root / "docs/full_compendium.html", 14),
+        (root / "docs/full_compendium.html", 17),
     ]:
         ht = html_p.read_text(encoding="utf-8")
         n_figs = ht.count("data:image/png;base64,")
@@ -163,7 +203,7 @@ def main() -> None:
         cites = [int(x) for x in re.findall(r'href="#ref-(\d+)"', ht)]
         ids = [int(x) for x in re.findall(r'id="ref-(\d+)"', ht)]
         if ids:
-            check(f"{html_p.name} contiguous reference numbering 1..53", ids == list(range(1, 54)), f"count={len(ids)}")
+            check(f"{html_p.name} contiguous reference numbering 1..66", ids == list(range(1, 67)), f"count={len(ids)}")
         missing_targets = sorted(set(cites) - set(ids))
         check(f"{html_p.name} all #ref-N links resolve", len(missing_targets) == 0, f"missing={missing_targets}" if missing_targets else f"{len(cites)} links verified")
 
@@ -185,11 +225,11 @@ def main() -> None:
                 f"missing={missing_toc}; positions={positions}" if not in_order else f"{len(toc_targets)} ordered links",
             )
 
-    # Verify sequential figure numbering in General Report (1..4) and Technical Report (1..9)
+    # Verify sequential figure numbering in General Report (1..5) and Technical Report (1..11)
     gen_fig_nums = [int(x) for x in re.findall(r"<strong>Figure (\d+)\.", (root / "docs/general_report.html").read_text(encoding="utf-8"))]
-    check("general_report.html figures numbered sequentially 1..4", gen_fig_nums == [1, 2, 3, 4], f"nums={gen_fig_nums}")
+    check("general_report.html figures numbered sequentially 1..5", gen_fig_nums == [1, 2, 3, 4, 5], f"nums={gen_fig_nums}")
     tec_fig_nums = [int(x) for x in re.findall(r"<strong>Figure (\d+)\.", (root / "docs/technical_report.html").read_text(encoding="utf-8"))]
-    check("technical_report.html figures numbered sequentially 1..9", tec_fig_nums == list(range(1, 10)), f"nums={tec_fig_nums}")
+    check("technical_report.html figures numbered sequentially 1..11", tec_fig_nums == list(range(1, 12)), f"nums={tec_fig_nums}")
 
     # Verify Overview Portal stays concise & free of clean-room/manifest tables
     idx_txt = (root / "docs/index.html").read_text(encoding="utf-8")
@@ -197,17 +237,18 @@ def main() -> None:
           "validation_appendix.html" in idx_txt and "<table" not in idx_txt,
           "concise portal with 0 tables")
 
-    # Verify Validation Appendix embeds all 4 SKILL.md modules cleanly
+    # Verify Validation Appendix embeds all 5 SKILL.md modules cleanly
     app_txt = (root / "docs/validation_appendix.html").read_text(encoding="utf-8")
     n_skill_cards = app_txt.count('class="skill-card"')
-    check("validation_appendix.html embeds all 4 SKILL.md modules",
-          n_skill_cards == 4 and all(f'id="skill-{s}"' in app_txt for s in (
+    check("validation_appendix.html embeds all 5 SKILL.md modules",
+          n_skill_cards == 5 and all(f'id="skill-{s}"' in app_txt for s in (
               "deep-time-phylogenomics-qc",
               "nonstationary-gfmix-and-2dgfmix",
               "zero-sum-potts-epistasis",
               "conserved-signature-indel-bracket",
+              "orthogonal-protein-import-h2-validation",
           )),
-          f"{n_skill_cards}/4 skill cards verified")
+          f"{n_skill_cards}/5 skill cards verified")
 
     # Verify General Report stays non-expert friendly (before References section, stripping base64 image payloads) & covers prior vs novel
     gen_txt = (root / "docs/general_report.html").read_text(encoding="utf-8")
@@ -225,7 +266,7 @@ def main() -> None:
     # 5b. Audit all skills/*/SKILL.md frontmatter, commands & script refs
     # ------------------------------------------------------------------
     skill_files = sorted((root / "skills").glob("*/SKILL.md"))
-    check("Skills directory contains 4 SKILL.md modules", len(skill_files) == 4, f"found={len(skill_files)}")
+    check("Skills directory contains 5 SKILL.md modules", len(skill_files) == 5, f"found={len(skill_files)}")
     for sf in skill_files:
         stxt = sf.read_text(encoding="utf-8")
         m_name = re.search(r"^name:\s*([a-z0-9-]+)\s*$", stxt, flags=re.M)

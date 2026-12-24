@@ -1,5 +1,5 @@
 {
-  "title": "Tracing the Bacterial Origin of Mitochondria: Multi-Track Phylogenomics, Non-Stationary Mixtures, Zero-Sum Potts Coevolution, and Whole-Class Magnetococcia Conserved Signature Indels",
+  "title": "Tracing the Bacterial Origin of Mitochondria: Multi-Track Phylogenomics, Non-Stationary Mixtures, Zero-Sum Potts Coevolution, Whole-Class Magnetococcia CSIs, and Orthogonal Protein-Import Machinery",
   "upload_type": "software",
   "license": "MIT",
   "creators": [
@@ -14,7 +14,7 @@
       "type": "Other"
     }
   ],
-  "description": "Reproducible CPU-only 15-stage phylogenomic, Bayesian, statistical-physics (zero-sum Potts/DCA), and Conserved Signature Indel investigation into the bacterial origin of mitochondria across GTDB v232, RefSeq organelle genomes, UniProt Reference Proteomes, and all 56 Magnetococcia species representatives. Includes a 208-record SHA-256 cryptographic data provenance manifest, 60 CrossRef/PubMed-verified references (53 core manuscript citations), a 5-page offline HTML & Full-PDF reporting suite (Overview Portal, General Audience Report, Full Technical Manuscript, Validation & Reproducibility Appendix, and All-in-One Compendium), verified programmatic figures, and 4 modular SKILL.md protocols.",
+  "description": "Reproducible CPU-only 16-stage phylogenomic, Bayesian, statistical-physics (zero-sum Potts/DCA), Conserved Signature Indel, and orthogonal protein-import/processing (Track D) investigation into the bacterial origin of mitochondria across GTDB v232, RefSeq organelle genomes, UniProt Reference Proteomes, EukProt v3, all 56 Magnetococcia species representatives, and a 103-proteome base-genus-disjoint Cohort B replication panel. Includes a 547-record SHA-256 cryptographic data provenance manifest, 73 CrossRef/PubMed-verified references (66 core manuscript citations), a 5-page offline HTML & Full-PDF reporting suite (Overview Portal, General Audience Report, Full Technical Manuscript, Validation & Reproducibility Appendix, and All-in-One Compendium), 19 verified programmatic figures, and 5 modular SKILL.md protocols.",
   "keywords": [
     "mitochondria",
     "eukaryogenesis",
@@ -25,7 +25,10 @@
     "Potts model",
     "Direct Coupling Analysis",
     "Conserved Signature Indels",
+    "mitochondrial protein import",
+    "Mic60",
+    "matrix processing peptidase",
     "AI-assisted research"
   ],
-  "notes": "AI-assisted computational biology research repository; full human-AI provenance, software lockfile (environment.lock.yml), SHA-256 data manifest (data/DATA_MANIFEST.tsv), and methodological limitations are documented in SUMMARY.md and docs/AUDIT_AND_LIMITATIONS.md."
+  "notes": "AI-assisted computational biology research repository (v2.0.0); full human-AI provenance, software lockfile (environment.lock.yml), 547-record SHA-256 data manifest (data/DATA_MANIFEST.tsv), firewalled clean-room replication audit, and methodological limitations are documented in SUMMARY.md and docs/AUDIT_AND_LIMITATIONS.md."
 }

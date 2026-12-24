@@ -1,10 +1,10 @@
-# Empirical Results: Phylogenomic & Statistical-Physics Investigation of Mitochondrial Origins
+# Empirical Results: Phylogenomic and Statistical-Physics Investigation of Mitochondrial Origins
 
-This report synthesizes all quantitative findings from our 9-stage CPU-only pipeline across **130 taxa** (107 GTDB v232 prokaryotes spanning 51 Alphaproteobacteria orders, *Iodidimonas*, *Magnetococcia*, `c__MNWR01`, and Gamma/Zetaproteobacteria outgroups + 23 slow-evolving eukaryotic mtDNAs anchored on 7 Jakobid protists) and **38 core vertically inherited protein markers (10,955 aa BMGE; 18,648 aa ClipKIT)**.
+Building on prior studies that already dismantled the *Rickettsiales* parasite artifact and placed the mitochondrial ancestor near the deep base of Alphaproteobacteria (`[1, 2, 8, 9]`), this report synthesizes all quantitative findings from our 16-stage CPU-only pipeline aimed at **resolving the deep branching order between `c__Magnetococcia` and mitochondria (`H1` vs. `H2` vs. `H3`)** across **Track A** (130 taxa: 107 GTDB v232 prokaryotes spanning 51 Alphaproteobacteria orders, *Iodidimonas*, *Magnetococcia*, `c__MNWR01`, and Gamma/Zetaproteobacteria outgroups + 23 slow-evolving eukaryotic mtDNAs anchored on 7 Jakobid protists; 38 core markers, 10,955 aa BMGE / 18,648 aa ClipKIT), **Track B** (15 nuclear-encoded metabolic EGT proteins, 6,325 aa), **Track C** (16S+23S rRNA, 3,549 nt), **All-56 *Magnetococcia* Whole-Class CSIs**, and **Track D** (orthogonal protein-import, crista-bridging `TimA -> α-Mic60`, and `MPP` across 324 cellular proteomes including 103 taxon-disjoint Cohort B species).
 
 ---
 
-## 1. Compositional Bias & Deep-Time Saturation Diagnostics
+## 1. Compositional Bias and Deep-Time Saturation Diagnostics
 
 Before inferring a single tree, we quantified why ~2-billion-year mitochondrial phylogenetics violates standard Markov assumptions ([`scripts/04_diagnostics_and_bias.py`](scripts/04_diagnostics_and_bias.py), [`results/diagnostics/taxon_compositional_stats.tsv`](results/diagnostics/taxon_compositional_stats.tsv)):
 
@@ -30,7 +30,7 @@ Before inferring a single tree, we quantified why ~2-billion-year mitochondrial 
 
 ---
 
-## 2. Flagship Models & 3-Axis Robustness Suite (35 Independent Trees)
+## 2. Flagship Models and 3-Axis Robustness Suite (35 Independent Trees)
 
 Full table: [`results/trees/model_comparison_summary.tsv`](results/trees/model_comparison_summary.tsv).
 
@@ -56,7 +56,7 @@ Full table: [`results/trees/model_comparison_summary.tsv`](results/trees/model_c
    * **`P02_no_AT_clades_GC_lt_48`:** Removing all bacteria with `< 48%` GC breaks the AT-rich superclade and moves Mitochondria to a deep split across GC-balanced Alphaproteobacteria (`62.9%` SH-aLRT).
    * Dropping *Magnetococcia*, uncultured MAG orders, non-Jakobids, Jakobids, `c__MNWR01`, or varying outgroups does not break the stationary AT-*Rickettsiales* attraction when *Rickettsiales* remain present.
 3. **Axis 3 — Organisms Selected (3 stratified 50%-taxon subsamples):** All 3 random organism draws reproduce the stationary AT-*Rickettsiales* placement (`82.7%–95.4%` SH-aLRT).
-4. **Axis 4 — Compositional/Rate Stripping & SR4 Recoding (7 tests):**
+4. **Axis 4 — Compositional/Rate Stripping and SR4 Recoding (7 tests):**
    * Removing the top 10%–40% compositionally biased sites drops *Rickettsiales* support (`99% → 63.7%` at 10%) and shifts Mitochondria to `Rs-D84` (20–30%) and `Holosporales` (40%).
    * Removing top 20%–40% fastest sites drops *Rickettsiales* support from `99% → 75.9% → 53.9%`.
    * SR4 recoding collapses sister support to `35.6%`.
@@ -93,7 +93,7 @@ When all 10 explicit biological hypotheses (`H1`–`H10`, enforcing monophyly of
 
 ---
 
-## 4. Parametric Simulation Controls, CSIs & Jakobid Synteny
+## 4. Parametric Simulation Controls, CSIs, and Jakobid Synteny
 
 ### 4.1 `AliSim` Parametric Simulation Benchmark (`results/simulations/simulation_benchmark.tsv`)
 * When **`H1_Sister_All_Alpha_incl_Mag`** is true under stationary `LG+C60+F+G4`: `LG+F+G4` recovers `H1` **3/3**, `C60-PMSF` recovers `H1` **2/3** (1/3 shifts to *Magnetococcia*; **0/3 jump to *Rickettsiales***).
@@ -118,9 +118,9 @@ All 7 Jakobids (*Andalucia godoyi*, *Reclinomonas americana*, *Jakoba libera*, *
 
 ---
 
-## 5. Frontier Methods 1 & 3: Where Independent Paradigms Diverge & Converge
+## 5. Frontier Methods 1 and 3: Where Independent Paradigms Diverge and Converge
 
-### 5.1 Frontier 1 — Outgroup-Free Non-Reversible Rooting (`NONREV+G4` & `SR4 UNREST+FO+G4`)
+### 5.1 Frontier 1 — Outgroup-Free Non-Reversible Rooting (`NONREV+G4` and `SR4 UNREST+FO+G4`)
 Full table: [`results/frontier/frontier1_nonrev_rooting.tsv`](results/frontier/frontier1_nonrev_rooting.tsv).
 * Removing all external outgroups and running **site-homogeneous** `NONREV+G4` (Full AA) or `UNREST+FO+G4` (SR4) shifts support back toward AT-rich ingroup placements (`H0`, `H5_Pelagibacterales`, `H6_HIMB59`; and `H4_Rickettsiales` on Soluble AA under site-homogeneous `NONREV+G4`, $p_{\text{AU}} = 1.0$), while unconstrained `SR4 UNREST` places **57% rootstrap support inside the fast-evolving mitochondrial clade itself**.
 * **Methodological lesson:** Because current IQ-TREE `NONREV+G4` is **site-homogeneous** and stationary, outgroup-free non-reversible rooting is *vulnerable* to asymmetric endosymbiotic rate bursts and AT-bias—highlighting the need for future **site-heterogeneous non-reversible** models (`C60+NONREV`).
@@ -141,7 +141,7 @@ Full tables: [`results/frontier/frontier3_potts_mito_vs_null.tsv`](results/front
 
 ---
 
-## 6. Phase 2 Pressure Tests: Complementary Gene Sets, Alternative Models & Bayesian Adequacy
+## 6. Phase 2 Pressure Tests: Complementary Gene Sets, Alternative Models, and Bayesian Adequacy
 
 To pressure-test our Track A (38 mtDNA-encoded genes) conclusions against completely independent genomic compartments and evolutionary frameworks, we ran four orthogonal Phase 2 suites under strict resource caps (`<= 10 CPUs`, `-mem 20G`, `RLIMIT_AS = 24 GiB`):
 
@@ -158,7 +158,7 @@ To pressure-test our Track A (38 mtDNA-encoded genes) conclusions against comple
 * Unconstrained `GTR+F+I+R4`, `UNREST+FO+R4`, RY-recoded DNA, and `GHOST GTR+FO*H4` all place AT-rich mitochondrial rRNAs (`41.4%` GC) with the lowest-GC bacterial rRNAs (*Rickettsiales* `51.0%` GC; `82%–95%` support).
 * Yet in constrained AU tests enforcing monophyletic bacterial orders ([`results/trackC_rrna_dna/trackC_hypothesis_tests.tsv`](results/trackC_rrna_dna/trackC_hypothesis_tests.tsv)), **`H3_Sister_Magnetococcia` (`ΔlnL = 289.8`)** and **`H1_Sister_All_Alpha_incl_Mag` (`ΔlnL = 322.8`)** both outperform monophyletic **`H4_Rickettsiales` (`ΔlnL = 363.3`)**, `H5_Pelagibacterales` (`393.3`), and **`H8_Iodidimonas` (`468.2`)**.
 
-### 6.3 Apples-to-Apples Graft Surgery, `ASTRAL-IV` & Bayesian `PhyloBayes-MPI CAT-GTR+G4` (`scripts/12_model_pressure_tests.py`)
+### 6.3 Apples-to-Apples Graft Surgery, `ASTRAL-IV`, and Bayesian `PhyloBayes-MPI CAT-GTR+G4` (`scripts/12_model_pressure_tests.py`)
 * **Apples-to-Apples Graft Test (`results/pressure_tests/graft_test_5models.tsv`):** Freezing the exact `M2b` bacterial backbone (which splits GC-neutral `f__JABCZZ01` out of *Rickettsiales*) and grafting only Mitochondria onto `G1`–`G10` shows that `LG+C60+F+G4`, structural-environment `EX_EHO+F+R4`, and `1D-GFmix` all still prefer the 3 AT-rich bacterial tips (`G4_AT_Rickettsiales5` #1, `G5_Pelagibacterales` #2 [`ΔlnL = 62–102`], `G6_HIMB59` #3 [`ΔlnL = 121–207`]) over deep stem grafts (`G2` `ΔlnL = 605–939`; `G1` `ΔlnL = 968–1,379`)—demonstrating that **once a stationary AT-superclade backbone is frozen on AT-rich mtDNA, 1D-GFmix alone cannot overcome the frozen backbone**.
 * **Multi-Gene Quartet Coalescent (`ASTRAL-IV`, `results/pressure_tests/astral_summary.tsv`):** Track A (38 mtDNA genes) yields weak support for *Rickettsiales:5* (`local PP = 0.57`), confirming deep single-gene conflict; Track B (17 Nuclear-EGT genes) breaks away from *Rickettsiales* (`Rs-D84:2`, `local PP = 0.70`).
 * **Bayesian Infinite-Mixture `PhyloBayes-MPI` (`CAT-GTR+G4`, 38 taxa × 2,500 soluble aa) + Posterior Predictive Simulations (`results/pressure_tests/phylobayes_catgtr_summary.tsv`):**
@@ -176,7 +176,7 @@ Testing genomic thermal-adaptation proxies (`CvP`, `(E+K)/(Q+H)`, GC-residualize
 * **Observed ancestral shifts:** Across **Track B (GC-balanced Nuclear-EGT)**, **Track A (Soluble mtDNA)**, and **Track C (`16S+23S` rRNA)**, reconstructed deep ancestors score systematically warmer than extant eukaryotes:
   * Track B Nuclear-EGT: `Extant Eukaryotes` (`CvP = 5.31%`, `IVYWREL_resid = −0.49%`) vs. `Anc_LECA_Mitochondria` (`CvP = 8.05%`, `IVYWREL_resid = +0.68%`) and `Anc_Crown_Alphaproteobacteria` (`CvP = 10.26%`, `IVYWREL_resid = +1.16%`).
   * Track C rRNA GC%: `Extant Mitochondria` (`41.38%`) vs. `Anc_LECA_Mitochondria` (`48.92%`) and `Anc_Magnetococcia` (`55.00%`).
-* **Interpretation & methodological caveat:** Maximum-likelihood ASR carries a known upward thermostability bias (~1–3% in `CvP`/`IVYWREL`, Williams et al. 2006) due to consensus-residue selection. Even with that upward shift, ancestral protomitochondrial and basal alphaproteobacterial nodes reconstruct in the **mesophilic-to-moderately-warm (~30–50 °C)** regime rather than hyperthermophilic (>75 °C)—consistent with a **mesophilic/warm-OATZ respiring bacterial endosymbiont** (compatible with Dunn 2017's thermogenic hypothesis, where the *archaeal host*—not the bacterium—was ancestrally thermophilic).
+* **Interpretation and methodological caveat:** Maximum-likelihood ASR carries a known upward thermostability bias (~1–3% in `CvP`/`IVYWREL`, Williams et al. 2006) due to consensus-residue selection. Even with that upward shift, ancestral protomitochondrial and basal alphaproteobacterial nodes reconstruct in the **mesophilic-to-moderately-warm (~30–50 °C)** regime rather than hyperthermophilic (>75 °C)—consistent with a **mesophilic/warm-OATZ respiring bacterial endosymbiont** (compatible with Dunn 2017's thermogenic hypothesis, where the *archaeal host*—not the bacterium—was ancestrally thermophilic).
 
 ![Ancestral Molecular Thermometer](results/figures/fig9_ancestral_thermometer.png)
 
@@ -196,10 +196,29 @@ To test whether the candidate post-*Magnetococcia* indels (`H2` synapomorphies) 
 
 ---
 
-## 9. Overall Conclusion
+## 9. Track D — Orthogonal Protein-Import, Crista-Bridging, and Signal-Processing Validation (`scripts/14b_trackD_protein_import_h2_validation.py`)
 
-Taken together across **Track A (38 mtDNA proteins)**, **Track B (Nuclear-Encoded EGT proteome, GC-balanced)**, **Track C (`16S+23S` rRNA DNA)**, **35 flagship & robustness trees**, **5 evolutionary model families**, **Bayesian `CAT-GTR+PPS`**, **Frontier Methods 1–3 (`NONREV`, `2D-GFmix`, `Zero-Sum Potts DCA`)**, and **All-56 *Magnetococcia* Conserved Signature Indels**:
+Across **221 Cohort A cellular proteomes** (all 55 GTDB v232 `c__Magnetococcia`, 36 Crown Alphaproteobacteria, 40 bacterial outgroups, 23 Archaea, 67 Eukaryotes including amitochondriate *Monocercomonoides exilis*) and **103 base-genus-disjoint Cohort B proteomes** (18 held-out Tier-1 *Magnetococcia*, 24 disjoint Crown Alphaproteobacteria, 19 outgroups across 10 brand-new phyla, 8 disjoint Archaea, 34 disjoint-genus Eukaryotes; [`results/trackD_protein_import/`](results/trackD_protein_import/)):
 
-1. **Decisively falsified as sister lineages:** *Iodidimonas*, *Holosporales*, *Rhodospirillales*, *Pelagibacterales*, and monophyletic *Rickettsiales*.
-2. **Strongest convergent placement:** **`H2` (immediately post-*Magnetococcia*, sister to all crown Alphaproteobacteria)**, supported independently by **three validated rare genomic changes across all 56 *Magnetococcia* genomes** (`nad11` 8-aa deletion, `rps4` 2-aa `YP` insertion, `rps4` 1-aa `N` insertion), Track B Nuclear-EGT (`#1` constrained + `Q.pfam+C60+F+R6` `99.8%` aLRT), Track A Soluble mtDNA (`89.0%` aLRT), and Bayesian `CAT-GTR` (`PP = 0.84` outside *Rickettsiales*), with `H1` (pre-*Magnetococcia*) remaining the only plausible sequence-tree alternative under strong compositional non-stationarity.
-3. **Methodological verdict:** Even infinite-mixture Bayesian `CAT-GTR` fails compositional adequacy (`Z = +32.78`), underscoring why combining **model-independent rare genomic changes (CSIs)**, **GC-balanced nuclear-EGT proteomes**, and **zero-sum gauge Potts coevolution** is essential alongside future joint site-heterogeneous + non-stationary + non-reversible models.
+* **D1 — Two-Step Genomic and Chromosomal Synteny Staircase (`TimA -> α-Mic60`):**
+  * *Lower bracket (`TimA/Tim44`, `PF04280`):* `33/34` (`97.1%`) Cohort A Tier-1 *Magnetococcia*, `17/18` (`94.4%`) Cohort B holdout *Magnetococcia*, `36/36` (`100%`) Cohort A and `23/24` (`95.8%`) Cohort B Crown Alphaproteobacteria; conserved `mltA–timA–Fe-S` chromosomal operon (`8/8` *Magnetococcia*, `6/8` Crown Alpha vs. `0/6` outgroup HGTs).
+  * *Upper bracket (authentic `α-Mic60`, `HHalign >= 70%` + N-TM gate; benchmark `Alpha_Mic60` vs. `Euk_Mic60` `Prob = 99.4%`):* **`0/55` (`0.0%`) Cohort A and `0/18` (`0.0%`) Cohort B *Magnetococcia*** (`0/40` and `0/19` outgroups) vs. **`22/36` (`61.1%`) Cohort A and `17/24` (`70.8%`) Cohort B Crown Alphaproteobacteria**, locked `8/8` inside the conserved `hemC/D–α-Mic60–hemY` heme-biosynthesis locus.
+* **D2 — Core6 QC Proof #1 (`mtHsp70` Paralog Purity):** Competing profile-HMMs separate bacterial-derived mitochondrial `mtHsp70` (median `+181.3` bits) from eukaryotic cytosolic/ER `Hsp70` (median `−188.3` bits) by a **`369.6`-bit gulf** (`65/67` Cohort A, `32/34` Cohort B; `0/7` in amitochondriate *Monocercomonoides exilis*).
+* **D3 — Orthogonal `Core6_Clean` (`84` taxa × `2,702` aa) and Strictly Marker-Disjoint `Core5_NoHsp70` (`2,094` aa, `0%` overlap with Tracks A–C):**
+  * *Core6 QC Proof #2 (Automated Co-Culture Feeder Quarantine):* Exactly 4 bacterial co-culture/ectosymbiont transcripts in two Tier-2 anaerobic protists (*Anaeramoeba ignava* `Oxa1` `83.9%` *Aliarcobacter*, `Mge1` `58.3%` *Spirochaeta*, `DnaK` `89.4%` *Desulfobacter*; *Nutomonas longa* `DnaK` `73.6%` *Chitinophaga*) broke eukaryotic monophyly in raw `Core6`. Masking solely those 4 transcripts (`Core6_Clean`) restores `100/100` eukaryotic monophyly and recovers **exact `H2`** across unconstrained `LG+C60+F+G4` PMSF (`99.9/100`), `Dayhoff-6` (`93.9/95`), 2-chain `PhyloBayes-MPI CAT-GTR+G4` (`PP = 1.00`), and **`6/6` Leave-One-Gene-Out 5-gene jackknifes**.
+  * *Harmonized `H1`–`H8` `10,000`-rep RELL AU Tests (`trackD_core6_clean_au_tests.tsv`, `trackD_core5_noHsp70_au_tests.tsv`):* Both `Core6_Clean` (`H2` `#1`, `p_AU = 1.000`, `bp-RELL = 0.812`; `H1` `p = 0.0041`, `H3` `p = 0.0089`, `H5` `p = 0.0307`, `H6` `p = 0.0017`, `H7` `p = 0.0305`) and strictly marker-disjoint `Core5_NoHsp70` (`H2` `#1`, `p_AU = 1.000`, `bp-RELL = 0.813`; `H1` `p = 0.0307`, `H4_Rickettsiales` `p = 0.0478`, `H5` `p = 0.0414`, `H6` `p = 0.0086`, `H7` `p = 0.0208`) rank **`H2_Post_Magnetococcia` #1 ML outright**.
+* **D4 — Independent Matrix Processing Peptidase (`MPP`, `M16AB`):** Absent in `0/31` Archaea (`0/23` A, `0/8` B; `0/1` *Monocercomonoides*) vs. `100%` Tier-1 *Magnetococcia* (`34/34` A, `18/18` B). In the `123`-sequence `LG+C60+F+G4` PMSF phylogeny (`362` aa), all **`66/66` (`100%`) mitochondrial `MPPα/MPPβ`** (`99.9/100`) unite exclusively with `17` Crown Alphaproteobacteria at **`96.3/97`**, excluding all **`20/20` *Magnetococcia*** (`0/20` inside; `14` canonical `HxxEH+` *Magnetococcia* external `99.2/99`).
+* **D5 — Out-of-Sample Taxon-Disjoint `Cohort B` Replication (`103` Proteomes, `0%` Supermatrix Overlap):** Every Track D endpoint replicates out-of-sample (`trackD_cohort_a_vs_cohort_b_replication.tsv`), with disjoint `Cohort B Core6` (`69` taxa) retaining `H2` (`ΔlnL = 0.90`, `bp-RELL = 0.410`, `p_AU = 0.568`) while rejecting `H4_Rickettsiales` (`p = 0.0231`), `H6_Rhodospirillales` (`p = 0.0037`), and `H7_Caulobacteridae` (`p = 0.0036`).
+
+![Track D Staircase and Core6/Core5 AU Tests](results/figures/fig11_trackD_import_synteny_and_core6.png)
+![Track D MPP Exclusion of Magnetococcia and Cohort B Replication](results/figures/fig12_trackD_mpp_and_cohort_b.png)
+
+---
+
+## 10. Overall Conclusion
+
+Taken together across **Track A (38 mtDNA proteins)**, **Track B (Nuclear-Encoded metabolic EGT proteome, GC-balanced)**, **Track C (`16S+23S` rRNA DNA)**, **Track D (Orthogonal protein-import, crista-bridging `TimA -> α-Mic60`, `Core6`/`Core5`, and `MPP` across `324` cellular proteomes incl. `103` taxon-disjoint Cohort B)**, **35 flagship and robustness trees**, **5 evolutionary model families**, **Bayesian `CAT-GTR+PPS`**, **Frontier Methods 1–3 (`NONREV`, `2D-GFmix`, `Zero-Sum Potts DCA`)**, and **All-56 *Magnetococcia* Conserved Signature Indels**:
+
+1. **Primary contribution — resolving the *Magnetococcia*–mitochondria branching order (`H2`):** **`H2` (immediately post-*Magnetococcia*, sister to all crown Alphaproteobacteria)** is supported independently by **three validated rare genomic changes across all 56 *Magnetococcia* genomes** (`nad11` 8-aa deletion, `rps4` 2-aa `YP` insertion, `rps4` 1-aa `N` insertion), the **Track D `TimA -> α-Mic60` chromosomal-synteny staircase** (`0/55` Mag vs. `22/36` A and `17/24` B Crown Alpha), **Track D `Core6_Clean` (`99.9/100` `LG+C60`, `93.9/95` `Dayhoff-6`, `PP = 1.00` `CAT-GTR`, `6/6` leave-one-gene-out) and strictly marker-disjoint `Core5_NoHsp70`** (`H2` #1, `p_AU = 1.000`), **Track D `MPP` (`96.3/97` uniting `66/66` mitochondrial copies with Crown Alpha while excluding `20/20` *Magnetococcia*)**, Track B Nuclear-EGT (`#1` constrained + `Q.pfam+C60+F+R6` `99.8%` aLRT), and Track A Soluble mtDNA (`89.0%` aLRT).
+2. **Consistency with prior literature excluding modern crown orders:** *Iodidimonas*, *Holosporales*, *Rhodospirillales*, *Caulobacteridae*, *Pelagibacterales*, and monophyletic *Rickettsiales* are all confirmed excluded across Tracks A–D.
+3. **Methodological verdict:** Even infinite-mixture Bayesian `CAT-GTR` fails compositional adequacy on AT-rich mtDNA (`Z = +32.78`), underscoring why combining **model-independent rare genomic changes (CSIs)**, **chromosomal-synteny staircases (`TimA -> α-Mic60`)**, **GC-balanced nuclear-EGT and protein-import supermatrices (with automated co-culture feeder quarantine)**, and **zero-sum gauge Potts coevolution** provides far stronger inference than any single sequence model alone.

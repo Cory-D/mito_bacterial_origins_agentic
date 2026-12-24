@@ -62,6 +62,7 @@ dependencies:
   - gxx_impl_linux-64=16.2.0
   - gxx_linux-64=16.2.0
   - gzip=1.15
+  - hhsuite=3.3.0
   - hmmer=3.4
   - icu=78.3
   - idna=3.22

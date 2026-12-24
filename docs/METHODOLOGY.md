@@ -1,4 +1,4 @@
-# Methodology & Theoretical Framework
+# Methodology and Theoretical Framework
 
 Determining which bacterial lineage gave rise to the mitochondrion (~1.6–2.0 billion years ago) is one of the most challenging deep-time phylogenetic inference problems in evolutionary biology. Over such timescales, standard phylogenetic pipelines routinely converge on **statistically well-supported (100% bootstrap) but biologically wrong topologies** because systematic modeling errors overwhelm the weak historical signal.
 
@@ -15,13 +15,13 @@ Organismal genomic GC content drives strong amino acid biases in protein-coding 
 
 Standard Markov substitution models (`LG+G4`, `LG+C60+F+G4`, and even Bayesian `CAT-GTR`) assume **stationarity**: equilibrium amino acid frequencies are constant across the entire tree. When two unrelated clades independently drift toward high FYMINK content, stationary models minimize substitutions by falsely grouping them together—producing the classic **Mitochondria + *Rickettsiales*/*Pelagibacterales*** compositional artifact.
 
-### 1.2 Site-Specific Constraints, Saturation & Long-Branch Attraction (LBA)
+### 1.2 Site-Specific Constraints, Saturation, and Long-Branch Attraction (LBA)
 Different sites in a protein experience radically different biochemical constraints (e.g., hydrophobic transmembrane cores vs. catalytic pockets vs. surface loops). Site-homogeneous models (`LG+F+G4`) apply the same 20-state stationary frequencies everywhere, underestimating multiple substitutions (homoplasy) at constrained sites and causing rapidly evolving lineages (mitochondria + fast intracellular bacteria + distant outgroups) to attract one another via **Long-Branch Attraction (LBA)**.
 
 ### 1.3 Heterotachy (Shift in Site Rates After Endosymbiosis)
 When the protomitochondrion transitioned from a free-living bacterium into an obligate eukaryotic organelle, selective pressures changed dramatically across protein sites. Sites that were slow-evolving in free-living bacteria accelerated in mitochondria (and vice versa). Models assuming constant relative site rates across all branches (`+G4`) miss this **heterotachy**, distorting branch lengths and deep splits.
 
-### 1.4 Paralogy, Endosymbiotic Gene Transfer (EGT) & Chimeric MAGs
+### 1.4 Paralogy, Endosymbiotic Gene Transfer (EGT), and Chimeric MAGs
 * **Bacterial paralogs:** Key respiratory and translation markers have ancient paralogs in bacterial genomes (e.g., `aa3`-type `cox1`/`ctaD` vs. `bo3`/`cbb3` oxidases; `atp1`/`atpA` vs. `atpD`/`fliI`; `nad2`/`nad4`/`nad5` antiporter-like Complex I subunits). Accidental paralog mixing destroys deep topology.
 * **MAG chimerism:** Uncultivated metagenome-assembled genomes (MAGs) are essential for sampling deep alphaproteobacterial diversity, but low-quality MAGs can be chimeric blends of multiple bacteria.
 
@@ -32,7 +32,7 @@ Animals and most fungi have ultra-fast, tiny mitochondrial genomes (~12–13 pro
 
 ## 2. Pipeline Architecture (Strictly CPU-Only, ≤ 10 CPUs, ≤ 24 GiB RAM)
 
-All 15 stages ([`run_pipeline.sh`](../run_pipeline.sh), [`scripts/00`–`15`](../scripts/)) enforce hard OS memory caps (`RLIMIT_AS = 24 GiB` via [`scripts/resource_guard.py`](../scripts/resource_guard.py), `iqtree3 -mem 20G`) and `<= 10` low-priority (`nice -n 10`) CPU threads. Beyond Phase-1 mtDNA supermatrix analyses (`Stages 01–08`), Phase-2 extends falsification across Frontier Methods (`Stage 09`: `NONREV` Rootstrap, `2D-GFmix`, `Zero-Sum Potts DCA`), Track B Nuclear-Encoded EGT Proteomes (`Stage 10`), Track C `16S + 23S` rRNA DNA (`Stage 11`), 5-model Graft Surgery + `ASTRAL-IV` + Bayesian `PhyloBayes-MPI CAT-GTR+PPS` (`Stage 12`), Exploratory ASR Molecular Thermometry (`Stage 13`), and Whole-Class CSI Validation across all 56 GTDB v232 `c__Magnetococcia` genomes (`Stages 14–15`). See [`SUMMARY.md`](../SUMMARY.md) and [`docs/AUDIT_AND_LIMITATIONS.md`](AUDIT_AND_LIMITATIONS.md) for complete stage-by-stage audit logs.
+All 16 stages ([`run_pipeline.sh`](../run_pipeline.sh), [`scripts/00`–`15`](../scripts/)) enforce hard OS memory caps (`RLIMIT_AS = 24 GiB` via [`scripts/resource_guard.py`](../scripts/resource_guard.py), `iqtree3 -mem 20G`) and `<= 10` low-priority (`nice -n 10`) CPU threads. Beyond Phase-1 mtDNA supermatrix analyses (`Stages 01–08`), Phase-2 extends falsification across Frontier Methods (`Stage 09`: `NONREV` Rootstrap, `2D-GFmix`, `Zero-Sum Potts DCA`), Track B Nuclear-Encoded EGT Proteomes (`Stage 10`), Track C `16S + 23S` rRNA DNA (`Stage 11`), 5-model Graft Surgery + `ASTRAL-IV` + Bayesian `PhyloBayes-MPI CAT-GTR+PPS` (`Stage 12`), Exploratory ASR Molecular Thermometry (`Stage 13`), Whole-Class CSI Validation across all 56 GTDB v232 `c__Magnetococcia` genomes (`Stage 14`), and **Track D Orthogonal Protein-Import and Processing Machinery H2 Validation** (`Stage 15`: `14b_trackD_protein_import_h2_validation.py` across 221 Cohort A + 103 taxon-disjoint Cohort B proteomes using `HMMER3`, `HH-suite3`, NCBI GFF3 synteny, `IQ-TREE 3`, and `PhyloBayes-MPI`). See [`SUMMARY.md`](../SUMMARY.md) and [`docs/AUDIT_AND_LIMITATIONS.md`](AUDIT_AND_LIMITATIONS.md) for complete stage-by-stage audit logs.
 
 ```
 GTDB v232 (878,998 bacterial genomes)     NCBI RefSeq Organelles (23 slow eukaryotes, 7 Jakobids)
@@ -49,11 +49,11 @@ GTDB v232 (878,998 bacterial genomes)     NCBI RefSeq Organelles (23 slow eukary
                                   │
                                   ▼  [03_extract_align_qc.py]
             Two-round competitive HMMER3 -> MAFFT L-INS-i -> Single-gene ML QC
-            (MAD outlier pruning + mito coherence) -> BMGE (BLOSUM30) & ClipKIT
+            (MAD outlier pruning + mito coherence) -> BMGE (BLOSUM30) and ClipKIT
                                   │
                                   ▼  [04_diagnostics_and_bias.py]
             GARP/FYMINK, RCFV, chi-square stationarity, AA-PCA, per-site comp-het
-            stripping (10%–40%), SR4 & Dayhoff-6 recoding, compartment bias plots
+            stripping (10%–40%), SR4 and Dayhoff-6 recoding, compartment bias plots
                                   │
                                   ▼  [05_phylogenomic_inference.py]
             M1: LG+F+G4  |  M2a/b: LG+C60+F+G4 (Iterative PMSF)  |  M2c: ELM+C60+G4
@@ -62,7 +62,7 @@ GTDB v232 (878,998 bacterial genomes)     NCBI RefSeq Organelles (23 slow eukary
                                   │
                                   ▼  [06_hypothesis_tests_gfmix.py]
             Constrained ML optimization (H1–H9) -> IQ-TREE AU/KH/SH/wELW tests
-            (Full LG+C60+F+G4 & GHOST) + Non-stationary GFmix (C60+F+G4+GFmix)
+            (Full LG+C60+F+G4 and GHOST) + Non-stationary GFmix (C60+F+G4+GFmix)
                                   │
                                   ▼  [07_simulation_and_rgc.py]
             Saturation curves + AliSim parametric simulation control + CSI scan + Jakobid synteny
@@ -74,14 +74,14 @@ GTDB v232 (878,998 bacterial genomes)     NCBI RefSeq Organelles (23 slow eukary
 
 | Analytical Axis | Method / Tool | Artifact Directly Tested |
 | :--- | :--- | :--- |
-| **Baseline vs. Mixture** | `LG+F+G4` vs. `LG+C60+F+G4` (iterative PMSF) & `ELM+C60+G4` | Site-specific constraints & LBA; iterative PMSF prevents guide-tree inheritance bias |
+| **Baseline vs. Mixture** | `LG+F+G4` vs. `LG+C60+F+G4` (iterative PMSF) and `ELM+C60+G4` | Site-specific constraints and LBA; iterative PMSF prevents guide-tree inheritance bias |
 | **Non-Stationary Composition** | **GFmix** (`C60+F+G4+GFmix`) | Branch-specific GARP↔FYMINK (GC/AT) compositional drift along every branch |
 | **Heterotachy** | **GHOST** (`LG+FO*H4`) | Endosymbiosis-induced shifts in evolutionary rates across protein sites |
 | **Compositional Site-Stripping** | Removing top 10%–40% $\chi^2$-divergent sites | Tests whether placement depends on AT/GC-biased columns (Martijn et al. 2018) |
 | **Fast-Site Stripping** | Removing top 20%–40% fastest sites (`--wsr`) | Tests saturation and rapid-evolution LBA |
-| **Alphabet Recoding** | SR4 (`GTR+F+G4`) | Extreme compositional homogenization (interpreted cautiously per Hernandez & Ryan 2021) |
+| **Alphabet Recoding** | SR4 (`GTR+F+G4`) | Extreme compositional homogenization (interpreted cautiously per Hernandez and Ryan 2021) |
 | **Biophysical Partitioning** | Soluble vs. Transmembrane; Ribosomal vs. Respiratory | Tests whether hydrophobic membrane-protein bias drives topology |
 | **Clade Jackknifing** | Dropping *Rickettsiales*, all AT-rich clades, non-Jakobid mtDNAs, or *Magnetococcia* | Directly diagnoses pairwise clade attraction traps |
 | **Formal Hypothesis Testing** | Constrained ML + AU / KH / SH / wELW + GFmix $\Delta\ln L$ | Quantitatively compares all major literature hypotheses (H1–H9) |
-| **Parametric Simulation Control** | IQ-TREE 3 `AliSim` (empirical gap mask) | Measures true-positive recovery & LBA failure rate under controlled ground truth |
-| **Orthogonal Non-Sequence Checks** | Conserved Signature Indels (CSIs) & Jakobid operon synteny | Independent discrete genomic markers immune to Markov substitution bias |
+| **Parametric Simulation Control** | IQ-TREE 3 `AliSim` (empirical gap mask) | Measures true-positive recovery and LBA failure rate under controlled ground truth |
+| **Orthogonal Non-Sequence Checks** | Conserved Signature Indels (CSIs) and Jakobid operon synteny | Independent discrete genomic markers immune to Markov substitution bias |
