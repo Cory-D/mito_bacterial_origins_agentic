@@ -22,7 +22,7 @@ Note that while I have worked on mitochondria in the past, and deployed phylogen
 
 ## Core Conclusion at a Glance
 
-Building on landmark studies by Martijn, Ettema, Muñoz-Gómez, Susko, Roger, and colleagues `[1, 2, 8, 9]`—which already dismantled the classic *Rickettsiales* parasite hypothesis and placed the mitochondrial ancestor near the deep base of Alphaproteobacteria—**the main contribution of this study is resolving the exact deep branching order between magnetic bacteria (class *Magnetococcia*) and mitochondria (`H1` pre-*Magnetococcia* vs. `H2` post-*Magnetococcia* vs. `H3` sister to *Magnetococcia*)**:
+Building on landmark studies by Martijn, Ettema, Muñoz-Gómez, Susko, Roger, and colleagues `[1, 2, 8, 9, 67, 69]`—which dismantled the *Rickettsiales* parasite hypothesis, favored mitochondria as sister to core Alphaproteobacteria to the exclusion of class *Magnetococcia* (`H2`) using `MAM60 + GFmix`, and noted bacterial `Mic60`'s absence in sampled *Magnetococcia*—**this study provides independent, model-free and proteome-scale corroboration of that post-*Magnetococcia* (`H2`) placement** across all 56 GTDB v232 *Magnetococcia* species, orthogonal mitochondrial protein-import/`MPP` machinery (`324` proteomes), nuclear EGT, and zero-sum Potts 3D coevolution:
 
 1. **A two-stage Conserved Signature Indel (CSI) bracket across all 56 GTDB v232 *Magnetococcia* genomes pins the origin to `H2` (immediately post-*Magnetococcia*, sister to all crown Alphaproteobacteria):**
    * **Stage 1 (Pre-*Magnetococcia* stem):** Three deletions (`atp1 −11 aa`, `cob −3 aa`, `atp6 −2 aa`) unite ***Magnetococcia* + Crown Alphaproteobacteria + Mitochondria** (`98.8–100%`) against Beta/Gammaproteobacteria outgroups `[14–17]`.

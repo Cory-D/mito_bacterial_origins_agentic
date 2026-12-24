@@ -1757,17 +1757,17 @@ def build_splash_overview(fig_dir: Path) -> None:
     )
     ax.text(
         1.0, 57.5,
-        "Resolving the branching order of magnetic bacteria (Magnetococcia) and mitochondria across five independent tracks",
-        fontsize=10.3, color="#475569", va="center",
+        "Independently testing and corroborating the post-Magnetococcia origin of mitochondria across five tracks",
+        fontsize=10.2, color="#475569", va="center",
     )
 
-    # COLUMN 1 (x = 1..34): THE UNRESOLVED DEEP BRANCHING QUESTION
+    # COLUMN 1 (x = 1..34): PRIOR FOUNDATION & WHY INDEPENDENT PROOF MATTERED
     c1 = mpatches.FancyBboxPatch(
         (1.0, 3.0), 32.5, 51.0, boxstyle="round,pad=0.6,rounding_size=1.6",
         facecolor="#f8fafc", edgecolor="#64748b", lw=1.5,
     )
     ax.add_patch(c1)
-    ax.text(17.25, 51.0, "1. THE OPEN DEEP SPLIT", ha="center", va="center",
+    ax.text(17.25, 51.0, "1. THE DEEP-BASE DEBATE", ha="center", va="center",
             fontsize=11.0, fontweight="bold", color="#1e293b")
 
     b1a = mpatches.FancyBboxPatch(
@@ -1775,8 +1775,8 @@ def build_splash_overview(fig_dir: Path) -> None:
         facecolor="#ffffff", edgecolor="#64748b", lw=1.3,
     )
     ax.add_patch(b1a)
-    ax.text(17.25, 45.0, "Settled by Prior Studies", ha="center", va="center", fontsize=9.8, fontweight="bold", color="#334155")
-    ax.text(17.25, 40.6, "Mitochondria are not Rickettsiales\nparasites; they branch deep at the\nbase of Alphaproteobacteria",
+    ax.text(17.25, 45.0, "Prior Landmark Studies", ha="center", va="center", fontsize=9.8, fontweight="bold", color="#334155")
+    ax.text(17.25, 40.6, "Ruled out Rickettsiales; GFmix\nand Mic60 already pointed to a\npost-Magnetococcia deep split",
             ha="center", va="center", fontsize=8.3, color="#475569")
 
     ax.annotate(
@@ -1789,8 +1789,8 @@ def build_splash_overview(fig_dir: Path) -> None:
         facecolor="#fffbeb", edgecolor="#d97706", lw=1.4,
     )
     ax.add_patch(b1b)
-    ax.text(17.25, 28.8, "Unresolved Branching Order", ha="center", va="center", fontsize=9.2, fontweight="bold", color="#92400e")
-    ax.text(17.25, 23.4, "Relative to deep magnetic bacteria\n(Magnetococcia), did mitochondria\nsplit before, with, or right after?",
+    ax.text(17.25, 28.8, "Why Independent Proof Mattered", ha="center", va="center", fontsize=8.9, fontweight="bold", color="#92400e")
+    ax.text(17.25, 23.4, "Competing trees still disagreed;\nsequence models alone left pre-\nvs. post-Magnetococcia fragile",
             ha="center", va="center", fontsize=8.4, color="#78350f")
 
     b1c = mpatches.FancyBboxPatch(
@@ -1840,7 +1840,7 @@ def build_splash_overview(fig_dir: Path) -> None:
         facecolor="#ecfeff", edgecolor="#0e7490", lw=1.7,
     )
     ax.add_patch(c3)
-    ax.text(95.8, 51.0, "3. RESOLVED BRANCH ORDER", ha="center", va="center",
+    ax.text(95.8, 51.0, "3. CORROBORATED ORDER", ha="center", va="center",
             fontsize=11.0, fontweight="bold", color="#155e75")
 
     tk = dict(color="#0f172a", lw=2.5, solid_capstyle="round")
@@ -1866,8 +1866,8 @@ def build_splash_overview(fig_dir: Path) -> None:
         facecolor="#ffffff", edgecolor="#0e7490", lw=1.3,
     )
     ax.add_patch(b3)
-    ax.text(95.8, 13.8, "Main Finding", ha="center", va="center", fontsize=9.9, fontweight="bold", color="#155e75")
-    ax.text(95.8, 8.8, "Magnetic bacteria branched first,\nfollowed by mitochondria, then all\nmodern crown Alphaproteobacteria",
+    ax.text(95.8, 13.8, "Convergent Verdict", ha="center", va="center", fontsize=9.9, fontweight="bold", color="#155e75")
+    ax.text(95.8, 8.8, "All 5 tracks independently confirm:\nMagnetococcia first, then\nmitochondria, then crown groups",
             ha="center", va="center", fontsize=8.6, color="#1e293b")
 
     fig.savefig(fig_dir / "splash_overview.png", dpi=260, bbox_inches="tight")
