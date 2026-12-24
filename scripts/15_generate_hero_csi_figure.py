@@ -96,7 +96,7 @@ PERTURB_LABELS = {
     "G05_respiratory": "Respiratory Chain Subunits Only (19 genes)",
     "G01_no_rpoBC": "Exclude Bacterial RNA Polymerase (rpoB/rpoC)",
     "G06_drop_ComplexI": "Exclude Respiratory Complex I Subunits",
-    "G07_drop_CIII_CIV_CV": "Exclude Complexes III, IV & ATP Synthase",
+    "G07_drop_CIII_CIV_CV": "Exclude Complexes III, IV, and ATP Synthase",
     "G08_rand50pct_genes_r1": "Random 50% Gene Jackknife (Replicate 1)",
     "G09_rand50pct_genes_r2": "Random 50% Gene Jackknife (Replicate 2)",
     "G010_rand50pct_genes_r3": "Random 50% Gene Jackknife (Replicate 3)",
@@ -131,7 +131,7 @@ THERMO_LABELS = {
     "Extant_Magnetococcia": "Living Magnetococcia",
     "Extant_Outgroups": "Living Beta/Gamma/Zeta Outgroups",
     "Extant_Rickettsiales": "Living Rickettsiales (AT-Rich)",
-    "Extant_Pelagibacterales_HIMB59": "Living Pelagibacterales & HIMB59",
+    "Extant_Pelagibacterales_HIMB59": "Living Pelagibacterales and HIMB59",
     "Extant_Eukaryotes_Mito": "Living Eukaryotes (Mitochondrial Proteins)",
     "Extant_Mitochondria": "Living Eukaryotes (Mitochondrial rRNA)",
 }
@@ -232,7 +232,7 @@ def build_fig1(fig_dir: Path) -> None:
     grp_map = {
         "Mitochondria (Other Euk.)": ("Mitochondria: Other Eukaryotes (n=16)", PALETTE["mito_other"], "D", 88),
         "Mitochondria (Jakobida)": ("Mitochondria: Gene-Rich Jakobids (n=7)", PALETTE["mito_jak"], "D", 98),
-        "Pelagibacterales / HIMB59": ("Pelagibacterales (SAR11) & HIMB59 (n=6)", PALETTE["pelagi"], "o", 70),
+        "Pelagibacterales / HIMB59": ("Pelagibacterales (SAR11) and HIMB59 (n=6)", PALETTE["pelagi"], "o", 70),
         "Rickettsiales": ("Rickettsiales (n=6; 5 AT-rich + 1 GC-neutral)", PALETTE["rick_at"], "o", 74),
         "Holosporales s.l.": ("Holosporales s.l. (n=7)", PALETTE["holo"], "o", 64),
         "Magnetococcia": ("Magnetococcia (n=5, Basal Clade)", PALETTE["magneto"], "s", 90),
@@ -312,7 +312,7 @@ def build_fig1(fig_dir: Path) -> None:
     short_b = {
         "Mitochondria (Other Euk.)": "Mitochondria (Other Eukaryotes)",
         "Mitochondria (Jakobida)": "Mitochondria (Jakobid Protists)",
-        "Pelagibacterales / HIMB59": "Pelagibacterales & HIMB59",
+        "Pelagibacterales / HIMB59": "Pelagibacterales and HIMB59",
         "Rickettsiales": "Rickettsiales (Parasitic Order)",
         "Uncultured Alpha orders": "Uncultured Alpha Orders",
         "Holosporales s.l.": "Holosporales s.l.",
@@ -395,7 +395,7 @@ def build_fig2(fig_dir: Path) -> None:
         "cob": (22, 0.040),
         "sdhB": (28, 0.025),
         "nad11": (-85, 0.055),
-        "nad5": (24, 0.020),
+        "nad5": (36, -0.042),
         "nad4": (24, 0.022),
         "nad2": (24, -0.025),
         "rps4": (30, -0.048),
@@ -423,7 +423,7 @@ def build_fig2(fig_dir: Path) -> None:
     ax2.set_ylim(0.30, 1.25)
     ax2.set_xlabel("Trimmed Alignment Length per Gene (amino acids)")
     ax2.set_ylabel("Mitochondrial GARP / FYMINK Ratio")
-    ax2.set_title("B. Marker Length vs. Mitochondrial AT-Bias (Key Respiratory & Ribosomal Genes Labeled)", loc="left", pad=10)
+    ax2.set_title("B. Marker Length vs. Mitochondrial AT-Bias (Key Respiratory and Ribosomal Genes Labeled)", loc="left", pad=10)
 
     fig.savefig(fig_dir / "fig2_gene_biophysics_and_qc.png", dpi=260, bbox_inches="tight")
     plt.close(fig)
@@ -464,7 +464,7 @@ def build_fig3(fig_dir: Path) -> None:
     ]
     ax1.legend(handles=leg_a, loc="upper left", fontsize=9.4, framealpha=0.96)
     ax1.set_xlabel("Log-Likelihood Difference vs. Unconstrained Tree  (← Worse Fit   |   Closer to 0 = Better Fit →)")
-    ax1.set_title("A. Standard Stationary Model (LG+C60+F+G4): Rejects Monophyletic Rickettsiales & Iodidimonas", loc="left", pad=10)
+    ax1.set_title("A. Standard Stationary Model (LG+C60+F+G4): Rejects Monophyletic Rickettsiales and Iodidimonas", loc="left", pad=10)
 
     # Panel B: Non-Stationary 1D-GFmix
     c2 = []
@@ -494,14 +494,14 @@ def build_fig3(fig_dir: Path) -> None:
 
     # Placed cleanly in wide-open upper-left empty margin (-3040..-1550, rows 0.2..3.6)!
     ax2.annotate(
-        "Deep Basal Placements (H1 & H2) Rank #1 & #2\namong all valid monophyletic-order trees:\n• Beat Rickettsiales (H4) by +814 to +930 lnL\n• Beat Iodidimonas (H8) by +1,281 to +1,397 lnL",
+        "Deep Basal Placements (H1 and H2) Rank #1 and #2\namong all valid monophyletic-order trees:\n• Beat Rickettsiales (H4) by +814 to +930 lnL\n• Beat Iodidimonas (H8) by +1,281 to +1,397 lnL",
         xy=(-820, 1.8), xytext=(-3020, 2.7),
         fontsize=9.9, fontweight="medium", color="#155e75",
         bbox=dict(boxstyle="round,pad=0.38", facecolor="#ecfeff", edgecolor="#0e7490", lw=1.4),
         arrowprops=dict(arrowstyle="->", color="#0e7490", lw=1.7, connectionstyle="arc3,rad=-0.08"),
     )
     ax2.set_xlabel("GFmix Non-Stationary Log-Likelihood Difference  (← Worse Fit   |   Closer to 0 = Better Fit →)")
-    ax2.set_title("B. Branch-Heterogeneous GFmix (Corrects Lineage AT/GC Drift): H1 & H2 Crush Modern Orders", loc="left", pad=10)
+    ax2.set_title("B. Branch-Heterogeneous GFmix (Corrects Lineage AT/GC Drift): H1 and H2 Crush Modern Orders", loc="left", pad=10)
 
     fig.savefig(fig_dir / "fig3_hypothesis_tests_stationary_vs_gfmix.png", dpi=260, bbox_inches="tight")
     plt.close(fig)
@@ -533,7 +533,7 @@ def build_fig4(fig_dir: Path) -> None:
 
     ax1.plot([0, 1.0], [0, 1.0], linestyle="--", color="#0f172a", lw=1.5, label="No Multiple Hits (1 mutation = 1 observed diff)")
     ax1.annotate(
-        "Severe ~2-Billion-Year Saturation Plateau:\n60–75% of amino acids differ between Mitochondria & Bacteria,\nwhile true evolutionary distance is 3–6 substitutions per site!",
+        "Severe ~2-Billion-Year Saturation Plateau:\n60–75% of amino acids differ between Mitochondria and Bacteria,\nwhile true evolutionary distance is 3–6 substitutions per site!",
         xy=(4.2, 0.63), xytext=(2.15, 0.16),
         fontsize=10.1, fontweight="medium", color="#7f1d1d",
         bbox=dict(boxstyle="round,pad=0.36", facecolor="#fff1f2", edgecolor="#b91c1c", lw=1.2),
@@ -674,7 +674,7 @@ def build_fig5(fig_dir: Path) -> None:
         ncol=2, fontsize=9.6, framealpha=0.98,
     )
     ax.set_xlabel("Branch Support for Recovered Mitochondrial Sister Clade (%)")
-    ax.set_title("Sensitivity Across 35 Models, Protein Compartments, Clade Jackknives & Site Strips", loc="left", pad=12)
+    ax.set_title("Sensitivity Across 35 Models, Protein Compartments, Clade Jackknives, and Site Strips", loc="left", pad=12)
 
     fig.savefig(fig_dir / "fig5_perturbation_stability_matrix.png", dpi=260, bbox_inches="tight")
     plt.close(fig)
@@ -704,8 +704,20 @@ def build_fig6(fig_dir: Path) -> None:
 
     def mean_d_and_gc(pred) -> Tuple[int, float, str]:
         keys = [k for k in x_dist if pred(k)]
-        gc_vals = [float(tcomp.loc[k, "genome_gc_pct"]) for k in keys if k in tcomp.index]
-        gc_s = f"{np.mean(gc_vals):.1f}% GC" if gc_vals else "NA"
+        gc_vals = [
+            float(tcomp.loc[k, "genome_gc_pct"])
+            for k in keys
+            if k in tcomp.index and pd.notna(tcomp.loc[k, "genome_gc_pct"])
+        ]
+        if gc_vals:
+            gc_s = f"{np.mean(gc_vals):.1f}% GC"
+        else:
+            gf_vals = [
+                float(tcomp.loc[k, "garp_fymink_ratio"])
+                for k in keys
+                if k in tcomp.index and pd.notna(tcomp.loc[k, "garp_fymink_ratio"])
+            ]
+            gc_s = f"GARP/FYMINK {np.mean(gf_vals):.2f}, AT-rich" if gf_vals else "AT-rich"
         return len(keys), (float(np.mean([x_dist[k] for k in keys])) if keys else 1.5), gc_s
 
     clade_rows = [
@@ -716,16 +728,16 @@ def build_fig6(fig_dir: Path) -> None:
         ("Uncultured Deep Alpha (Rs-D84 / RF32)",
          *mean_d_and_gc(lambda k: k in prok.index and prok.loc[k, "clade_tag"] in ("Rs-D84", "RF32", "UBA2136", "CAAHEQ01", "MC1")),
          PALETTE["alpha_unc"], 0.36, False),
-        ("Acetobacterales & Rhodospirillales",
+        ("Acetobacterales and Rhodospirillales",
          *mean_d_and_gc(lambda k: k in prok.index and prok.loc[k, "clade_tag"] in ("Acetobacterales", "Rhodospirillales")),
          PALETTE["alpha_free"], 0.48, False),
         ("◆ SPLIT #1: GC-Neutral Rickettsiales",
          *mean_d_and_gc(lambda k: k == "ALP_Rickettsiales_GCA_035765535_1"),
          PALETTE["rick_at"], 0.48, True),
-        ("Holosporales & Caedimonadales",
+        ("Holosporales and Caedimonadales",
          *mean_d_and_gc(lambda k: k in prok.index and prok.loc[k, "clade_tag"] in ("Holosporales", "Caedimonadales", "Paracaedibacterales")),
          PALETTE["holo"], 0.56, False),
-        ("Pelagibacterales (SAR11) & HIMB59",
+        ("Pelagibacterales (SAR11) and HIMB59",
          *mean_d_and_gc(lambda k: k in prok.index and prok.loc[k, "clade_tag"] in ("Pelagibacterales", "HIMB59")),
          PALETTE["pelagi"], 0.68, False),
         ("◆ SPLIT #2: 5 AT-Rich Rickettsiales",
@@ -796,8 +808,8 @@ def build_fig6(fig_dir: Path) -> None:
         zorder=7,
     )
     ax.annotate(
-        "", xy=(4.32, y_r2), xytext=(6.45, box_y - 0.02),
-        arrowprops=dict(arrowstyle="->", color="#7e22ce", lw=1.7, connectionstyle="arc3,rad=-0.24"),
+        "", xy=(4.95, y_r2), xytext=(6.45, box_y - 0.02),
+        arrowprops=dict(arrowstyle="->", color="#7e22ce", lw=1.7, connectionstyle="arc3,rad=-0.22"),
         zorder=7,
     )
 
@@ -877,7 +889,7 @@ def build_fig7(fig_dir: Path) -> None:
         if c == "Iodidimonas":
             return "Iodidimonas (Free-Living Crown)"
         if c in ("Rickettsiales", "Pelagibacterales", "HIMB59", "Rs-D84", "Holosporales", "RF32", "RUG11792"):
-            return "AT-Rich Parasites & Streamlined Clades"
+            return "AT-Rich Parasites and Streamlined Clades"
         return "Free-Living Crown Alphaproteobacteria"
 
     cdf["Group"] = cdf["clade"].apply(p_grp)
@@ -885,7 +897,7 @@ def build_fig7(fig_dir: Path) -> None:
         "Free-Living Crown Alphaproteobacteria": PALETTE["alpha_free"],
         "Iodidimonas (Free-Living Crown)": PALETTE["iodidi"],
         "Magnetococcia (Basal Free-Living)": PALETTE["magneto"],
-        "AT-Rich Parasites & Streamlined Clades": "#dc2626",
+        "AT-Rich Parasites and Streamlined Clades": "#dc2626",
         "Non-Alphaproteobacterial Outgroups": "#64748b",
     }
     for gname, gcol in p_pal.items():
@@ -903,7 +915,7 @@ def build_fig7(fig_dir: Path) -> None:
         "Rhodospirillales": (-12.5, -0.052),
         "Magnetococcia": (1.3, -0.004),
         "Pelagibacterales": (-9.5, 0.035),
-        "Rickettsiales": (1.5, -0.016),
+        "Rickettsiales": (2.2, 0.088),
         "HIMB59": (-6.2, 0.025),
         "Holosporales": (1.4, -0.004),
         "Rs-D84": (1.3, -0.004),
@@ -988,11 +1000,11 @@ def build_fig8(fig_dir: Path) -> None:
     ax2.annotate(
         "◆ Nuclear-Encoded EGT Genes (Zero mtDNA, GC-Balanced):\n"
         "H2 (Post-Magnetococcia) Ranks #1 Constrained,\n"
-        "Beating Rickettsiales (+163 lnL) & Iodidimonas (+777 lnL)!",
-        xy=(-1083, 1.15), xytext=(-2980, 2.75),
+        "Beating Rickettsiales (+163 lnL) and Iodidimonas (+777 lnL)!",
+        xy=(-1083, 1.15), xytext=(-2980, 4.10),
         fontsize=9.5, fontweight="medium", color="#155e75",
         bbox=dict(boxstyle="round,pad=0.35", facecolor="#ecfeff", edgecolor="#0e7490", lw=1.3),
-        arrowprops=dict(arrowstyle="->", color="#0e7490", lw=1.6, connectionstyle="arc3,rad=-0.08"),
+        arrowprops=dict(arrowstyle="->", color="#0e7490", lw=1.6, connectionstyle="arc3,rad=-0.12"),
     )
     clean_axes(ax2, "x")
     ax2.set_xlim(-3050, 60)
@@ -1055,7 +1067,7 @@ def build_fig9(fig_dir: Path) -> None:
         "Living Magnetococcia",
         "Living Beta/Gamma/Zeta Outgroups",
         "Living Rickettsiales (AT-Rich)",
-        "Living Pelagibacterales & HIMB59",
+        "Living Pelagibacterales and HIMB59",
         "Living Eukaryotes (Mitochondrial Proteins)",
     ]
     grp_order = [g for g in grp_order if g in set(prot["clean_grp"])]
@@ -1142,7 +1154,7 @@ def build_fig10_hero_csi_bracket(fig_dir: Path) -> None:
     ax_a.plot([4.30, 4.75], [1.0, 1.0], color=PALETTE["rick_at"], lw=2.8)
 
     ax_a.text(4.95, 8.85, "Beta / Gammaproteobacteria Outgroups", va="center", fontsize=10.7, color="#1e293b", fontweight="bold")
-    ax_a.text(4.95, 8.28, "Ancestral state at nad11 & rps4; carry Beta/Gamma inserts at atp1/cob/atp6", va="center", fontsize=9.6, color="#475569")
+    ax_a.text(4.95, 8.28, "Ancestral state at nad11 and rps4; carry Beta/Gamma inserts at atp1/cob/atp6", va="center", fontsize=9.6, color="#475569")
 
     ax_a.text(4.95, 7.05, "Magnetococcia (All 56 Known Species, 16 Families)", va="center", fontsize=10.8, color=PALETTE["magneto"], fontweight="bold")
     ax_a.text(4.95, 6.48, "100% match Alpha/Mito at Stage-1; 0% carry Stage-2 nad11/rps4 changes", va="center", fontsize=9.6, color="#166534")
@@ -1156,10 +1168,10 @@ def build_fig10_hero_csi_bracket(fig_dir: Path) -> None:
     ax_a.text(5.00, 4.40, "Supported by 3 Stage-2 CSIs + Nuclear-EGT + Soluble mtDNA + CAT-GTR", va="center", fontsize=9.5, color="#7f1d1d")
 
     ax_a.text(4.95, 2.85, "Free-Living Crown Alphaproteobacteria (GC-Rich)", va="center", fontsize=10.7, color="#1e40af", fontweight="bold")
-    ax_a.text(4.95, 2.30, "Share all Stage-1 & Stage-2 indels with Mitochondria", va="center", fontsize=9.6, color="#334155")
+    ax_a.text(4.95, 2.30, "Share all Stage-1 and Stage-2 indels with Mitochondria", va="center", fontsize=9.6, color="#334155")
 
-    ax_a.text(4.95, 1.22, "AT-Rich Rickettsiales & Pelagibacterales (Parasites)", va="center", fontsize=10.6, color="#581c87", fontweight="bold")
-    ax_a.text(4.95, 0.68, "Share Stage-1 & 2 indels; attract Mitochondria via convergent AT-bias", va="center", fontsize=9.5, color="#475569")
+    ax_a.text(4.95, 1.22, "AT-Rich Rickettsiales and Pelagibacterales (Parasites)", va="center", fontsize=10.6, color="#581c87", fontweight="bold")
+    ax_a.text(4.95, 0.68, "Share Stage-1 and Stage-2 indels; attract Mitochondria via convergent AT-bias", va="center", fontsize=9.5, color="#475569")
 
     ax_a.scatter([1.72], [4.7], color=PALETTE["alpha_free"], s=140, zorder=6, edgecolor="black")
     ax_a.annotate(
@@ -1354,7 +1366,7 @@ def build_gen_fig1_family_tree(fig_dir: Path) -> None:
 
     # Top: Distant relatives (Bold headline + regular subtitle)
     ax.plot([1.55, 4.90], [8.6, 8.6], color=PALETTE["outgroup"], lw=3.0)
-    ax.text(5.10, 8.86, "Other Related Bacteria (Beta- & Gammaproteobacteria)", va="center", fontsize=11.2, fontweight="bold", color="#1e293b")
+    ax.text(5.10, 8.86, "Other Related Bacteria (Beta- and Gammaproteobacteria)", va="center", fontsize=11.2, fontweight="bold", color="#1e293b")
     ax.text(5.10, 8.28, "Outside comparison group", va="center", fontsize=10.1, color="#475569")
 
     # Magnetic bacteria split
@@ -1368,7 +1380,7 @@ def build_gen_fig1_family_tree(fig_dir: Path) -> None:
     ax.plot([2.80, 4.15], [3.3, 3.3], color=PALETTE["h2_teal"], lw=4.5)
     ax.scatter([3.48], [3.3], color=PALETTE["h2_teal"], s=180, zorder=6, edgecolor="black", lw=1.3)
     ax.annotate(
-        "Pinned here by 3 rare genetic scars:\n• Shared by Mitochondria & Modern Groups\n• Absent in all 56 Magnetic Bacteria",
+        "Pinned here by 3 rare genetic scars:\n• Shared by Mitochondria and Modern Groups\n• Absent in all 56 Magnetic Bacteria",
         xy=(3.48, 3.3), xytext=(0.12, 0.85),
         fontsize=9.8, fontweight="medium", color="#155e75",
         bbox=dict(boxstyle="round,pad=0.34", facecolor="#ecfeff", edgecolor="#0e7490", lw=1.4),
@@ -1392,7 +1404,7 @@ def build_gen_fig1_family_tree(fig_dir: Path) -> None:
     ax.plot([4.60, 5.05], [1.05, 1.05], color=PALETTE["rick_at"], lw=3.0)
 
     ax.text(5.25, 3.10, "Modern Free-Living Alphaproteobacteria", va="center", fontsize=11.1, fontweight="bold", color="#1e40af")
-    ax.text(5.25, 2.54, "Ocean, soil & freshwater microbes with balanced DNA", va="center", fontsize=10.0, color="#334155")
+    ax.text(5.25, 2.54, "Ocean, soil, and freshwater microbes with balanced DNA", va="center", fontsize=10.0, color="#334155")
 
     ax.text(5.25, 1.30, "Modern Intracellular Parasites (e.g., Typhus Family)", va="center", fontsize=11.0, fontweight="bold", color="#581c87")
     ax.text(5.25, 0.74, "Evolved later; independently drifted to A+T-heavy DNA", va="center", fontsize=10.0, color="#475569")
@@ -1469,7 +1481,7 @@ def build_gen_fig2_dna_spelling_illusion(fig_dir: Path) -> None:
     ax.set_ylim(len(gdf) - 0.25, -1.15)
     ax.set_xlim(18, 45.5)
     ax.set_xlabel("Share of Core Protein Letters Encoded by A+T-Rich DNA (%)")
-    ax.set_title("Why Computers Got Tricked: Mitochondria & Parasites Share the Same A+T Accent",
+    ax.set_title("Why Computers Got Tricked: Mitochondria and Parasites Share the Same A+T Accent",
                  fontsize=13.6, fontweight="bold", loc="left", pad=10, color="#16324f")
 
     fig.savefig(fig_dir / "gen_fig2_dna_spelling_illusion.png", dpi=260, bbox_inches="tight")
@@ -1492,7 +1504,7 @@ def build_gen_fig3_breaking_the_illusion(fig_dir: Path) -> None:
         ("H3_Sister_Magnetococcia", "Directly Alongside Magnetic Bacteria", "#0284c7"),
         ("H5_Sister_Pelagibacterales", "Streamlined Ocean Bacteria (SAR11)", "#d97706"),
         ("H4_Sister_Rickettsiales", "Typhus-Family Parasites (Intact Rickettsiales)", "#dc2626"),
-        ("H9_Sister_Rhodospirillales", "Vinegar & Photosynthetic Family (Rhodospirillales)", "#d97706"),
+        ("H9_Sister_Rhodospirillales", "Vinegar and Photosynthetic Family (Rhodospirillales)", "#d97706"),
         ("H7_Sister_Holosporales", "Amoeba Symbionts (Holosporales)", "#dc2626"),
         ("H8_Sister_Iodidimonas", "Iodide-Oxidizing Bacteria (Iodidimonas — Worst Fit)", "#64748b"),
     ]
@@ -1531,7 +1543,7 @@ def build_gen_fig3_breaking_the_illusion(fig_dir: Path) -> None:
 
     b_rows = [
         ("Iodidimonas (Free-Living Modern Group)", float(p_idx["Iodidimonas"]), PALETTE["iodidi"]),
-        ("Vinegar & Photosynthetic Family (Rhodospirillales)", float(p_idx["Rhodospirillales"]), PALETTE["alpha_free"]),
+        ("Vinegar and Photosynthetic Family (Rhodospirillales)", float(p_idx["Rhodospirillales"]), PALETTE["alpha_free"]),
         (f"Other Free-Living Modern Groups (Median of {len(free_other)} Orders)", float(np.median(free_other)), PALETTE["alpha_free"]),
         ("Streamlined Ocean Bacteria (SAR11 / Pelagibacterales)", float(p_idx["Pelagibacterales"]), "#dc2626"),
         ("Typhus-Family Parasites (Rickettsiales)", float(p_idx["Rickettsiales"]), "#dc2626"),
@@ -1610,14 +1622,14 @@ def build_gen_fig4_molecular_scars(fig_dir: Path) -> None:
     }
     sns.barplot(data=sdf, y="Scar", x="Pct", hue="Group", palette=spal, ax=ax1, edgecolor="#0f172a", linewidth=0.6)
     for row_i in range(3):
-        ax1.text(1.5, row_i + 0.19, "0% in All 56 Magnetic Bacteria & Outgroups!",
+        ax1.text(1.5, row_i + 0.19, "0% in All 56 Magnetic Bacteria and Outgroups!",
                  va="center", fontsize=9.6, fontweight="bold", color=PALETTE["magneto"])
     ax1.tick_params(axis="y", labelsize=11.0)
     clean_axes(ax1, "x")
     ax1.set_xlim(0, 152)
     ax1.set_ylabel("")
     ax1.set_xlabel("Percentage of Species Carrying the New Evolutionary Edit (%)")
-    ax1.set_title("A. Three Rare Genetic 'Scars' Shared by Mitochondria & Modern Groups (0% in Magnetic Bacteria)",
+    ax1.set_title("A. Three Rare Genetic 'Scars' Shared by Mitochondria and Modern Groups (0% in Magnetic Bacteria)",
                   fontsize=12.8, fontweight="bold", loc="left", pad=8, color="#16324f")
     ax1.legend(loc="center right", fontsize=10.0, framealpha=0.98, title="Organism Group")
 
@@ -1975,7 +1987,7 @@ def build_fig11_trackD_import_synteny_and_core6(fig_dir: Path) -> None:
     ax1.set_ylabel("Proteomes Positive (%)")
     clean_axes(ax1, grid_axis="y")
     ax1.legend(loc="upper left", frameon=True, facecolor="white", edgecolor="#cbd5e1", fontsize=9.0)
-    ax1.set_title("A. Two-Step Protein-Import & Crista-Bridge Genomic Staircase (TimA → α-Mic60) Across 324 Cellular Proteomes",
+    ax1.set_title("A. Two-Step Protein-Import and Crista-Bridge Genomic Staircase (TimA → α-Mic60) Across 324 Cellular Proteomes",
                   loc="left", fontsize=12.0, fontweight="bold", color="#16324f", pad=10)
 
     syn_note = (
@@ -2040,7 +2052,7 @@ def build_fig11_trackD_import_synteny_and_core6(fig_dir: Path) -> None:
         mpatches.Patch(facecolor="#94a3b8", edgecolor="#0f172a", label="Core5_NoHsp70 (5 genes, 0% overlap w/ Tracks A–C, 2,094 aa)"),
     ]
     ax2.legend(handles=leg_handles, loc="upper right", frameon=True, facecolor="white", edgecolor="#cbd5e1", fontsize=8.6)
-    ax2.set_title("B. Orthogonal Bacterial Import Core6 & Marker-Disjoint Core5 AU Topology Tests (Harmonized H1–H8)",
+    ax2.set_title("B. Orthogonal Bacterial Import Core6 and Marker-Disjoint Core5 AU Topology Tests (Harmonized H1–H8)",
                   loc="left", fontsize=12.0, fontweight="bold", color="#16324f", pad=10)
 
     n_logo_h2 = int((logo["best_hypothesis"] == "H2_Post_Magnetococcia").sum())
@@ -2146,7 +2158,7 @@ def build_fig12_trackD_mpp_and_cohort_b(fig_dir: Path) -> None:
               va="center", fontsize=8.4, fontweight="bold", color="#991b1b",
               bbox=dict(boxstyle="round,pad=0.28", facecolor="#fef2f2", edgecolor="#dc2626", lw=1.1))
 
-    ax_b.text(50, 2.5, f"Tree: {int(mpp_t['n_sequences'])} seqs × {int(mpp_t['trimmed_cols_aa'])} aa (LG+C60+F+G4 PMSF)\nSingle-gene tree excludes Magnetococcia; Core6 & Tracks A/B reject Rickettsiales.",
+    ax_b.text(50, 2.5, f"Tree: {int(mpp_t['n_sequences'])} seqs × {int(mpp_t['trimmed_cols_aa'])} aa (LG+C60+F+G4 PMSF)\nSingle-gene tree excludes Magnetococcia; Core6 and Tracks A/B reject Rickettsiales.",
               ha="center", va="bottom", fontsize=7.8, color="#475569", style="italic")
 
     # --- Panel C (bottom-left): Core6 QC Proof #1 — mtHsp70 Paralog Purity ---
@@ -2284,7 +2296,7 @@ def build_gen_fig5_protein_import_proof(fig_dir: Path) -> None:
         ("H4_Sister_Rickettsiales", "Typhus-Family Parasites"),
         ("H5_Sister_Pelagibacterales", "Streamlined Ocean Bacteria (SAR11)"),
         ("H3_Sister_Magnetococcia", "Inside / Paired With Magnetic Bacteria"),
-        ("H7_Sister_Caulobacteridae", "Stalked & Soil Bacteria"),
+        ("H7_Sister_Caulobacteridae", "Stalked and Soil Bacteria"),
         ("H1_Sister_All_Alpha_incl_Mag", "Before Magnetic Bacteria Split Off"),
         ("H6_Sister_Rhodospirillales", "Purple Spiral Bacteria"),
     ]
