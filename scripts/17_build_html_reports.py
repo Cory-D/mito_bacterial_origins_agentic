@@ -936,7 +936,7 @@ def build_portal_index() -> str:
     <div class="portal-card teal-top">
       <div>
         <h2>General Audience Report</h2>
-        <p>For readers with a college background and an interest in biology and evolution. Explains in plain English how five independent clues—led by rare genetic scars across all 56 magnetic bacteria and mitochondrial protein-import machinery—independently corroborate prior landmark findings placing mitochondria immediately after magnetic bacteria.</p>
+        <p>For readers with a college background and an interest in biology and evolution. Explains in plain English how five independent clues—led by rare genetic scars across all 56 species of the basal magnetic group <em>Magnetococcia</em> and mitochondrial protein-import machinery—independently corroborate prior landmark findings placing mitochondria immediately after <em>Magnetococcia</em>.</p>
       </div>
       <a class="btn btn-teal" href="general_report.html">Read General Audience Report &rarr;</a>
     </div>
@@ -951,7 +951,7 @@ def build_portal_index() -> str:
 
   <figure id="fig-splash">
     <img src="{splash_uri}" alt="Graphical overview: Testing and corroborating the post-Magnetococcia origin of mitochondria across five independent tracks">
-    <figcaption><strong>Study At a Glance.</strong> Building on prior landmark studies that ruled out modern parasites and first proposed a post-<em>Magnetococcia</em> deep split, five independent genomic, rare-indel, protein-import, and biophysical tests decisively corroborate the exact branching order: magnetic bacteria (<em>Magnetococcia</em>) branched off first, followed immediately by mitochondria, and then all modern crown Alphaproteobacteria. <span class="zoom-hint">[Click figure to enlarge]</span></figcaption>
+    <figcaption><strong>Study At a Glance.</strong> Building on prior landmark studies that ruled out modern parasites and first proposed a post-<em>Magnetococcia</em> deep split, five independent genomic, rare-indel, protein-import, and biophysical tests decisively corroborate the exact branching order: the basal magnetic group <em>Magnetococcia</em> branched off first, followed immediately by mitochondria, and then all modern crown Alphaproteobacteria. <span class="zoom-hint">[Click figure to enlarge]</span></figcaption>
   </figure>
 
   <footer>
@@ -981,8 +981,8 @@ def build_general_report(
 ) -> str:
     gf1 = fig_block(
         "gen_fig1_where_mitochondria_came_from.png", "1",
-        "Where Mitochondria Branch Relative to Magnetic Bacteria",
-        "At the deep base of the Alphaproteobacteria family tree, free-living magnetic aquatic bacteria (<em>Magnetococcia</em>) branched off first. Five independent genomic and biophysical tests—anchored by three rare multi-letter genetic scars and a two-step protein-import staircase—pin the ancestor of mitochondria immediately <em>after</em> magnetic bacteria split off, and <em>before</em> all modern crown groups diversified.",
+        "Where Mitochondria Branch Relative to Basal Magnetic Bacteria (Magnetococcia)",
+        "At the deep base of the Alphaproteobacteria family tree, the basal magnetic group <em>Magnetococcia</em> branched off first. Five independent genomic and biophysical tests—anchored by three rare multi-letter genetic scars and a two-step protein-import staircase—pin the ancestor of mitochondria immediately <em>after</em> <em>Magnetococcia</em> split off, and <em>before</em> all modern crown groups diversified.",
         id_prefix=fig_prefix,
     )
     gf2 = fig_block(
@@ -993,8 +993,8 @@ def build_general_report(
     )
     gf3 = fig_block(
         "gen_fig4_molecular_scars.png", "3",
-        "Clue 1: Three Rare Genetic Scars Checked Across All 56 Species of Magnetic Bacteria",
-        "<strong>(A)</strong> Frequency of three rare multi-letter evolutionary edits—a multi-letter block deletion in an energy-chain protein and two small additions (+2 and +1 amino acids) in a ribosome protein. Nearly all mitochondria and modern Alphaproteobacteria share these edits (95–100%), whereas <strong>0% of all 56 known species of magnetic bacteria</strong> carry them. "
+        "Clue 1: Three Rare Genetic Scars Checked Across All 56 Species of Basal Magnetococcia",
+        "<strong>(A)</strong> Frequency of three rare multi-letter evolutionary edits—a multi-letter block deletion in an energy-chain protein and two small additions (+2 and +1 amino acids) in a ribosome protein. Nearly all mitochondria and modern Alphaproteobacteria share these edits (95–100%), whereas <strong>0% of all 56 known species of the basal magnetic group <em>Magnetococcia</em></strong> carry them. "
         "<strong>(B)</strong> Side-by-side protein sequences from six representative organisms showing the exact deleted block (red dashes) and added letters (red boxes) compared with the older intact sequence in magnetic and outgroup bacteria (green boxes).",
         id_prefix=fig_prefix,
     )
@@ -1002,7 +1002,7 @@ def build_general_report(
         "gen_fig5_protein_import_proof.png", "4",
         "Clue 2: Independent Confirmation from Mitochondrial Protein-Import and Processing Machinery",
         "<strong>(A)</strong> A second independent genomic staircase built from bacterial organelle-shaping and protein-import tools across 324 cellular proteomes: the import-motor anchor (<em>TimA</em>) evolved before the basal magnetic bacterial class <em>Magnetococcia</em> split off (97% of high-quality <em>Magnetococcia</em> and 98% of modern Alphaproteobacteria), whereas the internal-membrane organizer (<em>Mic60</em>) is present in <strong>0 of all 55 known <em>Magnetococcia</em></strong> yet widespread across modern Alphaproteobacteria (61–71%, including younger crown magnetic genera such as <em>Magnetospirillum</em> in <em>Rhodospirillales</em> [69]) and inherited by mitochondria. "
-        "<strong>(B)</strong> A six-gene family tree of bacterial-derived protein-import machines ranks branching right after magnetic bacteria #1 after removing four laboratory feeder-bacteria contaminants, while the signal-trimming scissors enzyme (<em>MPP</em>) independently unites all 66 mitochondrial copies with modern Alphaproteobacteria and excludes all 20 magnetic bacteria tested.",
+        "<strong>(B)</strong> A six-gene family tree of bacterial-derived protein-import machines ranks branching right after <em>Magnetococcia</em> #1 after removing four laboratory feeder-bacteria contaminants, while the signal-trimming scissors enzyme (<em>MPP</em>) independently unites all 66 mitochondrial copies with modern Alphaproteobacteria and excludes all 20 <em>Magnetococcia</em> tested.",
         id_prefix=fig_prefix,
     )
     gf5 = fig_block(
@@ -1546,7 +1546,7 @@ def build_full_compendium(refs: List[Tuple[int, str]], ref_map: Dict[int, int]) 
   <p class="subtitle">Unified archival edition combining the General Audience Report, Full Specialist Technical Manuscript, Validation and Reproducibility Appendix, Reusable <code>SKILL.md</code> Methodological Protocols, and CrossRef/PubMed-Verified Bibliography.</p>
   <figure id="comp-splash">
     <img src="{splash_uri}" alt="Study At a Glance: Testing and corroborating the post-Magnetococcia origin of mitochondria across five independent tracks">
-    <figcaption><strong>Graphical Abstract.</strong> Building on prior landmark studies that ruled out modern parasites and first proposed a post-<em>Magnetococcia</em> deep split, five independent genomic, rare-indel, protein-import, and biophysical tests decisively corroborate the exact branching order: magnetic bacteria (<em>Magnetococcia</em>) branched off first, followed immediately by mitochondria, and then all modern crown Alphaproteobacteria.</figcaption>
+    <figcaption><strong>Graphical Abstract.</strong> Building on prior landmark studies that ruled out modern parasites and first proposed a post-<em>Magnetococcia</em> deep split, five independent genomic, rare-indel, protein-import, and biophysical tests decisively corroborate the exact branching order: the basal magnetic group <em>Magnetococcia</em> branched off first, followed immediately by mitochondria, and then all modern crown Alphaproteobacteria.</figcaption>
   </figure>
 
   <div class="part-header compendium-break" id="part-general">Part II &middot; General Audience Report</div>
