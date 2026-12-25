@@ -3,7 +3,7 @@ name: orthogonal-protein-import-h2-validation
 description: Independently validate a post-Magnetococcia (H2) mitochondrial origin using bacterial-derived protein import/processing machinery (TimA->alpha-Mic60 chromosomal synteny bracket, competing-HMM mtHsp70 purity, feeder-decontaminated Core6/Core5 LG+C60+CAT-GTR AU tests, M16AB MPP phylogeny, and taxon-disjoint Cohort B replication).
 ---
 
-# Orthogonal Protein Import and Processing Machinery Validation Skill (Track D)
+# Orthogonal Protein Import and Processing Machinery Validation Skill
 
 Use this protocol to independently corroborate deep mitochondrial placement (`H2`: post-*Magnetococcia*, sister to all crown Alphaproteobacteria) using **nuclear-encoded mitochondrial protein import, crista-bridging, and signal-processing machinery** across broad cellular diversity, completely avoiding mitochondrial-encoded (mtDNA) AT mutational drift and testing biological generalizability on an out-of-sample, base-genus-disjoint replication panel.
 
@@ -20,7 +20,7 @@ Use this protocol to independently corroborate deep mitochondrial placement (`H2
 3. **Core6 Supermatrix, Co-Culture Feeder Quarantine (QC Proof #2), Marker-Disjoint `Core5_NoHsp70`, and Harmonized `H1`–`H8` AU Tests:**
    * Concatenate the 6 bacterial-origin import/motor markers (`Sam50/BamA`, `Oxa1/YidC`, `Tim44/TimA`, `Pam18/TimB`, `Mge1/GrpE`, `mtHsp70/DnaK`), keeping C-terminal `Sam50` barrel + 1 POTRA (`430` aa) and using Swiss-Prot subfamily disambiguation (`Sam50` vs. plastid `Toc75`; `Oxa1` vs. `Cox18/Alb3`).
    * Audit per-gene `Delta lnL`, Leave-One-Gene-Out 5-gene jackknifes, and automated co-culture feeder-bacterium screening (masking Tier-2 eukaryotic transcriptome sequences with `> 55%` identity to non-Alphaproteobacterial bacterial outgroups, e.g., *Aliarcobacter* feeder `YidC` transcripts in anaerobic protist co-cultures).
-   * Infer `LG+C60+F+G4` PMSF, `Dayhoff-6`, `10,000`-replicate RELL AU topology tests across the harmonized `H1`–`H8` hypothesis set, strictly marker-disjoint `Core5_NoHsp70` (`0` marker overlap with Tracks A–C), and 2-chain `PhyloBayes-MPI CAT-GTR+G4`.
+   * Infer `LG+C60+F+G4` PMSF, `Dayhoff-6`, `10,000`-replicate RELL AU topology tests across the harmonized `H1`–`H8` hypothesis set, strictly marker-disjoint `Core5_NoHsp70` (`0` marker overlap with the mtDNA, nuclear metabolic EGT, and rRNA panels), and 2-chain `PhyloBayes-MPI CAT-GTR+G4`.
 
 4. **Independent Matrix Processing Peptidase (`MPP`, `M16AB`: `PF00675 + PF05193`) Exclusion of Magnetococcia:**
    * Audit two-domain `M16AB` presence (`320–700` aa) and catalytic `HxxEH` vs. degenerate clamp motifs across Archaea (`0%`), *Magnetococcia* (`100%` Tier-1), Crown Alphaproteobacteria, and Eukaryotes.

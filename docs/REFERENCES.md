@@ -99,7 +99,7 @@ Every journal citation below has been programmatically verified against the **Cr
 
 ---
 
-## 7. Mitochondrial Protein Import, MICOS/α-Mic60 & Processing Peptidases (Track D)
+## 7. Mitochondrial Protein Import, MICOS/α-Mic60, and Processing Peptidases
 
 61. **Paschen, S. A., Waizenegger, T., Stan, T., Preuss, M., Cyrklaff, M., Hell, K., Rapaport, D., & Neupert, W. (2003).** Evolutionary conservation of biogenesis of β-barrel membrane proteins. *Nature*, 426(6968), 862–866. https://doi.org/10.1038/nature02208
 62. **Gentle, I., Gabriel, K., Beech, P., Waller, R., & Lithgow, T. (2004).** The Omp85 family of proteins is essential for outer membrane biogenesis in mitochondria and bacteria. *The Journal of Cell Biology*, 164(1), 19–24. https://doi.org/10.1083/jcb.200310092

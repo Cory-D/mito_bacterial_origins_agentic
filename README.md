@@ -16,7 +16,7 @@ Note that while I have worked on mitochondria in the past, and deployed phylogen
 * **73 Programmatically Verified Citations (CrossRef / PubMed):** **[`docs/REFERENCES.md`](docs/REFERENCES.md)**
 * **547-Record SHA-256 Cryptographic Data Manifest:** **[`data/DATA_MANIFEST.tsv`](data/DATA_MANIFEST.tsv)** and **[`docs/DATA_SOURCES.md`](docs/DATA_SOURCES.md)**
 
-![Two-Stage Conserved Indel Bracket and Multi-Track Convergence on H2](results/figures/fig10_two_stage_csi_bracket.png)
+![Two-Stage Conserved Indel Bracket and Multi-Compartment Convergence on H2](results/figures/fig10_two_stage_csi_bracket.png)
 
 ---
 
@@ -27,11 +27,11 @@ Building on landmark studies by Martijn, Ettema, Muñoz-Gómez, Susko, Roger, an
 1. **A two-stage Conserved Signature Indel (CSI) bracket across all 56 GTDB v232 *Magnetococcia* genomes pins the origin to `H2` (immediately post-*Magnetococcia*, sister to all crown Alphaproteobacteria):**
    * **Stage 1 (Pre-*Magnetococcia* stem):** Three deletions (`atp1 −11 aa`, `cob −3 aa`, `atp6 −2 aa`) unite ***Magnetococcia* + Crown Alphaproteobacteria + Mitochondria** (`98.8–100%`) against Beta/Gammaproteobacteria outgroups `[14–17]`.
    * **Stage 2 (Post-*Magnetococcia* stem, `H2`):** Validating `nad11` (Complex I NuoG) and `rps4` (ribosomal uS4) across **all 56 GTDB v232 class *Magnetococcia* species representatives (16 families)** confirms that **100% of complete *Magnetococcia* orthologs retain the ancestral outgroup state** (`52/55` raw = `52/52` complete orthologs retain the `nad11` 8-aa deletion region [`6-aa` core window in `magnetococcia_56_csi_validation.tsv`], after excluding 3 truncated/frameshifted MAG contigs; `0/49` carry the `rps4` `+2-aa YP` or `+1-aa N` insertions), whereas **Mitochondria and Crown Alphaproteobacteria share all derived indels** (`94.7–100%`).
-2. **Independent confirmation from bacterial-derived protein-import and processing machinery (`Track D`, `324` cellular proteomes including `103` taxon-disjoint Cohort B proteomes `[61–73]`):**
+2. **Independent confirmation from bacterial-derived protein-import and processing machinery (`324` cellular proteomes including `103` taxon-disjoint Cohort B proteomes `[61–73]`):**
    * **Second two-step genomic and chromosomal-synteny staircase (`TimA -> α-Mic60`):** `TimA/Tim44` (`PF04280`) is conserved pre-*Magnetococcia* (`33/34` Tier-1 Mag, `17/18` Cohort B holdout, `36/36` Crown Alpha) inside the `mltA–timA–Fe-S` operon (`8/8` Mag, `6/8` Crown Alpha vs. `0/6` outgroup HGTs), whereas authentic `α-Mic60` (`HH-suite3 >= 70% + N-TM` gate) is absent in **`0/55` Cohort A and `0/18` Cohort B *Magnetococcia*** (`0/40` and `0/19` outgroups) yet conserved in **`22/36` Cohort A and `17/24` Cohort B Crown Alphaproteobacteria** inside the `hemC/D–α-Mic60–hemY` locus (`8/8`).
-   * **Feeder-decontaminated `Core6_Clean` (`84` taxa × `2,702` aa) and strictly marker-disjoint `Core5_NoHsp70` (`0%` overlap with Tracks A–C):** After proving `mtHsp70` paralog purity (`369.6`-bit competing-HMM separation; `0/7` in amitochondriate *Monocercomonoides* `[71]`) and quarantining 4 co-culture bacterial symbiont transcripts (*Anaeramoeba ignava* `YidC`/`GrpE`/`DnaK`, *Nutomonas longa* `DnaK`), `Core6_Clean` recovers **exact `H2`** under unconstrained `LG+C60` PMSF (`99.9/100`), `Dayhoff-6` (`93.9/95`), 2-chain `PhyloBayes CAT-GTR` (`PP = 1.00`), `6/6` leave-one-gene-out jackknifes, and harmonized `H1`–`H8` AU tests (`H2` #1 ML, `p_AU = 1.000`; `H1` `p = 0.0041`, `H3` `p = 0.0089`). Strictly marker-disjoint `Core5_NoHsp70` likewise ranks `H2` #1 (`p_AU = 1.000`) while rejecting `H1`, `H4_Rickettsiales` (`p = 0.0478`), `H5`, `H6`, and `H7`.
-   * **Matrix Processing Peptidase (`MPP`, `M16AB`, `0/31` Archaea) and Disjoint Cohort B (`103` proteomes):** All `66/66` mitochondrial `MPPα/β` sequences unite exclusively with Crown Alphaproteobacteria (`96.3/97`), excluding all `20/20` *Magnetococcia* (`0/20` inside), and every Track D endpoint replicates out-of-sample on `103` base-genus-disjoint Cohort B proteomes (disjoint `Core6` retains `H2` at `p_AU = 0.568` and rejects `H4/H6/H7` at `p < 0.05`).
-3. **Full consistency with prior work excluding modern crown orders across Tracks A–C, plus an internal GC-neutral diagnostic control:** Across **Track A** (38 mtDNA proteins, `10,955 aa`, anchored on 7 jakobid protists `[7]`), **Track B** (15 nuclear-encoded soluble EGT proteins, `6,325 aa`, zero mtDNA overlap `[11, 53]`, ranking `H2` #1), and **Track C** (`16S + 23S` rRNA DNA, `3,549 nt`), our expanded GTDB v232 dataset confirms prior exclusions `[1, 2]` of monophyletic *Rickettsiales* (`H4`), *Pelagibacterales* (`H5`), *HIMB59* (`H6`), *Holosporales* (`H7`), *Rhodospirillales* (`H9`), and *Iodidimonas* (`H8` `[4]`). On Track A, `86.2%` of taxa fail $\chi^2$ stationarity ($p < 0.001$) `[21]`: stationary models (`LG+F+G4`, `LG+C60`, `ELM+C60`) **split *Rickettsiales* in half by GC content**—pairing mitochondria only with AT-rich *Rickettsiales* (`30–35%` GC) while pushing newly cataloged GC-neutral *Rickettsiales* (`51.8%` GC) into *Acetobacterales* (`Fig. 6`)—whereas isolating the 25 water-soluble mtDNA genes (`G02_soluble`) shifts unconstrained `LG+C60` directly to `H2` (`89.0%` SH-aLRT). Even Bayesian `PhyloBayes-MPI CAT-GTR+G4` `[56]` (which breaks mitochondria out of *Rickettsiales* at `PP = 0.84`) fails posterior predictive compositional homogeneity (`Z = +32.78`).
+   * **Feeder-decontaminated `Core6_Clean` (`84` taxa × `2,702` aa) and strictly marker-disjoint `Core5_NoHsp70` (`0%` overlap with the mtDNA, nuclear metabolic EGT, and rRNA panels):** After proving `mtHsp70` paralog purity (`369.6`-bit competing-HMM separation; `0/7` in amitochondriate *Monocercomonoides* `[71]`) and quarantining 4 co-culture bacterial symbiont transcripts (*Anaeramoeba ignava* `YidC`/`GrpE`/`DnaK`, *Nutomonas longa* `DnaK`), `Core6_Clean` recovers **exact `H2`** under unconstrained `LG+C60` PMSF (`99.9/100`), `Dayhoff-6` (`93.9/95`), 2-chain `PhyloBayes CAT-GTR` (`PP = 1.00`), `6/6` leave-one-gene-out jackknifes, and harmonized `H1`–`H8` AU tests (`H2` #1 ML, `p_AU = 1.000`; `H1` `p = 0.0041`, `H3` `p = 0.0089`). Strictly marker-disjoint `Core5_NoHsp70` likewise ranks `H2` #1 (`p_AU = 1.000`) while rejecting `H1`, `H4_Rickettsiales` (`p = 0.0478`), `H5`, `H6`, and `H7`.
+   * **Matrix Processing Peptidase (`MPP`, `M16AB`, `0/31` Archaea) and Disjoint Cohort B (`103` proteomes):** All `66/66` mitochondrial `MPPα/β` sequences unite exclusively with Crown Alphaproteobacteria (`96.3/97`), excluding all `20/20` *Magnetococcia* (`0/20` inside), and every protein-import and processing endpoint replicates out-of-sample on `103` base-genus-disjoint Cohort B proteomes (disjoint `Core6` retains `H2` at `p_AU = 0.568` and rejects `H4/H6/H7` at `p < 0.05`).
+3. **Full consistency with prior work excluding modern crown orders across mtDNA, nuclear metabolic EGT, and rRNA, plus an internal GC-neutral diagnostic control:** Across the **mtDNA proteome** (38 mtDNA proteins, `10,955 aa`, anchored on 7 jakobid protists `[7]`), **nuclear-encoded metabolic EGT proteome** (15 nuclear-encoded soluble EGT proteins, `6,325 aa`, zero mtDNA overlap `[11, 53]`, ranking `H2` #1), and **mitochondrial `16S + 23S` rRNA DNA** (`3,549 nt`), our expanded GTDB v232 dataset confirms prior exclusions `[1, 2]` of monophyletic *Rickettsiales* (`H4`), *Pelagibacterales* (`H5`), *HIMB59* (`H6`), *Holosporales* (`H7`), *Rhodospirillales* (`H9`), and *Iodidimonas* (`H8` `[4]`). On the mtDNA proteome, `86.2%` of taxa fail $\chi^2$ stationarity ($p < 0.001$) `[21]`: stationary models (`LG+F+G4`, `LG+C60`, `ELM+C60`) **split *Rickettsiales* in half by GC content**—pairing mitochondria only with AT-rich *Rickettsiales* (`30–35%` GC) while pushing newly cataloged GC-neutral *Rickettsiales* (`51.8%` GC) into *Acetobacterales* (`Fig. 6`)—whereas isolating the 25 water-soluble mtDNA genes (`G02_soluble`) shifts unconstrained `LG+C60` directly to `H2` (`89.0%` SH-aLRT). Even Bayesian `PhyloBayes-MPI CAT-GTR+G4` `[56]` (which breaks mitochondria out of *Rickettsiales* at `PP = 0.84`) fails posterior predictive compositional homogeneity (`Z = +32.78`).
 4. **Pure 2-body residue coevolution (`Zero-Sum Potts DCA`):** Projecting bacterial multi-subunit Potts couplings into the 20-state zero-sum gauge `[35, 36]` removes all 1-site AT/GC bias mathematically; jakobid mitochondria preserve strong bacterial 2-body epistasis (`Z = +71.6` to `+108.2`), and AT-rich parasites (*Rickettsiales*, *Pelagibacterales*, *Holosporales*, *Rs-D84*) drop well below free-living crown Alphaproteobacteria.
 
 ---
@@ -41,7 +41,7 @@ Building on landmark studies by Martijn, Ettema, Muñoz-Gómez, Susko, Roger, an
 ```text
 .
 ├── SUMMARY.md                       # Narrative claim-evidence-limitations-provenance report
-├── RESULTS.md                       # Full quantitative tables across all phases and tracks
+├── RESULTS.md                       # Full quantitative tables across all genomic compartments
 ├── README.md                        # Repository landing page and quickstart
 ├── CITATION.cff                     # GitHub / Zenodo citation metadata
 ├── .zenodo.json                     # Zenodo DOI archive metadata descriptor
@@ -59,7 +59,7 @@ Building on landmark studies by Martijn, Ettema, Muñoz-Gómez, Susko, Roger, an
 │   ├── full_compendium.html         # All-in-One Printable / Full-PDF Compendium
 │   ├── AUDIT_AND_LIMITATIONS.md     # Software/data/figure audit log and methodological caveats
 │   ├── DATA_SOURCES.md              # Primary repositories, timestamps, and verification instructions
-│   ├── METHODOLOGY.md               # Theoretical pitfalls and multi-track experimental design
+│   ├── METHODOLOGY.md               # Theoretical pitfalls and multi-compartment experimental design
 │   └── REFERENCES.md                # 73 CrossRef/PubMed-verified citations with DOIs
 ├── skills/                          # Reusable modular protocols for researchers and AI agents
 │   ├── deep-time-phylogenomics-qc/SKILL.md
@@ -80,12 +80,12 @@ Building on landmark studies by Martijn, Ettema, Muñoz-Gómez, Susko, Roger, an
 │   ├── 07_simulation_and_rgc.py     # Saturation curves, AliSim simulations, CSI scan, synteny
 │   ├── 08_plot_trees_and_summary.py # 35-run stability matrix and stationary-trap phylogram
 │   ├── 09_frontier_methods.py       # NONREV Rootstrap, 2D-GFmix (GC x Hydro), Zero-Sum Potts DCA
-│   ├── 10_trackB_nuclear_egt.py     # Track B: Nuclear-encoded mitochondrial EGT proteome
-│   ├── 11_trackC_rrna_dna.py        # Track C: 16S + 23S rRNA non-coding DNA inference and AU tests
+│   ├── 10_trackB_nuclear_egt.py     # Nuclear-encoded mitochondrial metabolic EGT proteome
+│   ├── 11_trackC_rrna_dna.py        # 16S + 23S rRNA non-coding DNA inference and AU tests
 │   ├── 12_model_pressure_tests.py   # 5-model graft surgery, ASTRAL-IV, PhyloBayes CAT-GTR + PPS
 │   ├── 13_ancestral_thermometer.py  # Exploratory ASR paleothermometry (CvP, IVYWREL_resid, rRNA GC)
 │   ├── 14_validate_magnetococcia_csis.py # Whole-class CSI validation across all 56 Magnetococcia
-│   ├── 14b_trackD_protein_import_h2_validation.py # Track D: Import synteny, Core6/5, MPP, and Cohort B
+│   ├── 14b_trackD_protein_import_h2_validation.py # Protein-import synteny, Core6/5, MPP, and Cohort B
 │   ├── 15_generate_hero_csi_figure.py    # Unified figure studio (fig1-12, gen_fig1-5, and splash)
 │   ├── 16_compare_cleanroom_v1_v2.py     # Independent 4-tier clean-room replication comparator
 │   ├── 17_build_html_reports.py          # Build all 5 self-contained offline HTML/PDF reports
@@ -94,8 +94,8 @@ Building on landmark studies by Martijn, Ettema, Muñoz-Gómez, Susko, Roger, an
 │   ├── DATA_MANIFEST.tsv            # 547 SHA-256 digests, byte sizes, URLs, and UTC timestamps
 │   ├── selected_prokaryotes.tsv     # 107 core GTDB v232 accessions and CheckM2 metrics
 │   ├── selected_mitochondria.tsv    # 23 slow-evolving eukaryotic mtDNA RefSeq accessions
-│   ├── trackD_cohort_a_taxa.tsv     # 221 Track D Cohort A cellular proteomes and upstream URLs
-│   └── trackD_cohort_b_taxa.tsv     # 103 Track D disjoint Cohort B proteomes and upstream URLs
+│   ├── trackD_cohort_a_taxa.tsv     # 221 Cohort A cellular proteomes (protein-import panel)
+│   └── trackD_cohort_b_taxa.tsv     # 103 disjoint Cohort B proteomes (protein-import replication)
 └── results/
     ├── figures/                     # 19 visually audited figures (specialist, generalist, and splash)
     ├── qc/                          # Marker QC, synteny, and all-56 Magnetococcia CSI slices
@@ -105,7 +105,7 @@ Building on landmark studies by Martijn, Ettema, Muñoz-Gómez, Susko, Roger, an
     ├── frontier/                    # Outgroup-free NONREV, 2D-GFmix, and Zero-Sum Potts tables
     ├── trackB_nuclear_egt/          # Nuclear-EGT origin QC, models, and GFmix/AU results
     ├── trackC_rrna_dna/             # 16S+23S rRNA GC stats, models, and AU results
-    ├── trackD_protein_import/       # Track D: TimA/Mic60 synteny, Core6/5, MPP, and Cohort B
+    ├── trackD_protein_import/       # Protein-import validation: TimA/Mic60 synteny, Core6/5, MPP, Cohort B
     ├── pressure_tests/              # Graft surgery, gCF/sCF, ASTRAL-IV, and PhyloBayes CAT-GTR+PPS
     └── thermometer/                 # Extant and ML-ASR molecular thermometer tables
 ```
@@ -138,8 +138,8 @@ python3 scripts/00_verify_data_manifest.py --verify
 ## Verified Figures Gallery
 
 * [`fig10_two_stage_csi_bracket.png`](results/figures/fig10_two_stage_csi_bracket.png) — **Hero Overview:** Two-stage CSI bracket cladogram, frequencies across all 56 *Magnetococcia*, and `nad11`/`rps4` sequence alignments.
-* [`fig11_trackD_import_synteny_and_core6.png`](results/figures/fig11_trackD_import_synteny_and_core6.png) — **Track D Part 1:** Two-step `TimA -> α-Mic60` chromosomal-synteny staircase and `Core6_Clean`/`Core5_NoHsp70` harmonized `H1`–`H8` AU tests.
-* [`fig12_trackD_mpp_and_cohort_b.png`](results/figures/fig12_trackD_mpp_and_cohort_b.png) — **Track D Part 2:** `MPP` (`M16AB`) exclusion of all 20/20 *Magnetococcia*, `mtHsp70` paralog purity, and 103-proteome disjoint Cohort B replication.
+* [`fig11_trackD_import_synteny_and_core6.png`](results/figures/fig11_trackD_import_synteny_and_core6.png) — **Protein-Import Validation Part 1:** Two-step `TimA -> α-Mic60` chromosomal-synteny staircase and `Core6_Clean`/`Core5_NoHsp70` harmonized `H1`–`H8` AU tests.
+* [`fig12_trackD_mpp_and_cohort_b.png`](results/figures/fig12_trackD_mpp_and_cohort_b.png) — **Protein-Import Validation Part 2:** `MPP` (`M16AB`) exclusion of all 20/20 *Magnetococcia*, `mtHsp70` paralog purity, and 103-proteome disjoint Cohort B replication.
 * [`fig1_compositional_landscape.png`](results/figures/fig1_compositional_landscape.png) — Amino-acid PCA and lineage-specific `GARP/FYMINK` compositional bias.
 * [`fig2_gene_biophysics_and_qc.png`](results/figures/fig2_gene_biophysics_and_qc.png) — Per-gene compositional divergence across soluble vs. transmembrane compartments.
 * [`fig3_hypothesis_tests_stationary_vs_gfmix.png`](results/figures/fig3_hypothesis_tests_stationary_vs_gfmix.png) — Stationary `LG+C60+F+G4` AU tests vs. non-stationary `1D-GFmix` (`H0`–`H10`).
@@ -147,7 +147,7 @@ python3 scripts/00_verify_data_manifest.py --verify
 * [`fig5_perturbation_stability_matrix.png`](results/figures/fig5_perturbation_stability_matrix.png) — Mitochondrial placement and branch support across all 35 models and 3-axis perturbations.
 * [`fig6_best_phylogeny_cladogram.png`](results/figures/fig6_best_phylogeny_cladogram.png) — Demonstration of the stationary-model trap (`LG+C60+F+G4 PMSF`) splitting *Rickettsiales* by GC%.
 * [`fig7_frontier_convergence_divergence.png`](results/figures/fig7_frontier_convergence_divergence.png) — Frontier 1 (`NONREV`), Frontier 2 (`2D-GFmix`), and Frontier 3 (`Zero-Sum Potts DCA`).
-* [`fig8_phase2_pressure_tests.png`](results/figures/fig8_phase2_pressure_tests.png) — Cross-track synthesis: 5-model graft surgery (Track A), nuclear-EGT proteome (Track B), and `16S+23S` rRNA (Track C).
+* [`fig8_phase2_pressure_tests.png`](results/figures/fig8_phase2_pressure_tests.png) — Cross-compartment synthesis: 5-model mtDNA graft surgery, nuclear-encoded metabolic EGT proteome, and `16S+23S` rRNA.
 * [`fig9_ancestral_thermometer.png`](results/figures/fig9_ancestral_thermometer.png) — Exploratory extant and ML-ASR molecular thermometers (`CvP`, GC-residualized `IVYWREL`, `16S+23S` rRNA GC%).
 
 ---

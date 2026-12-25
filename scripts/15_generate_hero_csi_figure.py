@@ -58,7 +58,7 @@ PALETTE = {
 
 HYP_LABELS = {
     "H0_Unconstrained_C60_ML": "Unconstrained ML (Artifact: Splits Rickettsiales)",
-    "H0_TrackB_Unconstrained_C60": "Unconstrained ML Backbone (Track B)",
+    "H0_TrackB_Unconstrained_C60": "Unconstrained ML Backbone (Nuclear-EGT)",
     "H0_TrackC_Unconstrained_GTR": "Unconstrained rRNA ML Tree (AT-Attracted)",
     "H1_Sister_All_Alpha_incl_Mag": "H1: Pre-Magnetococcia Stem (Alpha + Magnetococcia)",
     "H2_Post_Magnetococcia": "H2: Post-Magnetococcia Stem (Crown-Alpha Sister)",
@@ -982,7 +982,7 @@ def build_fig8(fig_dir: Path) -> None:
     ax1.set_xlim(-1450, 30)
     ax1.set_ylabel("")
     ax1.set_xlabel("Log-Likelihood Difference vs. Best Graft Edge (0 = Best)")
-    ax1.set_title("A. Track A Graft Surgery: Once a Distorted Stationary Backbone Is Frozen, Fixed-Tree GFmix Cannot Undo It", loc="left", pad=8)
+    ax1.set_title("A. mtDNA Graft Surgery: Once a Distorted Stationary Backbone Is Frozen, Fixed-Tree GFmix Cannot Undo It", loc="left", pad=8)
     ax1.legend(loc="upper left", fontsize=9.4, framealpha=0.97)
 
     # Panel B: Track B Nuclear-Encoded EGT Proteome (both legend & callout in clean upper-left empty margin!)
@@ -1009,8 +1009,8 @@ def build_fig8(fig_dir: Path) -> None:
     clean_axes(ax2, "x")
     ax2.set_xlim(-3050, 60)
     ax2.set_ylabel("")
-    ax2.set_xlabel("Track B Log-Likelihood Difference (0 = Best Fit)")
-    ax2.set_title("B. Track B — Nuclear-Encoded Mitochondrial Proteome (15 Soluble EGT Genes, 6,325 aa, Neutral GC)", loc="left", pad=8)
+    ax2.set_xlabel("Nuclear-EGT Log-Likelihood Difference (0 = Best Fit)")
+    ax2.set_title("B. Nuclear-Encoded Mitochondrial Proteome (15 Soluble EGT Genes, 6,325 aa, Neutral GC)", loc="left", pad=8)
     ax2.legend(loc="upper left", fontsize=9.4, framealpha=0.97)
 
     # Panel C: Track C 16S + 23S rRNA DNA
@@ -1035,8 +1035,8 @@ def build_fig8(fig_dir: Path) -> None:
     ]
     ax3.legend(handles=leg_c, loc="upper left", fontsize=9.4, framealpha=0.97)
     clean_axes(ax3, "x")
-    ax3.set_xlabel("Track C rRNA DNA Log-Likelihood Difference (GTR+F+I+R4; 0 = Best Fit)")
-    ax3.set_title("C. Track C — Non-Coding 16S + 23S Ribosomal RNA DNA (3,549 nt): Basal Magnetococcia Region Beats Rickettsiales", loc="left", pad=8)
+    ax3.set_xlabel("rRNA DNA Log-Likelihood Difference (GTR+F+I+R4; 0 = Best Fit)")
+    ax3.set_title("C. Non-Coding 16S + 23S Ribosomal RNA DNA (3,549 nt): Basal Magnetococcia Region Beats Rickettsiales", loc="left", pad=8)
 
     fig.savefig(fig_dir / "fig8_phase2_pressure_tests.png", dpi=260, bbox_inches="tight")
     plt.close(fig)
@@ -1053,8 +1053,8 @@ def build_fig9(fig_dir: Path) -> None:
 
     prot["clean_grp"] = prot["group"].map(THERMO_LABELS).fillna(prot["group"])
     prot["Track"] = prot["track"].map({
-        "TrackA_Soluble_mtDNA": "Track A: Soluble mtDNA Proteome (7,257 aa)",
-        "TrackB_Nuclear_EGT": "Track B: Nuclear-Encoded EGT Proteome (6,325 aa)",
+        "TrackA_Soluble_mtDNA": "Soluble mtDNA Proteome (7,257 aa)",
+        "TrackB_Nuclear_EGT": "Nuclear-Encoded EGT Proteome (6,325 aa)",
     })
 
     grp_order = [

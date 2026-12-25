@@ -37,4 +37,4 @@ Use this protocol whenever testing ancient (>1 Gya) endosymbiotic or prokaryotic
    * Construct multifurcating Newick constraints enforcing monophyly of each candidate sister clade (`H1`..`Hk`), optimize under `LG+C60+F+G4`, and evaluate with `iqtree3 -z candidates.trees -zb 10000 -au -zw`.
 
 ## Key Verification Check
-Inspect whether unconstrained stationary models keep AT-variable orders monophyletic, and compare full-proteome trees against soluble-only (`G02_soluble`) and nuclear-transferred (`Track B`) matrices.
+Inspect whether unconstrained stationary models keep AT-variable orders monophyletic, and compare full-proteome trees against soluble-only (`G02_soluble`) and nuclear-transferred metabolic EGT matrices.
