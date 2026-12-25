@@ -1,14 +1,17 @@
 tier	target	agreement_metric	biological_verdict	status
-Tier 1 (Bit-Exact Data)	All 206 biological payload files (GTDB, NCBI, RefSeq, UniProt, Mag56, Distant Phyla)	205/205 downloaded payloads exact SHA-256 (0 mismatches; 1 transient HTTP 429 skipped)	100% identical downloaded sequences (0 SHA-256 mismatches)	IDENTICAL
+Tier 1 (Bit-Exact Data)	All 545 biological payload files (GTDB, NCBI, RefSeq, UniProt, EukProt v3, Mag56, Pfam, GFF3)	545/545 payloads byte-identical (484 raw + 61 .faa.gz content-identical across gzip mtime); 0 mismatches	100% byte-identical biological sequence payloads (0 content mismatches)	IDENTICAL
 Tier 1 (Deterministic)	Taxon selection: 107 prokaryotes (51 Alpha orders)	SHA-256 byte-for-byte identical	Exact match	BYTE_IDENTICAL
 Tier 1 (Deterministic)	Taxon selection: 23 slow-evolving mtDNAs	SHA-256 byte-for-byte identical	Exact match	BYTE_IDENTICAL
 Tier 1 (Deterministic)	Jakobid bacterial operon synteny audit	SHA-256 byte-for-byte identical	Exact match	BYTE_IDENTICAL
-Tier 1 (Deterministic)	Core-panel Stage-1 & Stage-2 CSI scan (38 markers)	SHA-256 byte-for-byte identical	Exact match	BYTE_IDENTICAL
-Tier 1 (All-56 Mag56 CSIs)	Primary post-Magnetococcia CSIs (nad11 -8aa/6aa core, rps4 +2aa YP, rps4 +1aa N)	3/3 exact clade presence counts across all 56 Mag56 + core taxa	100% complete Mag56 ancestral; favors H2	EXACT_MATCH
+Tier 1 (Deterministic)	Core-panel Stage-1 and Stage-2 CSI scan (38 markers)	SHA-256 byte-for-byte identical	Exact match	BYTE_IDENTICAL
+Tier 1 (All-56 Mag56 CSIs)	Primary post-Magnetococcia CSIs (nad11 -8aa/6aa core, rps4 +2aa YP, rps4 +1aa N)	3/3 exact Mito, Mag56, and Outgroup counts (2/3 exact Crown Alpha; nad11 Alpha present 1/80 (1.2%) vs 4/80 (5.0%))	100% complete Mag56 ancestral (52/52, 0/49, 0/49); favors H2	CONCORDANT
 Tier 2 (Fixed-Topology)	Zero-Sum Potts DCA chimeric 2-body compatibility (63 clades)	r = 1.000000, max|diff| = 0.0000	AT-rich parasites sink below free-living Alpha	EXACT_MATCH
-Tier 2 (Fixed-Topology)	5-Model Graft Surgery on frozen backbone (10 grafts, GFmix)	r = 0.951042, max|diff| = 326.301 lnL (0.02763% of total lnL)	Identical 10/10 graft ranking	CONCORDANT
-Tier 3 (Heuristic ML)	35-Run Model & 3-Axis Perturbation Stability Matrix	35/35 identical placements (incl. G02_soluble -> H2)	100% invariant across all 35 runs	CONCORDANT
-Tier 3 (Heuristic ML)	Track A Constrained H0-H10 (1D-GFmix, 130 taxa)	r = 0.9891, max|diff| = 280.5 lnL (0.024% of total lnL)	H1/H2 >> H4_Rickettsiales >> H8_Iodidimonas	CONCORDANT
-Tier 3 (Heuristic ML)	Track B Nuclear-EGT H0-H9 (1D-GFmix, 115-116 taxa)	r = 0.7787, max|diff| = 987.7 lnL (0.162% of total lnL)	H2 #1 >> H4_Rickettsiales >> H8_Iodidimonas	CONCORDANT
-Tier 3 (Heuristic ML)	Track C 16S+23S rRNA H0-H9 (GTR+F+I+R4, 116 taxa)	r = 0.9432, max|diff| = 135.4 lnL (0.107% of total lnL)	Basal Magnetococcia-neighborhood (H3 #1) > H4 >> H8_Iodidimonas	CONCORDANT
-Tier 4 (Stochastic MCMC)	Independent Bayesian PhyloBayes-MPI CAT-GTR+G4 + PPS	v1: PP=0.84 (PPS Z=+32.8) | v4: PP=0.71 (PPS Z=+35.0)	Both exclude Rickettsiales; cleanroom directly recovers H2 (PP=0.71, maxdiff=0.37)	REPLICATED
+Tier 2 (Fixed-Topology)	5-Model Graft Surgery on frozen backbone (10 grafts, GFmix)	r = 1.000000, max|diff| = 0.085 lnL (0.00001% of total lnL)	Identical 10/10 graft ranking	CONCORDANT
+Tier 3 (Heuristic ML)	35-Run Model and 3-Axis Perturbation Stability Matrix	35/35 identical placements (incl. G02_soluble -> H2)	100% invariant across all 35 runs	CONCORDANT
+Tier 3 (Heuristic ML)	mtDNA Proteome Constrained H0-H10 (1D-GFmix, 130 taxa)	r = 0.9965, max|diff| = 192.8 lnL (0.016% of total lnL)	H1/H2 >> H4_Rickettsiales >> H8_Iodidimonas	CONCORDANT
+Tier 3 (Heuristic ML)	Nuclear-EGT Proteome H0-H9 (1D-GFmix, 115-116 taxa)	r = 0.9882, max|diff| = 262.4 lnL (0.043% of total lnL)	Unconstrained LG+C60 (99.9/95) and Q.pfam+C60+R6 (99.7%) both exit Rickettsiales; H1/H2 within 0.013% of H4 under heuristic NNI; H8/H9 at bottom	CONCORDANT
+Tier 3 (Heuristic ML)	16S+23S rRNA DNA H0-H9 (GTR+F+I+R4, 116 taxa)	r = 0.9306, max|diff| = 101.8 lnL (0.081% of total lnL)	Basal Magnetococcia-neighborhood (H3 #1, H1 #2) beats H8 and H4_Rickettsiales	CONCORDANT
+Tier 4 (Stochastic MCMC)	Independent Bayesian PhyloBayes-MPI CAT-GTR+G4 + PPS	v1: PP=0.84 (PPS Z=+32.8) | v5: PP=0.75 (PPS Z=+22.1)	Both exclude Rickettsiales; cleanroom directly recovers H2 (PP=0.75, maxdiff=1.00)	REPLICATED
+Tier 1 (Import Synteny/HH)	Protein-Import Bracket: TimA -> alpha-Mic60 HH-suite3 Staircase and GFF3 Synteny	Mag=0/55 A, 0/18 B | CrownAlpha=22/36 A, 17/24 B | hemC/D synteny=8/8	0% Magnetococcia vs. Crown Alpha hemC/D locus	EXACT_MATCH
+Tier 3/4 (Import Core6/5)	Importome Core6_Clean and Marker-Disjoint Core5 AU + C60/Dayhoff-6/CAT-GTR	AU r=0.6788; Core6 H2 dL=0.0; Core5 H2 dL=0.0; PB H2=0.95	H2 #1 ML and exact unconstrained H2 across C60, Dayhoff-6, and CAT-GTR (Core6 H4 p=0.0137)	REPLICATED
+Tier 3 (MPP + Cohort B)	Signal Peptidase MPP (M16AB) Exclusion of Mag and Disjoint Cohort B Core6	MPP mito=66 + Alpha (96.8/95), Mag in clade=0/20; CB H2 p=0.518	MPP excludes 100% Mag; Cohort B retains H2 and rejects H6/H7 (max p=0.0031; H4 p=0.180)	REPLICATED

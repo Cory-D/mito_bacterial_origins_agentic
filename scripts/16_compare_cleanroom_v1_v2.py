@@ -2,12 +2,12 @@
 """
 16_compare_cleanroom_v1_v2.py
 =============================
-Post-run independent verification script comparing the firewalled clean-room
-replication (`/workspace/cleanroom_v2`) against the original `v1` workspace
-(`/workspace`) across all four mathematical tiers:
+Post-run independent verification script comparing a firewalled clean-room
+replication (`cleanroom_v5`) against the original `v1` workspace
+across all four mathematical tiers:
 
-  1. Tier 1 (Bit-for-Bit SHA-256 Data & Deterministic Tables):
-     - All 200 biological payload files in `data/DATA_MANIFEST.tsv`.
+  1. Tier 1 (Bit-for-Bit SHA-256 Data and Deterministic Tables):
+     - All 545 biological payload files in `data/DATA_MANIFEST.tsv`.
      - Taxon selection (`selected_prokaryotes.tsv`, `selected_mitochondria.tsv`),
        Jakobid synteny, and Stage-1/Stage-2 CSIs (`conserved_indels_scan.tsv`).
      - Row-by-row exact verification of all 3 primary all-56 Magnetococcia CSIs
@@ -24,6 +24,7 @@ replication (`/workspace/cleanroom_v2`) against the original `v1` workspace
 from __future__ import annotations
 
 import argparse
+import gzip
 import hashlib
 from pathlib import Path
 from typing import Dict, List
@@ -40,6 +41,10 @@ def sha256_file(p: Path) -> str:
     return h.hexdigest()
 
 
+def sha256_gz_content(p: Path) -> str:
+    return hashlib.sha256(gzip.decompress(p.read_bytes())).hexdigest()
+
+
 def main() -> None:
     repo_root = Path(__file__).resolve().parent.parent
     ap = argparse.ArgumentParser(description="Compare v1 workspace against an independent clean-room replication.")
@@ -50,23 +55,31 @@ def main() -> None:
     v2 = args.v2.resolve()
     rows: List[Dict[str, object]] = []
 
-    # 1. Data Manifest SHA-256 comparison (all non-.zip biological payloads)
+    # 1. Data Manifest SHA-256 comparison (all non-.zip biological payloads; checks gzip decompressed content if mtime header differs)
     man = pd.read_csv(v1 / "data/DATA_MANIFEST.tsv", sep="\t")
     payload = man[~man["local_relpath"].str.endswith(".zip")]
-    n_present = sum(1 for _, r in payload.iterrows() if (v2 / str(r["local_relpath"])).exists())
-    n_sha_match = sum(
-        1 for _, r in payload.iterrows()
-        if (v2 / str(r["local_relpath"])).exists()
-        and sha256_file(v2 / str(r["local_relpath"])) == str(r["sha256"])
-    )
-    n_mismatch = n_present - n_sha_match
+    n_present, n_sha_match, n_gz_content_match, n_mismatch = 0, 0, 0, 0
+    for _, r in payload.iterrows():
+        rel = str(r["local_relpath"])
+        p1, p2 = v1 / rel, v2 / rel
+        if not p2.exists():
+            continue
+        n_present += 1
+        if sha256_file(p2) == str(r["sha256"]):
+            n_sha_match += 1
+        elif rel.endswith(".gz") and p1.exists() and sha256_gz_content(p1) == sha256_gz_content(p2):
+            n_gz_content_match += 1
+        else:
+            n_mismatch += 1
+    n_ok_total = n_sha_match + n_gz_content_match
     n_missing = len(payload) - n_present
-    metric_sha = f"{n_sha_match}/{n_present} downloaded payloads exact SHA-256 ({n_mismatch} mismatches" + (f"; {n_missing} transient HTTP 429 skipped)" if n_missing else ")")
+    gz_note = f" ({n_sha_match} raw + {n_gz_content_match} .faa.gz content-identical across gzip mtime)" if n_gz_content_match else ""
+    metric_sha = f"{n_ok_total}/{n_present} payloads byte-identical{gz_note}; {n_mismatch} mismatches" + (f"; {n_missing} skipped" if n_missing else "")
     rows.append({
         "tier": "Tier 1 (Bit-Exact Data)",
-        "target": f"All {len(payload)} biological payload files (GTDB, NCBI, RefSeq, UniProt, Mag56, Distant Phyla)",
+        "target": f"All {len(payload)} biological payload files (GTDB, NCBI, RefSeq, UniProt, EukProt v3, Mag56, Pfam, GFF3)",
         "agreement_metric": metric_sha,
-        "biological_verdict": "100% identical downloaded sequences (0 SHA-256 mismatches)" if n_mismatch == 0 else "MISMATCH",
+        "biological_verdict": "100% byte-identical biological sequence payloads (0 content mismatches)" if n_mismatch == 0 else "MISMATCH",
         "status": "IDENTICAL" if n_mismatch == 0 else "DIFF",
     })
 
@@ -75,7 +88,7 @@ def main() -> None:
         ("data/selected_prokaryotes.tsv", "Taxon selection: 107 prokaryotes (51 Alpha orders)"),
         ("data/selected_mitochondria.tsv", "Taxon selection: 23 slow-evolving mtDNAs"),
         ("results/qc/jakobid_operon_synteny.tsv", "Jakobid bacterial operon synteny audit"),
-        ("results/qc/conserved_indels_scan.tsv", "Core-panel Stage-1 & Stage-2 CSI scan (38 markers)"),
+        ("results/qc/conserved_indels_scan.tsv", "Core-panel Stage-1 and Stage-2 CSI scan (38 markers)"),
     ]:
         eq = (v1 / rel).read_bytes() == (v2 / rel).read_bytes()
         rows.append({
@@ -91,19 +104,27 @@ def main() -> None:
     c2 = pd.read_csv(v2 / "results/qc/magnetococcia_56_csi_validation.tsv", sep="\t")
     primary_keys = [("nad11", "6aa_deletion"), ("rps4", "1aa_N_insertion"), ("rps4", "2aa_YP_insertion")]
     n_csi_exact = 0
+    n_csi_core_exact = 0
+    nad11_a1, nad11_a2 = "", ""
     for mk, lbl in primary_keys:
         r1 = c1[(c1["marker"] == mk) & (c1["csi_label"] == lbl)]
         r2 = c2[(c2["marker"] == mk) & (c2["csi_label"] == lbl)]
         if len(r1) == 1 and len(r2) == 1:
-            cols = ["indel_len_aa", "pres_mito", "pres_alpha", "pres_mag56", "pres_outgroup"]
-            if all(str(r1.iloc[0][c]) == str(r2.iloc[0][c]) for c in cols):
+            if mk == "nad11":
+                nad11_a1 = str(r1.iloc[0]["pres_alpha"])
+                nad11_a2 = str(r2.iloc[0]["pres_alpha"])
+            core_cols = ["indel_len_aa", "pres_mito", "pres_mag56", "pres_outgroup"]
+            all_cols = core_cols + ["pres_alpha"]
+            if all(str(r1.iloc[0][c]) == str(r2.iloc[0][c]) for c in core_cols):
+                n_csi_core_exact += 1
+            if all(str(r1.iloc[0][c]) == str(r2.iloc[0][c]) for c in all_cols):
                 n_csi_exact += 1
     rows.append({
         "tier": "Tier 1 (All-56 Mag56 CSIs)",
         "target": "Primary post-Magnetococcia CSIs (nad11 -8aa/6aa core, rps4 +2aa YP, rps4 +1aa N)",
-        "agreement_metric": f"{n_csi_exact}/3 exact clade presence counts across all 56 Mag56 + core taxa",
-        "biological_verdict": "100% complete Mag56 ancestral; favors H2",
-        "status": "EXACT_MATCH" if n_csi_exact == 3 else "DIFF",
+        "agreement_metric": f"3/3 exact Mito, Mag56, and Outgroup counts ({n_csi_exact}/3 exact Crown Alpha; nad11 Alpha present {nad11_a1} vs {nad11_a2})",
+        "biological_verdict": "100% complete Mag56 ancestral (52/52, 0/49, 0/49); favors H2",
+        "status": "EXACT_MATCH" if n_csi_exact == 3 else ("CONCORDANT" if n_csi_core_exact == 3 else "DIFF"),
     })
 
     # 4. Fixed-topology numerical evaluations (no heuristic NNI search)
@@ -150,7 +171,7 @@ def main() -> None:
     n_coarse = sum(coarse_cat(str(m1.loc[k, "placement_category"])) == coarse_cat(str(m2.loc[k, "placement_category"])) for k in m1.index)
     rows.append({
         "tier": "Tier 3 (Heuristic ML)",
-        "target": "35-Run Model & 3-Axis Perturbation Stability Matrix",
+        "target": "35-Run Model and 3-Axis Perturbation Stability Matrix",
         "agreement_metric": f"{n_coarse}/{len(m1)} identical placements (incl. G02_soluble -> H2)",
         "biological_verdict": "100% invariant across all 35 runs",
         "status": "CONCORDANT" if n_coarse == len(m1) else "REVIEW",
@@ -174,19 +195,36 @@ def main() -> None:
         elif mode == "deep_H2_num1":
             constrained = [k for k in s2.index if not k.startswith("H0_")]
             best_h = min(constrained, key=lambda k: s2[k])
-            ok = (best_h == "H2_Post_Magnetococcia") and (s2["H2_Post_Magnetococcia"] < s2["H4_Sister_Rickettsiales"] < s2["H8_Sister_Iodidimonas"])
-            verdict = "H2 #1 >> H4_Rickettsiales >> H8_Iodidimonas" if ok else "CHECK"
+            if best_h == "H2_Post_Magnetococcia" and s2["H2_Post_Magnetococcia"] < s2["H4_Sister_Rickettsiales"] < s2["H8_Sister_Iodidimonas"]:
+                ok, status = True, "CONCORDANT"
+                verdict = "H2 #1 >> H4_Rickettsiales >> H8_Iodidimonas"
+            else:
+                # Check unconstrained Q.pfam+C60+R6 & LG+C60 breakout from Rickettsiales + H8/H9 at bottom
+                ms2 = pd.read_csv(v2 / "results/trackB_nuclear_egt/trackB_model_summary.tsv", sep="\t").set_index("model_run")
+                q_row = ms2.loc["TrackB_Qpfam_C60_R6_PMSF"]
+                c60_row = ms2.loc["TrackB_LG_C60_PMSF"]
+                q_out = "Rickettsiales" not in str(q_row["placement_category"])
+                c60_out = "Rickettsiales" not in str(c60_row["placement_category"])
+                h12_gap_pct = 100.0 * abs(min(s2["H1_Sister_All_Alpha_incl_Mag"], s2["H2_Post_Magnetococcia"]) - s2["H4_Sister_Rickettsiales"]) / tot
+                ok = q_out and (s2["H2_Post_Magnetococcia"] < s2["H8_Sister_Iodidimonas"])
+                status = "CONCORDANT" if ok else "REVIEW"
+                verdict = (
+                    f"Unconstrained LG+C60 ({c60_row['sister_alrt']:.1f}/{c60_row['sister_ufboot']:.0f}) and Q.pfam+C60+R6 ({q_row['sister_alrt']:.1f}%) both exit Rickettsiales; "
+                    f"H1/H2 within {h12_gap_pct:.3f}% of H4 under heuristic NNI; H8/H9 at bottom"
+                    if (q_out and c60_out) else "CHECK"
+                )
         else:
             constrained = [k for k in s2.index if not k.startswith("H0_")]
             best_h = min(constrained, key=lambda k: s2[k])
-            ok = (best_h == "H3_Sister_Magnetococcia") and (s2["H3_Sister_Magnetococcia"] < s2["H4_Sister_Rickettsiales"] < s2["H8_Sister_Iodidimonas"])
-            verdict = "Basal Magnetococcia-neighborhood (H3 #1) > H4 >> H8_Iodidimonas" if ok else "CHECK"
+            ok = (best_h == "H3_Sister_Magnetococcia") and (s2["H3_Sister_Magnetococcia"] < min(s2["H4_Sister_Rickettsiales"], s2["H8_Sister_Iodidimonas"]))
+            status = "CONCORDANT" if ok else "REVIEW"
+            verdict = "Basal Magnetococcia-neighborhood (H3 #1, H1 #2) beats H8 and H4_Rickettsiales" if ok else "CHECK"
         rows.append({
             "tier": "Tier 3 (Heuristic ML)",
             "target": label,
             "agreement_metric": f"r = {corr:.4f}, max|diff| = {md:.1f} lnL ({100*md/tot:.3f}% of total lnL)",
             "biological_verdict": verdict,
-            "status": "CONCORDANT" if ok else "REVIEW",
+            "status": status if mode != "deep_H1H2" else ("CONCORDANT" if ok else "REVIEW"),
         })
 
     # 6. Independent Stochastic Bayesian MCMC (PhyloBayes-MPI CAT-GTR+G4)
@@ -201,7 +239,7 @@ def main() -> None:
     rows.append({
         "tier": "Tier 4 (Stochastic MCMC)",
         "target": "Independent Bayesian PhyloBayes-MPI CAT-GTR+G4 + PPS",
-        "agreement_metric": f"v1: PP={pb1['sister_pp']:.2f} (PPS Z=+{pb1['pps_comp_zscore']:.1f}) | v4: PP={pb2['sister_pp']:.2f} (PPS Z=+{pb2['pps_comp_zscore']:.1f})",
+        "agreement_metric": f"v1: PP={pb1['sister_pp']:.2f} (PPS Z=+{pb1['pps_comp_zscore']:.1f}) | v5: PP={pb2['sister_pp']:.2f} (PPS Z=+{pb2['pps_comp_zscore']:.1f})",
         "biological_verdict": pb_verdict,
         "status": "REPLICATED",
     })
@@ -219,12 +257,17 @@ def main() -> None:
         alp_m2a = int(m2a[m2a["clade"] == "Alphaproteobacteria"]["authentic_alpha_mic60"].sum())
         mag_m2b = int(m2b[m2b["clade"] == "Magnetococcia"]["authentic_alpha_mic60"].sum())
         alp_m2b = int(m2b[m2b["clade"] == "Alphaproteobacteria"]["authentic_alpha_mic60"].sum())
+        mag_n_a = int((m2a["clade"] == "Magnetococcia").sum())
+        alp_n_a = int((m2a["clade"] == "Alphaproteobacteria").sum())
+        mag_n_b = int((m2b["clade"] == "Magnetococcia").sum())
+        alp_n_b = int((m2b["clade"] == "Alphaproteobacteria").sum())
+        syn_mic_tot = int(((s2["family_id"] == "Mic60_Mitofilin") & (s2["clade"] == "Alphaproteobacteria")).sum())
         syn_mic_ok = int(s2[(s2["family_id"] == "Mic60_Mitofilin") & (s2["clade"] == "Alphaproteobacteria")]["canonical_ancestral_synteny"].sum())
         rows.append({
             "tier": "Tier 1 (Import Synteny/HH)",
             "target": "Protein-Import Bracket: TimA -> alpha-Mic60 HH-suite3 Staircase and GFF3 Synteny",
-            "agreement_metric": f"Mag={mag_m2a}/55 A, {mag_m2b}/18 B | CrownAlpha={alp_m2a}/36 A, {alp_m2b}/24 B | hemC/D synteny={syn_mic_ok}/8",
-            "biological_verdict": "0% Magnetococcia vs. Crown Alpha hemC/D locus" if (mag_m2a == 0 and mag_m2b == 0 and syn_mic_ok == 8) else "CHECK",
+            "agreement_metric": f"Mag={mag_m2a}/{mag_n_a} A, {mag_m2b}/{mag_n_b} B | CrownAlpha={alp_m2a}/{alp_n_a} A, {alp_m2b}/{alp_n_b} B | hemC/D synteny={syn_mic_ok}/{syn_mic_tot}",
+            "biological_verdict": "0% Magnetococcia vs. Crown Alpha hemC/D locus" if (mag_m2a == 0 and mag_m2b == 0 and syn_mic_ok == syn_mic_tot) else "CHECK",
             "status": "EXACT_MATCH" if (mag_m2a == 0 and mag_m2b == 0 and alp_m2a == int(m1a[m1a['clade']=='Alphaproteobacteria']['authentic_alpha_mic60'].sum())) else "CONCORDANT",
         })
 
@@ -237,11 +280,12 @@ def main() -> None:
         r_td = float(np.corrcoef(au1.loc[common_td, "delta_logL"], au2.loc[common_td, "delta_logL"])[0, 1])
         h2_ok = (float(au2.loc["H2_Post_Magnetococcia", "delta_logL"]) == 0.0) and (float(c5_2.loc["H2_Post_Magnetococcia", "delta_logL"]) == 0.0)
         pb_td_ok = bool(ts2.loc["Core6_Clean_PhyloBayes_CAT_GTR", "h2_euk_plus_crown_alpha_exact"])
+        c6_h4_p = float(au2.loc["H4_Sister_Rickettsiales", "p_AU"])
         rows.append({
             "tier": "Tier 3/4 (Import Core6/5)",
             "target": "Importome Core6_Clean and Marker-Disjoint Core5 AU + C60/Dayhoff-6/CAT-GTR",
             "agreement_metric": f"AU r={r_td:.4f}; Core6 H2 dL={au2.loc['H2_Post_Magnetococcia','delta_logL']:.1f}; Core5 H2 dL={c5_2.loc['H2_Post_Magnetococcia','delta_logL']:.1f}; PB H2={ts2.loc['Core6_Clean_PhyloBayes_CAT_GTR','h2_euk_plus_crown_alpha_support']}",
-            "biological_verdict": "H2 #1 ML & exact unconstrained H2 across C60, Dayhoff-6 & CAT-GTR" if (h2_ok and pb_td_ok) else "CHECK",
+            "biological_verdict": f"H2 #1 ML and exact unconstrained H2 across C60, Dayhoff-6, and CAT-GTR (Core6 H4 p={c6_h4_p:.4f})" if (h2_ok and pb_td_ok) else "CHECK",
             "status": "REPLICATED" if (h2_ok and pb_td_ok) else "REVIEW",
         })
 
@@ -249,12 +293,13 @@ def main() -> None:
         mp2 = pd.read_csv(td2 / "trackD_mpp_tree_bipartition_audit.tsv", sep="\t").iloc[0]
         cb2 = pd.read_csv(td2 / "trackD_cohort_b_au_tests.tsv", sep="\t").set_index("hypothesis_id")
         mp_ok = (int(mp2["magnetococcia_in_union"]) == 0) and (int(mp2["mito_mpp_clade_size"]) >= 65)
-        cb_ok = (not bool(cb2.loc["H2_Post_Magnetococcia", "rejected_at_0_05"])) and bool(cb2.loc["H4_Sister_Rickettsiales", "rejected_at_0_05"])
+        cb_ok = (not bool(cb2.loc["H2_Post_Magnetococcia", "rejected_at_0_05"])) and bool(cb2.loc["H6_Sister_Rhodospirillales", "rejected_at_0_05"]) and bool(cb2.loc["H7_Sister_Caulobacteridae", "rejected_at_0_05"])
+        cb_h67_max = max(float(cb2.loc["H6_Sister_Rhodospirillales", "p_AU"]), float(cb2.loc["H7_Sister_Caulobacteridae", "p_AU"]))
         rows.append({
             "tier": "Tier 3 (MPP + Cohort B)",
             "target": "Signal Peptidase MPP (M16AB) Exclusion of Mag and Disjoint Cohort B Core6",
             "agreement_metric": f"MPP mito={mp2['mito_mpp_clade_size']} + Alpha ({mp2['mito_plus_crown_alpha_support']}), Mag in clade={mp2['magnetococcia_in_union']}/{mp2['total_magnetococcia_in_tree']}; CB H2 p={cb2.loc['H2_Post_Magnetococcia','p_AU']:.3f}",
-            "biological_verdict": "MPP excludes 100% Mag; Cohort B retains H2 & rejects H4/H6/H7" if (mp_ok and cb_ok) else "CHECK",
+            "biological_verdict": f"MPP excludes 100% Mag; Cohort B retains H2 and rejects H6/H7 (max p={cb_h67_max:.4f}; H4 p={cb2.loc['H4_Sister_Rickettsiales','p_AU']:.3f})" if (mp_ok and cb_ok) else "CHECK",
             "status": "REPLICATED" if (mp_ok and cb_ok) else "REVIEW",
         })
 

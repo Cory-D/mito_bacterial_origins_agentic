@@ -1,13 +1,13 @@
 cff-version: 1.2.0
 message: "If you use or adapt this phylogenomic pipeline, dataset manifest, or findings, please cite this repository via its Zenodo Concept DOI (10.5281/zenodo.25550936; v1.0.0: 10.5281/zenodo.25550937) alongside the primary methodological literature listed in docs/REFERENCES.md."
-title: "Tracing the Bacterial Origin of Mitochondria: Multi-Track Phylogenomics, Non-Stationary Mixtures, Zero-Sum Potts Coevolution, Whole-Class Magnetococcia CSIs, and Orthogonal Protein-Import Machinery"
+title: "Tracing the Bacterial Origin of Mitochondria: Multi-Compartment Phylogenomics, Non-Stationary Mixtures, Zero-Sum Potts Coevolution, Whole-Class Magnetococcia CSIs, and Orthogonal Protein-Import Machinery"
 type: software
 authors:
   - family-names: Dunn
     given-names: Cory D.
     orcid: "https://orcid.org/0000-0003-2393-5944"
   - name: "Antigravity AI Research Assistant (Google DeepMind)"
-date-released: "2026-12-24"
+date-released: "2026-12-25"
 version: "2.0.0"
 doi: "10.5281/zenodo.25550936"
 identifiers:
@@ -40,7 +40,7 @@ abstract: >-
   across GTDB Release v232, 23 slow-evolving eukaryotic mitochondrial genomes
   (anchored on 7 jakobid protists), 12 plastid-free eukaryotic nuclear Reference
   Proteomes, all 56 GTDB v232 Magnetococcia species representatives, and an
-  orthogonal Track D panel of 221 Cohort A + 103 base-genus-disjoint Cohort B
+  orthogonal protein-import panel of 221 Cohort A + 103 base-genus-disjoint Cohort B
   cellular proteomes (EukProt v3, UniProt, NCBI/GTDB). Integrates site-heterogeneous
   profile mixtures, 1D/2D non-stationary GFmix, Bayesian PhyloBayes CAT-GTR with
   posterior predictive adequacy tests, zero-sum gauge Potts residue coevolution,

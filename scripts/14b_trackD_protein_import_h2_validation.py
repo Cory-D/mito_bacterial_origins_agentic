@@ -509,8 +509,9 @@ def download_all_proteomes(taxa_a: pd.DataFrame, taxa_b: pd.DataFrame) -> None:
                 raw_txt = fobj.read().decode("utf-8", errors="replace")
                 for dst_p in wanted_by_ep[m.group(1)]:
                     dst_p.parent.mkdir(parents=True, exist_ok=True)
-                    with gzip.open(dst_p, "wt", encoding="utf-8") as gz_out:
-                        gz_out.write(raw_txt)
+                    with open(dst_p, "wb") as raw_out:
+                        with gzip.GzipFile(filename="", mode="wb", fileobj=raw_out, mtime=0) as gz_out:
+                            gz_out.write(raw_txt.encode("utf-8"))
 
     # 2. Download direct NCBI FTP (6 workers) & UniProt REST (2 polite workers) proteomes
     missing_dir = [r.to_dict() for _, r in direct_rows.iterrows() if not (ROOT / str(r["local_relpath"])).exists() or (ROOT / str(r["local_relpath"])).stat().st_size < 200]
@@ -528,8 +529,9 @@ def download_all_proteomes(taxa_a: pd.DataFrame, taxa_b: pd.DataFrame) -> None:
                 if content[:2] == b"\x1f\x8b":
                     dst.write_bytes(content)
                 else:
-                    with gzip.open(dst, "wb") as gz_out:
-                        gz_out.write(content)
+                    with open(dst, "wb") as raw_out:
+                        with gzip.GzipFile(filename="", mode="wb", fileobj=raw_out, mtime=0) as gz_out:
+                            gz_out.write(content)
                 return str(r["taxon_id"]), True, ""
             except Exception as exc:
                 return str(r["taxon_id"]), False, str(exc)
