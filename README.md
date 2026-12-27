@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25550936.svg)](https://doi.org/10.5281/zenodo.25550936)
 
-As a fun experience, and following on the spirit of the recent Claude Conjectures release (https://www.anthropic.com/conjectures), I 'conjured up' a transparent, end-to-end reproducible, strictly **CPU-only** phylogenomic, Bayesian, statistical-physics, and rare-genomic-change investigation into the bacterial ancestry of the mitochondrion (~1.6–2.0 billion years ago).
+As a fun experience, and following on the spirit of the recent Claude Conjectures release (https://www.anthropic.com/conjectures), I 'conjured up' a transparent, end-to-end reproducible, strictly **CPU-only** maximum-likelihood and Bayesian phylogenomic, statistical-physics, and rare-genomic-change investigation into the bacterial ancestry of the mitochondrion (~1.6–2.0 billion years ago).
 
 Note that while I have worked on mitochondria in the past, and deployed phylogenetic methodologies in some of my previous studies, I cannot speak in detail on some of the ways that models and software packages were deployed here. This is **exploratory, proof-of-principal work testing the limits of agentic approaches when exploring interesting questions and surveying the literature**, and it is not necessarily something that would pass peer review. That said, I do not have reason to doubt, currently, the correctness of the conclusions and workflows.
 
