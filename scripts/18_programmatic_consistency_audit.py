@@ -120,6 +120,36 @@ def main() -> None:
           bool(td_cb_au.loc["H7_Sister_Caulobacteridae", "rejected_at_0_05"]),
           f"Cohort B H2 p={td_cb_au.loc['H2_Post_Magnetococcia','p_AU']}, H4 p={td_cb_au.loc['H4_Sister_Rickettsiales','p_AU']}")
 
+    # Stage 16 (v3.0.0) Multi-Complex OXPHOS Innovation, Secondary-Loss Control & Aerobic B12 Switch verification
+    ox_dir = root / "results/h2_oxphos_ecology"
+    ox_prev = pd.read_csv(ox_dir / "h2_oxphos_ecology_cohort_prevalence.tsv", sep="\t").set_index("pfam_acc")
+    ox_tree = pd.read_csv(ox_dir / "h2_oxphos_ml_tree_validation.tsv", sep="\t").set_index("pfam_acc")
+    ox_rep = pd.read_csv(ox_dir / "h2_oxphos_cohort_a_vs_b_replication.tsv", sep="\t")
+    cls1 = ox_prev[ox_prev["module_class"] == "Class_I_H2_OXPHOS_Innovation"]
+    cls2 = ox_prev[ox_prev["module_class"] == "Class_II_Aerobic_OXPHOS_MagLossControl"]
+    strict_excl = cls1[(cls1["out_a"] == "0/40") & (cls1["out_b"] == "0/19")]
+    check("Stage 16 OXPHOS Class I (7 innovations): 0/55 Mag A, 0/18 Mag B, 0/1 Monocercomonoides",
+          len(cls1) == 7 and all(cls1["mag_a"] == "0/55") and all(cls1["mag_b"] == "0/18") and all(cls1["amito_monocercomonoides"] == "0/1"),
+          f"7/7 Class I 0/55 Mag, {len(strict_excl)}/7 strictly 0/59 Out")
+    check("Stage 16 OXPHOS Class II (4 secondary-loss controls): 0/34 Tier-1 Mag & 10-55% Out A",
+          len(cls2) == 4 and all(cls2["mag_a_t1"] == "0/34") and float(cls2["out_a_pct"].min()) >= 10.0,
+          f"Out A range={cls2['out_a_pct'].min():.1f}-{cls2['out_a_pct'].max():.1f}%")
+    check("Stage 16 B12 ecological switch (CbiG ancestral in Mag -> CobST/Zeta/GcrA in Crown Alpha)",
+          float(ox_prev.loc["PF11761", "mag_a_pct"]) > 60.0 and float(ox_prev.loc["PF11761", "alpha_a_pct"]) < 5.0 and
+          all(ox_prev.loc[["PF06213", "PF12556", "PF07345", "PF07750"], "mag_a"] == "0/55"),
+          f"CbiG Mag={ox_prev.loc['PF11761','mag_a']} vs Alpha={ox_prev.loc['PF11761','alpha_a']}; CobT Alpha={ox_prev.loc['PF06213','alpha_a']}")
+    check("Stage 16 Cohort A vs Disjoint Cohort B replication (16/16 REPLICATED)",
+          len(ox_rep) == 16 and all(ox_rep["replication_status"] == "REPLICATED"),
+          f"{int((ox_rep['replication_status']=='REPLICATED').sum())}/16 REPLICATED")
+    n_ox_conf = int(ox_tree["tree_verdict"].str.startswith("CONFIRMED_").sum())
+    n_ox_hgt = int((ox_tree["tree_verdict"] == "NON_ALPHA_HGT").sum())
+    check("Stage 16 11 single-gene IQ-TREE 3 PMSF C20 trees (>=10/11 confirmed Alpha+Mito, 0 Non-Alpha HGT)",
+          len(ox_tree) == 11 and n_ox_conf >= 10 and n_ox_hgt == 0,
+          f"{n_ox_conf}/11 confirmed, {n_ox_hgt}/11 Non-Alpha HGT")
+    man_df = pd.read_csv(root / "data/DATA_MANIFEST.tsv", sep="\t")
+    check("DATA_MANIFEST.tsv contains 563 SHA-256 records (561 biological payloads)",
+          len(man_df) == 563, f"records={len(man_df)}")
+
     # ------------------------------------------------------------------
     # 3. Scan ALL public Markdown & HTML documents for banned/stale text
     # ------------------------------------------------------------------
@@ -192,10 +222,10 @@ def main() -> None:
 
     for html_p, exp_figs in [
         (root / "docs/index.html", 1),
-        (root / "docs/general_report.html", 5),
-        (root / "docs/technical_report.html", 11),
+        (root / "docs/general_report.html", 6),
+        (root / "docs/technical_report.html", 12),
         (root / "docs/validation_appendix.html", 0),
-        (root / "docs/full_compendium.html", 17),
+        (root / "docs/full_compendium.html", 19),
     ]:
         ht = html_p.read_text(encoding="utf-8")
         n_figs = ht.count("data:image/png;base64,")
@@ -225,11 +255,11 @@ def main() -> None:
                 f"missing={missing_toc}; positions={positions}" if not in_order else f"{len(toc_targets)} ordered links",
             )
 
-    # Verify sequential figure numbering in General Report (1..5) and Technical Report (1..11)
+    # Verify sequential figure numbering in General Report (1..6) and Technical Report (1..12)
     gen_fig_nums = [int(x) for x in re.findall(r"<strong>Figure (\d+)\.", (root / "docs/general_report.html").read_text(encoding="utf-8"))]
-    check("general_report.html figures numbered sequentially 1..5", gen_fig_nums == [1, 2, 3, 4, 5], f"nums={gen_fig_nums}")
+    check("general_report.html figures numbered sequentially 1..6", gen_fig_nums == [1, 2, 3, 4, 5, 6], f"nums={gen_fig_nums}")
     tec_fig_nums = [int(x) for x in re.findall(r"<strong>Figure (\d+)\.", (root / "docs/technical_report.html").read_text(encoding="utf-8"))]
-    check("technical_report.html figures numbered sequentially 1..11", tec_fig_nums == list(range(1, 12)), f"nums={tec_fig_nums}")
+    check("technical_report.html figures numbered sequentially 1..12", tec_fig_nums == list(range(1, 13)), f"nums={tec_fig_nums}")
 
     # Verify Overview Portal stays concise & free of clean-room/manifest tables
     idx_txt = (root / "docs/index.html").read_text(encoding="utf-8")
@@ -237,18 +267,19 @@ def main() -> None:
           "validation_appendix.html" in idx_txt and "<table" not in idx_txt,
           "concise portal with 0 tables")
 
-    # Verify Validation Appendix embeds all 5 SKILL.md modules cleanly
+    # Verify Validation Appendix embeds all 6 SKILL.md modules cleanly
     app_txt = (root / "docs/validation_appendix.html").read_text(encoding="utf-8")
     n_skill_cards = app_txt.count('class="skill-card"')
-    check("validation_appendix.html embeds all 5 SKILL.md modules",
-          n_skill_cards == 5 and all(f'id="skill-{s}"' in app_txt for s in (
+    check("validation_appendix.html embeds all 6 SKILL.md modules",
+          n_skill_cards == 6 and all(f'id="skill-{s}"' in app_txt for s in (
               "deep-time-phylogenomics-qc",
               "nonstationary-gfmix-and-2dgfmix",
               "zero-sum-potts-epistasis",
               "conserved-signature-indel-bracket",
               "orthogonal-protein-import-h2-validation",
+              "oxphos-innovation-and-loss-control-validation",
           )),
-          f"{n_skill_cards}/5 skill cards verified")
+          f"{n_skill_cards}/6 skill cards verified")
 
     # Verify General Report stays non-expert friendly (before References section, stripping base64 image payloads) & covers prior vs novel
     gen_txt = (root / "docs/general_report.html").read_text(encoding="utf-8")
@@ -266,7 +297,7 @@ def main() -> None:
     # 5b. Audit all skills/*/SKILL.md frontmatter, commands & script refs
     # ------------------------------------------------------------------
     skill_files = sorted((root / "skills").glob("*/SKILL.md"))
-    check("Skills directory contains 5 SKILL.md modules", len(skill_files) == 5, f"found={len(skill_files)}")
+    check("Skills directory contains 6 SKILL.md modules", len(skill_files) == 6, f"found={len(skill_files)}")
     for sf in skill_files:
         stxt = sf.read_text(encoding="utf-8")
         m_name = re.search(r"^name:\s*([a-z0-9-]+)\s*$", stxt, flags=re.M)

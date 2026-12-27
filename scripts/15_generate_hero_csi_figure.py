@@ -1757,7 +1757,7 @@ def build_splash_overview(fig_dir: Path) -> None:
     )
     ax.text(
         1.0, 57.5,
-        "Independently testing and corroborating the post-Magnetococcia origin of mitochondria across five tracks",
+        "Independently testing and corroborating the post-Magnetococcia origin of mitochondria across six lines of evidence",
         fontsize=10.2, color="#475569", va="center",
     )
 
@@ -1811,25 +1811,26 @@ def build_splash_overview(fig_dir: Path) -> None:
         facecolor="#f8fafc", edgecolor="#94a3b8", lw=1.5,
     )
     ax.add_patch(c2)
-    ax.text(56.0, 51.0, "2. FIVE INDEPENDENT TESTS", ha="center", va="center",
+    ax.text(56.0, 51.2, "2. SIX INDEPENDENT TESTS", ha="center", va="center",
             fontsize=11.0, fontweight="bold", color="#16324f")
 
     pills = [
         ("All 56 Magnetic Bacteria Scars", "3 rare genetic scars across 16 families", "#15803d", "#f0fdf4"),
         ("Protein-Import Machinery", "Mic60 staircase, 6-gene tree, and MPP", "#c2410c", "#fff7ed"),
+        ("OXPHOS Upgrades and B12 Flip", "7 respiratory inventions and loss controls", "#0f766e", "#f0fdfa"),
         ("Unbiased Cell-Nucleus Genes", "15 relocated genes in nuclear DNA", "#1d4ed8", "#eff6ff"),
         ("Soluble Proteins and Drift", "25 soluble genes and drift-aware trees", "#0e7490", "#ecfeff"),
         ("3D Protein-Folding Physics", "Bias-stripped lock-and-key residue fit", "#7e22ce", "#faf5ff"),
     ]
     for idx, (p_title, p_sub, p_edge, p_bg) in enumerate(pills):
-        y_top = 40.3 - idx * 8.9
+        y_top = 42.0 - idx * 7.45
         box = mpatches.FancyBboxPatch(
-            (40.0, y_top), 32.0, 7.1, boxstyle="round,pad=0.25,rounding_size=1.0",
-            facecolor=p_bg, edgecolor=p_edge, lw=1.3,
+            (40.0, y_top), 32.0, 6.15, boxstyle="round,pad=0.22,rounding_size=0.9",
+            facecolor=p_bg, edgecolor=p_edge, lw=1.25,
         )
         ax.add_patch(box)
-        ax.text(56.0, y_top + 4.75, p_title, ha="center", va="center", fontsize=9.8, fontweight="bold", color=p_edge)
-        ax.text(56.0, y_top + 1.90, p_sub, ha="center", va="center", fontsize=8.4, color="#334155")
+        ax.text(56.0, y_top + 4.10, p_title, ha="center", va="center", fontsize=9.4, fontweight="bold", color=p_edge)
+        ax.text(56.0, y_top + 1.65, p_sub, ha="center", va="center", fontsize=8.1, color="#334155")
 
     ax.annotate("", xy=(78.3, 28.5), xytext=(74.3, 28.5),
                 arrowprops=dict(arrowstyle="->", color="#16324f", lw=2.6))
@@ -1867,7 +1868,7 @@ def build_splash_overview(fig_dir: Path) -> None:
     )
     ax.add_patch(b3)
     ax.text(95.8, 13.8, "Convergent Verdict", ha="center", va="center", fontsize=9.9, fontweight="bold", color="#155e75")
-    ax.text(95.8, 8.8, "All 5 tracks independently confirm:\nMagnetococcia first, then\nmitochondria, then crown groups",
+    ax.text(95.8, 8.8, "All 6 lines of evidence confirm:\nMagnetococcia first, then\nmitochondria, then crown groups",
             ha="center", va="center", fontsize=8.6, color="#1e293b")
 
     fig.savefig(fig_dir / "splash_overview.png", dpi=260, bbox_inches="tight")
@@ -2039,7 +2040,7 @@ def build_fig11_trackD_import_synteny_and_core6(fig_dir: Path) -> None:
     clean_axes(ax2, grid_axis="x")
     leg_handles = [
         mpatches.Patch(facecolor="#334155", edgecolor="#0f172a", label="Core6_Clean (6 genes, 84 taxa × 2,702 aa, LG+C60+F+G4)"),
-        mpatches.Patch(facecolor="#94a3b8", edgecolor="#0f172a", label="Core5_NoHsp70 (5 genes, 0% overlap w/ Tracks A–C, 2,094 aa)"),
+        mpatches.Patch(facecolor="#94a3b8", edgecolor="#0f172a", label="Core5_NoHsp70 (5 genes, 0% overlap with mtDNA/Nuclear-EGT/rRNA, 2,094 aa)"),
     ]
     ax2.legend(handles=leg_handles, loc="upper right", frameon=True, facecolor="white", edgecolor="#cbd5e1", fontsize=8.6)
     ax2.set_title("B. Orthogonal Bacterial Import Core6 and Marker-Disjoint Core5 AU Topology Tests (Harmonized H1–H8)",
@@ -2148,7 +2149,7 @@ def build_fig12_trackD_mpp_and_cohort_b(fig_dir: Path) -> None:
               va="center", fontsize=8.4, fontweight="bold", color="#991b1b",
               bbox=dict(boxstyle="round,pad=0.28", facecolor="#fef2f2", edgecolor="#dc2626", lw=1.1))
 
-    ax_b.text(50, 2.5, f"Tree: {int(mpp_t['n_sequences'])} seqs × {int(mpp_t['trimmed_cols_aa'])} aa (LG+C60+F+G4 PMSF)\nSingle-gene tree excludes Magnetococcia; Core6 and Tracks A/B reject Rickettsiales.",
+    ax_b.text(50, 2.5, f"Tree: {int(mpp_t['n_sequences'])} seqs × {int(mpp_t['trimmed_cols_aa'])} aa (LG+C60+F+G4 PMSF)\nSingle-gene tree excludes Magnetococcia; Core6, mtDNA, and Nuclear-EGT reject Rickettsiales.",
               ha="center", va="bottom", fontsize=7.8, color="#475569", style="italic")
 
     # --- Panel C (bottom-left): Core6 QC Proof #1 — mtHsp70 Paralog Purity ---
@@ -2332,12 +2333,305 @@ def build_gen_fig5_protein_import_proof(fig_dir: Path) -> None:
     print("[OK] Rendered gen_fig5_protein_import_proof.png")
 
 
+# ===========================================================================
+# PART 4: STAGE 16 (v3.0.0) — MULTI-COMPLEX OXPHOS, LOSS CONTROLS & B12 SWITCH
+# ===========================================================================
+OX_LABELS = {
+    "PF09326": "NDUFS1 C-term (CI)",
+    "PF05071": "NDUFA12 / NDUFAF2 (CI)",
+    "PF04800": "NDUFS4 (CI)",
+    "PF07542": "ATP12 / ATPAF2 (CV)",
+    "PF04588": "HIGD1A / HIG1N (CIII–IV)",
+    "PF08511": "COQ9 (CoQ₁₀ Delivery)",
+    "PF07896": "SDHAF4 / Sdh8 (CII)",
+    "PF02790": "COX2_TM (CIV aa₃)",
+    "PF04442": "COX11 / CtaG (CIV Cu_B)",
+    "PF02104": "SURF1 (CIV Heme-a)",
+    "PF01127": "SDHC / SdhCyt (CII)",
+    "PF11761": "CbiG_mid (Anaerobic B₁₂)",
+    "PF06213": "CobT (Aerobic B₁₂)",
+    "PF12556": "CobS_N (Aerobic B₁₂)",
+    "PF07345": "ATPase Inhibitor ζ (CV)",
+    "PF07750": "GcrA (Alpha Cell Cycle)",
+}
+
+
+def build_fig13_h2_oxphos_and_ecology(fig_dir: Path) -> None:
+    """Specialist Figure 12 (fig13): Multi-Complex OXPHOS Innovations, Secondary-Loss Controls & Aerobic B12 Switch."""
+    ox_dir = Path("results/h2_oxphos_ecology")
+    p_path = ox_dir / "h2_oxphos_ecology_cohort_prevalence.tsv"
+    t_path = ox_dir / "h2_oxphos_ml_tree_validation.tsv"
+    if not (p_path.exists() and t_path.exists()):
+        return
+
+    pdf = pd.read_csv(p_path, sep="\t")
+    tdf = pd.read_csv(t_path, sep="\t")
+
+    fig = plt.figure(figsize=(11.6, 13.4))
+    gs = fig.add_gridspec(2, 1, height_ratios=[1.62, 1.0], hspace=0.34)
+
+    # --- Panel A: 16-Marker x 8-Stratum Prevalence Heatmap (Cohort A + Disjoint Cohort B) ---
+    ax1 = fig.add_subplot(gs[0])
+    pct_cols = ["out_a_pct", "mag_a_pct", "alpha_a_pct", "euk_a_pct", "out_b_pct", "mag_b_pct", "alpha_b_pct", "euk_b_pct"]
+    cnt_cols = ["out_a", "mag_a", "alpha_a", "euk_a", "out_b", "mag_b", "alpha_b", "euk_b"]
+    col_labels = [
+        "Outgroups\n(A: n=40)", "Magnetococcia\n(A: n=55)", "Crown Alpha\n(A: n=36)", "Mito. Euk\n(A: n=59)",
+        "10 New Phyla\n(B: n=19)", "Holdout Mag\n(B: n=18)", "Disjoint Alpha\n(B: n=24)", "Mito. Euk\n(B: n=34)",
+    ]
+
+    mat = pdf[pct_cols].to_numpy(dtype=float)
+    row_labels = [f"{OX_LABELS.get(r['pfam_acc'], r['short_name'])}  [{r['pfam_acc']}]" for _, r in pdf.iterrows()]
+
+    cmap = plt.cm.YlGnBu
+    im = ax1.imshow(mat, aspect="auto", cmap=cmap, vmin=0.0, vmax=100.0)
+
+    for i in range(len(pdf)):
+        for j in range(len(pct_cols)):
+            val = mat[i, j]
+            cnt = str(pdf.iloc[i][cnt_cols[j]])
+            txt_col = "white" if val >= 58.0 else "#0f172a"
+            if val == 0.0 and j in (1, 5):
+                txt_col = "#991b1b"
+            ax1.text(j, i, f"{val:.0f}%\n({cnt})", ha="center", va="center", fontsize=7.6,
+                     fontweight="bold" if (val >= 65.0 or (val == 0.0 and j in (1, 5))) else "normal",
+                     color=txt_col, linespacing=1.05)
+
+    # Subtle class dividers & cohort divider
+    ax1.axhline(6.5, color="#0f172a", lw=2.2)
+    ax1.axhline(10.5, color="#0f172a", lw=2.2)
+    ax1.axvline(3.5, color="#0f172a", lw=2.2, ls="--")
+
+    ax1.set_xticks(np.arange(len(col_labels)))
+    ax1.set_xticklabels(col_labels, fontsize=8.8, fontweight="bold")
+    ax1.xaxis.tick_top()
+    ax1.set_yticks(np.arange(len(row_labels)))
+    ax1.set_yticklabels(row_labels, fontsize=8.7)
+
+    # Right-side class badges (cleanly outside heatmap x=7.65)
+    class_spans = [
+        (0, 6, "CLASS I\nH2 OXPHOS\nInnovations\n(0/55 Mag;\n0–2.5% Out)", "#0e7490", "#ecfeff"),
+        (7, 10, "CLASS II\nAerobic\nLoss Controls\n(0–1.8% Mag;\n10–55% Out)", "#b45309", "#fffbeb"),
+        (11, 15, "CLASS III\nH2 Ecological\nand B₁₂ Switch\n(CbiG → CobST\n+ ζ + GcrA)", "#15803d", "#f0fdf4"),
+    ]
+    for r0, r1, lbl, ecol, bgcol in class_spans:
+        ymid = 0.5 * (r0 + r1)
+        ax1.text(7.72, ymid, lbl, ha="left", va="center", fontsize=8.3, fontweight="bold", color=ecol,
+                 bbox=dict(boxstyle="round,pad=0.35", facecolor=bgcol, edgecolor=ecol, lw=1.2))
+    ax1.set_xlim(-0.5, 9.65)
+    for sp in ("top", "right", "bottom", "left"):
+        ax1.spines[sp].set_visible(False)
+    ax1.tick_params(length=0)
+
+    # Cohort banner captions above columns (generous horizontal clearance across x=3.5 divider)
+    ax1.text(1.45, -1.72, "Cohort A (221 Proteomes; All 55 Magnetococcia)", ha="center", va="bottom",
+             fontsize=8.8, fontweight="bold", color="#16324f")
+    ax1.text(5.55, -1.72, "Cohort B (103 Proteomes; 24 New Alpha + 10 New Phyla)", ha="center", va="bottom",
+             fontsize=8.8, fontweight="bold", color="#0e7490")
+    ax1.set_title("A. Multi-Complex OXPHOS Innovations, Aerobic Secondary-Loss Controls, and B₁₂ Ecological Switch (16 Pfam-A HMMs, --cut_ga)",
+                  loc="left", fontsize=11.6, fontweight="bold", color="#16324f", pad=42)
+
+    # Colorbar positioned neatly below Panel A
+    cbar = fig.colorbar(im, ax=ax1, orientation="horizontal", fraction=0.028, pad=0.04, aspect=42)
+    cbar.set_label("Proteomes Carrying Pfam-A Domain (%)", fontsize=8.8, fontweight="bold")
+    cbar.ax.tick_params(labelsize=8.2)
+
+    # --- Panel B: 11 Single-Gene IQ-TREE 3 PMSF LG+C20+F+G4 Tree Verification ---
+    ax2 = fig.add_subplot(gs[1])
+    y2 = np.arange(len(tdf))
+
+    def _extract_ufb(row: pd.Series) -> Tuple[float, str]:
+        v = str(row["tree_verdict"])
+        if v == "CONFIRMED_STRICT_ALPHA_EXCLUSIVE":
+            alrt, ufb = str(row["pure_euk_alrt_ufboot"]).split("/")
+            return float(ufb), f"Strict Alpha-Exclusive (0 Mag, 0 Out) | PureEuk {int(row['pure_euk_n'])}/{int(row['n_euk'])} ({alrt}/{ufb})"
+        if v == "CONFIRMED_ALPHA_PLUS_MITO_CLADE":
+            alrt, ufb = str(row["alpha_mito_union_alrt_ufboot"]).split("/")
+            return float(ufb), f"Confirmed Crown Alpha + Mito ({int(row['alpha_mito_union_alp'])}A/{int(row['alpha_mito_union_out'])}O; {alrt}/{ufb})"
+        if v == "CONFIRMED_NESTED_IN_CROWN_ALPHA":
+            alrt, ufb = str(row["nested_in_alpha_alrt_ufboot"]).split("/")
+            return float(ufb), f"Confirmed Nested in Crown Alpha ({alrt}/{ufb}; 0 Mag, 0 Out)"
+        alrt, ufb = str(row["alpha_mito_union_alrt_ufboot"]).split("/") if str(row["alpha_mito_union_alrt_ufboot"]) != "NA" else ("0.0", "0")
+        return float(ufb), f"Weak Single-Gene Resolution (short chaperone; Euk+25A/0O {alrt}/{ufb}; 0 Non-Alpha HGT)"
+
+    ufb_vals = []
+    annots = []
+    bar_cols = []
+    for _, row in tdf.iterrows():
+        u, txt = _extract_ufb(row)
+        ufb_vals.append(u)
+        annots.append(txt)
+        v = str(row["tree_verdict"])
+        if v == "CONFIRMED_STRICT_ALPHA_EXCLUSIVE":
+            bar_cols.append(PALETTE["h2_teal"])
+        elif v.startswith("CONFIRMED_"):
+            bar_cols.append("#d97706" if "Class_II" in str(row["module_class"]) else "#0284c7")
+        else:
+            bar_cols.append("#94a3b8")
+
+    ax2.barh(y2, ufb_vals, height=0.64, color=bar_cols, edgecolor="#0f172a", lw=0.7)
+    ax2.axvline(70.0, color="#64748b", ls="--", lw=1.1)
+    ax2.axhline(6.5, color="#0f172a", lw=1.4, ls=":")
+    for i, (u, txt, (_, row)) in enumerate(zip(ufb_vals, annots, tdf.iterrows())):
+        ax2.text(u + 1.8, i, txt, va="center", ha="left", fontsize=8.3,
+                 fontweight="bold" if str(row["tree_verdict"]).startswith("CONFIRMED_") else "normal",
+                 color="#0f172a" if str(row["tree_verdict"]).startswith("CONFIRMED_") else "#475569")
+
+    t_labels = [f"{OX_LABELS.get(r['pfam_acc'], r['short_name'])}  ({int(r['n_tips'])}×{int(r['aln_cols'])} aa)" for _, r in tdf.iterrows()]
+    ax2.set_yticks(y2)
+    ax2.set_yticklabels(t_labels, fontsize=8.7)
+    ax2.invert_yaxis()
+    ax2.set_xlim(0, 224)
+    ax2.set_xticks([0, 20, 40, 60, 80, 100])
+    ax2.set_xlabel("Single-Gene IQ-TREE 3 PMSF LG+C20+F+G4 UFBoot Support (%)  [Unrooted .treefile Bipartition Audit; 0/11 Non-Alpha HGT]")
+    clean_axes(ax2, grid_axis="x")
+    leg_b = [
+        mpatches.Patch(facecolor=PALETTE["h2_teal"], edgecolor="#0f172a", label="Class I: Strict Alpha-Exclusive (0/55 Mag, 0/59 Out)"),
+        mpatches.Patch(facecolor="#0284c7", edgecolor="#0f172a", label="Class I: Crown Alpha + Mito Clade (COQ9; 1/59 Out = Legionella HGT)"),
+        mpatches.Patch(facecolor="#d97706", edgecolor="#0f172a", label="Class II: Aerobic OXPHOS Secondary-Loss Controls (Crown Alpha + Mito)"),
+        mpatches.Patch(facecolor="#94a3b8", edgecolor="#0f172a", label="Weak Single-Gene Resolution (SDHAF4; short divergent chaperone)"),
+    ]
+    ax2.legend(handles=leg_b, loc="upper center", bbox_to_anchor=(0.48, -0.17), ncol=2,
+               frameon=True, facecolor="white", edgecolor="#cbd5e1", fontsize=8.3)
+    ax2.set_title("B. Unrooted Single-Gene IQ-TREE 3 PMSF LG+C20+F+G4 Verification Across All 11 Mitochondrial Markers (10/11 Strongly Confirmed)",
+                  loc="left", fontsize=11.8, fontweight="bold", color="#16324f", pad=10)
+
+    fig.savefig(fig_dir / "fig13_h2_oxphos_and_ecology_validation.png", dpi=260, bbox_inches="tight")
+    plt.close(fig)
+    print("[OK] Rendered fig13_h2_oxphos_and_ecology_validation.png")
+
+
+def build_gen_fig6_oxphos_and_b12_switch(fig_dir: Path) -> None:
+    """Plain-English General Audience Figure 6: Ruling Out Gene Loss via Multi-Complex Upgrades & B12 Switch."""
+    p_path = Path("results/h2_oxphos_ecology/h2_oxphos_ecology_cohort_prevalence.tsv")
+    if not p_path.exists():
+        return
+    pdf = pd.read_csv(p_path, sep="\t").set_index("pfam_acc")
+
+    def _pooled(pf: str) -> Tuple[float, float, float]:
+        r = pdf.loc[pf]
+        def _kn(s: str) -> Tuple[int, int]:
+            k, n = str(s).split("/")
+            return int(k), int(n)
+        oa_k, oa_n = _kn(r["out_a"])
+        ob_k, ob_n = _kn(r["out_b"])
+        ma_k, ma_n = _kn(r["mag_a"])  # All 55 unique GTDB Magnetococcia (Cohort B's 18 are a Tier-1 subset of these 55)
+        aa_k, aa_n = _kn(r["alpha_a"])
+        ab_k, ab_n = _kn(r["alpha_b"])
+        p_out = 100.0 * (oa_k + ob_k) / (oa_n + ob_n)
+        p_mag = 100.0 * ma_k / ma_n
+        p_alp = 100.0 * (aa_k + ab_k) / (aa_n + ab_n)
+        return p_out, p_mag, p_alp
+
+    fig = plt.figure(figsize=(10.8, 9.2))
+    gs = fig.add_gridspec(2, 1, height_ratios=[1.12, 1.0], hspace=0.40)
+
+    # --- Panel A: Genuine Secondary Loss Controls vs Genuine Post-Magnetococcia Inventions ---
+    ax1 = fig.add_subplot(gs[0])
+    items_a = [
+        ("PF02790", "COX2\n(Loss Control)"),
+        ("PF01127", "SDHC\n(Loss Control)"),
+        ("PF02104", "SURF1\n(Loss Control)"),
+        ("PF09326", "NDUFS1 Tail\n(CI Upgrade)"),
+        ("PF05071", "NDUFA12\n(CI Upgrade)"),
+        ("PF04800", "NDUFS4\n(CI Upgrade)"),
+        ("PF07542", "ATP12\n(CV Upgrade)"),
+        ("PF04588", "HIGD1A\n(CIII–IV)"),
+    ]
+    vals_out, vals_mag, vals_alp = zip(*[_pooled(pf) for pf, _ in items_a])
+    x = np.arange(len(items_a))
+    w = 0.26
+    ax1.bar(x - w, vals_out, width=w, color=PALETTE["outgroup"], edgecolor="#0f172a", lw=0.65,
+            label="Distant Outside Bacteria (59 Species)")
+    ax1.bar(x, vals_mag, width=w, color=PALETTE["magneto"], edgecolor="#0f172a", lw=0.65,
+            label="Basal Magnetic Bacteria (All 55 Magnetococcia)")
+    ax1.bar(x + w, vals_alp, width=w, color=PALETTE["h2_teal"], edgecolor="#0f172a", lw=0.65,
+            label="Modern Crown Alphaproteobacteria (60 Species)")
+
+    for i in range(len(items_a)):
+        ax1.text(x[i] - w, vals_out[i] + 2.0, f"{vals_out[i]:.0f}%", ha="center", va="bottom", fontsize=7.9,
+                 fontweight="bold" if vals_out[i] >= 15 else "normal",
+                 color="#b45309" if i < 3 else "#475569")
+        ax1.text(x[i], vals_mag[i] + 2.0, f"{vals_mag[i]:.0f}%", ha="center", va="bottom", fontsize=7.9,
+                 fontweight="bold", color="#b91c1c")
+        ax1.text(x[i] + w, vals_alp[i] + 2.0, f"{vals_alp[i]:.0f}%", ha="center", va="bottom", fontsize=7.9,
+                 fontweight="bold", color="#155e75")
+
+    ax1.axvline(2.5, color="#0f172a", ls="--", lw=1.6)
+    ax1.axvspan(-0.5, 2.5, color="#fffbeb", alpha=0.55, zorder=0)
+    ax1.axvspan(2.5, 7.5, color="#ecfeff", alpha=0.45, zorder=0)
+    ax1.text(1.0, 134, "GENUINE GENE LOSS\nCommon in outside bacteria (17–51%),\nlost in basal magnetic bacteria",
+             ha="center", va="top", fontsize=8.3, fontweight="bold", color="#92400e",
+             bbox=dict(boxstyle="round,pad=0.30", facecolor="#fef3c7", edgecolor="#d97706", lw=1.0))
+    ax1.text(5.0, 134, "BRAND-NEW POST-MAGNETOCOCCIA INVENTIONS\n0% in outside bacteria and 0% in magnetic bacteria —\ninvented right before mitochondria emerged!",
+             ha="center", va="top", fontsize=8.3, fontweight="bold", color="#155e75",
+             bbox=dict(boxstyle="round,pad=0.30", facecolor="#cffafe", edgecolor="#0e7490", lw=1.0))
+
+    ax1.set_xticks(x)
+    ax1.set_xticklabels([lbl for _, lbl in items_a], fontsize=8.7, fontweight="bold")
+    ax1.set_ylim(0, 152)
+    ax1.set_yticks([0, 20, 40, 60, 80, 100])
+    ax1.set_ylabel("Percentage of Bacterial Species")
+    clean_axes(ax1, grid_axis="y")
+    ax1.legend(loc="upper center", bbox_to_anchor=(0.5, 1.01), ncol=3, frameon=True, facecolor="white", edgecolor="#cbd5e1", fontsize=8.5)
+    ax1.set_title("A. Ruling Out Gene Loss: Five New Mitochondrial Power-Plant Upgrades Were Invented After Magnetic Bacteria Split",
+                  loc="left", fontsize=11.6, fontweight="bold", color="#16324f", pad=12)
+
+    # --- Panel B: Oxygen-Driven Vitamin B12 and Lifestyle Switch ---
+    ax2 = fig.add_subplot(gs[1])
+    items_b = [
+        ("PF11761", "Oxygen-Free Vitamin B₁₂\n(CbiG — Ancestral)"),
+        ("PF06213", "Oxygen-Using Vitamin B₁₂\n(CobT — New Invention)"),
+        ("PF12556", "Oxygen-Using Vitamin B₁₂\n(CobS — New Invention)"),
+        ("PF07345", "ATP-Synthase Brake\n(Subunit ζ — New)"),
+        ("PF07750", "Cell-Division Switch\n(GcrA — New)"),
+    ]
+    b_out, b_mag, b_alp = zip(*[_pooled(pf) for pf, _ in items_b])
+    xb = np.arange(len(items_b))
+    wb = 0.25
+    ax2.bar(xb - wb, b_out, width=wb, color=PALETTE["outgroup"], edgecolor="#0f172a", lw=0.65,
+            label="Distant Outside Bacteria (59)")
+    ax2.bar(xb, b_mag, width=wb, color=PALETTE["magneto"], edgecolor="#0f172a", lw=0.65,
+            label="Basal Magnetic Bacteria (55)")
+    ax2.bar(xb + wb, b_alp, width=wb, color=PALETTE["h2_teal"], edgecolor="#0f172a", lw=0.65,
+            label="Modern Crown Alphaproteobacteria (60)")
+
+    for i in range(len(items_b)):
+        ax2.text(xb[i] - wb, b_out[i] + 2.0, f"{b_out[i]:.0f}%", ha="center", va="bottom", fontsize=8.2, color="#475569")
+        ax2.text(xb[i], b_mag[i] + 2.0, f"{b_mag[i]:.0f}%", ha="center", va="bottom", fontsize=8.4,
+                 fontweight="bold", color="#14532d" if i == 0 else "#b91c1c")
+        ax2.text(xb[i] + wb, b_alp[i] + 2.0, f"{b_alp[i]:.0f}%", ha="center", va="bottom", fontsize=8.4,
+                 fontweight="bold", color="#b91c1c" if i == 0 else "#155e75")
+
+    ax2.axvline(0.5, color="#0f172a", ls="--", lw=1.5)
+    ax2.annotate(
+        "Ancient low-oxygen B₁₂ pathway:\nkept by magnetic bacteria (64%),\nabandoned by crown Alphaproteobacteria (2%)!",
+        xy=(0.0, 72), xytext=(0.76, 114),
+        fontsize=8.5, fontweight="bold", color="#14532d",
+        bbox=dict(boxstyle="round,pad=0.30", facecolor="#f0fdf4", edgecolor="#15803d", lw=1.1),
+        arrowprops=dict(arrowstyle="->", color="#15803d", lw=1.4),
+    )
+
+    ax2.set_xticks(xb)
+    ax2.set_xticklabels([lbl for _, lbl in items_b], fontsize=8.9, fontweight="bold")
+    ax2.set_ylim(0, 134)
+    ax2.set_yticks([0, 20, 40, 60, 80, 100])
+    ax2.set_ylabel("Percentage of Bacterial Species")
+    clean_axes(ax2, grid_axis="y")
+    ax2.legend(loc="upper right", frameon=True, facecolor="white", edgecolor="#cbd5e1", fontsize=8.5)
+    ax2.set_title("B. The Oxygen Lifestyle Flip: Moving Into Oxygen-Rich Waters Replaced Anaerobic B₁₂ With Aerobic Tools",
+                  loc="left", fontsize=11.6, fontweight="bold", color="#16324f", pad=10)
+
+    fig.savefig(fig_dir / "gen_fig6_oxphos_and_b12_switch.png", dpi=260, bbox_inches="tight")
+    plt.close(fig)
+    print("[OK] Rendered gen_fig6_oxphos_and_b12_switch.png")
+
+
 def main() -> None:
     apply_pub_style()
     fig_dir = Path("results/figures")
     fig_dir.mkdir(parents=True, exist_ok=True)
 
-    # 1. Specialist Publication Suite (fig1 .. fig12)
+    # 1. Specialist Publication Suite (fig1 .. fig13)
     build_fig1(fig_dir)
     build_fig2(fig_dir)
     build_fig3(fig_dir)
@@ -2350,14 +2644,16 @@ def main() -> None:
     build_fig10_hero_csi_bracket(fig_dir)
     build_fig11_trackD_import_synteny_and_core6(fig_dir)
     build_fig12_trackD_mpp_and_cohort_b(fig_dir)
+    build_fig13_h2_oxphos_and_ecology(fig_dir)
 
-    # 2. Dedicated Non-Expert General-Audience Suite (gen_fig1 .. gen_fig5) & Portal Splash
+    # 2. Dedicated Non-Expert General-Audience Suite (gen_fig1 .. gen_fig6) & Portal Splash
     build_gen_fig1_family_tree(fig_dir)
     build_gen_fig2_dna_spelling_illusion(fig_dir)
     build_gen_fig3_breaking_the_illusion(fig_dir)
     build_gen_fig4_molecular_scars(fig_dir)
     build_gen_fig5_ancestral_temperature(fig_dir)
     build_gen_fig5_protein_import_proof(fig_dir)
+    build_gen_fig6_oxphos_and_b12_switch(fig_dir)
     build_splash_overview(fig_dir)
 
 

@@ -1,0 +1,17 @@
+pfam_acc	short_name	module_class	cohort_a_summary	cohort_b_summary	replication_status
+PF09326	NDUFS1_Cterm	Class_I_H2_OXPHOS_Innovation	Mag=0/55 vs Alpha=33/36 (Out=0/40, p=1.08e-21)	HoldoutMag=0/18 vs DisjointAlpha=21/24 (10NewPhyla=0/19, p=7.52e-09)	REPLICATED
+PF05071	NDUFA12	Class_I_H2_OXPHOS_Innovation	Mag=0/55 vs Alpha=36/36 (Out=0/40, p=3.49e-26)	HoldoutMag=0/18 vs DisjointAlpha=21/24 (10NewPhyla=0/19, p=7.52e-09)	REPLICATED
+PF04800	NDUFS4	Class_I_H2_OXPHOS_Innovation	Mag=0/55 vs Alpha=34/36 (Out=0/40, p=5.58e-23)	HoldoutMag=0/18 vs DisjointAlpha=21/24 (10NewPhyla=0/19, p=7.52e-09)	REPLICATED
+PF07542	ATP12_ATPAF2	Class_I_H2_OXPHOS_Innovation	Mag=0/55 vs Alpha=27/36 (Out=0/40, p=9.62e-16)	HoldoutMag=0/18 vs DisjointAlpha=22/24 (10NewPhyla=0/19, p=5.37e-10)	REPLICATED
+PF04588	HIGD1A_HIG1N	Class_I_H2_OXPHOS_Innovation	Mag=0/55 vs Alpha=29/36 (Out=0/40, p=1.72e-17)	HoldoutMag=0/18 vs DisjointAlpha=17/24 (10NewPhyla=0/19, p=2.26e-06)	REPLICATED
+PF08511	COQ9	Class_I_H2_OXPHOS_Innovation	Mag=0/55 vs Alpha=28/36 (Out=1/40, p=1.35e-16)	HoldoutMag=0/18 vs DisjointAlpha=19/24 (10NewPhyla=0/19, p=1.06e-07)	REPLICATED
+PF07896	SDHAF4_DUF1674	Class_I_H2_OXPHOS_Innovation	Mag=0/55 vs Alpha=29/36 (Out=1/40, p=1.72e-17)	HoldoutMag=0/18 vs DisjointAlpha=19/24 (10NewPhyla=0/19, p=1.06e-07)	REPLICATED
+PF02790	COX2_TM	Class_II_Aerobic_OXPHOS_MagLossControl	Mag=1/55 vs Alpha=31/36 (Out=22/40, p=5.61e-18)	HoldoutMag=0/18 vs DisjointAlpha=20/24 (10NewPhyla=8/19, p=2.12e-08)	REPLICATED
+PF04442	COX11_CtaG	Class_II_Aerobic_OXPHOS_MagLossControl	Mag=0/55 vs Alpha=30/36 (Out=4/40, p=1.94e-18)	HoldoutMag=0/18 vs DisjointAlpha=21/24 (10NewPhyla=0/19, p=7.52e-09)	REPLICATED
+PF02104	SURF1	Class_II_Aerobic_OXPHOS_MagLossControl	Mag=0/55 vs Alpha=31/36 (Out=7/40, p=1.91e-19)	HoldoutMag=0/18 vs DisjointAlpha=19/24 (10NewPhyla=3/19, p=1.06e-07)	REPLICATED
+PF01127	SDHC_SdhCyt	Class_II_Aerobic_OXPHOS_MagLossControl	Mag=0/55 vs Alpha=36/36 (Out=20/40, p=3.49e-26)	HoldoutMag=0/18 vs DisjointAlpha=23/24 (10NewPhyla=4/19, p=5.37e-11)	REPLICATED
+PF11761	CbiG_mid	Class_III_H2_Ecological_Switch	Mag=35/55 vs Alpha=1/36 (Out=7/40, p=7.06e-10)	HoldoutMag=12/18 vs DisjointAlpha=0/24 (10NewPhyla=6/19, p=1.68e-06)	REPLICATED
+PF06213	CobT	Class_III_H2_Ecological_Switch	Mag=0/55 vs Alpha=30/36 (Out=1/40, p=1.94e-18)	HoldoutMag=0/18 vs DisjointAlpha=22/24 (10NewPhyla=0/19, p=5.37e-10)	REPLICATED
+PF12556	CobS_N	Class_III_H2_Ecological_Switch	Mag=0/55 vs Alpha=30/36 (Out=1/40, p=1.94e-18)	HoldoutMag=0/18 vs DisjointAlpha=21/24 (10NewPhyla=0/19, p=7.52e-09)	REPLICATED
+PF07345	ATPaseInh_Zeta	Class_III_H2_Ecological_Switch	Mag=0/55 vs Alpha=25/36 (Out=0/40, p=3.75e-14)	HoldoutMag=0/18 vs DisjointAlpha=20/24 (10NewPhyla=0/19, p=2.12e-08)	REPLICATED
+PF07750	GcrA	Class_III_H2_Ecological_Switch	Mag=0/55 vs Alpha=28/36 (Out=0/40, p=1.35e-16)	HoldoutMag=0/18 vs DisjointAlpha=19/24 (10NewPhyla=0/19, p=1.06e-07)	REPLICATED

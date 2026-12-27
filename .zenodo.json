@@ -1,5 +1,5 @@
 {
-  "title": "Tracing the Bacterial Origin of Mitochondria: Multi-Compartment Phylogenomics, Non-Stationary Mixtures, Zero-Sum Potts Coevolution, Whole-Class Magnetococcia CSIs, and Orthogonal Protein-Import Machinery",
+  "title": "Tracing the Bacterial Origin of Mitochondria: Multi-Compartment Phylogenomics, Zero-Sum Potts Coevolution, Whole-Class Magnetococcia CSIs, Orthogonal Protein-Import Machinery, and Multi-Complex OXPHOS Innovations",
   "upload_type": "software",
   "license": "MIT",
   "creators": [
@@ -14,7 +14,7 @@
       "type": "Other"
     }
   ],
-  "description": "Reproducible CPU-only 16-stage phylogenomic, Bayesian, statistical-physics (zero-sum Potts/DCA), Conserved Signature Indel, and orthogonal protein-import/processing investigation into the bacterial origin of mitochondria across GTDB v232, RefSeq organelle genomes, UniProt Reference Proteomes, EukProt v3, all 56 Magnetococcia species representatives, and a 103-proteome base-genus-disjoint Cohort B replication panel. Includes a 547-record SHA-256 cryptographic data provenance manifest, 73 CrossRef/PubMed-verified references (66 core manuscript citations), a 5-page offline HTML and Full-PDF reporting suite (Overview Portal, General Audience Report, Full Technical Manuscript, Validation and Reproducibility Appendix, and All-in-One Compendium), 19 verified programmatic figures, and 5 modular SKILL.md protocols.",
+  "description": "Reproducible CPU-only 17-stage phylogenomic, Bayesian, statistical-physics (zero-sum Potts/DCA), Conserved Signature Indel, orthogonal protein-import/processing, and multi-complex OXPHOS/B12-switch investigation into the bacterial origin of mitochondria across GTDB v232, RefSeq organelle genomes, UniProt Reference Proteomes, EukProt v3, all 56 Magnetococcia species representatives, and a 103-proteome base-genus-disjoint Cohort B replication panel. Includes a 563-record SHA-256 cryptographic data provenance manifest, 73 CrossRef/PubMed-verified references (66 core manuscript citations), a 5-page offline HTML and Full-PDF reporting suite (Overview Portal, General Audience Report, Full Technical Manuscript, Validation and Reproducibility Appendix, and All-in-One Compendium), 21 verified programmatic figures, and 6 modular SKILL.md protocols.",
   "keywords": [
     "mitochondria",
     "eukaryogenesis",
@@ -28,7 +28,9 @@
     "mitochondrial protein import",
     "Mic60",
     "matrix processing peptidase",
+    "OXPHOS evolution",
+    "vitamin B12",
     "AI-assisted research"
   ],
-  "notes": "AI-assisted computational biology research repository (v2.0.0); full human-AI provenance, software lockfile (environment.lock.yml), 547-record SHA-256 data manifest (data/DATA_MANIFEST.tsv), firewalled clean-room replication audit, and methodological limitations are documented in SUMMARY.md and docs/AUDIT_AND_LIMITATIONS.md."
+  "notes": "AI-assisted computational biology research repository (v3.0.0); full human-AI provenance, software lockfile (environment.lock.yml), 563-record SHA-256 data manifest (data/DATA_MANIFEST.tsv), firewalled clean-room replication audit, and methodological limitations are documented in SUMMARY.md and docs/AUDIT_AND_LIMITATIONS.md."
 }

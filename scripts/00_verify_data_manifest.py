@@ -251,6 +251,24 @@ def generate_manifest(out_tsv: Path) -> pd.DataFrame:
                 }
             )
 
+    # Stage 16 (v3.0.0): 16 Official EBI InterPro/Pfam HMMs for Multi-Complex OXPHOS & Aerobic B12 Switch Validation
+    h2_hmm_root = Path("data/h2_oxphos_ecology/pfam_hmms")
+    if h2_hmm_root.exists():
+        for hp in sorted(h2_hmm_root.glob("PF*.hmm")):
+            pf = hp.stem
+            rows.append(
+                {
+                    "dataset_group": "H2_OXPHOS_Ecology_Pfam_HMM",
+                    "record_id": f"H2OX_HMM_{pf}",
+                    "local_relpath": str(hp),
+                    "source_url_or_accession": f"https://www.ebi.ac.uk/interpro/wwwapi//entry/pfam/{pf}?annotation=hmm",
+                    "size_bytes": hp.stat().st_size,
+                    "downloaded_utc": iso_mtime(hp),
+                    "sha256": sha256_file(hp),
+                    "notes": f"Official InterPro/Pfam profile-HMM {pf} (Stage 16 OXPHOS innovation, secondary-loss control, and B12 switch)",
+                }
+            )
+
     df = pd.DataFrame(rows)
     out_tsv.parent.mkdir(parents=True, exist_ok=True)
     df.to_csv(out_tsv, sep="\t", index=False)

@@ -32,7 +32,7 @@ Animals and most fungi have ultra-fast, tiny mitochondrial genomes (~12–13 pro
 
 ## 2. Pipeline Architecture (Strictly CPU-Only, ≤ 10 CPUs, ≤ 24 GiB RAM)
 
-All 16 stages ([`run_pipeline.sh`](../run_pipeline.sh), [`scripts/00`–`15`](../scripts/)) enforce hard OS memory caps (`RLIMIT_AS = 24 GiB` via [`scripts/resource_guard.py`](../scripts/resource_guard.py), `iqtree3 -mem 20G`) and `<= 10` low-priority (`nice -n 10`) CPU threads. Beyond mtDNA supermatrix analyses (`Stages 01–08`), downstream stages extend falsification across Frontier Methods (`Stage 09`: `NONREV` Rootstrap, `2D-GFmix`, `Zero-Sum Potts DCA`), Nuclear-Encoded Metabolic EGT Proteomes (`Stage 10`), Mitochondrial `16S + 23S` rRNA DNA (`Stage 11`), 5-model Graft Surgery + `ASTRAL-IV` + Bayesian `PhyloBayes-MPI CAT-GTR+PPS` (`Stage 12`), Exploratory ASR Molecular Thermometry (`Stage 13`), Whole-Class CSI Validation across all 56 GTDB v232 class *Magnetococcia* genomes (`Stage 14`), and **Orthogonal Protein-Import and Processing Machinery H2 Validation** (`Stage 15`: `14b_trackD_protein_import_h2_validation.py` across 221 Cohort A + 103 taxon-disjoint Cohort B proteomes using `HMMER3`, `HH-suite3`, NCBI GFF3 synteny, `IQ-TREE 3`, and `PhyloBayes-MPI`). See [`SUMMARY.md`](../SUMMARY.md) and [`docs/AUDIT_AND_LIMITATIONS.md`](AUDIT_AND_LIMITATIONS.md) for complete stage-by-stage audit logs.
+All 17 stages ([`run_pipeline.sh`](../run_pipeline.sh), [`scripts/00`–`15`](../scripts/)) enforce hard OS memory caps (`RLIMIT_AS = 24 GiB` via [`scripts/resource_guard.py`](../scripts/resource_guard.py), `iqtree3 -mem 20G`) and `<= 10` low-priority (`nice -n 10`) CPU threads. Beyond mtDNA supermatrix analyses (`Stages 01–08`), downstream stages extend falsification across Frontier Methods (`Stage 09`: `NONREV` Rootstrap, `2D-GFmix`, `Zero-Sum Potts DCA`), Nuclear-Encoded Metabolic EGT Proteomes (`Stage 10`), Mitochondrial `16S + 23S` rRNA DNA (`Stage 11`), 5-model Graft Surgery + `ASTRAL-IV` + Bayesian `PhyloBayes-MPI CAT-GTR+PPS` (`Stage 12`), archived exploratory v1 ASR thermometry (`Stage 13`, excluded from published reports), Whole-Class CSI Validation across all 56 GTDB v232 class *Magnetococcia* genomes (`Stage 14`), **Orthogonal Protein-Import and Processing Machinery H2 Validation** (`Stage 15`: `14b_trackD_protein_import_h2_validation.py` across 221 Cohort A + 103 taxon-disjoint Cohort B proteomes using `HMMER3`, `HH-suite3`, NCBI GFF3 synteny, `IQ-TREE 3`, and `PhyloBayes-MPI`), and **Multi-Complex OXPHOS Innovation, Aerobic Secondary-Loss Control, and Vitamin B₁₂ Switch Validation** (`Stage 16`: `14c_h2_oxphos_and_ecology_validation.py` scanning 16 official EBI Pfam-A HMMs across all 306 unique proteomes plus 11 unrooted single-gene `IQ-TREE 3` PMSF `LG+C20+F+G4` phylogenies). See [`SUMMARY.md`](../SUMMARY.md) and [`docs/AUDIT_AND_LIMITATIONS.md`](AUDIT_AND_LIMITATIONS.md) for complete stage-by-stage audit logs.
 
 ```
 GTDB v232 (878,998 bacterial genomes)     NCBI RefSeq Organelles (23 slow eukaryotes, 7 Jakobids)
@@ -66,6 +66,17 @@ GTDB v232 (878,998 bacterial genomes)     NCBI RefSeq Organelles (23 slow eukary
                                   │
                                   ▼  [07_simulation_and_rgc.py]
             Saturation curves + AliSim parametric simulation control + CSI scan + Jakobid synteny
+                                  │
+                                  ▼  [09_frontier_methods.py .. 12_model_pressure_tests.py]
+            NONREV Rootstrap + 2D-GFmix + Zero-Sum Potts DCA | Nuclear-EGT | 16S+23S rRNA
+            5-Model Graft Surgery + ASTRAL-IV + PhyloBayes-MPI CAT-GTR + PPS Adequacy
+                                  │
+                                  ▼  [14_validate_magnetococcia_csis.py .. 14c_h2_oxphos_and_ecology_validation.py]
+            All-56 Magnetococcia CSIs (nad11/rps4) | Protein-Import TimA->Mic60, Core6/5, MPP, Cohort B
+            16-HMM Multi-Complex OXPHOS Innovations, Aerobic Loss Controls, and B12 Switch (11 PMSF C20 Trees)
+                                  │
+                                  ▼  [00_verify_data_manifest.py + 15/17/18]
+            563-Record SHA-256 Verification -> 21 Audited Figures -> 5 Offline HTML/PDF Reports -> Audit Gate
 ```
 
 ---

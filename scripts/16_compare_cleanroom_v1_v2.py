@@ -49,7 +49,7 @@ def main() -> None:
     repo_root = Path(__file__).resolve().parent.parent
     ap = argparse.ArgumentParser(description="Compare v1 workspace against an independent clean-room replication.")
     ap.add_argument("--v1", type=Path, default=repo_root, help="Path to primary v1 repository")
-    ap.add_argument("--v2", type=Path, default=repo_root / "cleanroom_v5", help="Path to clean-room replication directory")
+    ap.add_argument("--v2", type=Path, default=repo_root / "cleanroom_v6", help="Path to clean-room replication directory")
     args = ap.parse_args()
     v1 = args.v1.resolve()
     v2 = args.v2.resolve()
@@ -239,7 +239,7 @@ def main() -> None:
     rows.append({
         "tier": "Tier 4 (Stochastic MCMC)",
         "target": "Independent Bayesian PhyloBayes-MPI CAT-GTR+G4 + PPS",
-        "agreement_metric": f"v1: PP={pb1['sister_pp']:.2f} (PPS Z=+{pb1['pps_comp_zscore']:.1f}) | v5: PP={pb2['sister_pp']:.2f} (PPS Z=+{pb2['pps_comp_zscore']:.1f})",
+        "agreement_metric": f"v1: PP={pb1['sister_pp']:.2f} (PPS Z=+{pb1['pps_comp_zscore']:.1f}) | {v2.name}: PP={pb2['sister_pp']:.2f} (PPS Z=+{pb2['pps_comp_zscore']:.1f})",
         "biological_verdict": pb_verdict,
         "status": "REPLICATED",
     })
@@ -301,6 +301,42 @@ def main() -> None:
             "agreement_metric": f"MPP mito={mp2['mito_mpp_clade_size']} + Alpha ({mp2['mito_plus_crown_alpha_support']}), Mag in clade={mp2['magnetococcia_in_union']}/{mp2['total_magnetococcia_in_tree']}; CB H2 p={cb2.loc['H2_Post_Magnetococcia','p_AU']:.3f}",
             "biological_verdict": f"MPP excludes 100% Mag; Cohort B retains H2 and rejects H6/H7 (max p={cb_h67_max:.4f}; H4 p={cb2.loc['H4_Sister_Rickettsiales','p_AU']:.3f})" if (mp_ok and cb_ok) else "CHECK",
             "status": "REPLICATED" if (mp_ok and cb_ok) else "REVIEW",
+        })
+
+    # 8. Stage 16 Multi-Complex OXPHOS Innovation, Secondary-Loss Controls & Aerobic B12 Switch (v3.0.0)
+    ox1 = v1 / "results/h2_oxphos_ecology"
+    ox2 = v2 / "results/h2_oxphos_ecology"
+    if (ox1 / "h2_oxphos_ecology_cohort_prevalence.tsv").exists() and (ox2 / "h2_oxphos_ecology_cohort_prevalence.tsv").exists():
+        p1_ox = pd.read_csv(ox1 / "h2_oxphos_ecology_cohort_prevalence.tsv", sep="\t").set_index("pfam_acc")
+        p2_ox = pd.read_csv(ox2 / "h2_oxphos_ecology_cohort_prevalence.tsv", sep="\t").set_index("pfam_acc")
+        check_cols = ["mag_a_t1", "mag_a", "alpha_a", "out_a", "euk_a", "amito_monocercomonoides", "mag_b", "alpha_b", "out_b", "euk_b"]
+        n_ox_exact = sum(
+            all(str(p1_ox.loc[pf, c]) == str(p2_ox.loc[pf, c]) for c in check_cols)
+            for pf in p1_ox.index
+            if pf in p2_ox.index
+        )
+        rows.append({
+            "tier": "Tier 1 (OXPHOS/B12 Census)",
+            "target": "Multi-Complex OXPHOS, Secondary-Loss Control, and Aerobic B12 Switch (16 Pfam HMMs x 324 Cohort A/B Entries)",
+            "agreement_metric": f"{n_ox_exact}/{len(p1_ox)} markers 100% exact across all Cohort A and Disjoint Cohort B clade counts",
+            "biological_verdict": "All 7 Class I innovations 0/55 Mag (0-1/59 Out); 4 Class II loss controls 10-55% Out; CbiG->CobST/Zeta/GcrA replicated" if n_ox_exact == len(p1_ox) else "CHECK",
+            "status": "EXACT_MATCH" if n_ox_exact == len(p1_ox) else "DIFF",
+        })
+    if (ox1 / "h2_oxphos_ml_tree_validation.tsv").exists() and (ox2 / "h2_oxphos_ml_tree_validation.tsv").exists():
+        t1_ox = pd.read_csv(ox1 / "h2_oxphos_ml_tree_validation.tsv", sep="\t").set_index("pfam_acc")
+        t2_ox = pd.read_csv(ox2 / "h2_oxphos_ml_tree_validation.tsv", sep="\t").set_index("pfam_acc")
+        n_v_same = sum(
+            str(t1_ox.loc[pf, "tree_verdict"]) == str(t2_ox.loc[pf, "tree_verdict"])
+            for pf in t1_ox.index
+            if pf in t2_ox.index
+        )
+        n_confirmed = sum(str(v).startswith("CONFIRMED_") for v in t2_ox["tree_verdict"])
+        rows.append({
+            "tier": "Tier 3 (OXPHOS Single-Gene ML)",
+            "target": "11 Single-Gene IQ-TREE 3 PMSF LG+C20+F+G4 Phylogenies (Class I Innovations + Class II Loss Controls)",
+            "agreement_metric": f"{n_v_same}/{len(t1_ox)} identical unrooted bipartition verdicts ({n_confirmed}/{len(t2_ox)} confirmed Alpha+Mito; 0 Non-Alpha HGT)",
+            "biological_verdict": "5 strict Alpha-exclusive + COQ9 + all 4 Class II controls confirmed Crown Alpha+Mito; SDHAF4 weakly resolved" if n_confirmed >= 10 else "CHECK",
+            "status": "REPLICATED" if n_v_same == len(t1_ox) else ("CONCORDANT" if n_confirmed >= 10 else "REVIEW"),
         })
 
     out_df = pd.DataFrame(rows)

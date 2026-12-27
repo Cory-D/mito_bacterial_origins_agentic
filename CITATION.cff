@@ -1,14 +1,14 @@
 cff-version: 1.2.0
 message: "If you use or adapt this phylogenomic pipeline, dataset manifest, or findings, please cite this repository via its Zenodo Concept DOI (10.5281/zenodo.25550936; v1.0.0: 10.5281/zenodo.25550937) alongside the primary methodological literature listed in docs/REFERENCES.md."
-title: "Tracing the Bacterial Origin of Mitochondria: Multi-Compartment Phylogenomics, Non-Stationary Mixtures, Zero-Sum Potts Coevolution, Whole-Class Magnetococcia CSIs, and Orthogonal Protein-Import Machinery"
+title: "Tracing the Bacterial Origin of Mitochondria: Multi-Compartment Phylogenomics, Zero-Sum Potts Coevolution, Whole-Class Magnetococcia CSIs, Orthogonal Protein-Import Machinery, and Multi-Complex OXPHOS Innovations"
 type: software
 authors:
   - family-names: Dunn
     given-names: Cory D.
     orcid: "https://orcid.org/0000-0003-2393-5944"
   - name: "Antigravity AI Research Assistant (Google DeepMind)"
-date-released: "2026-12-25"
-version: "2.0.0"
+date-released: "2026-12-26"
+version: "3.0.0"
 doi: "10.5281/zenodo.25550936"
 identifiers:
   - type: doi
@@ -34,18 +34,24 @@ keywords:
   - mitochondrial protein import
   - Mic60
   - matrix processing peptidase
+  - OXPHOS evolution
+  - vitamin B12
 abstract: >-
   An end-to-end reproducible, strictly CPU-only (<=10 CPUs, <=24 GiB RAM)
-  16-stage computational investigation into the bacterial ancestry of mitochondria
+  17-stage computational investigation into the bacterial ancestry of mitochondria
   across GTDB Release v232, 23 slow-evolving eukaryotic mitochondrial genomes
   (anchored on 7 jakobid protists), 12 plastid-free eukaryotic nuclear Reference
   Proteomes, all 56 GTDB v232 Magnetococcia species representatives, and an
-  orthogonal protein-import panel of 221 Cohort A + 103 base-genus-disjoint Cohort B
-  cellular proteomes (EukProt v3, UniProt, NCBI/GTDB). Integrates site-heterogeneous
-  profile mixtures, 1D/2D non-stationary GFmix, Bayesian PhyloBayes CAT-GTR with
-  posterior predictive adequacy tests, zero-sum gauge Potts residue coevolution,
-  a whole-class two-stage Conserved Signature Indel bracket, and four orthogonal
-  protein-import/processing proofs (TimA->alpha-Mic60 HH-suite3/GFF3 synteny
-  staircase, competing-HMM mtHsp70 purity, feeder-decontaminated Core6/Core5
-  import supermatrices, and M16AB MPP exclusion of Magnetococcia) converging on
+  orthogonal protein-import and OXPHOS/ecology panel of 221 Cohort A + 103
+  base-genus-disjoint Cohort B cellular proteomes (EukProt v3, UniProt,
+  NCBI/GTDB). Integrates site-heterogeneous profile mixtures, 1D/2D
+  non-stationary GFmix, Bayesian PhyloBayes CAT-GTR with posterior predictive
+  adequacy tests, zero-sum gauge Potts residue coevolution, a whole-class
+  two-stage Conserved Signature Indel bracket, four orthogonal protein-import
+  and processing proofs (TimA->alpha-Mic60 HH-suite3/GFF3 synteny staircase,
+  competing-HMM mtHsp70 purity, feeder-decontaminated Core6/Core5 supermatrices,
+  and M16AB MPP exclusion of Magnetococcia), and 16 official EBI Pfam-A HMMs +
+  11 single-gene IQ-TREE 3 PMSF LG+C20+F+G4 phylogenies contrasting 7
+  post-Magnetococcia OXPHOS innovations against 4 aerobic secondary-loss controls
+  and an anaerobic-to-aerobic vitamin B12 switch (CbiG -> CobST), converging on
   an origin immediately post-Magnetococcia as sister to all crown Alphaproteobacteria (H2).
