@@ -672,26 +672,37 @@ def cleanroom_status_card() -> str:
                 .str.replace("Track C 16S+23S rRNA", "16S+23S rRNA DNA", regex=False)
             )
         if len(df) >= 18:
+            box_cls = "callout callout-ok"
+            box_title = "v3.0.0 17-Stage Firewalled Clean-Room Replication Verified"
+            intro_p = (
+                "<p>A completely firewalled 17-stage clean-room replication (<code>cleanroom_v6</code>) was executed from scratch starting solely from "
+                "tracked repository scripts, <code>environment.lock.yml</code>, and <code>data/DATA_MANIFEST.tsv</code> "
+                "(zero primary-workspace outputs, zero cached trees, fresh public-internet downloads):</p>"
+            )
             note_html = (
                 "<p style='font-size:0.87rem; color:#475569; margin-top:0.55rem;'>"
-                "<em>Notes on Completed <code>v3.0.0</code> 17-Stage Clean-Room Replication (<code>cleanroom_v6</code>, end-to-end from scratch across all 5 genomic and bioenergetic modules):</em> "
+                "<em>Notes on Completed <code>v3.0.0</code> 17-Stage Clean-Room Replication (<code>cleanroom_v6</code>, end-to-end from scratch across all genomic and bioenergetic modules):</em> "
                 "All <code>561/561</code> biological payload files (including all 16 newly added Stage 16 Pfam-A HMMs and 61 deterministic <code>mtime=0</code> EukProt v3 <code>.faa.gz</code> files) match 100% raw SHA-256 bit-for-bit with <code>0</code> mismatches. "
                 "Fixed-topology <code>Zero-Sum Potts DCA</code>, <code>5-Model Graft Surgery</code>, all <code>35/35</code> perturbation placements, all <code>3/3</code> primary Stage-2 <em>Magnetococcia</em> CSIs, independent Bayesian <code>PhyloBayes-MPI CAT-GTR+G4</code>, every orthogonal protein-import/processing checkpoint (<code>TimA &rarr; &alpha;-Mic60</code>, <code>mtHsp70</code>, <code>Core6_Clean</code>, <code>Core5_NoHsp70</code>, <code>MPP</code>, and disjoint <code>Cohort B</code>), "
                 "and all Stage 16 multi-complex OXPHOS, aerobic secondary-loss control, and vitamin B<sub>12</sub> switch endpoints (<code>16/16</code> exact Cohort A and B prevalence tables and <code>11/11</code> single-gene <code>IQ-TREE 3</code> PMSF <code>LG+C20+F+G4</code> verdicts) replicated cleanly from scratch.</p>"
             )
         else:
+            box_cls = "callout callout-limit"
+            box_title = "v2.0.0 Clean-Room Verified (16 Stages); v3.0.0 Clean-Room (17 Stages) In Progress"
+            intro_p = (
+                "<p><strong>Completed <code>v2.0.0</code> audit shown below (<code>cleanroom_v5</code>, 16 stages, 545 biological payloads).</strong> "
+                "The full 17-stage <code>v3.0.0</code> firewalled clean-room replication (<code>cleanroom_v6</code>, adding Stage 16's 16 Pfam-A HMMs for 561 biological payloads) is currently executing from scratch and will replace this table prior to tagging <code>v3.0.0</code>:</p>"
+            )
             note_html = (
                 "<p style='font-size:0.87rem; color:#475569; margin-top:0.55rem;'>"
-                "<em>Notes on Completed <code>v2.0.0</code> 16-Stage Clean-Room Replication (<code>cleanroom_v5</code>, 31h 56m end-to-end; 17-stage <code>v3.0.0</code> <code>cleanroom_v6</code> including Stage 16 OXPHOS and B<sub>12</sub> switch pending completion):</em> "
+                "<em>Summary of Completed <code>v2.0.0</code> 16-Stage Clean-Room Replication (<code>cleanroom_v5</code>, 31h 56m end-to-end):</em> "
                 "All <code>545/545</code> v2.0.0 biological payload files were verified 100% byte-identical in sequence content (<code>484</code> raw SHA-256 identical plus <code>61</code> re-compressed EukProt v3 <code>.faa.gz</code> files now hardened with <code>mtime=0</code>). "
                 "Fixed-topology <code>Zero-Sum Potts DCA</code> (<code>r = 1.000000</code>), <code>5-Model Graft Surgery</code> (<code>r = 1.000000</code>), all <code>35/35</code> perturbation placements, all <code>3/3</code> primary Stage-2 <em>Magnetococcia</em> CSIs, independent Bayesian <code>PhyloBayes-MPI CAT-GTR+G4</code>, and every orthogonal protein-import and processing endpoint replicated cleanly.</p>"
             )
         return (
-            '<div class="callout callout-ok">'
-            '<div class="callout-title">Independent Firewalled Clean-Room Replication Verified</div>'
-            "<p>A completely firewalled clean-room replication was executed from scratch starting solely from "
-            "tracked repository scripts, <code>environment.lock.yml</code>, and <code>data/DATA_MANIFEST.tsv</code> "
-            "(zero primary-workspace outputs, zero cached trees, fresh public-internet downloads):</p>"
+            f'<div class="{box_cls}">'
+            f'<div class="callout-title">{box_title}</div>'
+            f"{intro_p}"
             f"{df_to_html_table(df)}"
             f"{note_html}"
             "</div>"
@@ -963,7 +974,7 @@ def build_portal_index() -> str:
   <footer>
     <p>Looking for reusable methodological skills (<code>SKILL.md</code>), cryptographic SHA-256 data provenance, software lockfiles, or the firewalled clean-room replication audit? Open the <a href="validation_appendix.html"><strong>Validation and Reproducibility Appendix &rarr;</strong></a></p>
     <p style="margin-top:0.45rem;">Want a single printable PDF of the entire project (Overview, General Report, Technical Manuscript, Validation Appendix, and all 6 Skills)? <a href="full_compendium.html#print"><strong>Generate Full PDF (All-in-One Compendium) &rarr;</strong></a></p>
-    <p style="margin-top:0.45rem;">Zenodo Concept DOI (all versions): <a href="https://doi.org/10.5281/zenodo.25550936" target="_blank" rel="noopener noreferrer"><code>10.5281/zenodo.25550936</code></a> (<code>v1.0.0</code>: <a href="https://doi.org/10.5281/zenodo.25550937" target="_blank" rel="noopener noreferrer"><code>10.5281/zenodo.25550937</code></a>; <code>v3.0.0</code>) &middot; Source repository: <a href="https://github.com/Cory-D/mito_bacterial_origins_agentic" target="_blank" rel="noopener noreferrer"><code>Cory-D/mito_bacterial_origins_agentic</code></a></p>
+    <p style="margin-top:0.45rem;">Zenodo Concept DOI (resolves all archived versions: <code>v1.0.0</code>, <code>v2.0.0</code>, and upcoming <code>v3.0.0</code>): <a href="https://doi.org/10.5281/zenodo.25550936" target="_blank" rel="noopener noreferrer"><code>10.5281/zenodo.25550936</code></a> &middot; Releases: <a href="https://github.com/Cory-D/mito_bacterial_origins_agentic/releases" target="_blank" rel="noopener noreferrer"><code>GitHub Releases</code></a> &middot; Source: <a href="https://github.com/Cory-D/mito_bacterial_origins_agentic" target="_blank" rel="noopener noreferrer"><code>Cory-D/mito_bacterial_origins_agentic</code></a></p>
   </footer>
 </main>
 """
@@ -1020,7 +1031,7 @@ def build_general_report(
     )
     gf6 = fig_block(
         "gen_fig6_oxphos_and_b12_switch.png", "6",
-        "Clue 6: Ruling Out Gene Loss via Five New Power-Plant Upgrades and an Oxygen-Driven Vitamin B12 Switch",
+        "Clue 6: Ruling Out Gene Loss via Five Strictly Outgroup-Free Power-Plant Upgrades (of Seven Tested) and an Oxygen-Driven Vitamin B12 Switch",
         "<strong>(A)</strong> Side-by-side comparison of genuine secondary gene loss vs. brand-new inventions across 59 distant outside bacteria, all 55 basal magnetic bacteria (<em>Magnetococcia</em>), and 60 modern crown Alphaproteobacteria. Classic oxygen-respiration proteins that magnetic bacteria genuinely lost (<em>COX2</em>, <em>SDHC</em>, <em>SURF1</em>, left) are common in distant outside bacteria (17–51%). By contrast, five mitochondrial respiration upgrades inherited by human cells (<em>NDUFS1</em> tail, <em>NDUFA12</em>, <em>NDUFS4</em>, <em>ATP12</em>, <em>HIGD1A</em>, right) are absent from <strong>0% of outside bacteria and 0% of all 55 magnetic bacteria</strong>, yet present in 77–95% of modern Alphaproteobacteria. "
         "<strong>(B)</strong> Independent bacterial lifestyle flip: basal magnetic bacteria keep the ancestral oxygen-free vitamin B<sub>12</sub> enzyme (<em>CbiG</em>, 64%), whereas modern crown Alphaproteobacteria abandoned it (2%) and invented oxygen-using vitamin B<sub>12</sub> machinery (<em>CobT</em>, <em>CobS</em>), an ATP-synthase brake (subunit &zeta;), and a cell-division switch (<em>GcrA</em>) on the exact same post-<em>Magnetococcia</em> branch.",
         id_prefix=fig_prefix,
@@ -1278,10 +1289,14 @@ def build_technical_report(
                       id_prefix=fig_prefix),
     }
 
+    cr_audit_p = Path("results/qc/cleanroom_v1_vs_v2_audit.tsv")
+    cr_v3_done = cr_audit_p.exists() and len(pd.read_csv(cr_audit_p, sep="\t")) >= 18
+    ver_badge = "v3.0.0" if cr_v3_done else "v3.0.0-rc (17-stage clean-room validation in progress)"
+
     body = f"""
 <main>
   <h1>Multi-Compartment Phylogenomics, Zero-Sum Potts Epistasis, Whole-Class <em>Magnetococcia</em> CSIs, Orthogonal Protein-Import Machinery, and Multi-Complex OXPHOS Innovations Support a Post-<em>Magnetococcia</em> Origin of Mitochondria</h1>
-  <p class="subtitle">Full Technical Manuscript (v3.0.0) &middot; End-to-End CPU-Reproducible Computational Study (&le;10 CPUs, &le;24 GiB RAM)</p>
+  <p class="subtitle">Full Technical Manuscript ({ver_badge}) &middot; End-to-End CPU-Reproducible Computational Study (&le;10 CPUs, &le;24 GiB RAM)</p>
   <div class="meta-strip">
     <span class="badge badge-teal">Technical Manuscript Edition</span>
     <span class="badge">GTDB v232 &middot; RefSeq &middot; UniProt &middot; EukProt v3</span>
@@ -1297,6 +1312,7 @@ def build_technical_report(
 
   <h3 id="t-novelty">1.1 Distinguishing Prior Foundations from Potentially Novel Contributions</h3>
   <p>Because this study builds directly on prior work that ruled out <em>Rickettsiales</em> parasites, proposed the post-<em>Magnetococcia</em> (H2) placement, and noted bacterial Mic60 distribution [1, 2, 67, 69], <strong>Table 1</strong> explicitly delineates prior published discoveries and methodologies from elements that, to our knowledge, represent potentially novel corroborative contributions of the present investigation.</p>
+  <p><strong>Table 1. Distinguishing Prior Published Foundations from Potentially Novel Contributions in This Study.</strong></p>
 
   <div class="table-wrap">
     <table>

@@ -105,7 +105,7 @@ Building on landmark studies by Martijn, Ettema, Muñoz-Gómez, Susko, Roger, an
 │   ├── trackD_cohort_a_taxa.tsv     # 221 Cohort A cellular proteomes (protein-import and OXPHOS panel)
 │   └── trackD_cohort_b_taxa.tsv     # 103 disjoint Cohort B proteomes (replication panel)
 └── results/
-    ├── figures/                     # 21 visually audited figures (specialist, generalist, and splash)
+    ├── figures/                     # 19 published figures (12 specialist, 6 general-audience, 1 splash)
     ├── qc/                          # Marker QC, synteny, and all-56 Magnetococcia CSI slices
     ├── diagnostics/                 # Compositional stats, site chi2 scores, and saturation
     ├── trees/                       # Flagship Newick treefiles and 35-run comparison table
@@ -163,6 +163,6 @@ python3 scripts/00_verify_data_manifest.py --verify
 
 ## Citation and Archival DOI
 
-* **Release `v1.0.0` (Zenodo Archive):** [`https://doi.org/10.5281/zenodo.25550937`](https://doi.org/10.5281/zenodo.25550937)
-* **All Versions (Zenodo Concept DOI):** [`https://doi.org/10.5281/zenodo.25550936`](https://doi.org/10.5281/zenodo.25550936)
+* **All Versions (Zenodo Concept DOI — always resolves to the latest archived release):** [`https://doi.org/10.5281/zenodo.25550936`](https://doi.org/10.5281/zenodo.25550936)
+* **Tagged GitHub Releases (`v1.0.0`, `v2.0.0`, and upcoming `v3.0.0`):** [`https://github.com/Cory-D/mito_bacterial_origins_agentic/releases`](https://github.com/Cory-D/mito_bacterial_origins_agentic/releases)
 * Machine-readable citation metadata is provided in [`CITATION.cff`](CITATION.cff) (ORCID [`0000-0003-2393-5944`](https://orcid.org/0000-0003-2393-5944)).

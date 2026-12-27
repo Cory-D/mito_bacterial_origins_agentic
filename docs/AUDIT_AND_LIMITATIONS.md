@@ -1,7 +1,7 @@
 # Comprehensive Technical Audit, Verification Log, and Methodological Limitations
 
 *Audit Date:* `2026-12-26T22:20:00Z`  
-*Scope:* End-to-end verification of all 17 pipeline stages (`00`–`18`, including `14b_trackD_protein_import_h2_validation.py` and `14c_h2_oxphos_and_ecology_validation.py`), firewalled clean-room replication, compiled C binaries, Conda environment lockfile, 563 SHA-256-verified primary genomic/HMM/GFF3 files, 73 CrossRef/PubMed-verified references, 21 programmatic figures, 6 reusable `SKILL.md` modules, and statistical conclusions.
+*Scope:* End-to-end verification of all 17 pipeline stages (`00`–`18`, including `14b_trackD_protein_import_h2_validation.py` and `14c_h2_oxphos_and_ecology_validation.py`), firewalled clean-room replication, compiled C binaries, Conda environment lockfile, 563 SHA-256-verified primary genomic/HMM/GFF3 files, 73 CrossRef/PubMed-verified references, 19 published programmatic figures, 6 reusable `SKILL.md` modules, and statistical conclusions.
 
 ---
 

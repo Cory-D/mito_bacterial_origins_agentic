@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use or adapt this phylogenomic pipeline, dataset manifest, or findings, please cite this repository via its Zenodo Concept DOI (10.5281/zenodo.25550936; v1.0.0: 10.5281/zenodo.25550937) alongside the primary methodological literature listed in docs/REFERENCES.md."
+message: "If you use or adapt this phylogenomic pipeline, dataset manifest, or findings, please cite this repository via its Zenodo Concept DOI (10.5281/zenodo.25550936, resolving all archived releases) alongside the primary methodological literature listed in docs/REFERENCES.md."
 title: "Tracing the Bacterial Origin of Mitochondria: Multi-Compartment Phylogenomics, Zero-Sum Potts Coevolution, Whole-Class Magnetococcia CSIs, Orthogonal Protein-Import Machinery, and Multi-Complex OXPHOS Innovations"
 type: software
 authors:
@@ -8,15 +8,12 @@ authors:
     orcid: "https://orcid.org/0000-0003-2393-5944"
   - name: "Antigravity AI Research Assistant (Google DeepMind)"
 date-released: "2026-12-26"
-version: "3.0.0"
+version: "3.0.0-rc"
 doi: "10.5281/zenodo.25550936"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.25550936"
-    description: "Zenodo Concept DOI representing all versions of this archive"
-  - type: doi
-    value: "10.5281/zenodo.25550937"
-    description: "Zenodo archival DOI for release v1.0.0"
+    description: "Zenodo Concept DOI representing all archived versions of this repository (v1.0.0, v2.0.0, and upcoming v3.0.0)"
 license: MIT
 repository-code: "https://github.com/Cory-D/mito_bacterial_origins_agentic"
 url: "https://cory-d.github.io/mito_bacterial_origins_agentic/"

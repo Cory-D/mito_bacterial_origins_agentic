@@ -260,6 +260,8 @@ def main() -> None:
     check("general_report.html figures numbered sequentially 1..6", gen_fig_nums == [1, 2, 3, 4, 5, 6], f"nums={gen_fig_nums}")
     tec_fig_nums = [int(x) for x in re.findall(r"<strong>Figure (\d+)\.", (root / "docs/technical_report.html").read_text(encoding="utf-8"))]
     check("technical_report.html figures numbered sequentially 1..12", tec_fig_nums == list(range(1, 13)), f"nums={tec_fig_nums}")
+    tec_tbl_nums = [int(x) for x in re.findall(r"<strong>Table (\d+)\.", (root / "docs/technical_report.html").read_text(encoding="utf-8"))]
+    check("technical_report.html tables numbered sequentially 1..13", tec_tbl_nums == list(range(1, 14)), f"nums={tec_tbl_nums}")
 
     # Verify Overview Portal stays concise & free of clean-room/manifest tables
     idx_txt = (root / "docs/index.html").read_text(encoding="utf-8")

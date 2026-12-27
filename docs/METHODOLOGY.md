@@ -76,7 +76,7 @@ GTDB v232 (878,998 bacterial genomes)     NCBI RefSeq Organelles (23 slow eukary
             16-HMM Multi-Complex OXPHOS Innovations, Aerobic Loss Controls, and B12 Switch (11 PMSF C20 Trees)
                                   │
                                   ▼  [00_verify_data_manifest.py + 15/17/18]
-            563-Record SHA-256 Verification -> 21 Audited Figures -> 5 Offline HTML/PDF Reports -> Audit Gate
+            563-Record SHA-256 Verification -> 19 Published Figures -> 5 Offline HTML/PDF Reports -> Audit Gate
 ```
 
 ---
