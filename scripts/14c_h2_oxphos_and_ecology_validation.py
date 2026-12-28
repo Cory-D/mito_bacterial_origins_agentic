@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Stage 15b (v3.0.0): Post-Magnetococcia (H2) Multi-Complex OXPHOS Innovation,
+Stage 16 (v3.0.0): Post-Magnetococcia (H2) Multi-Complex OXPHOS Innovation,
 Aerobic B12 Ecological Switch, and Secondary-Loss Control Validation
 ====================================================================
 Tests 16 targeted Pfam-A HMMs (downloaded directly from official EBI InterPro/Pfam)
@@ -628,7 +628,7 @@ def main() -> None:
         tree_rows.append(trow)
         pd.DataFrame(tree_rows).to_csv(OUT_DIR / "h2_oxphos_ml_tree_validation.tsv", sep="\t", index=False)
 
-    log(f"[DONE] Stage 15b H2 Multi-Complex OXPHOS & Ecology Validation finished in {(time.time() - t_start)/60:.1f} min!")
+    log(f"[DONE] Stage 16 H2 Multi-Complex OXPHOS and Ecology Validation finished in {(time.time() - t_start)/60:.1f} min!")
 
 
 if __name__ == "__main__":

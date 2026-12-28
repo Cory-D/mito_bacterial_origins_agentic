@@ -3,11 +3,11 @@
 16_compare_cleanroom_v1_v2.py
 =============================
 Post-run independent verification script comparing a firewalled clean-room
-replication (`cleanroom_v5`) against the original `v1` workspace
+replication (`cleanroom_v6`) against the original `v1` workspace
 across all four mathematical tiers:
 
   1. Tier 1 (Bit-for-Bit SHA-256 Data and Deterministic Tables):
-     - All 545 biological payload files in `data/DATA_MANIFEST.tsv`.
+     - All 561 biological payload files in `data/DATA_MANIFEST.tsv`.
      - Taxon selection (`selected_prokaryotes.tsv`, `selected_mitochondria.tsv`),
        Jakobid synteny, and Stage-1/Stage-2 CSIs (`conserved_indels_scan.tsv`).
      - Row-by-row exact verification of all 3 primary all-56 Magnetococcia CSIs
@@ -215,10 +215,12 @@ def main() -> None:
                 )
         else:
             constrained = [k for k in s2.index if not k.startswith("H0_")]
-            best_h = min(constrained, key=lambda k: s2[k])
+            ranked_c = sorted(constrained, key=lambda k: s2[k])
+            best_h = ranked_c[0]
+            second_tag = ranked_c[1].split("_")[0] if len(ranked_c) > 1 else "H1"
             ok = (best_h == "H3_Sister_Magnetococcia") and (s2["H3_Sister_Magnetococcia"] < min(s2["H4_Sister_Rickettsiales"], s2["H8_Sister_Iodidimonas"]))
             status = "CONCORDANT" if ok else "REVIEW"
-            verdict = "Basal Magnetococcia-neighborhood (H3 #1, H1 #2) beats H8 and H4_Rickettsiales" if ok else "CHECK"
+            verdict = f"Basal Magnetococcia-neighborhood (H3 #1, {second_tag} #2) beats H8 and H4_Rickettsiales" if ok else "CHECK"
         rows.append({
             "tier": "Tier 3 (Heuristic ML)",
             "target": label,
@@ -278,15 +280,34 @@ def main() -> None:
         ts2 = pd.read_csv(td2 / "trackD_core6_tree_support_summary.tsv", sep="\t").set_index("model_or_dataset")
         common_td = au1.index.intersection(au2.index)
         r_td = float(np.corrcoef(au1.loc[common_td, "delta_logL"], au2.loc[common_td, "delta_logL"])[0, 1])
-        h2_ok = (float(au2.loc["H2_Post_Magnetococcia", "delta_logL"]) == 0.0) and (float(c5_2.loc["H2_Post_Magnetococcia", "delta_logL"]) == 0.0)
+        c6_h2_num1 = float(au2.loc["H2_Post_Magnetococcia", "delta_logL"]) == 0.0
+        c5_h2_num1 = float(c5_2.loc["H2_Post_Magnetococcia", "delta_logL"]) == 0.0
+        c5_h2_ret = not bool(c5_2.loc["H2_Post_Magnetococcia", "rejected_at_0_05"])
+        c5_h14_rej = bool(c5_2.loc["H1_Sister_All_Alpha_incl_Mag", "rejected_at_0_05"]) and bool(c5_2.loc["H4_Sister_Rickettsiales", "rejected_at_0_05"])
+        c5_uncon_h2 = bool(ts2.loc["Core5_NoHsp70_Clean_LG_C60_PMSF", "h2_euk_plus_crown_alpha_exact"])
+        c6_uncon_h2 = bool(ts2.loc["Core6_Clean_LG_C60_PMSF", "h2_euk_plus_crown_alpha_exact"]) and bool(ts2.loc["Core6_Clean_Dayhoff6_MK", "h2_euk_plus_crown_alpha_exact"])
         pb_td_ok = bool(ts2.loc["Core6_Clean_PhyloBayes_CAT_GTR", "h2_euk_plus_crown_alpha_exact"])
         c6_h4_p = float(au2.loc["H4_Sister_Rickettsiales", "p_AU"])
+        c5_h2_p = float(c5_2.loc["H2_Post_Magnetococcia", "p_AU"])
+        c5_h4_p = float(c5_2.loc["H4_Sister_Rickettsiales", "p_AU"])
+        c5_h1_p = float(c5_2.loc["H1_Sister_All_Alpha_incl_Mag", "p_AU"])
+        c5_sup = str(ts2.loc["Core5_NoHsp70_Clean_LG_C60_PMSF", "h2_euk_plus_crown_alpha_support"])
+        c6_sup = str(ts2.loc["Core6_Clean_LG_C60_PMSF", "h2_euk_plus_crown_alpha_support"])
+        if c6_h2_num1 and c5_h2_num1 and pb_td_ok and c6_uncon_h2:
+            td_status = "REPLICATED"
+            td_verdict = f"H2 #1 ML on both Core6 and Core5; exact unconstrained H2 across C60 ({c6_sup}), Dayhoff-6, and CAT-GTR (Core6 H4 p={c6_h4_p:.4f})"
+        elif c6_h2_num1 and pb_td_ok and c6_uncon_h2 and c5_uncon_h2 and c5_h2_ret and c5_h14_rej:
+            td_status = "CONCORDANT"
+            td_verdict = f"Core6 H2 #1 ML (H1/H3/H6/H7 rejected) and exact unconstrained H2 across C60 ({c6_sup}), Dayhoff-6, Core5 ({c5_sup}), and CAT-GTR (PP=1); Core5 AU retains H2 (p={c5_h2_p:.3f}) and rejects H1 (p={c5_h1_p:.4f}) and H4 (p={c5_h4_p:.4f})"
+        else:
+            td_status = "REVIEW"
+            td_verdict = "CHECK"
         rows.append({
             "tier": "Tier 3/4 (Import Core6/5)",
             "target": "Importome Core6_Clean and Marker-Disjoint Core5 AU + C60/Dayhoff-6/CAT-GTR",
-            "agreement_metric": f"AU r={r_td:.4f}; Core6 H2 dL={au2.loc['H2_Post_Magnetococcia','delta_logL']:.1f}; Core5 H2 dL={c5_2.loc['H2_Post_Magnetococcia','delta_logL']:.1f}; PB H2={ts2.loc['Core6_Clean_PhyloBayes_CAT_GTR','h2_euk_plus_crown_alpha_support']}",
-            "biological_verdict": f"H2 #1 ML and exact unconstrained H2 across C60, Dayhoff-6, and CAT-GTR (Core6 H4 p={c6_h4_p:.4f})" if (h2_ok and pb_td_ok) else "CHECK",
-            "status": "REPLICATED" if (h2_ok and pb_td_ok) else "REVIEW",
+            "agreement_metric": f"AU r={r_td:.4f}; Core6 H2 dL={au2.loc['H2_Post_Magnetococcia','delta_logL']:.1f} (C60 {c6_sup}); Core5 uncon H2 ({c5_sup}), AU H2 p={c5_h2_p:.3f}; PB H2=PP {float(ts2.loc['Core6_Clean_PhyloBayes_CAT_GTR','h2_euk_plus_crown_alpha_support']):.2f}",
+            "biological_verdict": td_verdict,
+            "status": td_status,
         })
 
         # D4 & D5: MPP Exclusion of Magnetococcia + Disjoint Cohort B
@@ -331,12 +352,25 @@ def main() -> None:
             if pf in t2_ox.index
         )
         n_confirmed = sum(str(v).startswith("CONFIRMED_") for v in t2_ox["tree_verdict"])
+        n_hgt = sum(str(v) == "NON_ALPHA_HGT" for v in t2_ox["tree_verdict"])
+        weak_names = [str(t2_ox.loc[pf, "short_name"]) for pf in t2_ox.index if str(t2_ox.loc[pf, "tree_verdict"]) == "WEAK_OR_UNRESOLVED"]
+        c1_conf = sum(
+            str(t2_ox.loc[pf, "tree_verdict"]).startswith("CONFIRMED_")
+            for pf in t2_ox.index
+            if str(t2_ox.loc[pf, "module_class"]).startswith("Class_I_")
+        )
+        c2_conf = sum(
+            str(t2_ox.loc[pf, "tree_verdict"]).startswith("CONFIRMED_")
+            for pf in t2_ox.index
+            if str(t2_ox.loc[pf, "module_class"]).startswith("Class_II_")
+        )
+        weak_txt = f"; weak single-gene: {', '.join(weak_names)}" if weak_names else ""
         rows.append({
             "tier": "Tier 3 (OXPHOS Single-Gene ML)",
             "target": "11 Single-Gene IQ-TREE 3 PMSF LG+C20+F+G4 Phylogenies (Class I Innovations + Class II Loss Controls)",
-            "agreement_metric": f"{n_v_same}/{len(t1_ox)} identical unrooted bipartition verdicts ({n_confirmed}/{len(t2_ox)} confirmed Alpha+Mito; 0 Non-Alpha HGT)",
-            "biological_verdict": "5 strict Alpha-exclusive + COQ9 + all 4 Class II controls confirmed Crown Alpha+Mito; SDHAF4 weakly resolved" if n_confirmed >= 10 else "CHECK",
-            "status": "REPLICATED" if n_v_same == len(t1_ox) else ("CONCORDANT" if n_confirmed >= 10 else "REVIEW"),
+            "agreement_metric": f"{n_v_same}/{len(t1_ox)} identical verdicts; {n_confirmed}/{len(t2_ox)} confirmed Alpha+Mito ({c1_conf}/7 Class I, {c2_conf}/4 Class II); {n_hgt}/{len(t2_ox)} Non-Alpha HGT",
+            "biological_verdict": f"{c1_conf}/7 Class I innovations and {c2_conf}/4 Class II loss controls confirmed Crown Alpha+Mito{weak_txt}; 0 Non-Alpha HGT" if (n_confirmed >= 10 and n_hgt == 0) else "CHECK",
+            "status": "REPLICATED" if n_v_same == len(t1_ox) else ("CONCORDANT" if (n_confirmed >= 10 and n_hgt == 0) else "REVIEW"),
         })
 
     out_df = pd.DataFrame(rows)

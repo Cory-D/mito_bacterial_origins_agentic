@@ -71,11 +71,20 @@ results/pressure_tests/gene_trees_trackB/*.log
 results/thermometer/*.state
 results/thermometer/*.log
 
-# Phase 3 / Track D large downloaded proteomes, archives & intermediates
+# Phase 3 / Track D & Stage 16 large downloaded proteomes, archives & intermediates
 data/trackD_protein_import/
-cleanroom_v5/
+data/h2_oxphos_ecology/
+cleanroom_v*/
 results/trackD_protein_import/tmp_work/
 results/trackD_protein_import/trackD_run.log
+results/h2_oxphos_ecology_run.log
+results/h2_oxphos_ecology/*.hmm
+results/h2_oxphos_ecology/trees/**/*.faa
+results/h2_oxphos_ecology/trees/**/*.iqtree
+results/h2_oxphos_ecology/trees/**/*.sitefreq
+results/h2_oxphos_ecology/trees/**/*.log
+results/h2_oxphos_ecology/trees/**/*.contree
+results/h2_oxphos_ecology/trees/**/guide.*
 results/trackD_protein_import/**/*.sitefreq
 results/trackD_protein_import/**/*.log
 results/trackD_protein_import/**/*.chain

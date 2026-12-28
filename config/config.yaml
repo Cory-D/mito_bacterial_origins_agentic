@@ -3,7 +3,7 @@
 
 compute:
   max_cpus: 10
-  # Hard RAM ceilings (host has 61 GiB; reserve >35 GiB for OS & GPU workloads)
+  # Hard RAM ceilings for standard 32-64 GiB workstations
   max_ram_gb: 24
   iqtree_mem_gb: 20
   # Threads per parallel worker when running multi-gene jobs

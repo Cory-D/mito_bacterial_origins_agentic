@@ -4,7 +4,7 @@
 ====================================
 Strict, zero-tolerance programmatic verification suite checking every public
 markdown document, HTML report, quantitative TSV, raw software log, citation
-index, local hyperlink, and SHA-256 data manifest record across `/workspace`.
+index, local hyperlink, and SHA-256 data manifest record across the repository.
 
 Exits with status code 0 ONLY if 100% of assertions pass. Designed to be run
 locally or in CI before publishing any release to GitHub / Zenodo.

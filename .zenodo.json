@@ -32,5 +32,5 @@
     "vitamin B12",
     "AI-assisted research"
   ],
-  "notes": "AI-assisted computational biology research repository (v3.0.0-rc; 17-stage clean-room validation in progress); full human-AI provenance, software lockfile (environment.lock.yml), 563-record SHA-256 data manifest (data/DATA_MANIFEST.tsv), firewalled clean-room replication audit, and methodological limitations are documented in SUMMARY.md and docs/AUDIT_AND_LIMITATIONS.md."
+  "notes": "AI-assisted computational biology research repository (v3.0.0, 17-stage firewalled clean-room verified in 32h 56m); full human-AI provenance, software lockfile (environment.lock.yml), 563-record SHA-256 data manifest (data/DATA_MANIFEST.tsv), firewalled clean-room replication audit, and methodological limitations are documented in SUMMARY.md and docs/AUDIT_AND_LIMITATIONS.md."
 }
