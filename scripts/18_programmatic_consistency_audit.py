@@ -233,7 +233,25 @@ def main() -> None:
         cites = [int(x) for x in re.findall(r'href="#ref-(\d+)"', ht)]
         ids = [int(x) for x in re.findall(r'id="ref-(\d+)"', ht)]
         if ids:
-            check(f"{html_p.name} contiguous reference numbering 1..66", ids == list(range(1, 67)), f"count={len(ids)}")
+            check(f"{html_p.name} contiguous reference numbering 1..{len(ids)}", ids == list(range(1, len(ids) + 1)), f"count={len(ids)}")
+            # Verify strict top-to-bottom first-appearance ordering (1, 2, ..., K) and 0 uncited orphans
+            body_part = ht.split('<ol class="refs">')[0]
+            expanded_cites: List[int] = []
+            for m_c in re.finditer(r'<a class="cite" href="#ref-(\d+)">\d+</a>(?:–<a class="cite" href="#ref-(\d+)">\d+</a>)?', body_part):
+                a = int(m_c.group(1))
+                b = int(m_c.group(2)) if m_c.group(2) else a
+                expanded_cites.extend(range(a, b + 1))
+            first_seen: List[int] = []
+            seen_set = set()
+            for n in expanded_cites:
+                if n not in seen_set:
+                    seen_set.add(n)
+                    first_seen.append(n)
+            check(
+                f"{html_p.name} strict first-appearance citation order (1..{len(ids)}, 0 uncited)",
+                first_seen == list(range(1, len(ids) + 1)),
+                f"cited={len(first_seen)}/{len(ids)}; first10={first_seen[:10]}",
+            )
         missing_targets = sorted(set(cites) - set(ids))
         check(f"{html_p.name} all #ref-N links resolve", len(missing_targets) == 0, f"missing={missing_targets}" if missing_targets else f"{len(cites)} links verified")
 

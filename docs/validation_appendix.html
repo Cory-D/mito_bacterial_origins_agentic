@@ -207,27 +207,29 @@ main h3 {
 
 .callout {
   padding: 1.05rem 1.25rem;
-  margin: 1.3rem 0;
+  margin: 1.35rem 0;
   border-radius: 7px;
-  border-left: 4px solid var(--teal);
+  border: 1px solid var(--border);
+  border-left: 3.5px solid var(--teal);
   background: var(--surface);
 }
 .callout-title {
   font-weight: 700;
   color: var(--navy);
-  margin-bottom: 0.38rem;
-  font-size: 0.94rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  margin-bottom: 0.42rem;
+  font-size: 0.98rem;
+  letter-spacing: 0.005em;
 }
-.callout-limit { border-left-color: var(--amber-border); background: var(--amber-bg); }
+.callout ul { padding-left: 1.2rem; margin: 0.45rem 0 0 0; }
+.callout li { margin: 0.5rem 0; }
+.callout-limit { border-left-color: #b45309; background: #fdfcf7; }
 .callout-limit .callout-title { color: #92400e; }
-.callout-surprise { border-left-color: var(--rose-border); background: var(--rose-bg); }
-.callout-surprise .callout-title { color: #9f1239; }
-.callout-ok { border-left-color: var(--emerald-border); background: var(--emerald-bg); }
-.callout-ok .callout-title { color: #065f46; }
-.callout-novel { border-left-color: var(--indigo-border); background: var(--indigo-bg); }
-.callout-novel .callout-title { color: #3730a3; }
+.callout-surprise { border-left-color: var(--navy); background: var(--surface); }
+.callout-surprise .callout-title { color: var(--navy); }
+.callout-ok { border-left-color: var(--teal); background: #f4fafe; }
+.callout-ok .callout-title { color: #0e7490; }
+.callout-novel { border-left-color: var(--teal); background: #f4fafe; }
+.callout-novel .callout-title { color: var(--navy); }
 
 .compare-grid {
   display: grid;
@@ -241,8 +243,8 @@ main h3 {
   padding: 1.15rem 1.3rem;
   background: var(--surface);
 }
-.compare-box.prior { border-top: 4px solid #475569; }
-.compare-box.novel { border-top: 4px solid var(--teal); background: #f0fdff; }
+.compare-box.prior { border-top: 3.5px solid #475569; }
+.compare-box.novel { border-top: 3.5px solid var(--teal); background: #f4fafe; }
 .compare-box h3 { margin-top: 0; font-size: 1.08rem; }
 .compare-box ul { padding-left: 1.2rem; margin: 0.5rem 0 0 0; }
 .compare-box li { margin: 0.48rem 0; }
