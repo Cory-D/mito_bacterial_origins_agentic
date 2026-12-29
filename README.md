@@ -10,7 +10,7 @@ Note that while I have worked on mitochondria in the past, and deployed phylogen
 * **Interactive Offline HTML Reports (Open Directly in Any Browser):**
   * **[`docs/index.html`](docs/index.html)** — Concise Overview Portal and study graphical abstract
   * **[`docs/general_report.html`](docs/general_report.html)** — Jargon-free General Audience Report (6 bespoke figures, college biology level)
-  * **[`docs/technical_report.html`](docs/technical_report.html)** — Full Technical Manuscript (12 specialist figures, 13 tables, and 47 appearance-ordered citations)
+  * **[`docs/technical_report.html`](docs/technical_report.html)** — Full Technical Manuscript (12 specialist figures, 13 tables, and 51 appearance-ordered citations)
   * **[`docs/validation_appendix.html`](docs/validation_appendix.html)** — Validation and Reproducibility Appendix (clean-room audit, SHA-256 provenance, and 6 `SKILL.md` modules)
   * **[`docs/full_compendium.html`](docs/full_compendium.html)** — All-in-One Printable / Full-PDF Compendium combining every report and appendix
 * **Markdown Reports:** **[`SUMMARY.md`](SUMMARY.md)** &middot; **[`RESULTS.md`](RESULTS.md)** &middot; **[`docs/AUDIT_AND_LIMITATIONS.md`](docs/AUDIT_AND_LIMITATIONS.md)**
