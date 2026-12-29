@@ -361,13 +361,22 @@ figcaption strong { color: var(--navy); }
 table {
   width: 100%;
   border-collapse: collapse;
-  margin: 1.2rem 0;
-  font-size: 0.86rem;
+  margin: 1.05rem 0;
+  font-size: 0.835rem;
+  line-height: 1.34;
+  font-variant-numeric: tabular-nums;
 }
-.table-wrap { overflow-x: auto; margin: 1.2rem 0; }
+table.table-wide {
+  font-size: 0.79rem;
+  line-height: 1.30;
+}
+table.table-wide th, table.table-wide td {
+  padding: 0.30rem 0.40rem;
+}
+.table-wrap { overflow-x: auto; margin: 1.05rem 0; }
 th, td {
   border: 1px solid var(--border);
-  padding: 0.5rem 0.68rem;
+  padding: 0.35rem 0.48rem;
   text-align: left;
   vertical-align: top;
 }
@@ -375,6 +384,15 @@ th {
   background: var(--navy);
   color: #ffffff;
   font-weight: 600;
+  white-space: normal;
+  line-height: 1.22;
+  vertical-align: bottom;
+}
+th.col-num, td.col-num {
+  text-align: right;
+  white-space: nowrap;
+}
+td.col-tight {
   white-space: nowrap;
 }
 tr:nth-child(even) td { background: var(--surface); }
@@ -534,7 +552,28 @@ details.skill-card summary:hover { background: #f1f5f9; }
   h1, h2, h3, h4, .part-header { break-after: avoid; page-break-after: avoid; }
   thead { display: table-header-group; }
   tr { break-inside: avoid; page-break-inside: avoid; }
-  table { font-size: 8.2pt; }
+  .table-wrap { overflow: visible !important; }
+  table {
+    width: 100% !important;
+    table-layout: fixed;
+    font-size: 7.5pt;
+    line-height: 1.24;
+  }
+  table.table-wide {
+    font-size: 6.5pt;
+    line-height: 1.20;
+  }
+  th, td {
+    padding: 2.6pt 3.4pt;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+  }
+  table.table-wide th, table.table-wide td {
+    padding: 2.1pt 2.6pt;
+  }
+  th.col-num, td.col-num, td.col-tight {
+    white-space: normal;
+  }
 }
 """
 
@@ -693,14 +732,74 @@ def format_appearance_citations(text_html: str, master_refs: Dict[int, str]) -> 
     return linked_html, ordered_refs
 
 
-def df_to_html_table(df: pd.DataFrame, max_rows: Optional[int] = None) -> str:
+def df_to_html_table(
+    df: pd.DataFrame,
+    max_rows: Optional[int] = None,
+    col_widths: Optional[List[str]] = None,
+    num_cols: Optional[set] = None,
+    tight_cols: Optional[set] = None,
+) -> str:
     sub = df.head(max_rows) if max_rows else df
-    ths = "".join(f"<th>{html.escape(str(c).replace(' & ', ' and '))}</th>" for c in sub.columns)
+    num_s = num_cols or set()
+    tight_s = tight_cols or set()
+    colgroup = ""
+    if col_widths and len(col_widths) == len(sub.columns):
+        cols_html = "".join(f'<col style="width:{w};">' for w in col_widths)
+        colgroup = f"<colgroup>{cols_html}</colgroup>"
+    ths = []
+    for c in sub.columns:
+        cls_attr = ' class="col-num"' if c in num_s else ""
+        ths.append(f"<th{cls_attr}>{html.escape(str(c).replace(' & ', ' and '))}</th>")
     trs = []
     for _, row in sub.iterrows():
-        tds = "".join(f"<td>{html.escape(str(v).replace(' & ', ' and '))}</td>" for v in row.values)
-        trs.append(f"<tr>{tds}</tr>")
-    return f'<div class="table-wrap"><table><thead><tr>{ths}</tr></thead><tbody>{"".join(trs)}</tbody></table></div>'
+        tds = []
+        for c, v in zip(sub.columns, row.values):
+            cls_attr = ' class="col-num"' if c in num_s else (' class="col-tight"' if c in tight_s else "")
+            tds.append(f"<td{cls_attr}>{html.escape(str(v).replace(' & ', ' and '))}</td>")
+        trs.append(f"<tr>{''.join(tds)}</tr>")
+    tbl_cls = ' class="table-wide"' if len(sub.columns) >= 10 else ""
+    return f'<div class="table-wrap"><table{tbl_cls}>{colgroup}<thead><tr>{"".join(ths)}</tr></thead><tbody>{"".join(trs)}</tbody></table></div>'
+
+
+def _fmt_p_compact(val: object) -> str:
+    try:
+        x = float(val)
+    except (TypeError, ValueError):
+        return str(val)
+    if pd.isna(x):
+        return "NA"
+    if x == 0.0:
+        return "0.0"
+    if x < 0.001:
+        return f"{x:.1e}"
+    return f"{x:.3f}"
+
+
+def _fmt_hyp_short(val: object) -> str:
+    s = str(val)
+    mapping = {
+        "H0_Unconstrained_C60_ML": "H0: Unconstrained C60 (splits Rickettsiales)",
+        "H0_TrackB_Unconstrained_C60": "H0: Unconstrained C60 (Nuclear-EGT)",
+        "H0_TrackC_Unconstrained_GTR": "H0: Unconstrained GTR (16S+23S rRNA)",
+        "H1_Sister_All_Alpha_incl_Mag": "H1: Pre-Magnetococcia (Alpha + Mag)",
+        "H2_Post_Magnetococcia": "H2: Post-Magnetococcia (Crown-Alpha sister)",
+        "H3_Sister_Magnetococcia": "H3: Sister to Magnetococcia",
+        "H4_Sister_Rickettsiales": "H4: Nested in Rickettsiales",
+        "H5_Sister_Pelagibacterales": "H5: Nested in Pelagibacterales (SAR11)",
+        "H6_Sister_HIMB59": "H6: Nested in HIMB59",
+        "H6_Sister_Rhodospirillales": "H6: Nested in Rhodospirillales",
+        "H7_Sister_Holosporales": "H7: Nested in Holosporales s.l.",
+        "H7_Sister_Caulobacteridae": "H7: Nested in Caulobacteridae",
+        "H8_Sister_Iodidimonas": "H8: Nested in Iodidimonas",
+        "H8_NonAlpha_Outgroup_HGT": "H8: Non-Alpha Outgroup HGT",
+        "H9_Sister_Rhodospirillales": "H9: Nested in Rhodospirillales",
+        "H10_Sister_RsD84": "H10: Nested in uncultured Rs-D84",
+    }
+    return mapping.get(s, s.replace("_", " "))
+
+
+def _fmt_kn_pct(val: object) -> str:
+    return re.sub(r"\((\d+)\.0%\)", r"(\1%)", str(val))
 
 
 def cleanroom_status_card() -> str:
@@ -742,11 +841,23 @@ def cleanroom_status_card() -> str:
                 "All <code>545/545</code> v2.0.0 biological payload files were verified 100% byte-identical in sequence content (<code>484</code> raw SHA-256 identical plus <code>61</code> re-compressed EukProt v3 <code>.faa.gz</code> files now hardened with <code>mtime=0</code>). "
                 "Fixed-topology <code>Zero-Sum Potts DCA</code> (<code>r = 1.000000</code>), <code>5-Model Graft Surgery</code> (<code>r = 1.000000</code>), all <code>35/35</code> perturbation placements, all <code>3/3</code> primary Stage-2 <em>Magnetococcia</em> CSIs, independent Bayesian <code>PhyloBayes-MPI CAT-GTR+G4</code>, and every orthogonal protein-import and processing endpoint replicated cleanly.</p>"
             )
+        df["status"] = df["status"].astype(str).str.replace("_", " ")
+        df_cr_disp = df.rename(columns={
+            "tier": "Tier",
+            "target": "Verification Target",
+            "agreement_metric": "Clean-Room Agreement",
+            "biological_verdict": "Biological Verdict",
+            "status": "Status",
+        })
+        cr_tbl_html = df_to_html_table(
+            df_cr_disp,
+            col_widths=["13.5%", "24.5%", "24%", "27%", "11%"],
+        )
         return (
             f'<div class="{box_cls}">'
             f'<div class="callout-title">{box_title}</div>'
             f"{intro_p}"
-            f"{df_to_html_table(df)}"
+            f"{cr_tbl_html}"
             f"{note_html}"
             "</div>"
         )
@@ -1276,24 +1387,273 @@ def build_technical_report(
     df_man = pd.read_csv("data/DATA_MANIFEST.tsv", sep="\t")
     n_manifest = len(df_man)
 
-    df_ox_prev_disp = df_ox_prev[[
-        "pfam_acc", "short_name", "module_class", "mag_a_t1", "mag_a", "alpha_a", "out_a",
-        "euk_a", "amito_monocercomonoides", "mag_b", "alpha_b", "out_b", "fisher_p_alpha_vs_mag_A",
-    ]].rename(columns={
-        "pfam_acc": "Pfam", "short_name": "Marker", "module_class": "Class",
-        "mag_a_t1": "Mag T1 (A)", "mag_a": "Mag All (A)", "alpha_a": "Alpha (A)",
-        "out_a": "Out (A)", "euk_a": "Mito Euk (A)", "amito_monocercomonoides": "Monocerc.",
-        "mag_b": "Mag T1 (B)", "alpha_b": "Alpha (B)", "out_b": "Out (B)",
-        "fisher_p_alpha_vs_mag_A": "Fisher p (A)",
+    # Proportioned, human-readable display tables (preserving 100% of quantitative TSV content)
+    df_hyp_disp = pd.DataFrame({
+        "Hypothesis": df_hyp["hypothesis"].map(_fmt_hyp_short),
+        "C60 lnL": df_hyp["logL"].map(lambda x: f"{float(x):.1f}"),
+        "C60 ΔlnL": df_hyp["deltaL"].map(lambda x: f"{float(x):.1f}"),
+        "bp-RELL": df_hyp["bp_RELL"].map(lambda x: f"{float(x):.3f}"),
+        "p-KH": df_hyp["p_KH"].map(_fmt_p_compact),
+        "p-SH": df_hyp["p_SH"].map(_fmt_p_compact),
+        "c-ELW": df_hyp["c_ELW"].map(_fmt_p_compact),
+        "C60 p-AU": df_hyp["p_AU"].map(_fmt_p_compact),
+        "GFmix lnL": df_hyp["gfmix_logL"].map(lambda x: f"{float(x):.1f}"),
+        "GFmix ΔlnL": df_hyp["gfmix_deltaL"].map(lambda x: f"{float(x):.1f}"),
+        "Rank": df_hyp["gfmix_rank"].astype(int),
+        "GHOST lnL": df_hyp["ghost_logL"].map(lambda x: f"{float(x):.1f}"),
+        "GHOST ΔlnL": df_hyp["ghost_deltaL"].map(lambda x: f"{float(x):.1f}"),
+        "GHOST p-AU": df_hyp["ghost_p_AU"].map(_fmt_p_compact),
     })
-    df_ox_tree_disp = df_ox_tree[[
-        "pfam_acc", "short_name", "trim_tool", "aln_cols", "n_tips",
-        "pure_euk_alrt_ufboot", "key_tree_evidence", "tree_verdict",
-    ]].rename(columns={
-        "pfam_acc": "Pfam", "short_name": "Marker", "trim_tool": "Trim",
-        "aln_cols": "Cols (aa)", "n_tips": "Tips", "pure_euk_alrt_ufboot": "PureEuk (aLRT/UFBoot)",
-        "key_tree_evidence": "Unrooted Bipartition Evidence", "tree_verdict": "Verdict",
+    tbl2_html = df_to_html_table(
+        df_hyp_disp,
+        col_widths=["16.5%", "8.5%", "6%", "5.5%", "5%", "5%", "5.5%", "6.5%", "8.5%", "6%", "3.5%", "8.5%", "6%", "9%"],
+        num_cols={c for c in df_hyp_disp.columns if c != "Hypothesis"},
+    )
+
+    df_tb_disp = pd.DataFrame({
+        "Hypothesis": df_tb_hyp["hypothesis"].map(_fmt_hyp_short),
+        "C60 lnL": df_tb_hyp["logL"].map(lambda x: f"{float(x):.1f}"),
+        "C60 ΔlnL": df_tb_hyp["deltaL"].map(lambda x: f"{float(x):.1f}"),
+        "bp-RELL": df_tb_hyp["bp_RELL"].map(lambda x: f"{float(x):.3f}"),
+        "p-KH": df_tb_hyp["p_KH"].map(_fmt_p_compact),
+        "p-SH": df_tb_hyp["p_SH"].map(_fmt_p_compact),
+        "c-ELW": df_tb_hyp["c_ELW"].map(_fmt_p_compact),
+        "C60 p-AU": df_tb_hyp["p_AU"].map(_fmt_p_compact),
+        "GFmix lnL": df_tb_hyp["gfmix_logL"].map(lambda x: f"{float(x):.1f}"),
+        "GFmix ΔlnL": df_tb_hyp["gfmix_deltaL"].map(lambda x: f"{float(x):.1f}"),
     })
+    tbl3_html = df_to_html_table(
+        df_tb_disp,
+        col_widths=["25%", "10.5%", "8%", "7.5%", "7%", "7%", "7.5%", "8.5%", "10.5%", "8.5%"],
+        num_cols={c for c in df_tb_disp.columns if c != "Hypothesis"},
+    )
+
+    df_tc_disp = pd.DataFrame({
+        "Hypothesis": df_tc_hyp["hypothesis"].map(_fmt_hyp_short),
+        "GTR lnL": df_tc_hyp["logL"].map(lambda x: f"{float(x):.1f}"),
+        "ΔlnL": df_tc_hyp["deltaL"].map(lambda x: f"{float(x):.1f}"),
+        "bp-RELL": df_tc_hyp["bp_RELL"].map(lambda x: f"{float(x):.3f}"),
+        "p-KH": df_tc_hyp["p_KH"].map(_fmt_p_compact),
+        "p-SH": df_tc_hyp["p_SH"].map(_fmt_p_compact),
+        "c-ELW": df_tc_hyp["c_ELW"].map(_fmt_p_compact),
+        "p-AU": df_tc_hyp["p_AU"].map(_fmt_p_compact),
+    })
+    tbl4_html = df_to_html_table(
+        df_tc_disp,
+        col_widths=["32%", "12%", "9.5%", "9.5%", "9%", "9%", "9.5%", "9.5%"],
+        num_cols={c for c in df_tc_disp.columns if c != "Hypothesis"},
+    )
+
+    df_pb_disp = pd.DataFrame([{
+        "Model": str(r["model"]).replace("_", "-"),
+        "Matrix": f"{int(r['n_taxa'])} × {int(r['n_sites']):,} aa",
+        "Cycles (Burn-in)": f"{int(r['cycles_per_chain'])} ({int(r['burnin'])})",
+        "bpcomp (max / mean)": f"{float(r['bpcomp_maxdiff']):.2f} / {float(r['bpcomp_meandiff']):.3f}",
+        "Mito Monophyletic": "Yes" if bool(r["mito_monophyletic"]) else "No",
+        "Non-Rick PP": f"{float(r['sister_pp']):.2f}",
+        "Comp. PPS Z (pp)": f"{float(r['pps_comp_zscore']):+.2f} ({float(r['pps_comp_pp']):.3f})",
+        "Div. PPS Z (pp)": f"{float(r['pps_div_zscore']):+.2f} ({float(r['pps_div_pp']):.3f})",
+        "Sampled Sister Clades": str(r["top_sister_clades"]).replace(";", "; "),
+    } for _, r in df_pb.iterrows()])
+    tbl5_html = df_to_html_table(
+        df_pb_disp,
+        col_widths=["13%", "10%", "9%", "10%", "8%", "7%", "11%", "10%", "22%"],
+        num_cols={"Non-Rick PP"},
+        tight_cols={"Matrix", "Cycles (Burn-in)", "bpcomp (max / mean)", "Comp. PPS Z (pp)", "Div. PPS Z (pp)"},
+    )
+
+    potts_name_map = {
+        "Complex_I_NADH": "Complex I (NADH dehydrogenase)",
+        "OXPHOS_CII_CIII_CIV_CV": "OXPHOS Complexes II–V",
+        "Ribosome_SSU_LSU": "Ribosome (SSU and LSU)",
+    }
+    df_potts_disp = pd.DataFrame({
+        "Macromolecular Complex": df_potts_null["complex"].map(lambda s: potts_name_map.get(str(s), str(s).replace("_", " "))),
+        "Coupled Pairs": df_potts_null["n_coupled_pairs"].astype(int),
+        "Jakobid Potts Score": df_potts_null["jakobid_potts_score"].map(lambda x: f"{float(x):.4f}"),
+        "Random-Pair Null Mean": df_potts_null["null_mean"].map(lambda x: f"{float(x):.4f}"),
+        "Random-Pair Null SD": df_potts_null["null_sd"].map(lambda x: f"{float(x):.4f}"),
+        "Z-Score": df_potts_null["z_score"].map(lambda x: f"{float(x):+.2f}"),
+    })
+    tbl6_html = df_to_html_table(
+        df_potts_disp,
+        col_widths=["30%", "13%", "15%", "15%", "15%", "12%"],
+        num_cols={c for c in df_potts_disp.columns if c != "Macromolecular Complex"},
+    )
+
+    df_csi_s1_disp = pd.DataFrame({
+        "Gene": df_csi_s1["marker"],
+        "Alignment Cols": [f"{int(a)}–{int(b)}" for a, b in zip(df_csi_s1["col_start"], df_csi_s1["col_end"])],
+        "Len (aa)": df_csi_s1["indel_len_aa"].astype(int),
+        "Mito": df_csi_s1["pres_mito"].map(lambda x: f"{100.0*float(x):.1f}%"),
+        "Crown Alpha": df_csi_s1["pres_alpha"].map(lambda x: f"{100.0*float(x):.1f}%"),
+        "Magneto.": df_csi_s1["pres_magneto"].map(lambda x: f"{100.0*float(x):.1f}%"),
+        "Ricketts.": df_csi_s1["pres_rickettsiales"].map(lambda x: f"{100.0*float(x):.1f}%"),
+        "Outgroup": df_csi_s1["pres_outgroup"].map(lambda x: f"{100.0*float(x):.1f}%"),
+        "Cladistic Pattern": df_csi_s1["pattern"].astype(str).str.replace("_", " ").str.replace("+", " + "),
+    })
+    tbl7_html = df_to_html_table(
+        df_csi_s1_disp,
+        col_widths=["8%", "11%", "7%", "8%", "9%", "8%", "8%", "8%", "33%"],
+        num_cols={"Len (aa)", "Mito", "Crown Alpha", "Magneto.", "Ricketts.", "Outgroup"},
+        tight_cols={"Gene", "Alignment Cols"},
+    )
+
+    # Table 8: Drop 5 redundant denominator-only columns (n_mito..n_dist already shown in k/N cells),
+    # merge col_start–col_end, and allocate 28% width to Polarity so rows stay 1–2 lines tall!
+    stage_map = {
+        "Stage1_PreMag": "Stage 1 (Pre-Mag)",
+        "Stage2_PostMag": "Stage 2 (Post-Mag H2)",
+    }
+    def _fmt_csi_lbl(s: object) -> str:
+        t = str(s).replace("_", " ")
+        t = re.sub(r"^(\d+)aa ", r"\1-aa ", t)
+        return t
+
+    def _fmt_polarity(s: object) -> str:
+        t = str(s)
+        t = t.replace("Stage1_PreMag:", "Stage 1:").replace("Stage2_PostMag:", "Stage 2:")
+        return t
+
+    df_csi56_disp = pd.DataFrame({
+        "Stage": df_csi56["stage"].map(lambda s: stage_map.get(str(s), str(s).replace("_", " "))),
+        "Gene": df_csi56["marker"],
+        "Indel": df_csi56["csi_label"].map(_fmt_csi_lbl),
+        "Cols": [f"{int(a)}–{int(b)}" for a, b in zip(df_csi56["col_start"], df_csi56["col_end"])],
+        "Len": df_csi56["indel_len_aa"].astype(int),
+        "Mito": df_csi56["pres_mito"].map(_fmt_kn_pct),
+        "Crown Alpha": df_csi56["pres_alpha"].map(_fmt_kn_pct),
+        "Mag56": df_csi56["pres_mag56"].map(_fmt_kn_pct),
+        "Outgroups": df_csi56["pres_outgroup"].map(_fmt_kn_pct),
+        "Distant": df_csi56["pres_distant_phyla"].map(_fmt_kn_pct),
+        "Evolutionary Polarity and Interpretation": df_csi56["polarity"].map(_fmt_polarity),
+    })
+    tbl8_html = df_to_html_table(
+        df_csi56_disp,
+        col_widths=["9.5%", "5%", "9.5%", "7%", "3.5%", "6.5%", "7%", "6.5%", "6.5%", "6%", "33%"],
+        num_cols={"Len"},
+        tight_cols={"Gene", "Cols"},
+    )
+
+    def _fmt_bac_hit(s: object) -> str:
+        t = str(s)
+        if t.startswith("BAC_"):
+            t = t[4:]
+        m_acc = re.search(r"_(GC[AF]_\d+)_(\d+)$", t)
+        if m_acc:
+            sp = t[: m_acc.start()].replace("_", " ")
+            return f"{sp} ({m_acc.group(1)}.{m_acc.group(2)})"
+        return t.replace("_", " ")
+
+    df_feeder_disp = pd.DataFrame({
+        "Gene": df_td_feeder["gene_id"].astype(str).str.replace("_", " / "),
+        "Xenic Protist Transcriptome": [
+            f"{org} ({tid.split('_')[-1]})"
+            for org, tid in zip(df_td_feeder["euk_organism"], df_td_feeder["euk_taxon_id"])
+        ],
+        "Tier": df_td_feeder["quality_tier"].astype(str).str.replace("Tier2_Deep_Lineage_Rescue", "Tier 2 rescue").str.replace("_", " "),
+        "Nearest Co-Cultured Bacterium": df_td_feeder["nearest_nonalpha_bacterium"].map(_fmt_bac_hit),
+        "Bacterial Phylum": df_td_feeder["bacterial_phylum"].astype(str).str.replace("p__", ""),
+        "Non-Alpha / Best-Alpha %Id": [
+            f"{float(a):.1f}% / {float(b):.1f}%"
+            for a, b in zip(df_td_feeder["trimmed_pident_nonalpha_pct"], df_td_feeder["trimmed_pident_best_alpha_pct"])
+        ],
+        "Action in Core6_Clean": "Masked co-culture sequence",
+    })
+    tbl9_html = df_to_html_table(
+        df_feeder_disp,
+        col_widths=["10%", "19%", "9.5%", "21.5%", "14.5%", "12.5%", "13%"],
+        tight_cols={"Gene", "Non-Alpha / Best-Alpha %Id"},
+    )
+
+    df_td_au_disp = pd.DataFrame({
+        "Hypothesis": df_td_au["hypothesis_id"].map(_fmt_hyp_short),
+        "Topological Constraint Description": df_td_au["description"],
+        "lnL": df_td_au["logL"].map(lambda x: f"{float(x):.1f}"),
+        "ΔlnL": df_td_au["delta_logL"].map(lambda x: f"{float(x):.1f}"),
+        "bp-RELL": df_td_au["bp_rell"].map(lambda x: f"{float(x):.3f}"),
+        "p-KH": df_td_au["p_KH"].map(_fmt_p_compact),
+        "p-SH": df_td_au["p_SH"].map(_fmt_p_compact),
+        "c-ELW": df_td_au["c_ELW"].map(_fmt_p_compact),
+        "p-AU": df_td_au["p_AU"].map(_fmt_p_compact),
+        "Rej.": df_td_au["rejected_at_0_05"].map(lambda b: "Yes" if bool(b) else "No"),
+    })
+    tbl10_html = df_to_html_table(
+        df_td_au_disp,
+        col_widths=["18%", "28%", "9%", "6.5%", "7%", "6%", "6%", "6.5%", "7%", "6%"],
+        num_cols={"lnL", "ΔlnL", "bp-RELL", "p-KH", "p-SH", "c-ELW", "p-AU"},
+        tight_cols={"Rej."},
+    )
+
+    ep_map = {
+        "D1a_TimA_Lower_Bracket": "TimA Pre-Mag Bracket",
+        "D1b_AlphaMic60_Upper_Bracket": "α-Mic60 Post-Mag Bracket",
+        "D2_mtHsp70_Paralog_Purity": "mtHsp70 Paralog Purity",
+        "D3_Core6_Topology_AU": "Core6 Import AU Test",
+        "D4_MPP_M16AB_Census": "MPP (M16AB) Census",
+    }
+    df_td_rep_disp = pd.DataFrame({
+        "Endpoint": df_td_rep["endpoint_id"].map(lambda s: ep_map.get(str(s), str(s).replace("_", " "))),
+        "Hypothesis Tested": df_td_rep["hypothesis"],
+        "Cohort A (221 Proteomes)": df_td_rep["cohort_a_221"],
+        "Disjoint Cohort B (103 Proteomes)": df_td_rep["cohort_b_103_disjoint"],
+        "Status": df_td_rep["status"],
+    })
+    tbl11_html = df_to_html_table(
+        df_td_rep_disp,
+        col_widths=["15%", "28%", "22%", "26%", "9%"],
+        tight_cols={"Status"},
+    )
+
+    ox_cls_map = {
+        "Class_I_H2_OXPHOS_Innovation": "Class I (H2 OXPHOS)",
+        "Class_II_Aerobic_OXPHOS_MagLossControl": "Class II (Loss Ctrl)",
+        "Class_III_H2_Ecology_CellCycle_Switch": "Class III (B12 / Ecol)",
+    }
+    df_ox_prev_disp = pd.DataFrame({
+        "Pfam": df_ox_prev["pfam_acc"],
+        "Marker": df_ox_prev["short_name"].astype(str).str.replace("_", " "),
+        "Class": df_ox_prev["module_class"].map(lambda s: ox_cls_map.get(str(s), str(s).replace("_", " "))),
+        "Mag T1 (A)": df_ox_prev["mag_a_t1"],
+        "Mag All (A)": df_ox_prev["mag_a"],
+        "Alpha (A)": df_ox_prev["alpha_a"],
+        "Out (A)": df_ox_prev["out_a"],
+        "Mito Euk (A)": df_ox_prev["euk_a"],
+        "Monocerc.": df_ox_prev["amito_monocercomonoides"],
+        "Mag T1 (B)": df_ox_prev["mag_b"],
+        "Alpha (B)": df_ox_prev["alpha_b"],
+        "Out (B)": df_ox_prev["out_b"],
+        "Fisher p (A)": df_ox_prev["fisher_p_alpha_vs_mag_A"].map(_fmt_p_compact),
+    })
+    tbl12_html = df_to_html_table(
+        df_ox_prev_disp,
+        col_widths=["7%", "10.5%", "13.5%", "6.5%", "6.8%", "6.5%", "6.2%", "7.2%", "6.5%", "6.8%", "6.5%", "6.2%", "9.8%"],
+        num_cols={"Mag T1 (A)", "Mag All (A)", "Alpha (A)", "Out (A)", "Mito Euk (A)", "Monocerc.", "Mag T1 (B)", "Alpha (B)", "Out (B)", "Fisher p (A)"},
+        tight_cols={"Pfam"},
+    )
+
+    verdict_map = {
+        "CONFIRMED_STRICT_ALPHA_EXCLUSIVE": "Confirmed: Strict Alpha-exclusive",
+        "CONFIRMED_ALPHA_PLUS_MITO_CLADE": "Confirmed: Crown Alpha + Mito clade",
+        "CONFIRMED_NESTED_IN_CROWN_ALPHA": "Confirmed: Nested in Crown Alpha",
+        "WEAK_SINGLE_GENE_RESOLUTION": "Weak single-gene resolution",
+    }
+    df_ox_tree_disp = pd.DataFrame({
+        "Pfam": df_ox_tree["pfam_acc"],
+        "Marker": df_ox_tree["short_name"].astype(str).str.replace("_", " "),
+        "Trim": df_ox_tree["trim_tool"],
+        "Cols": df_ox_tree["aln_cols"].astype(int),
+        "Tips": df_ox_tree["n_tips"].astype(int),
+        "PureEuk (aLRT/UFB)": df_ox_tree["pure_euk_alrt_ufboot"],
+        "Unrooted Bipartition Evidence": df_ox_tree["key_tree_evidence"],
+        "Verdict": df_ox_tree["tree_verdict"].map(lambda s: verdict_map.get(str(s), str(s).replace("_", " "))),
+    })
+    tbl13_html = df_to_html_table(
+        df_ox_tree_disp,
+        col_widths=["7.5%", "11%", "7.5%", "5.5%", "5%", "12%", "29.5%", "22%"],
+        num_cols={"Cols", "Tips"},
+        tight_cols={"Pfam", "Trim", "PureEuk (aLRT/UFB)"},
+    )
 
     # Strictly numbered 1..12 in exact sequential order of appearance in Results 2.1..2.7
     figs = {
@@ -1427,6 +1787,7 @@ def build_technical_report(
 
   <div class="table-wrap">
     <table>
+      <colgroup><col style="width:18%;"><col style="width:36%;"><col style="width:46%;"></colgroup>
       <thead>
         <tr>
           <th>Analytical Dimension</th>
@@ -1482,7 +1843,7 @@ def build_technical_report(
   <p><strong>Methodological Rationale:</strong> Having observed stationary C60 split an established bacterial order by GC content, we deployed three complementary tests on the mtDNA proteome to isolate and correct the confounding signals. First, we partitioned the 38 mitochondrial genes by <strong>biophysical compartment</strong> into 25 water-soluble proteins (ribosomal subunits, soluble respiratory subunits, and <em>rpoB/rpoC</em>; 7,257 aa) versus 13 hydrophobic transmembrane OXPHOS subunits (3,698 aa), reasoning that lipid-bilayer hydrophobicity restricts membrane proteins to a small nonpolar alphabet heavy in AT-encoded residues (Ile, Phe, Met, Tyr) that amplifies convergent attraction (<strong>Figure 2</strong>). Second, because unconstrained stationary search produces an invalid split-order bacterial backbone (H0), we evaluated 10 biologically valid candidate topologies that enforce order monophyly (<strong>H1–H10</strong>) under both stationary RELL approximately unbiased (AU) tests and <strong>branch-heterogeneous 1D-GFmix</strong> [1], which explicitly models branch-specific shifts along the GARP/FYMINK compositional axis. Third, to distinguish compositional attraction from classical branch-length long-branch attraction (LBA), we ran parametric <strong>AliSim stationary simulations</strong> preserving empirical 130-taxon branch lengths and gap masks without AT drift.</p>
   <p>Across all 35 flagship models and 3-axis perturbations (gene compartments, clade jackknifing, taxon subsampling, compositional/fast-site stripping, and 4-state SR4 recoding; <strong>Figure 6</strong>), simply removing the 13 hydrophobic transmembrane OXPHOS subunits (<strong>G02_soluble</strong>, 25 soluble genes, 7,257 aa) causes unconstrained LG+C60+F+G4 to jump out of <em>Rickettsiales</em> directly to <strong>H2 (post-<em>Magnetococcia</em>, sister to all crown Alphaproteobacteria, 89.0% SH-aLRT)</strong>, while heterotachy mixture modeling (M3 GHOST LG+FO*H4 [27]) collapses <em>Rickettsiales</em> support to 45.1% and halves the inferred mitochondrial stem length (0.746 &rarr; 0.327). Similarly, deleting <em>Rickettsiales</em> (P01) causes stationary C60 to jump immediately to the next-most-AT-rich clade (<em>Pelagibacterales</em>/SAR11, 100% aLRT), confirming nonspecific AT attraction, whereas stripping the top 20–40% compositionally biased sites (C02–C04) or applying SR4 recoding (C07) breaks mitochondria out of <em>Rickettsiales</em>. In constrained monophyletic-order topology tests (H1–H10; <strong>Table 2</strong>, <strong>Figure 4</strong>), deep basal placements H1 and H2 rank #1 and #2 across stationary LG+C60+F+G4, GHOST, 1D-GFmix, and 2D-GFmix—outperforming monophyletic <em>Rickettsiales</em> (H4) by +814.2 to +930.0 lnL in 1D-GFmix and placing <em>Iodidimonas</em> (H8) dead last (&Delta;lnL = 2,101.3 in GFmix, stationary <em>p</em>-AU = 4.9 &times; 10<sup>&minus;44</sup>). Stationary AliSim controls alongside pairwise saturation diagnostics (<strong>Figure 5</strong>) confirm why: despite deep mutational saturation (60–75% raw amino-acid divergence corresponding to 3–6 substitutions/site), under purely stationary evolution C60 recovers 100% (3/3) of true H4 trees and never falsely groups true H1 deep-stem simulations with <em>Rickettsiales</em> (0/3), proving that empirical <em>Rickettsiales</em> attraction is driven specifically by non-stationary AT drift. Finally, extending GFmix to 2D convex Bregman tilting (GC &times; Kyte-Doolittle hydrophobicity; Section 2.4, <strong>Figure 8B</strong>) shows that 1D branch-wide GC tilting gains +5,165 lnL whereas uniform branch-wide hydrophobicity tilting degrades fit by &minus;1,161 to &minus;1,660 lnL—confirming that AT/GC drift acts genome-wide while hydrophobic bias is localized to transmembrane sites.</p>
   <p><strong>Table 2. Mitochondrial-Encoded Proteome Constrained Hypothesis Comparison (Stationary LG+C60+F+G4 AU, GHOST AU, and Non-Stationary 1D-GFmix).</strong></p>
-  {df_to_html_table(df_hyp.round(4))}
+  {tbl2_html}
   {figs[4]}
   {figs[5]}
   {figs[6]}
@@ -1492,15 +1853,15 @@ def build_technical_report(
   <p><strong>Frozen-Backbone mtDNA Graft Surgery:</strong> Holding the split-<em>Rickettsiales</em> stationary M2b bacterial tree strictly fixed and re-grafting the mitochondrial clade across candidate branches G1–G10 confirms prediction (1) (<strong>Figure 7A</strong>): once stationary AT sorting has fractured <em>Rickettsiales</em> in the frozen backbone, fixed-topology 1D-GFmix remains locked on the 5-taxon AT-rich <em>Rickettsiales</em> edge (G4), demonstrating analytically why branch-heterogeneous evaluation must be paired with monophyletic-order topologies rather than post-hoc rescoring of a distorted stationary tree.</p>
   <p><strong>Nuclear-Encoded Mitochondrial Metabolic EGT Proteome (0% mtDNA overlap):</strong> Screening 20 reviewed Human MitoCarta 3.0 [53] seeds across 12 plastid-free UniProt Reference Proteomes [52] excluded <em>atpD</em> and <em>clpX</em> (deep bacterial paralogy), <em>pdhA</em> (non-alphaproteobacterial horizontal transfer [11, 12]), and <em>clpP</em>/<em>nuoI</em> (&lt;5 clean eukaryotic orthologs), yielding a strictly GC-balanced 15-gene water-soluble supermatrix (115 taxa &times; 6,325 aa; eukaryotic mean GARP/FYMINK = 1.040). Under the best-fitting substitution model (Q.pfam+C60+F+R6, +2,300.0 lnL over LG+C60), eukaryotes break completely out of <em>Rickettsiales</em> (99.8% SH-aLRT, sister to a 54-taxon Crown Alphaproteobacteria clade), and across all constrained monophyletic-order hypotheses H1–H9, <strong>H2 (post-<em>Magnetococcia</em>) ranks #1</strong> under both stationary LG+C60 and 1D-GFmix (<strong>Table 3</strong>, <strong>Figure 7B</strong>).</p>
   <p><strong>Table 3. Nuclear-Encoded Metabolic EGT Proteome Constrained Hypothesis Tests.</strong></p>
-  {df_to_html_table(df_tb_hyp.round(4))}
+  {tbl3_html}
 
   <p><strong>Mitochondrial 16S + 23S rRNA DNA (116 taxa &times; 3,549 nt):</strong> Even on non-coding rRNA DNA (evaluated under GTR+F+I+R4), where unconstrained ML experiences nucleotide AT-attraction, among valid monophyletic-order topologies the basal <em>Magnetococcia</em>-neighborhood hypotheses (H3 &Delta;lnL = 289.8, H1 &Delta;lnL = 322.8, H2 &Delta;lnL = 387.9) outperform monophyletic H4_Rickettsiales (363.3 for H3/H1), H5_Pelagibacterales (393.3), and H8_Iodidimonas (468.2; <strong>Table 4</strong>, <strong>Figure 7C</strong>).</p>
   <p><strong>Table 4. Mitochondrial 16S + 23S rRNA DNA Constrained Hypothesis Tests (GTR+F+I+R4).</strong></p>
-  {df_to_html_table(df_tc_hyp.round(4))}
+  {tbl4_html}
 
   <p><strong>Bayesian Infinite-Mixture PhyloBayes-MPI CAT-GTR+G4 and Posterior Predictive Adequacy:</strong> On a balanced 38-taxon &times; 2,500-aa water-soluble mtDNA core (2 independent chains &times; 5 MPI ranks), infinite-mixture CAT-GTR+G4 breaks mitochondria completely out of <em>Rickettsiales</em> (PP = 0.84 for post-<em>Magnetococcia</em> placement). Nevertheless, Posterior Predictive Simulations (<code>readpb_mpi -comp</code>) show that simulated alignments generated under the fitted CAT-GTR model still fail empirical compositional homogeneity by over thirty standard deviations (<strong>Table 5</strong>: Z = +32.78, <em>pp</em> = 0.000)—proving that no purely time-stationary sequence model fully absorbs two billion years of organellar AT drift and motivating non-tree biophysical and rare-genomic-change tests.</p>
   <p><strong>Table 5. PhyloBayes-MPI CAT-GTR+G4 Convergence and Posterior Predictive Adequacy.</strong></p>
-  {df_to_html_table(df_pb.round(4))}
+  {tbl5_html}
   {figs[7]}
 
   <h3 id="t-res-2-4">2.4 Frontier Methods: Outgroup-Free NONREV, 2D-GFmix, and Zero-Sum Potts Direct Coupling Analysis</h3>
@@ -1511,16 +1872,16 @@ def build_technical_report(
     <p>To our knowledge, this is the first application of <strong>20-state zero-sum-gauge Potts Direct Coupling Analysis</strong> to mitochondrial ancestry. Importantly, pairwise Potts compatibility does not pinpoint the exact post-<em>Magnetococcia</em> branch on its own: because inferred 2-body couplings reflect both shared 3D structural epistasis and clade representation in the bacterial training alignment [41], densely sampled free-living crown orders (including <em>Iodidimonas</em>, which is decisively rejected in sequence topology tests; Table 2) score slightly higher than sparsely sampled basal <em>Magnetococcia</em> (0.503). Rather, its precise contribution is serving as an independent, <strong>tree-free filter that strongly deprioritizes the classic AT-rich parasite and SAR11 hypotheses</strong> once single-site AT bias is mathematically zeroed, leaving the fine-scale H1-versus-H2 branching order around <em>Magnetococcia</em> to model-free indels, protein-import machinery, and respiratory domain innovations below.</p>
   </div>
   <p><strong>Table 6. Zero-Sum Potts 2-Body Epistasis Preservation in Jakobid Mitochondria vs. 200 Random-Pair Nulls.</strong></p>
-  {df_to_html_table(df_potts_null)}
+  {tbl6_html}
   {figs[8]}
 
   <h3 id="t-res-2-5">2.5 Whole-Class Validation Across All 56 GTDB v232 <em>Magnetococcia</em> and Distant Phyla Establishes a Two-Stage CSI Bracket for H2</h3>
   <p><strong>Methodological Rationale:</strong> Even after correcting for AT/GC drift with 1D/2D-GFmix or isolating soluble proteins, continuous substitution models on mtDNA leave pre-<em>Magnetococcia</em> (H1) and post-<em>Magnetococcia</em> (H2) separated by a modest likelihood margin across a short, ~2-billion-year-old internal stem (Table 2). To resolve H1 versus H2 without relying on continuous amino-acid substitution matrices, branch-length estimation, or site-rate distributions, we turned to <strong>Conserved Signature Indels (CSIs)</strong> pioneered by Radhey S. Gupta [14–17]. Multi-residue insertions or deletions within conserved, unambiguously aligned cores of essential proteins represent rare structural mutational events whose ancestral-versus-derived polarity can be polarized directly against Beta/Gammaproteobacteria and distant non-Pseudomonadota bacterial phyla. Crucially, to rule out sampling artifacts from single-genome comparisons (such as checking only <em>Magnetococcus marinus</em> MC-1), we tested every candidate CSI exhaustively across <strong>all 56 species representatives (spanning all 16 families) of class <em>Magnetococcia</em></strong> in GTDB Release v232.</p>
   <p>Scanning all 38 untrimmed core alignments (<strong>Table 7</strong>) and validating both Stage-1 boundary indels (<em>atp1</em>, <em>cob</em>, <em>atp6</em>) and Stage-2 synapomorphies (<em>nad11</em>, <em>rps4</em>) across all 56 GTDB v232 <em>Magnetococcia</em> species plus 6 distant non-Pseudomonadota bacterial phyla establishes a clean two-stage cladistic bracket (<strong>Table 8</strong>, <strong>Figure 9</strong>). All three Stage-1 markers hold across 100% of recovered <em>Magnetococcia</em> orthologs (0/53 <em>atp1</em>, 0/54 <em>cob</em>, 0/54 <em>atp6</em> carrying the Beta/Gammaproteobacteria-specific insertions, matching mitochondria and Crown Alphaproteobacteria). Crucially, three Stage-2 indels across two functionally independent macromolecular complexes—respiratory Complex I <em>nad11</em> (NuoG: an 8-aa deletion window containing a strict 6-aa core deletion, plus an independent +1-aa Leu insertion) and small-subunit ribosomal protein <em>rps4</em> (uS4: a +2-aa Tyr-Pro insertion and a separate +1-aa Asn insertion)—are shared as derived synapomorphies by mitochondria and Crown Alphaproteobacteria (94.7–100%), whereas <strong>100% of complete <em>Magnetococcia</em> orthologs across all 16 families</strong> (52/52 complete <em>nad11</em>; 0/49 <em>rps4</em>), Beta/Gammaproteobacteria outgroups, and distant bacterial phyla (60–80% ancestral undeleted state on <em>nad11</em>; 0/5 on <em>nad11</em> +1-aa L; 0/6 on <em>rps4</em> +1-aa N) retain the unedited ancestral state. Forensic contig inspection confirms that the 3 apparent <em>nad11</em> absences among the 56 <em>Magnetococcia</em> assemblies are truncated metagenome-assembled contig edges rather than deletions, and that the lone 1/80 Crown Alphaproteobacteria exception retaining the ancestral <em>nad11</em> block (<em>Puniceispirillales</em> GCF_047717795.1) reflects a recent horizontal replacement from Gammaproteobacteria.</p>
   <p><strong>Table 7. Stage-1 and Stage-2 Core-Panel CSI Scan (38 Untrimmed Alignments).</strong></p>
-  {df_to_html_table(df_csi_s1)}
+  {tbl7_html}
   <p><strong>Table 8. Exhaustive All-56 GTDB v232 <em>Magnetococcia</em> and Distant-Phyla Whole-Class CSI Validation.</strong></p>
-  {df_to_html_table(df_csi56)}
+  {tbl8_html}
   {figs[9]}
 
   <h3 id="t-res-2-6">2.6 Orthogonal Protein-Import, Crista-Bridging, and Signal-Processing Validation Across 324 Cellular Proteomes</h3>
@@ -1533,12 +1894,12 @@ def build_technical_report(
     <li><strong>Out-of-Sample Confirmation on Disjoint Cohort B (103 Additional Species, 0% Supermatrix Overlap):</strong> Every protein-import and processing checkpoint replicates independently on the separate Cohort B confirmation set (<strong>Table 11</strong>, <strong>Figure 11D</strong>), including TimA (17/18 holdout Mag, 23/24 disjoint Alpha), &alpha;-Mic60 (0/18 holdout Mag vs. 17/24 disjoint Alpha, 0/19 across 10 new phyla), mtHsp70 (32/34), MPP (0/8 Archaea vs. 18/18 holdout Mag), and the 69-taxon disjoint Core6 AU test retaining H2 (&Delta;lnL = 0.90, highest bp-RELL = 0.410, <em>p</em>-AU = 0.568) while rejecting H4_Rickettsiales (<em>p</em> = 0.0231), H6_Rhodospirillales (<em>p</em> = 0.0037), and H7_Caulobacteridae (<em>p</em> = 0.0036).</li>
   </ul>
   <p><strong>Table 9. Automated Xenic Co-Culture Bacterial Transcript Quarantine Audit (Core6 QC Proof #2).</strong></p>
-  {df_to_html_table(df_td_feeder)}
+  {tbl9_html}
   <p><strong>Table 10. Co-Culture-Decontaminated Core6_Clean Harmonized H1&ndash;H8 AU Topology Tests (84 Taxa &times; 2,702 aa, LG+C60+F+G4).</strong></p>
-  {df_to_html_table(df_td_au.round(4))}
+  {tbl10_html}
   {figs[10]}
   <p><strong>Table 11. Out-of-Sample Cohort A (221 Proteomes) vs. Disjoint Cohort B Confirmation Set (103 Proteomes) Biological Replication Audit.</strong></p>
-  {df_to_html_table(df_td_rep)}
+  {tbl11_html}
   {figs[11]}
 
   <h3 id="t-res-2-7">2.7 Multi-Complex OXPHOS Innovations, Aerobic Secondary-Loss Controls, and the Post-<em>Magnetococcia</em> Vitamin B<sub>12</sub> Ecological Switch</h3>
@@ -1549,9 +1910,9 @@ def build_technical_report(
     <li><strong>Class III — Five Post-<em>Magnetococcia</em> (H2) Bacterial Ecological and Cell-Cycle Switch Markers:</strong> Providing independent, mitochondria-free polarity for the ecological radiation along the H2 stem, the ancestral anaerobic vitamin B<sub>12</sub> lactone-ring opening enzyme <strong><em>CbiG_mid</em> (PF11761)</strong> is retained in <strong>35/55 (63.6%) Cohort A (22/34 Tier-1) and 12/18 (66.7%) Cohort B <em>Magnetococcia</em></strong> plus 13/59 bacterial outgroups (17.5% A / 31.6% B), then <strong>lost on the H2 stem</strong> (1/36 = 2.8% Cohort A, 0/24 = 0.0% Cohort B Crown Alpha; <em>p</em> = 7.1 &times; 10<sup>&minus;10</sup> A, 1.7 &times; 10<sup>&minus;6</sup> B). Synchronously on that same stem, Crown Alphaproteobacteria gained the aerobic vitamin B<sub>12</sub> cobaltochelatase subunits <strong><em>CobT</em> (PF06213)</strong> and <strong><em>CobS_N</em> (PF12556)</strong> (0/55 <em>Magnetococcia</em>, 1/59 outgroups &rarr; 83.3% A / 87.5–91.7% B Crown Alpha), the Alphaproteobacterial F<sub>1</sub>-ATPase inhibitory subunit <strong>&zeta; (PF07345)</strong> (0/55 <em>Magnetococcia</em>, 0/59 outgroups &rarr; 69.4% A / 83.3% B), and the asymmetric cell-cycle regulator <strong><em>GcrA</em> (PF07750)</strong> (0/55 <em>Magnetococcia</em>, 0/59 outgroups &rarr; 77.8% A / 79.2% B). All 16/16 markers replicate cleanly across Cohort A and Disjoint Cohort B (<em>p</em> &le; 2.3 &times; 10<sup>&minus;6</sup>). (Sporadic 2–7% hits of bacterial-only Class III domains in EukProt v3 protist transcriptomes reflect co-cultured bacterial sequences; 0/1 in <em>Monocercomonoides</em>.)</li>
   </ul>
   <p><strong>Table 12. Multi-Complex OXPHOS Innovations (Class I), Aerobic Secondary-Loss Controls (Class II), and Ecological Switch Markers (Class III) Across 324 Cellular Proteomes (Cohort A and Disjoint Cohort B).</strong></p>
-  {df_to_html_table(df_ox_prev_disp)}
+  {tbl12_html}
   <p><strong>Table 13. Unrooted Single-Gene IQ-TREE 3 PMSF LG+C20+F+G4 Phylogeny Audit Across All 11 Mitochondrial Class I and Class II Markers.</strong></p>
-  {df_to_html_table(df_ox_tree_disp)}
+  {tbl13_html}
   {figs[12]}
 
   <h2 id="t-limits">3. Discussion and Methodological Limitations</h2>
@@ -1640,6 +2001,19 @@ def build_validation_appendix(inner_only: bool = False) -> str:
         )
         .reset_index()
     )
+    man_sum["dataset_group"] = man_sum["dataset_group"].astype(str).str.replace("_", " ")
+    man_sum_disp = man_sum.rename(columns={
+        "dataset_group": "Dataset Provenance Group",
+        "records": "SHA-256 Records",
+        "total_mb": "Total Size (MB)",
+        "latest_download_utc": "Latest Retrieval Timestamp (UTC)",
+    })
+    man_tbl_html = df_to_html_table(
+        man_sum_disp,
+        col_widths=["38%", "16%", "18%", "28%"],
+        num_cols={"SHA-256 Records", "Total Size (MB)"},
+        tight_cols={"Latest Retrieval Timestamp (UTC)"},
+    )
 
     body = f"""
 <main>
@@ -1658,7 +2032,7 @@ def build_validation_appendix(inner_only: bool = False) -> str:
 
   <h2 id="a-manifest">2. Cryptographic SHA-256 Data Provenance (<code>data/DATA_MANIFEST.tsv</code>)</h2>
   <p>In accordance with open-science best practices, raw public sequence downloads ({total_mb} MB across {n_total} tracked records: {n_payload} bit-exact biological sequence/metadata files plus {n_zip} dynamically compressed NCBI Datasets <code>.zip</code> container wrappers) are not stored inside Git. Instead, every file is pinned by its exact public download URL, UTC ISO-8601 retrieval timestamp, byte size, and SHA-256 digest in <code>data/DATA_MANIFEST.tsv</code>.</p>
-  {df_to_html_table(man_sum)}
+  {man_tbl_html}
   <p>Verify all local downloads against the cryptographic manifest at any time via:</p>
   <pre>conda activate mito_origin
 python3 scripts/00_verify_data_manifest.py --verify</pre>

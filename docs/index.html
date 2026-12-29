@@ -306,13 +306,22 @@ figcaption strong { color: var(--navy); }
 table {
   width: 100%;
   border-collapse: collapse;
-  margin: 1.2rem 0;
-  font-size: 0.86rem;
+  margin: 1.05rem 0;
+  font-size: 0.835rem;
+  line-height: 1.34;
+  font-variant-numeric: tabular-nums;
 }
-.table-wrap { overflow-x: auto; margin: 1.2rem 0; }
+table.table-wide {
+  font-size: 0.79rem;
+  line-height: 1.30;
+}
+table.table-wide th, table.table-wide td {
+  padding: 0.30rem 0.40rem;
+}
+.table-wrap { overflow-x: auto; margin: 1.05rem 0; }
 th, td {
   border: 1px solid var(--border);
-  padding: 0.5rem 0.68rem;
+  padding: 0.35rem 0.48rem;
   text-align: left;
   vertical-align: top;
 }
@@ -320,6 +329,15 @@ th {
   background: var(--navy);
   color: #ffffff;
   font-weight: 600;
+  white-space: normal;
+  line-height: 1.22;
+  vertical-align: bottom;
+}
+th.col-num, td.col-num {
+  text-align: right;
+  white-space: nowrap;
+}
+td.col-tight {
   white-space: nowrap;
 }
 tr:nth-child(even) td { background: var(--surface); }
@@ -479,7 +497,28 @@ details.skill-card summary:hover { background: #f1f5f9; }
   h1, h2, h3, h4, .part-header { break-after: avoid; page-break-after: avoid; }
   thead { display: table-header-group; }
   tr { break-inside: avoid; page-break-inside: avoid; }
-  table { font-size: 8.2pt; }
+  .table-wrap { overflow: visible !important; }
+  table {
+    width: 100% !important;
+    table-layout: fixed;
+    font-size: 7.5pt;
+    line-height: 1.24;
+  }
+  table.table-wide {
+    font-size: 6.5pt;
+    line-height: 1.20;
+  }
+  th, td {
+    padding: 2.6pt 3.4pt;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+  }
+  table.table-wide th, table.table-wide td {
+    padding: 2.1pt 2.6pt;
+  }
+  th.col-num, td.col-num, td.col-tight {
+    white-space: normal;
+  }
 }
 </style></head><body><header class="topbar"><div class="topbar-brand"><a href="index.html">Bacterial Origin of Mitochondria &middot; Open Study</a></div><nav class="topbar-nav"><a href="index.html" class="active">Overview Portal</a><a href="general_report.html">General Audience Report</a><a href="technical_report.html">Full Technical Manuscript</a><a href="validation_appendix.html">Validation and Reproducibility Appendix</a><a href="full_compendium.html#print" class="pdf-link" title="Open all-in-one printable compendium and save complete PDF">Full PDF (All-in-One)</a></nav></header>
 <main class="layout-single">
