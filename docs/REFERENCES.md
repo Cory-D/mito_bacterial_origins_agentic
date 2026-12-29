@@ -95,7 +95,7 @@ Every journal citation below has been programmatically verified against the **Cr
     * **ClipKIT v2.17.0:** Steenwyk, J. L., Buida, T. J., Li, Y., Shen, X.-X., & Rokas, A. (2020). *PLOS Biology*, 18(12), e3001007. https://doi.org/10.1371/journal.pbio.3001007
     * **Prodigal v2.6.3:** Hyatt, D., Chen, G.-L., LoCascio, P. F., Land, M. L., Larimer, F. W., & Hauser, L. J. (2010). *BMC Bioinformatics*, 11, 119. https://doi.org/10.1186/1471-2105-11-119
     * **Barrnap v1.10.5:** Seemann, T. Basic Rapid Ribosomal RNA Predictor. https://github.com/tseemann/barrnap
-    * **GFmix (commit `aafc235`):** Susko, E., Muñoz-Gómez, S. A., & Roger, A. J. https://github.com/TheBrownLab/gfmix (see `[1]`)
+    * **GFmix (commit `aafc235`):** Susko, E., Muñoz-Gómez, S. A., & Roger, A. J. https://github.com/TheBrownLab/gfmix (Muñoz-Gómez et al., 2022)
 
 ---
 

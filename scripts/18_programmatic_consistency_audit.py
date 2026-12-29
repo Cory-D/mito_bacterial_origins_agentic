@@ -255,6 +255,11 @@ def main() -> None:
         missing_targets = sorted(set(cites) - set(ids))
         check(f"{html_p.name} all #ref-N links resolve", len(missing_targets) == 0, f"missing={missing_targets}" if missing_targets else f"{len(cites)} links verified")
 
+        # Verify zero truncated external URLs (unbalanced parentheses, e.g., Elsevier DOIs like 10.1016/s0167-4889(02)00265-3)
+        ext_urls = re.findall(r'href="(https?://[^"]+)"', ht)
+        bad_urls = [u for u in ext_urls if u.count("(") != u.count(")")]
+        check(f"{html_p.name} all external DOI/URL hrefs have balanced parentheses", len(bad_urls) == 0, "; ".join(bad_urls) if bad_urls else f"{len(ext_urls)} URLs intact")
+
         # Verify zero duplicate HTML id="..." attributes
         all_ids = re.findall(r'\bid="([^"]+)"', ht)
         dup_ids = sorted({x for x in all_ids if all_ids.count(x) > 1})

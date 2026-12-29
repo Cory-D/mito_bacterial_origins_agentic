@@ -617,11 +617,18 @@ def parse_references(ref_md: Path) -> Dict[int, str]:
         s = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", s)
         s = re.sub(r"\*([^*]+)\*", r"<em>\1</em>", s)
         s = re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
-        s = re.sub(
-            r"(https?://[^\s<)]+)",
-            r'<a href="\1" target="_blank" rel="noopener noreferrer">\1</a>',
-            s,
-        )
+        def _linkify_url(m_url: re.Match) -> str:
+            u = m_url.group(1)
+            tail = ""
+            while u and u[-1] in ".,;:*":
+                tail = u[-1] + tail
+                u = u[:-1]
+            while u.endswith(")") and u.count(")") > u.count("("):
+                tail = ")" + tail
+                u = u[:-1]
+            return f'<a href="{u}" target="_blank" rel="noopener noreferrer">{u}</a>{tail}'
+
+        s = re.sub(r"(https?://[^\s<]+)", _linkify_url, s)
         master_refs[num] = s
     return master_refs
 
