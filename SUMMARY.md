@@ -1,6 +1,6 @@
 # Mitochondria likely branched immediately after *Magnetococcia*, as the deep sister lineage to all crown Alphaproteobacteria
 
-> **Investigative Summary (`v3.0.0`)** · Structured in the claim–evidence–limitations–provenance format inspired by *Claude Conjectures* (`conjectures.claude.com`), backed by an open, strictly CPU-reproducible 17-stage pipeline (`<= 10` CPUs, `<= 24 GiB` RAM), completed `32h 56m` firewalled clean-room replication (`cleanroom_v6`), 563 SHA-256-hashed primary genomic records ([`data/DATA_MANIFEST.tsv`](data/DATA_MANIFEST.tsv)), and 73 programmatically verified references ([`docs/REFERENCES.md`](docs/REFERENCES.md)).
+> **Investigative Summary (`v3.0.0`)** · Structured in the claim–evidence–limitations–provenance format inspired by *Claude Conjectures* (`conjectures.claude.com`), backed by an open, CPU-reproducible 17-stage pipeline (validated within a modest default `10`-thread, `24 GiB` RAM workstation footprint; configurable in [`config/config.yaml`](config/config.yaml)), completed `32h 56m` firewalled clean-room replication (`cleanroom_v6`), 563 SHA-256-hashed primary genomic records ([`data/DATA_MANIFEST.tsv`](data/DATA_MANIFEST.tsv)), and 73 programmatically verified references ([`docs/REFERENCES.md`](docs/REFERENCES.md)).
 
 ---
 

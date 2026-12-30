@@ -1,19 +1,21 @@
 #!/usr/bin/env bash
 # End-to-end reproducible CPU-only pipeline for investigating the bacterial
-# origin of mitochondria (strictly capped at <= 10 CPUs and <= 24 GiB RAM via
-# config/config.yaml and scripts/resource_guard.py).
+# origin of mitochondria (defaults to 10 threads and a 24 GiB RAM safety cap via
+# config/config.yaml and scripts/resource_guard.py; configurable for any machine).
 set -euo pipefail
 
 CONFIG="${1:-config/config.yaml}"
+CFG_CPUS="$(awk '/^  max_cpus:/{print $2; exit}' "${CONFIG}" 2>/dev/null || true)"
+CFG_CPUS="${CFG_CPUS:-10}"
 
 echo "======================================================================"
-echo " Mitochondrial Origin Phylogenomic Pipeline (CPU-only, <=10 CPU, <=24G)"
-echo " Config: ${CONFIG}"
+echo " Mitochondrial Origin Phylogenomic Pipeline (CPU-only, config=${CONFIG})"
+echo " Configured max_cpus: ${CFG_CPUS} (adjust compute.* in ${CONFIG} as desired)"
 echo "======================================================================"
 
 export OPENBLAS_NUM_THREADS=1
 export MKL_NUM_THREADS=1
-export OMP_NUM_THREADS=10
+export OMP_NUM_THREADS="${OMP_NUM_THREADS:-${CFG_CPUS}}"
 
 mkdir -p data results/{qc,diagnostics,figures,trees,perturbation,hypothesis_tests,simulations,frontier,trackB_nuclear_egt,trackC_rrna_dna,trackD_protein_import,h2_oxphos_ecology,pressure_tests,thermometer}
 

@@ -424,7 +424,7 @@ def main() -> None:
     with open(args.config) as fh:
         cfg = yaml.safe_load(fh)
 
-    max_cpus = min(int(cfg["compute"]["max_cpus"]), 10)
+    max_cpus = max(1, int(cfg["compute"]["max_cpus"]))
     seed = int(cfg["phylogenetics"]["random_seed"])
 
     super_faa = Path("data/trimmed/supermatrix_bmge.faa")

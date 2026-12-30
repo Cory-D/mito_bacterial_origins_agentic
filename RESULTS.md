@@ -143,7 +143,7 @@ Full tables: [`results/frontier/frontier3_potts_mito_vs_null.tsv`](results/front
 
 ## 6. Phase 2 Pressure Tests: Complementary Gene Sets, Alternative Models, and Bayesian Adequacy
 
-To pressure-test our 38-gene mtDNA proteome conclusions against completely independent genomic compartments and evolutionary frameworks, we ran four orthogonal cross-compartment suites under strict resource caps (`<= 10 CPUs`, `-mem 20G`, `RLIMIT_AS = 24 GiB`):
+To pressure-test our 38-gene mtDNA proteome conclusions against completely independent genomic compartments and evolutionary frameworks, we ran four orthogonal cross-compartment suites within our default workstation footprint (`10` CPU threads, `-mem 20G`, `RLIMIT_AS = 24 GiB`; configurable via `config/config.yaml`):
 
 ### 6.1 Nuclear-Encoded Mitochondrial Metabolic EGT Proteome (`scripts/10_trackB_nuclear_egt.py`)
 * **Zero gene overlap with mtDNA:** 20 universally conserved soluble nuclear-encoded mitochondrial proteins across 12 plastid-free eukaryotes (Opisthokonta, Amoebozoa, Discoba, Stramenopiles, Alveolata) against the same 107 GTDB v232 bacteria.

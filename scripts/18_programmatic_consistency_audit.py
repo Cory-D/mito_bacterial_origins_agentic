@@ -176,6 +176,7 @@ def main() -> None:
         (r"≤\s*14\s+Threads|<=\s*14\s+CPUs", "Stale CPU cap 14 (actual: 10)"),
         (r"\[Missing figure:", "Missing embedded figure placeholder in HTML"),
         (r"\*\*100%\s+of\s+complete", "Unrendered markdown ** inside HTML"),
+        (r"\*<em>|</em>\*|\*\*", "Unrendered markdown asterisk/bold leak inside HTML"),
         (r"`[^`]+`", "Unrendered markdown backticks inside HTML"),
         (r"--font-serif|Georgia|Times New Roman|Liberation Serif|Cambria", "Serif font stack inside HTML"),
         (r"Some liked it hot|thermogenic|thermometer|paleothermometry|IVYWREL|\bCvP\b", "Excluded temperature side-quest inside HTML"),
@@ -255,10 +256,24 @@ def main() -> None:
         missing_targets = sorted(set(cites) - set(ids))
         check(f"{html_p.name} all #ref-N links resolve", len(missing_targets) == 0, f"missing={missing_targets}" if missing_targets else f"{len(cites)} links verified")
 
-        # Verify zero truncated external URLs (unbalanced parentheses, e.g., Elsevier DOIs like 10.1016/s0167-4889(02)00265-3)
+        # Verify balanced-parenthesis external URLs
         ext_urls = re.findall(r'href="(https?://[^"]+)"', ht)
         bad_urls = [u for u in ext_urls if u.count("(") != u.count(")")]
         check(f"{html_p.name} all external DOI/URL hrefs have balanced parentheses", len(bad_urls) == 0, "; ".join(bad_urls) if bad_urls else f"{len(ext_urls)} URLs intact")
+
+        # Verify zero gauche inline bolding in section text (<strong> allowed ONLY on Figure/Table callouts, captions, & panel letters)
+        sec_only = re.sub(r'<ol class="refs">.*?</ol>', "", ht, flags=re.S)
+        allowed_strong = re.compile(
+            r"^(?:Figures?\s+\d+[A-Za-z0-9–-]*|Tables?\s+\d+[A-Za-z0-9–-]*|Figure\s+\d+\..*|Table\s+\d+\..*|\([A-D]\)|Study At a Glance\.|Graphical Abstract\.)$",
+            flags=re.S,
+        )
+        import html as _html_mod
+        bad_strong = []
+        for m_st in re.finditer(r"<strong\b[^>]*>(.*?)</strong>", sec_only, flags=re.S):
+            pl = _html_mod.unescape(re.sub(r"<[^>]+>", "", m_st.group(1))).strip()
+            if not allowed_strong.match(pl):
+                bad_strong.append(pl[:50])
+        check(f"{html_p.name} zero non-Figure/Table inline bolding in section text", len(bad_strong) == 0, "; ".join(bad_strong[:5]) if bad_strong else "clean")
 
         # Verify zero duplicate HTML id="..." attributes
         all_ids = re.findall(r'\bid="([^"]+)"', ht)

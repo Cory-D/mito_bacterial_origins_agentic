@@ -21,13 +21,13 @@ import yaml
 
 
 def load_compute_limits(config_path: Path = Path("config/config.yaml")) -> Tuple[int, int, int]:
-    """Return (max_cpus, max_ram_gb, iqtree_mem_gb) with conservative hard ceilings."""
+    """Return (max_cpus, max_ram_gb, iqtree_mem_gb) configured in config/config.yaml."""
     with open(config_path) as fh:
         cfg = yaml.safe_load(fh)
     comp = cfg.get("compute", {})
-    max_cpus = min(int(comp.get("max_cpus", 10)), 10)
-    max_ram_gb = min(int(comp.get("max_ram_gb", 24)), 24)
-    iqtree_mem_gb = min(int(comp.get("iqtree_mem_gb", 20)), max_ram_gb - 2)
+    max_cpus = max(1, int(comp.get("max_cpus", 10)))
+    max_ram_gb = max(4, int(comp.get("max_ram_gb", 24)))
+    iqtree_mem_gb = max(2, min(int(comp.get("iqtree_mem_gb", 20)), max_ram_gb - 2))
     return max_cpus, max_ram_gb, iqtree_mem_gb
 
 

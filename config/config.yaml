@@ -1,9 +1,12 @@
 # Central configuration for the Mitochondrial Origin Phylogenomic Pipeline
-# Strictly CPU-only; max_cpus capped at <= 10 per user hardware constraint.
+# CPU-only workflow (no GPUs required). The default limits below (10 threads,
+# 24 GiB RAM ceiling) match our primary and clean-room validation runs and fit
+# comfortably on a standard workstation; users may lower or raise them freely
+# to match laptops, desktops, or multi-core servers without altering results.
 
 compute:
   max_cpus: 10
-  # Hard RAM ceilings for standard 32-64 GiB workstations
+  # Configurable virtual-memory safety ceiling (peak actual usage is ~10-14 GiB)
   max_ram_gb: 24
   iqtree_mem_gb: 20
   # Threads per parallel worker when running multi-gene jobs

@@ -454,7 +454,7 @@ def main() -> None:
     with open(args.config) as fh:
         cfg = yaml.safe_load(fh)
 
-    max_cpus = min(int(cfg["compute"]["max_cpus"]), 14)
+    max_cpus = max(1, int(cfg["compute"]["max_cpus"]))
     marker_meta = {m["name"]: m for m in cfg["markers"]["core_genes"]}
     marker_names = list(marker_meta.keys())
     evalue_cutoff = float(cfg["qc"]["hmm_evalue_cutoff"])

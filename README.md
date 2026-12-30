@@ -54,9 +54,9 @@ Building on landmark studies by Martijn, Ettema, Muñoz-Gómez, Susko, Roger, an
 ├── LICENSE                          # MIT License
 ├── environment.yml                  # Cross-platform conda-forge + bioconda specification
 ├── environment.lock.yml             # Exact audited package versions (IQ-TREE 3.1.4, etc.)
-├── run_pipeline.sh                  # Complete 17-stage CPU-only pipeline (<=10 CPUs, <=24 GiB RAM)
+├── run_pipeline.sh                  # Complete 17-stage CPU-only pipeline (configurable threads/RAM)
 ├── config/
-│   └── config.yaml                  # CPU/RAM caps, GTDB taxon quotas, 39 core markers, seeds
+│   └── config.yaml                  # Configurable CPU/RAM settings, GTDB taxon quotas, 39 core markers, seeds
 ├── docs/
 │   ├── index.html                   # Concise offline Overview Portal + splash graphical abstract
 │   ├── general_report.html          # Standalone offline General Audience Report (6 bespoke figures)
@@ -75,7 +75,7 @@ Building on landmark studies by Martijn, Ettema, Muñoz-Gómez, Susko, Roger, an
 │   ├── orthogonal-protein-import-h2-validation/SKILL.md
 │   └── oxphos-innovation-and-loss-control-validation/SKILL.md
 ├── scripts/
-│   ├── resource_guard.py            # Hard OS RLIMIT_AS (24 GiB) and thread/nice enforcement
+│   ├── resource_guard.py            # Configurable CPU thread/nice and RLIMIT_AS memory guardrails
 │   ├── 00_verify_data_manifest.py   # Generate or verify 563 SHA-256 dataset digests
 │   ├── 01_select_taxa.py            # Balanced GTDB v232 sampling (51 Alpha orders) + 23 mtDNAs
 │   ├── 02_fetch_proteomes.py        # NCBI Datasets CLI + Prodigal v2.6.3 MAG translation
@@ -123,7 +123,7 @@ Building on landmark studies by Martijn, Ettema, Muñoz-Gómez, Susko, Roger, an
 
 ## Independent Replication Quickstart
 
-Raw multi-hundred-MB genome archives are **not** stored in Git; `./run_pipeline.sh` fetches them directly from pinned GTDB v232, NCBI Datasets/RefSeq, and UniProt endpoints and verifies SHA-256 checksums against [`data/DATA_MANIFEST.tsv`](data/DATA_MANIFEST.tsv):
+Raw multi-hundred-MB genome archives are **not** stored in Git; `./run_pipeline.sh` fetches them directly from pinned GTDB v232, NCBI Datasets/RefSeq, and UniProt endpoints and verifies SHA-256 checksums against [`data/DATA_MANIFEST.tsv`](data/DATA_MANIFEST.tsv). By default, [`config/config.yaml`](config/config.yaml) uses the modest workstation ceiling (`max_cpus: 10`, `max_ram_gb: 24`; peak actual usage ~10–14 GiB) employed in our primary and clean-room validation runs, and you may freely lower or raise these settings for laptops or larger multi-core servers without altering biological conclusions:
 
 ```bash
 # 1. Create the exact locked CPU-only Conda environment (bypasses Anaconda defaults ToS)
@@ -135,7 +135,7 @@ conda activate mito_origin
 git clone https://github.com/TheBrownLab/gfmix.git tools/gfmix
 (cd tools/gfmix && git checkout aafc235 && make CC="${CC:-gcc}" CFLAGS="-O3")
 
-# 3. Execute the full 17-stage pipeline (strictly capped at <=10 CPUs, <=24 GiB RAM)
+# 3. Execute the full 17-stage pipeline (adjust compute.max_cpus / max_ram_gb in config/config.yaml if desired)
 ./run_pipeline.sh config/config.yaml
 
 # 4. Verify SHA-256 integrity of all 563 tracked manifest records

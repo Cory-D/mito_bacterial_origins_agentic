@@ -25,13 +25,13 @@ Use this protocol to test whether absence of derived Crown Alphaproteobacterial 
    * Confirm the bi-directional bacterial ecological flip (Class III): ancestral anaerobic B12 (*CbiG_mid*) retained in `35/55` (`63.6%`) *Magnetococcia* and `13/59` outgroups but lost on the `H2` stem (`1/36` Cohort A, `0/24` Cohort B Crown Alpha), replaced by aerobic B12 (*CobT*, *CobS_N*), F1-ATPase inhibitor zeta, and *GcrA* (`0/55` *Magnetococcia*, `0–1/59` outgroups vs. `69–92%` Crown Alpha).
 
 4. **Single-Gene `IQ-TREE 3` PMSF `LG+C20+F+G4` Phylogenies with Pure Unrooted `.treefile` Bipartition Audits:**
-   * For all `11` mitochondrial Class I + Class II markers, align with `MAFFT --auto`, trim with `BMGE` (falling back to `ClipKIT smart-gap` if `< 60` columns), and infer two-step PMSF `LG+C20+F+G4` trees (`1,000` SH-aLRT + `1,000` UFBoot, `<= 10` CPUs, `-mem 20G`) via `IQ-TREE 3`.
+   * For all `11` mitochondrial Class I + Class II markers, align with `MAFFT --auto`, trim with `BMGE` (falling back to `ClipKIT smart-gap` if `< 60` columns), and infer two-step PMSF `LG+C20+F+G4` trees (`1,000` SH-aLRT + `1,000` UFBoot, thread/memory limits read from `config/config.yaml`) via `IQ-TREE 3`.
    * Audit support values strictly as **unrooted bipartitions directly on `.treefile`** (never calling `dendropy.Tree.reroot_at_edge()`, which shifts branch-support labels across rerooted edges) and guard against the unrooted complement-side bug when testing for non-Alphaproteobacterial HGT (`results/h2_oxphos_ecology/h2_oxphos_ml_tree_validation.tsv`).
 
 ## Reproducible Execution Command
 
 ```bash
 conda activate mito_origin
-export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=10
-nice -n 10 python3 scripts/14c_h2_oxphos_and_ecology_validation.py --config config/config.yaml --threads 10
+export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+nice -n 10 python3 scripts/14c_h2_oxphos_and_ecology_validation.py --config config/config.yaml
 ```

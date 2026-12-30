@@ -495,11 +495,11 @@ def build_and_infer_tree(
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", type=str, default="config/config.yaml")
-    ap.add_argument("--threads", type=int, default=10)
+    ap.add_argument("--threads", type=int, default=None)
     args = ap.parse_args()
 
     max_cpus, max_ram_gb, iqtree_mem_gb = load_compute_limits(Path(args.config))
-    n_threads = min(max_cpus, args.threads)
+    n_threads = max_cpus if args.threads is None else max(1, args.threads)
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     TREE_DIR.mkdir(parents=True, exist_ok=True)
     t_start = time.time()

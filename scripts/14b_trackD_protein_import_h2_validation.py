@@ -2129,7 +2129,8 @@ def main() -> None:
     max_cpus, max_ram_gb, iq_mem_gb = load_compute_limits(args.config)
     ram_fn = make_ram_limiter(max_ram_gb)
     try:
-        os.sched_setaffinity(0, set(range(max_cpus)))
+        avail = sorted(os.sched_getaffinity(0))
+        os.sched_setaffinity(0, set(avail[:max_cpus]))
     except Exception:
         pass
     try:

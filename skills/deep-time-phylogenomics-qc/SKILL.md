@@ -14,7 +14,7 @@ Use this protocol whenever testing ancient (>1 Gya) endosymbiotic or prokaryotic
     $(awk '/^dependencies:/{f=1;next} f && /^  - /{sub(/^  - /,""); print}' environment.lock.yml)
   conda activate mito_origin
   ```
-* Always enforce CPU and RAM caps (`config/config.yaml` + `scripts/resource_guard.py`: `<= 10` CPUs, `OPENBLAS_NUM_THREADS=1`, `iqtree3 -mem 20G`, OS `RLIMIT_AS = 24 GiB`).
+* Configure CPU thread and RAM guardrails via `config/config.yaml` and `scripts/resource_guard.py` (defaulting to `10` CPUs, `OPENBLAS_NUM_THREADS=1`, `iqtree3 -mem 20G`, and OS `RLIMIT_AS = 24 GiB`, and scalable down or up to match available workstation or server resources).
 
 ## Step-by-Step Procedure
 
