@@ -13,15 +13,15 @@ All analyses run **entirely on standard CPUs** without GPU hardware. Our primary
 | :--- | :--- | :--- | :--- |
 | **Python** | `3.11.18` (CPython) | Orchestration, diagnostics, 2D-GFmix tilting, Zero-Sum Potts DCA, CSI scanner | Locked in [`environment.lock.yml`](../environment.lock.yml) |
 | **IQ-TREE 3** | `3.1.4` (Linux x86_64, Sep 29 2026) | `LG+C60`, `ELM+C60`, `Q.pfam+C60+F+R6`, `EX_EHO`, `GHOST`, `NONREV`/Rootstrap, `AliSim`, `AU` tests, `-asr` | Verified `[54, 55]` |
-| **GFmix (C + R engine)** | Git commit `aafc235` (`gcc -O3`, R `4.5.3`) | Non-stationary `1D-GFmix` and `2D-GFmix` Felsenstein mixture likelihood (`alpha_est_mix_rt`, `treecns`, `rert`) | Compiled and verified `[1, 60]` |
+| **GFmix (C + R engine)** | Git commit `aafc235` (`gcc -O3`, R `4.5.3`) | Non-stationary `1D-GFmix` and `2D-GFmix` Felsenstein mixture likelihood (`alpha_est_mix_rt`, `treecns`, `rert`) | Compiled and verified `[1, 77]` |
 | **PhyloBayes-MPI** | `1.9` (`OpenMPI 4.1.6`, `pb_mpi`, `readpb_mpi`) | Infinite-mixture Bayesian `CAT-GTR+G4` MCMC (2 chains × 5 MPI ranks) + Posterior Predictive Simulations (`-comp`, `-div`) | Verified `[56]` |
-| **ASTER / ASTRAL-IV** | `v1.25.4.8` (with integrated CASTLES-2) | Quartet-based multi-gene species-tree summary on mtDNA (38 genes) and nuclear metabolic EGT (15–17 genes) | Verified `[57]` |
+| **ASTER / ASTRAL-IV** | `1.25` / binary `v1.25.4.8` (with integrated CASTLES-2) | Quartet-based multi-gene species-tree summary on mtDNA (38 genes) and nuclear metabolic EGT (17 pre-concatenation gene trees) | Verified `[57]` |
 | **MAFFT** | `v7.526` (`--localpair --maxiterate 1000`) | High-accuracy L-INS-i iterative multiple sequence alignment | Verified `[58]` |
 | **HMMER** | `3.4` (Aug 2023) | Competitive two-round `hmmbuild` / `hmmsearch` / `phmmer` ortholog extraction | Verified `[59]` |
 | **HH-suite3** | `3.3.0` (`hhmake`, `hhalign`) | Exhaustive C-terminal mitofilin profile-profile remote homology audit (`α-Mic60`) in the protein-import panel | Verified `[73]` |
-| **BMGE** / **ClipKIT** | `1.12` (`BLOSUM30`) / `2.17.0` (`smart-gap`) | Entropy-based block trimming vs. parsimony-informative site retention | Verified `[60]` |
-| **Prodigal** | `v2.6.3` | Deterministic bacterial ORF translation for unannotated GTDB MAGs | Verified `[60]` |
-| **Barrnap** | `1.10.5` (conda build `1.10.6`) | Hidden-Markov `16S` and `23S` rRNA coordinate and sequence extraction | Verified `[60]` |
+| **BMGE** / **ClipKIT** | `1.12` (`BLOSUM30`) / `2.17.0` (`smart-gap`, `kpic-gappy`) | Entropy-based block trimming vs. parsimony-informative site retention | Verified `[60, 74]` |
+| **Prodigal** | `v2.6.3` | Deterministic bacterial ORF translation for unannotated GTDB MAGs | Verified `[75]` |
+| **Barrnap** | `1.10.6` | Hidden-Markov `16S` and `23S` rRNA coordinate and sequence extraction | Verified `[76]` |
 
 ---
 

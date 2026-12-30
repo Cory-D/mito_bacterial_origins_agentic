@@ -181,6 +181,8 @@ def main() -> None:
         (r"--font-serif|Georgia|Times New Roman|Liberation Serif|Cambria", "Serif font stack inside HTML"),
         (r"Some liked it hot|thermogenic|thermometer|paleothermometry|IVYWREL|\bCvP\b", "Excluded temperature side-quest inside HTML"),
         (r"&amp;[A-Za-z0-9#]+;", "Double-escaped HTML entity inside HTML"),
+        (r"1,711\.2|2,226\.9|\+163\.0 lnL|\+776\.6 lnL|8,385 taxon pairs|Moramonas marocensis|excluding only <em>atp9</em>|5-Model Graft Surgery|5-model graft surgery|Barrnap v?1\.10\.5|proof-of-principal|73 [Pp]rogrammatically [Vv]erified|−1,161`? to `?−1,660", "Stale numerical/methodological value caught in adversarial audit"),
+        (r"WEAK OR UNRESOLVED|WEAK_OR_UNRESOLVED|D2 mtHsp70 Zero Swapping|D3 Core6 H2 AU Topology|D4 MPP M16AB Bacterial Origin|Class III H2 Ecological Switch", "Unmapped raw internal enum key in HTML table"),
     ]
 
     for doc in public_docs:
@@ -192,6 +194,9 @@ def main() -> None:
             prose_only = prose_only.replace("Nature Ecology &amp; Evolution", "")
             m_amp = re.search(r"&amp;| & ", prose_only)
             check(f"No prose ampersands in {doc.name}", m_amp is None, f"Matched '{m_amp.group(0)}' in {doc.name}" if m_amp else "clean")
+            prose_no_script = re.sub(r"<script>.*?</script>", "", prose_only, flags=re.S)
+            m_tex = re.search(r"\\[A-Za-z]+", prose_no_script)
+            check(f"No unconverted TeX commands in {doc.name}", m_tex is None, f"Matched '{m_tex.group(0)}' in {doc.name}" if m_tex else "clean")
         for pat, desc in banned_patterns:
             if ("inside HTML" in desc) and not is_html:
                 continue
@@ -215,11 +220,11 @@ def main() -> None:
     check("All relative Markdown links & images resolve", len(broken_links) == 0, "; ".join(broken_links) if broken_links else "0 broken links")
 
     # ------------------------------------------------------------------
-    # 5. Verify ALL inline [N] citations & HTML #ref-N anchors (1..73)
+    # 5. Verify ALL inline [N] citations & HTML #ref-N anchors (1..91)
     # ------------------------------------------------------------------
     ref_txt = (root / "docs/REFERENCES.md").read_text(encoding="utf-8")
     ref_nums = [int(x) for x in re.findall(r"^(\d+)\.\s+", ref_txt, flags=re.M)]
-    check("REFERENCES.md contiguous numbering 1..73", ref_nums == list(range(1, 74)), f"count={len(ref_nums)}")
+    check("REFERENCES.md contiguous numbering 1..91", ref_nums == list(range(1, 92)), f"count={len(ref_nums)}")
 
     for html_p, exp_figs in [
         (root / "docs/index.html", 1),
@@ -328,10 +333,15 @@ def main() -> None:
     check("general_report.html narrative free of specialist acronyms", len(jargon_hits) == 0, "; ".join(jargon_hits) if jargon_hits else "0 specialist acronyms")
     check("general_report.html contrasts prior work vs novel findings", "Established by Prior Researchers" in gen_narrative and "Potentially Novel in This Study" in gen_narrative, "present")
 
-    # Verify Technical Report contrasts prior foundations vs novel contributions
+    # Verify Technical Report contrasts prior foundations vs novel contributions & Table 7 Stage-1 vs Stage-2 polarity
     tec_txt = (root / "docs/technical_report.html").read_text(encoding="utf-8")
     check("technical_report.html contrasts prior foundations vs novel contributions",
           "Distinguishing Prior Foundations from Potentially Novel Contributions" in tec_txt, "present")
+    check("technical_report.html Table 7 Stage-1 (atp1/atp6/cob) vs Stage-2 (nad11/rps4) polarity",
+          bool(re.search(r"atp1.*?Stage 1 \(Pre-Mag\)", tec_txt)) and
+          bool(re.search(r"nad11.*?Stage 2 \(H2\)", tec_txt)) and
+          bool(re.search(r"rps4.*?Stage 2 \(H2\)", tec_txt)),
+          "atp1->Stage 1, nad11/rps4->Stage 2 verified")
 
     # ------------------------------------------------------------------
     # 5b. Audit all skills/*/SKILL.md frontmatter, commands & script refs

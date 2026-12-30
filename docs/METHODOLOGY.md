@@ -69,7 +69,7 @@ GTDB v232 (878,998 bacterial genomes)     NCBI RefSeq Organelles (23 slow eukary
                                   │
                                   ▼  [09_frontier_methods.py .. 12_model_pressure_tests.py]
             NONREV Rootstrap + 2D-GFmix + Zero-Sum Potts DCA | Nuclear-EGT | 16S+23S rRNA
-            5-Model Graft Surgery + ASTRAL-IV + PhyloBayes-MPI CAT-GTR + PPS Adequacy
+            Frozen-Backbone Graft Surgery (3 Models) + ASTRAL-IV + PhyloBayes-MPI CAT-GTR + PPS Adequacy
                                   │
                                   ▼  [14_validate_magnetococcia_csis.py .. 14c_h2_oxphos_and_ecology_validation.py]
             All-56 Magnetococcia CSIs (nad11/rps4) | Protein-Import TimA->Mic60, Core6/5, MPP, Cohort B
@@ -89,7 +89,7 @@ GTDB v232 (878,998 bacterial genomes)     NCBI RefSeq Organelles (23 slow eukary
 | **Non-Stationary Composition** | **GFmix** (`C60+F+G4+GFmix`) | Branch-specific GARP↔FYMINK (GC/AT) compositional drift along every branch |
 | **Heterotachy** | **GHOST** (`LG+FO*H4`) | Endosymbiosis-induced shifts in evolutionary rates across protein sites |
 | **Compositional Site-Stripping** | Removing top 10%–40% $\chi^2$-divergent sites | Tests whether placement depends on AT/GC-biased columns (Martijn et al. 2018) |
-| **Fast-Site Stripping** | Removing top 20%–40% fastest sites (`--wsr`) | Tests saturation and rapid-evolution LBA |
+| **Fast-Site Stripping** | Removing top 20%–40% fastest sites (`--rate`) | Tests saturation and rapid-evolution LBA |
 | **Alphabet Recoding** | SR4 (`GTR+F+G4`) | Extreme compositional homogenization (interpreted cautiously per Hernandez and Ryan 2021) |
 | **Biophysical Partitioning** | Soluble vs. Transmembrane; Ribosomal vs. Respiratory | Tests whether hydrophobic membrane-protein bias drives topology |
 | **Clade Jackknifing** | Dropping *Rickettsiales*, all AT-rich clades, non-Jakobid mtDNAs, or *Magnetococcia* | Directly diagnoses pairwise clade attraction traps |

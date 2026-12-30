@@ -433,7 +433,7 @@ def build_fig2(fig_dir: Path) -> None:
         )
 
     ax2.annotate(
-        "Biophysical Partitioning Rationale\nIsolating the 25 water-soluble proteins (blue/teal)\nremoves membrane hydrophobicity confounding and\nshifts unconstrained LG+C60 directly to H2",
+        "Biophysical Partitioning Rationale\nIsolating the 25 water-soluble proteins (blue/teal)\nremoves membrane hydrophobicity confounding and\nshifts unconstrained LG+C20 PMSF directly to H2",
         xy=(412, 0.425), xytext=(645, 0.84),
         fontsize=9.4, fontweight="medium", color=ED_NAVY,
         bbox=dict(boxstyle="round,pad=0.36", facecolor=ED_TEAL_BG, edgecolor=ED_TEAL, lw=1.0),
@@ -604,7 +604,7 @@ def build_fig4(fig_dir: Path) -> None:
     ax1.set_ylim(0, 0.94)
     ax1.set_xlabel("Model-Corrected Patristic Distance (substitutions per site under LG+C60+F+G4)", color=ED_SLATE)
     ax1.set_ylabel("Raw Uncorrected p-Distance (fraction differing)", color=ED_SLATE)
-    ax1.set_title("A. Deep-Time Substitution Saturation Across 8,385 Taxon Pairs (10,955 Amino-Acid Sites)",
+    ax1.set_title(f"A. Deep-Time Substitution Saturation Across {len(sat):,} Taxon Pairs (10,955 Amino-Acid Sites)",
                   loc="left", pad=10, color=ED_NAVY)
     ax1.legend(loc="upper left", fontsize=9.1, frameon=True, facecolor="#ffffff", edgecolor=ED_BORDER)
 
@@ -792,42 +792,52 @@ def build_fig6(fig_dir: Path) -> None:
             gc_s = f"GARP/FYMINK {np.mean(gf_vals):.2f}, AT-rich" if gf_vals else "AT-rich"
         return len(keys), (float(np.mean([x_dist[k] for k in keys])) if keys else 1.5), gc_s
 
-    clade_rows = [
-        ("Beta / Gamma / Zeta Outgroups",
-         *mean_d_and_gc(lambda k: k.startswith("OUT_")), ED_SLATE_MUTED, 0.0, False),
+    named_preds = [
+        ("Beta / Gamma / Zeta / MNWR01 Outgroups",
+         lambda k: k.startswith("OUT_"), ED_SLATE_MUTED, 0.0, False),
         ("Magnetococcia (Basal Class)",
-         *mean_d_and_gc(lambda k: k.startswith("MAG_")), ED_MAG, 0.18, True),
-        ("Uncultured Deep Alpha (Rs-D84 / RF32)",
-         *mean_d_and_gc(lambda k: k in prok.index and prok.loc[k, "clade_tag"] in ("Rs-D84", "RF32", "UBA2136", "CAAHEQ01", "MC1")),
+         lambda k: k.startswith("MAG_"), ED_MAG, 0.18, True),
+        ("Uncultured Deep Alpha (Rs-D84 / RF32 / MC1)",
+         lambda k: k in prok.index and prok.loc[k, "clade_tag"] in ("Rs-D84", "RF32", "UBA2136", "CAAHEQ01", "MC1"),
          "#64748b", 0.36, False),
         ("Acetobacterales and Rhodospirillales",
-         *mean_d_and_gc(lambda k: k in prok.index and prok.loc[k, "clade_tag"] in ("Acetobacterales", "Rhodospirillales")),
+         lambda k: k in prok.index and prok.loc[k, "clade_tag"] in ("Acetobacterales", "Rhodospirillales"),
          ED_NAVY, 0.48, False),
-        ("Split #1: GC-Neutral Rickettsiales (f__JABCZZ01)",
-         *mean_d_and_gc(lambda k: k == "ALP_Rickettsiales_GCA_035765535_1"),
+        ("Split #1: GC-Neutral Rickettsiales (JABCZZ01)",
+         lambda k: k == "ALP_Rickettsiales_GCA_035765535_1",
          ED_TEAL, 0.48, True),
         ("Holosporales and Caedimonadales",
-         *mean_d_and_gc(lambda k: k in prok.index and prok.loc[k, "clade_tag"] in ("Holosporales", "Caedimonadales", "Paracaedibacterales")),
+         lambda k: k in prok.index and prok.loc[k, "clade_tag"] in ("Holosporales", "Caedimonadales", "Paracaedibacterales"),
          "#64748b", 0.56, False),
         ("Pelagibacterales (SAR11) and HIMB59",
-         *mean_d_and_gc(lambda k: k in prok.index and prok.loc[k, "clade_tag"] in ("Pelagibacterales", "HIMB59")),
+         lambda k: k in prok.index and prok.loc[k, "clade_tag"] in ("Pelagibacterales", "HIMB59"),
          "#d97706", 0.68, False),
         ("Split #2: 5 AT-Rich Rickettsiales",
-         *mean_d_and_gc(lambda k: k in prok.index and prok.loc[k, "clade_tag"] == "Rickettsiales" and k != "ALP_Rickettsiales_GCA_035765535_1"),
+         lambda k: k in prok.index and prok.loc[k, "clade_tag"] == "Rickettsiales" and k != "ALP_Rickettsiales_GCA_035765535_1",
          ED_AMBER, 0.78, True),
         ("Mitochondria: Gene-Rich Jakobids",
-         *mean_d_and_gc(lambda k: k in mito.index and mito.loc[k, "group"] == "Jakobida"),
+         lambda k: k in mito.index and mito.loc[k, "group"] == "Jakobida",
          ED_MITO, 0.88, True),
         ("Mitochondria: Other Eukaryotes",
-         *mean_d_and_gc(lambda k: k in mito.index and mito.loc[k, "group"] != "Jakobida"),
+         lambda k: k in mito.index and mito.loc[k, "group"] != "Jakobida",
          ED_MITO_SOFT, 0.88, True),
         ("Iodidimonas (Crown Lineage)",
-         *mean_d_and_gc(lambda k: k in prok.index and prok.loc[k, "clade_tag"] == "Iodidimonas"),
+         lambda k: k in prok.index and prok.loc[k, "clade_tag"] == "Iodidimonas",
          ED_TEAL_MID, 0.42, True),
-        ("Free-Living Crown Alpha (25 Orders)",
-         *mean_d_and_gc(lambda k: k.startswith("ALP_") and k in prok.index and prok.loc[k, "gc_percentage"] >= 54.0 and prok.loc[k, "clade_tag"] != "Iodidimonas"),
+    ]
+    assigned_keys = {k for k in x_dist if any(pred(k) for _, pred, *_ in named_preds)}
+    rem_keys = [k for k in x_dist if k not in assigned_keys]
+    n_rem_orders = int(prok.loc[[k for k in rem_keys if k in prok.index], "order"].nunique())
+
+    clade_rows = [
+        (lbl, *mean_d_and_gc(pred), col, sx, ib)
+        for lbl, pred, col, sx, ib in named_preds
+    ] + [
+        (f"Other Free-Living Crown Alpha ({n_rem_orders} Orders)",
+         *mean_d_and_gc(lambda k: k not in assigned_keys),
          ED_NAVY, 0.42, False),
     ]
+    assert sum(r[1] for r in clade_rows) == len(x_dist), f"Expected {len(x_dist)} leaves, got {sum(r[1] for r in clade_rows)}"
 
     fig, ax = plt.subplots(figsize=(10.6, 10.4))
     fig.patch.set_facecolor("#ffffff")
@@ -863,14 +873,17 @@ def build_fig6(fig_dir: Path) -> None:
             color=col if is_bold else ED_NAVY,
         )
 
+    m2b_df = pd.read_csv("results/trees/model_comparison_summary.tsv", sep="\t").set_index("label")
+    m2b_alrt = float(m2b_df.loc["M2b_LG_C60_PMSF_iter2", "mito_sister_alrt"])
+    m2b_ufb = float(m2b_df.loc["M2b_LG_C60_PMSF_iter2", "mito_sister_ufboot"])
     y_r1, y_r2 = ys[4], ys[7]
     box_y = ys[0] + 0.95
     ax.text(
         0.15, box_y,
         "Diagnostic Failure of Stationary LG+C60+F+G4: Rickettsiales Split by Genomic GC Content\n"
-        "• Pairs Mitochondria exclusively with 5 AT-rich Rickettsiales (32.6% mean GC, 100% UFBoot)\n"
-        "• Pulls GC-neutral Rickettsiales (f__JABCZZ01, 51.8% GC) out of its own order into Acetobacterales",
-        fontsize=9.3, fontweight="medium", color=ED_NAVY, va="bottom", ha="left", linespacing=1.26,
+        f"• Pairs Mitochondria exclusively with 5 AT-rich Rickettsiales (32.6% mean GC, {m2b_alrt:.1f}% SH-aLRT / {m2b_ufb:.0f}% UFBoot)\n"
+        "• Pulls GC-neutral Rickettsiales (JABCZZ01, 51.8% GC) out of its own order as sister to Acetobacterales",
+        fontsize=9.2, fontweight="medium", color=ED_NAVY, va="bottom", ha="left", linespacing=1.26,
         bbox=dict(boxstyle="round,pad=0.40", facecolor=ED_TEAL_BG, edgecolor=ED_TEAL, lw=1.1),
         zorder=8,
     )
@@ -890,8 +903,8 @@ def build_fig6(fig_dir: Path) -> None:
     ax.set_yticks([])
     ax.set_xlim(-0.08, 8.2)
     ax.set_ylim(-0.7, ys[0] + 2.65)
-    ax.set_xlabel("Mean Patristic Distance from Root (Substitutions per Site under Stationary LG+C60+F+G4 PMSF)", color=ED_SLATE)
-    ax.set_title("Summary Phylogram of Stationary C60 Tree (M2b): Sorting by Genomic GC% Tears Rickettsiales Apart",
+    ax.set_xlabel("Schematic Backbone With Tip Triangles Scaled to Mean Root-to-Tip Patristic Distance (Substitutions/Site, M2b)", color=ED_SLATE)
+    ax.set_title("Summary Phylogram of Stationary C60 Tree (M2b, n = 130 Taxa): Sorting by Genomic GC% Splits Rickettsiales",
                  loc="left", pad=12, color=ED_NAVY)
 
     fig.savefig(fig_dir / "fig6_best_phylogeny_cladogram.png", dpi=260, bbox_inches="tight")
@@ -1079,12 +1092,17 @@ def build_fig8(fig_dir: Path) -> None:
         if idx_lbl == 1:
             lbl.set_fontweight("bold")
             lbl.set_color(ED_TEAL)
+    b_idx = bdf.set_index("hypothesis")
+    tb_h4_gf = float(b_idx.loc["H4_Sister_Rickettsiales", "gfmix_deltaL"] - b_idx.loc["H2_Post_Magnetococcia", "gfmix_deltaL"])
+    tb_h4_c60 = float(b_idx.loc["H4_Sister_Rickettsiales", "deltaL"] - b_idx.loc["H2_Post_Magnetococcia", "deltaL"])
+    tb_h8_c60 = float(b_idx.loc["H8_Sister_Iodidimonas", "deltaL"] - b_idx.loc["H2_Post_Magnetococcia", "deltaL"])
+    tb_h8_gf = float(b_idx.loc["H8_Sister_Iodidimonas", "gfmix_deltaL"] - b_idx.loc["H2_Post_Magnetococcia", "gfmix_deltaL"])
     ax2.annotate(
         "GC-Balanced Nuclear-Encoded EGT (0% mtDNA Overlap)\n"
         "• H2 (post-Magnetococcia) ranks #1 constrained under both models\n"
-        "• Outperforms Rickettsiales (+142 to +163 lnL) and Iodidimonas (+777 lnL)",
-        xy=(1105, 1.0), xytext=(1640, 4.3),
-        fontsize=8.9, fontweight="medium", color=ED_NAVY,
+        f"• Outperforms Rickettsiales (+{tb_h4_gf:.1f} to +{tb_h4_c60:.1f} lnL) and Iodidimonas (+{tb_h8_c60:.1f} to +{tb_h8_gf:.1f} lnL)",
+        xy=(1105, 1.0), xytext=(1580, 4.3),
+        fontsize=8.8, fontweight="medium", color=ED_NAVY,
         bbox=dict(boxstyle="round,pad=0.36", facecolor=ED_TEAL_BG, edgecolor=ED_TEAL, lw=1.0),
         arrowprops=dict(arrowstyle="->", color=ED_TEAL, lw=1.5, connectionstyle="arc3,rad=-0.12"),
     )
@@ -1121,7 +1139,7 @@ def build_fig8(fig_dir: Path) -> None:
     ax3.legend(handles=leg_c, loc="upper right", bbox_to_anchor=(0.99, 0.86), fontsize=8.9, frameon=True, facecolor="#ffffff", edgecolor=ED_BORDER)
     clean_axes(ax3, "x")
     ax3.set_xlabel("16S + 23S rRNA Log-Likelihood Penalty ΔlnL (GTR+F+I+R4)   (← Better Fit [Shorter Bar] | Larger Penalty →)", color=ED_SLATE)
-    ax3.set_title("C. Non-Coding 16S + 23S Ribosomal RNA DNA (116 Taxa × 3,549 nt): Basal Magnetococcia Region Outperforms Crown Orders",
+    ax3.set_title("C. Non-Coding 16S + 23S Ribosomal RNA DNA (116 Taxa × 3,549 nt): Basal Magnetococcia Stem (H3, H1) Outperforms All Crown Orders",
                   loc="left", pad=8, color=ED_NAVY)
 
     fig.savefig(fig_dir / "fig8_phase2_pressure_tests.png", dpi=260, bbox_inches="tight")
@@ -2442,7 +2460,7 @@ def build_fig12_trackD_mpp_and_cohort_b(fig_dir: Path) -> None:
     ax_c.set_ylabel("Eukaryotic PF00012 Sequences")
     clean_axes(ax_c, grid_axis="y")
     ax_c.legend(loc="upper right", frameon=True, facecolor="white", edgecolor="#cbd5e1", fontsize=7.8)
-    ax_c.set_title(f"C. Core6 QC #1: mtHsp70 Paralog Purity ({mt_vals.median() - cy_vals.median():.0f}-bit Gulf)",
+    ax_c.set_title(f"C. Core6 QC Gate #1: mtHsp70 Paralog Purity ({mt_vals.median() - cy_vals.median():.0f}-bit Gulf)",
                    loc="left", fontsize=11.4, fontweight="bold", color="#16324f", pad=8)
 
     # --- Panel D (bottom-right): Out-of-Sample Taxon-Disjoint Cohort B Core6 AU Test ---
@@ -2516,7 +2534,7 @@ def build_gen_fig5_protein_import_proof(fig_dir: Path) -> None:
     ]
     tim_vals = [
         100.0 * ((out_a["Tim44_TimA"] > 0).sum() + (out_b["Tim44_TimA"] > 0).sum()) / (len(out_a) + len(out_b)),
-        100.0 * (mag_a_t1["Tim44_TimA"] > 0).mean(),
+        100.0 * (mag_a_all["Tim44_TimA"] > 0).mean(),
         100.0 * ((alp_a["Tim44_TimA"] > 0).sum() + (alp_b["Tim44_TimA"] > 0).sum()) / (len(alp_a) + len(alp_b)),
     ]
     mic_vals = [
@@ -2572,7 +2590,7 @@ def build_gen_fig5_protein_import_proof(fig_dir: Path) -> None:
             txt = "#1 best match (100% support after removing 4 co-cultured bacterial sequences)"
             ax2.text(3.0, i, txt, va="center", fontsize=9.1, fontweight="bold", color=ED_TEAL)
         else:
-            status = "Statistically ruled out" if rej else "Worse fit (ruled out in 2nd test)"
+            status = "Statistically ruled out" if rej else "Worse fit; ruled out in 5-gene and confirmation tests"
             ax2.text(dv + 2.5, i, f"−{dv:.0f} fit points  ({status})", va="center", fontsize=8.8,
                      color=ED_MITO if rej else ED_SLATE)
 
@@ -2836,7 +2854,7 @@ def build_gen_fig6_oxphos_and_b12_switch(fig_dir: Path) -> None:
     ax1.text(1.0, 134, "Genuine Secondary Loss\nCommon in outside bacteria (17–51%),\nlost in basal Magnetococcia",
              ha="center", va="top", fontsize=8.3, fontweight="medium", color=ED_AMBER,
              bbox=dict(boxstyle="round,pad=0.32", facecolor="#ffffff", edgecolor=ED_AMBER, lw=0.9))
-    ax1.text(5.0, 134, "Post-Magnetococcia Inventions\n0% in outside bacteria and 0% in Magnetococcia —\ninvented immediately before mitochondria emerged",
+    ax1.text(5.0, 134, "Post-Magnetococcia Respiratory Upgrades\n0% in outside bacteria and 0% in Magnetococcia —\nevolved on the stem after Magnetococcia branched off",
              ha="center", va="top", fontsize=8.3, fontweight="medium", color=ED_NAVY,
              bbox=dict(boxstyle="round,pad=0.32", facecolor="#ffffff", edgecolor=ED_TEAL, lw=0.9))
 
@@ -2854,10 +2872,10 @@ def build_gen_fig6_oxphos_and_b12_switch(fig_dir: Path) -> None:
     ax2 = fig.add_subplot(gs[1])
     items_b = [
         ("PF11761", "Oxygen-Free Vitamin B₁₂\n(CbiG — Ancestral)"),
-        ("PF06213", "Oxygen-Using Vitamin B₁₂\n(CobT — New Invention)"),
-        ("PF12556", "Oxygen-Using Vitamin B₁₂\n(CobS — New Invention)"),
-        ("PF07345", "ATP-Synthase Brake\n(Subunit ζ — New)"),
-        ("PF07750", "Cell-Division Switch\n(GcrA — New)"),
+        ("PF06213", "Oxygen-Using Vitamin B₁₂\n(CobT — Aerobic Switch)"),
+        ("PF12556", "Oxygen-Using Vitamin B₁₂\n(CobS — Aerobic Switch)"),
+        ("PF07345", "ATP-Synthase Brake\n(Subunit ζ — Post-Mag)"),
+        ("PF07750", "Cell-Division Regulator\n(GcrA — Post-Mag)"),
     ]
     b_out, b_mag, b_alp = zip(*[_pooled(pf) for pf, _ in items_b])
     xb = np.arange(len(items_b))
