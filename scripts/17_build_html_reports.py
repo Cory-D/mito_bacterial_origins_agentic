@@ -1112,11 +1112,6 @@ def build_portal_index(n_tec_refs: int) -> str:
   <h1>Where Did Mitochondria Come From?</h1>
   <p class="subtitle">An open computational investigation independently testing and corroborating the post-<em>Magnetococcia</em> origin of mitochondria across six orthogonal lines of genomic, bioenergetic, and biophysical evidence.</p>
 
-  <div class="callout callout-limit">
-    <div class="callout-title">Agentic Research and Human-Verification Disclosure</div>
-    <p style="margin:0;">Inspired by <a href="https://www.anthropic.com/conjectures" target="_blank" rel="noopener noreferrer">Claude Conjectures</a>, this study is an exploratory, non-peer-reviewed proof-of-principle testing agentic scientific workflows. While evolutionary framing, methodological skepticism, and iterative study direction were guided by Cory D. Dunn, software parameterization, pipeline scripting, literature curation, and analytical execution were performed agentically with Antigravity (Google DeepMind). Not every script, model deployment choice, workflow step, or intermediate outcome was manually inspected by human eyes; verification relied primarily on automated consistency gates, firewalled clean-room re-execution, and independent read-only AI review subagents (<a href="validation_appendix.html">Validation and Reproducibility Appendix</a>).</p>
-  </div>
-
   <div class="portal-grid">
     <div class="portal-card teal-top">
       <div>
@@ -1143,6 +1138,7 @@ def build_portal_index(n_tec_refs: int) -> str:
     <p>Looking for reusable methodological skills (<code>SKILL.md</code>), cryptographic SHA-256 data provenance, software lockfiles, or the firewalled clean-room replication audit? Open the <a href="validation_appendix.html"><strong>Validation and Reproducibility Appendix &rarr;</strong></a></p>
     <p style="margin-top:0.45rem;">Want a single printable PDF of the entire project (Overview, General Report, Technical Manuscript, Validation Appendix, and all 6 Skills)? <a href="full_compendium.html#print"><strong>Generate Full PDF (All-in-One Compendium) &rarr;</strong></a></p>
     <p style="margin-top:0.45rem;">Zenodo Concept DOI (resolves all archived versions: <code>v1.0.0</code>, <code>v2.0.0</code>, and <code>v3.0.0</code>): <a href="https://doi.org/10.5281/zenodo.25550936" target="_blank" rel="noopener noreferrer"><code>10.5281/zenodo.25550936</code></a> &middot; Releases: <a href="https://github.com/Cory-D/mito_bacterial_origins_agentic/releases" target="_blank" rel="noopener noreferrer"><code>GitHub Releases</code></a> &middot; Source: <a href="https://github.com/Cory-D/mito_bacterial_origins_agentic" target="_blank" rel="noopener noreferrer"><code>Cory-D/mito_bacterial_origins_agentic</code></a></p>
+    <p style="margin-top:0.55rem;"><em>Agentic Research Note:</em> Scientific direction and iterative critique were led by Cory D. Dunn, with coding, software deployment, and workflow execution performed agentically using Antigravity (Google DeepMind). This exploratory, non-peer-reviewed study relies primarily on automated and clean-room verification; not every script, workflow step, or intermediate outcome was manually inspected by human eyes.</p>
   </footer>
 </main>
 """
@@ -1212,11 +1208,6 @@ def build_general_report(
     <span class="badge badge-teal">General Audience Report</span>
     <span class="badge">College Biology Level &middot; Jargon-Free</span>
     <span class="badge">@@N_GEN_REFS@@ Verified Scientific Citations</span>
-  </div>
-
-  <div class="callout callout-limit">
-    <div class="callout-title">Agentic Research and Human-Verification Disclosure</div>
-    <p style="margin:0;">This report presents an exploratory, non-peer-reviewed proof-of-principle study inspired by <a href="https://www.anthropic.com/conjectures" target="_blank" rel="noopener noreferrer">Claude Conjectures</a> to test agentic scientific research. While the biological questions, evolutionary skepticism, and study design were guided by Cory D. Dunn, computer scripting, software deployment, literature searches, and workflow execution were performed agentically with Antigravity (Google DeepMind). Not every script, model setting, workflow step, or intermediate result was manually inspected by human eyes; quality checks relied primarily on automated consistency audits, independent clean-room computer re-runs, and read-only AI review subagents.</p>
   </div>
 
   <h2 id="g-mystery">1. Testing a Deep Branching Order at the Base of Alphaproteobacteria</h2>
@@ -1343,7 +1334,7 @@ def build_general_report(
   @@GEN_REFS_BLOCK@@
 
   <footer>
-    <p><strong>Credits, Open Science, and Agentic Caveat:</strong> Scientific direction, evolutionary skepticism, multi-compartment verification design, and the whole-class <em>Magnetococcia</em> validation directive were led by Cory D. Dunn. Computational pipeline engineering, statistical-physics implementations, and programmatic verification were executed agentically with Antigravity (Google DeepMind). Because this is an exploratory proof-of-principle study, not every script, software parameter choice, workflow step, or intermediate outcome was manually verified by human eyes, and the work has not undergone formal peer review. Released under the MIT License.</p>
+    <p><em>Credits and Agentic Research Note:</em> Scientific direction, evolutionary skepticism, and validation design were led by Cory D. Dunn, with coding, software deployment, and workflow execution performed agentically using Antigravity (Google DeepMind). This exploratory, non-peer-reviewed study relies primarily on automated and clean-room verification; not every script, workflow step, or intermediate outcome was manually inspected by human eyes. Released under the MIT License.</p>
   </footer>
 </main>
 """
@@ -1845,11 +1836,6 @@ def build_technical_report(
     <span class="badge">@@N_TEC_REFS@@ Verified Citations</span>
   </div>
 
-  <div class="callout callout-limit">
-    <div class="callout-title">Agentic Research and Human-Verification Disclosure</div>
-    <p style="margin:0;">This manuscript documents an exploratory, non-peer-reviewed proof-of-principle investigation testing agentic scientific workflows in the spirit of <a href="https://www.anthropic.com/conjectures" target="_blank" rel="noopener noreferrer">Claude Conjectures</a>. While hypothesis framing, critique of substitution-model artifacts and secondary gene loss, and iterative study direction were guided by Cory D. Dunn, pipeline coding, model parameterization, bibliographic retrieval, and computational execution were performed agentically with Antigravity (Google DeepMind). Not every script, software deployment detail, workflow step, or intermediate output was manually verified by human eyes; quality control relied primarily on automated programmatic assertions, 17-stage firewalled clean-room re-execution, and independent read-only AI review subagents.</p>
-  </div>
-
   <h2 id="t-abstract">Abstract</h2>
   <p>Mitochondria descend from an alphaproteobacterial endosymbiont, and site-and-branch-heterogeneous phylogenomics together with bacterial Mic60 distribution previously pointed toward a deep divergence immediately after the basal magnetotactic class <em>Magnetococcia</em>. However, sequence-only phylogenies of mitochondrial-encoded proteins remain acutely sensitive to extreme organellar A+T mutational drift, transmembrane hydrophobicity constraints, and Proterozoic substitution saturation, while the absence of single marker genes in microaerophilic <em>Magnetococcia</em> could reflect secondary reductive loss rather than post-<em>Magnetococcia</em> innovation. Here we evaluate competing deep and crown-group placements of mitochondria across independent genomic compartments, statistical-physics coevolution, discrete rare genomic changes, and 324 cellular proteomes split into primary discovery and taxon-disjoint confirmation cohorts. Using a GC-balanced <em>Rickettsiales</em> genome as an internal control, we show that time-stationary profile mixtures split <em>Rickettsiales</em> by base composition, whereas isolating water-soluble mitochondrial proteins, GC-balanced nuclear-relocated metabolic enzymes, or branch-heterogeneous mixture models places mitochondria at the base of Alphaproteobacteria, and zero-sum Potts direct coupling analysis independently deprioritizes A+T-rich parasite clades once single-site composition is removed. Across all 56 known species of <em>Magnetococcia</em> spanning 16 families, three primary derived conserved signature indels in respiratory Complex I (<em>nad11</em>) and ribosomal protein uS4 (<em>rps4</em>) unite mitochondria exclusively with crown Alphaproteobacteria. Orthogonal nuclear-encoded protein-import and processing machinery—a whole-class TimA-to-&alpha;-Mic60 chromosomal-synteny staircase, decontaminated six- and five-gene import supermatrices, and matrix processing peptidase (MPP)—independently recovers this post-<em>Magnetococcia</em> topology and replicates across 103 held-out species. Finally, benchmarking seven post-<em>Magnetococcia</em> oxidative-phosphorylation innovations against four genuine aerobic gene-loss controls and a synchronous bacterial switch from anaerobic (<em>CbiG</em>) to aerobic (<em>CobST</em>) vitamin B<sub>12</sub> synthesis strongly refutes wholesale secondary gene loss in <em>Magnetococcia</em>. Consilience across independent molecular characters corroborates that mitochondria diverged immediately after <em>Magnetococcia</em> from an aerobically upgraded alphaproteobacterial stem.</p>
 
@@ -2018,7 +2004,7 @@ def build_technical_report(
   @@TEC_REFS_BLOCK@@
 
   <footer>
-    <p><em>Author Contributions, Agentic Research Provenance, and Human-Verification Caveat:</em> Conceptualization, evolutionary hypothesis framing, methodological skepticism regarding deep-time substitution artifacts and secondary gene loss, resource governance, multi-compartment experimental design, and the whole-class <em>Magnetococcia</em> validation directive were led by Cory D. Dunn. Computational pipeline architecture, statistical-physics and non-stationary mixture implementations, and automated data/bibliographic auditing were executed agentically with Antigravity (Google DeepMind). As an exploratory proof-of-principle study testing agentic scientific workflows, not every script, model deployment choice, workflow step, or intermediate outcome was manually inspected by human eyes, and this manuscript has not undergone formal human peer review. Released under the MIT License.</p>
+    <p><em>Author Contributions and Agentic Research Note:</em> Scientific direction, hypothesis framing, critique of substitution artifacts and secondary gene loss, and multi-compartment validation design were led by Cory D. Dunn, with pipeline coding, model execution, and automated auditing performed agentically using Antigravity (Google DeepMind). This exploratory, non-peer-reviewed manuscript relies primarily on automated, AI-subagent, and clean-room verification; not every script, parameter choice, workflow step, or intermediate outcome was manually inspected by human eyes. Released under the MIT License.</p>
   </footer>
 </main>
 """
@@ -2109,11 +2095,6 @@ def build_validation_appendix(inner_only: bool = False) -> str:
     <span class="badge">CPU-Only &middot; Workstation-Ready (&le;24 GiB Peak Footprint)</span>
   </div>
 
-  <div class="callout callout-limit">
-    <div class="callout-title">Scope of Automated and Agentic Audits Versus Human Verification</div>
-    <p style="margin:0;">This project was executed agentically with Antigravity (Google DeepMind) under the scientific direction and iterative critique of Cory D. Dunn, and has not undergone formal peer review. Not every script, software parameter setting, workflow step, or intermediate outcome was manually inspected by human eyes. The firewalled clean-room replication, cryptographic SHA-256 manifest, programmatic consistency gate, and read-only AI invigilator subagent reviews documented below verify deterministic execution, live public data provenance, and internal numerical consistency; they complement rather than substitute for line-by-line human code review and external specialist peer review.</p>
-  </div>
-
   <h2 id="a-cleanroom">1. Independent Firewalled Clean-Room Replication Audit</h2>
   <p>To verify that an external researcher cloning this repository onto a fresh machine obtains identical biological results without relying on any precomputed files or hidden workspace state, the full 17-stage analytical pipeline (executed across 20 numbered scripts <code>00</code>–<code>18</code> in <code>scripts/</code>) is executed inside a firewalled clean-room directory seeded strictly from <code>git archive HEAD</code> (stripping all <code>results/</code> and <code>data/</code> outputs, building a fresh Conda environment from <code>environment.lock.yml</code>, and re-downloading all genomes and profile HMMs live from GTDB, NCBI RefSeq/GenBank, UniProt, EukProt v3, and EBI InterPro):</p>
   {cleanroom_status_card()}
@@ -2159,7 +2140,8 @@ python3 scripts/18_programmatic_consistency_audit.py</pre>
   {render_all_skills_html()}
 
   <footer>
-    <p>Return to the <a href="index.html">Overview Portal</a>, <a href="general_report.html">General Audience Report</a>, or <a href="technical_report.html">Full Technical Manuscript</a>.</p>
+    <p><em>Agentic Verification Note:</em> Pipeline execution and auditing were performed agentically using Antigravity (Google DeepMind) under the scientific direction of Cory D. Dunn. Clean-room replication, SHA-256 manifesting, programmatic gates, and read-only AI subagent audits verify computational determinism and internal consistency; not every script, workflow step, or intermediate outcome was manually inspected by human eyes, and this work has not undergone formal peer review.</p>
+    <p style="margin-top:0.45rem;">Return to the <a href="index.html">Overview Portal</a>, <a href="general_report.html">General Audience Report</a>, or <a href="technical_report.html">Full Technical Manuscript</a>.</p>
   </footer>
 </main>
 """
@@ -2232,10 +2214,6 @@ def build_full_compendium(master_refs: Dict[int, str], n_gen_refs: int, n_tec_re
   <div class="part-header" id="part-overview">Part I &middot; Study Overview and Graphical Abstract</div>
   <h1>Tracing the Bacterial Origin of Mitochondria — Complete Study Compendium</h1>
   <p class="subtitle">Unified archival edition combining the General Audience Report, Full Specialist Technical Manuscript, Validation and Reproducibility Appendix, Reusable <code>SKILL.md</code> Methodological Protocols, and CrossRef/PubMed-Verified Bibliography.</p>
-  <div class="callout callout-limit">
-    <div class="callout-title">Agentic Research and Human-Verification Disclosure</div>
-    <p style="margin:0;">Inspired by <a href="https://www.anthropic.com/conjectures" target="_blank" rel="noopener noreferrer">Claude Conjectures</a>, this compendium documents an exploratory, non-peer-reviewed proof-of-principle testing agentic scientific workflows. While scientific framing, evolutionary skepticism, and iterative study direction were guided by Cory D. Dunn, software parameterization, pipeline scripting, bibliographic retrieval, and computational execution were performed agentically with Antigravity (Google DeepMind). Not every script, model deployment choice, workflow step, or intermediate outcome was manually inspected by human eyes; verification relied primarily on automated programmatic audits, 17-stage firewalled clean-room re-execution, and independent read-only AI review subagents.</p>
-  </div>
   <figure id="comp-splash">
     <img src="{splash_uri}" alt="Study At a Glance: Testing and corroborating the post-Magnetococcia origin of mitochondria across six independent lines of evidence">
     <figcaption><strong>Graphical Abstract.</strong> Building on prior landmark studies that ruled out modern parasites and first proposed a post-<em>Magnetococcia</em> deep split, six independent genomic, rare-indel, protein-import, respiratory-innovation, and biophysical tests independently corroborate the branching order: the basal magnetic group <em>Magnetococcia</em> branched off first, followed immediately by mitochondria, and then all modern crown Alphaproteobacteria.</figcaption>
@@ -2253,6 +2231,10 @@ def build_full_compendium(master_refs: Dict[int, str], n_gen_refs: int, n_tec_re
   <div class="part-header compendium-break" id="part-refs">Part V &middot; Unified Verified Scientific References ({len(comp_refs)})</div>
   <p>Every publication cited across the General Audience Report and Full Technical Manuscript has been programmatically verified against the CrossRef DOI registry or NCBI PubMed and is numbered strictly in order of first appearance (master repository bibliography: <code>docs/REFERENCES.md</code>):</p>
   {render_refs_html(comp_refs)}
+
+  <footer>
+    <p><em>Agentic Research Note:</em> Scientific direction and iterative critique were led by Cory D. Dunn, with pipeline coding, model execution, and automated auditing performed agentically using Antigravity (Google DeepMind). This exploratory, non-peer-reviewed study relies primarily on automated, AI-subagent, and clean-room verification; not every script, workflow step, or intermediate outcome was manually inspected by human eyes. Released under the MIT License.</p>
+  </footer>
 </main>
 """
     toc = f"""
