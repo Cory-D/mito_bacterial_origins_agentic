@@ -14,7 +14,7 @@
       "type": "Other"
     }
   ],
-  "description": "Reproducible CPU-only 17-stage maximum-likelihood and Bayesian phylogenomic, statistical-physics (zero-sum Potts/DCA), Conserved Signature Indel, orthogonal protein-import/processing, and multi-complex OXPHOS/B12-switch investigation into the bacterial origin of mitochondria across GTDB v232, RefSeq organelle genomes, UniProt Reference Proteomes, EukProt v3, all 56 Magnetococcia species representatives, and a 103-proteome base-genus-disjoint Cohort B replication panel. Includes a 563-record SHA-256 cryptographic data provenance manifest, 73 CrossRef/PubMed-verified master references (appearance-ordered in every HTML report), a 5-page offline HTML and Full-PDF reporting suite (Overview Portal, General Audience Report, Full Technical Manuscript, Validation and Reproducibility Appendix, and All-in-One Compendium), 19 published programmatic figures, and 6 modular SKILL.md protocols.",
+  "description": "Exploratory, agentically executed (non-peer-reviewed) and end-to-end CPU-reproducible 17-stage maximum-likelihood and Bayesian phylogenomic, statistical-physics (zero-sum Potts/DCA), Conserved Signature Indel, orthogonal protein-import/processing, and multi-complex OXPHOS/B12-switch investigation into the bacterial origin of mitochondria across GTDB v232, RefSeq organelle genomes, UniProt Reference Proteomes, EukProt v3, all 56 Magnetococcia species representatives, and a 103-proteome base-genus-disjoint Cohort B replication panel. Includes a 563-record SHA-256 cryptographic data provenance manifest, 91 CrossRef/PubMed-verified master references (appearance-ordered in every HTML report), a 5-page offline HTML and Full-PDF reporting suite (Overview Portal, General Audience Report, Full Technical Manuscript, Validation and Reproducibility Appendix, and All-in-One Compendium), 19 published programmatic figures, and 6 modular SKILL.md protocols. Caveat: While scientific framing and iterative critique were human-guided by Cory D. Dunn, code engineering, model deployment, and workflow execution were performed agentically with Antigravity (Google DeepMind); not every script, workflow step, or intermediate outcome was manually verified by human eyes.",
   "keywords": [
     "mitochondria",
     "eukaryogenesis",
@@ -30,7 +30,8 @@
     "matrix processing peptidase",
     "OXPHOS evolution",
     "vitamin B12",
-    "AI-assisted research"
+    "AI-assisted research",
+    "agentic science"
   ],
-  "notes": "AI-assisted computational biology research repository (v3.0.0, 17-stage firewalled clean-room verified in 32h 56m); full human-AI provenance, software lockfile (environment.lock.yml), 563-record SHA-256 data manifest (data/DATA_MANIFEST.tsv), firewalled clean-room replication audit, and methodological limitations are documented in SUMMARY.md and docs/AUDIT_AND_LIMITATIONS.md."
+  "notes": "Exploratory proof-of-principle agentic computational biology repository (v3.0.0, 17-stage firewalled clean-room verified in 32h 56m; not peer-reviewed). Scientific direction and critique were led by Cory D. Dunn and computational execution was performed agentically by Antigravity (Google DeepMind); not every script, parameter choice, workflow, or intermediate outcome was manually inspected by human eyes, with verification relying primarily on automated programmatic audits, clean-room re-execution, and independent AI review subagents. Full human-AI provenance, software lockfile (environment.lock.yml), 563-record SHA-256 data manifest (data/DATA_MANIFEST.tsv), and methodological limitations are documented in README.md, SUMMARY.md, and docs/AUDIT_AND_LIMITATIONS.md."
 }

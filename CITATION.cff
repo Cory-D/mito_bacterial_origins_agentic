@@ -34,14 +34,14 @@ keywords:
   - OXPHOS evolution
   - vitamin B12
 abstract: >-
-  An end-to-end reproducible, strictly CPU-only (<=10 CPUs, <=24 GiB RAM)
-  17-stage computational investigation into the bacterial ancestry of mitochondria
-  across GTDB Release v232, 23 slow-evolving eukaryotic mitochondrial genomes
-  (anchored on 7 jakobid protists), 12 plastid-free eukaryotic nuclear Reference
-  Proteomes, all 56 GTDB v232 Magnetococcia species representatives, and an
-  orthogonal protein-import and OXPHOS/ecology panel of 221 Cohort A + 103
-  base-genus-disjoint Cohort B cellular proteomes (EukProt v3, UniProt,
-  NCBI/GTDB). Integrates site-heterogeneous profile mixtures, 1D/2D
+  An exploratory, agentically executed (non-peer-reviewed) and end-to-end
+  reproducible CPU-only 17-stage computational investigation into the bacterial
+  ancestry of mitochondria across GTDB Release v232, 23 slow-evolving eukaryotic
+  mitochondrial genomes (anchored on 7 jakobid protists), 12 plastid-free
+  eukaryotic nuclear Reference Proteomes, all 56 GTDB v232 Magnetococcia species
+  representatives, and an orthogonal protein-import and OXPHOS/ecology panel of
+  221 Cohort A + 103 base-genus-disjoint Cohort B cellular proteomes (EukProt v3,
+  UniProt, NCBI/GTDB). Integrates site-heterogeneous profile mixtures, 1D/2D
   non-stationary GFmix, Bayesian PhyloBayes CAT-GTR with posterior predictive
   adequacy tests, zero-sum gauge Potts residue coevolution, a whole-class
   two-stage Conserved Signature Indel bracket, four orthogonal protein-import
@@ -51,4 +51,8 @@ abstract: >-
   11 single-gene IQ-TREE 3 PMSF LG+C20+F+G4 phylogenies contrasting 7
   post-Magnetococcia OXPHOS innovations against 4 aerobic secondary-loss controls
   and an anaerobic-to-aerobic vitamin B12 switch (CbiG -> CobST), converging on
-  an origin immediately post-Magnetococcia as sister to all crown Alphaproteobacteria (H2).
+  an origin immediately post-Magnetococcia as sister to all crown
+  Alphaproteobacteria (H2). Scientific direction and iterative critique were led
+  by Cory D. Dunn and computational execution was performed agentically with
+  Antigravity (Google DeepMind); not every script, workflow step, or intermediate
+  outcome was manually verified by human eyes.
